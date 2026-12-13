@@ -45,7 +45,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 440, CX = 230, CY = 210;
+const W = 900, H = 460, CX = 230, CY = 195;
 const RANGE = [[-60, 420], [-25, 70], [-15, 35]] as const;
 
 export default kit.defineLab({
@@ -109,7 +109,8 @@ export default kit.defineLab({
       const back = day < 730 && unwrap(day + 0.5) < unwrap(day);
       st.begin();
       kit.box(ctx, 0, 0, 470, 380, '#0e1424', null, 0);
-      const scale = view === 'helio' ? 175 / P.a : 175 / (P.a + 1);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 470, 380); ctx.clip();
+      const scale = view === 'helio' ? 165 / P.a : 165 / (P.a + 1);
       const toPx = (p: [number, number]): [number, number] => [CX + p[0] * scale, CY - p[1] * scale];
       // trail of the planet in the chosen frame
       ctx.strokeStyle = 'rgba(201,80,47,0.8)'; ctx.lineWidth = 1.5; ctx.beginPath();
@@ -137,8 +138,9 @@ export default kit.defineLab({
         kit.line(ctx, CX, CY, pxx, pyy, 'rgba(255,212,59,0.55)', 1, [4, 4]);
         kit.circle(ctx, pxx, pyy, 6, '#c9502f', null); kit.txt(ctx, T.names[P.key as PK], pxx + 10, pyy - 10, { size: 11, color: '#e9ecef', align: 'left' });
       }
+      ctx.restore();
       // star strip: the window follows the planet's average drift
-      const sx0 = 20, sw = 860, sy0 = 392, sh = 40;
+      const sx0 = 20, sw = 860, sy0 = 410, sh = 40;
       const [lo, hi] = RANGE[pi], span = (hi - lo) / 2, centre = unwrap(day);
       kit.box(ctx, sx0, sy0, sw, sh, '#0e1424', null, 4);
       kit.txt(ctx, T.stars, sx0 + 6, sy0 - 8, { size: 11, color: D.mute, align: 'left' });

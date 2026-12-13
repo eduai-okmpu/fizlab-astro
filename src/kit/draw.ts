@@ -64,9 +64,10 @@ export function spring(c: C2, x1: number, y1: number, x2: number, y2: number, co
   c.stroke();
 }
 
-export function box(c: C2, x: number, y: number, w: number, h: number, fill: string, stroke: string = COL.line, r = 3) {
-  c.fillStyle = fill; c.strokeStyle = stroke; c.lineWidth = 1.6;
-  c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); c.stroke();
+export function box(c: C2, x: number, y: number, w: number, h: number, fill: string, stroke: string | null = COL.line, r = 3) {
+  c.fillStyle = fill;
+  c.beginPath(); c.roundRect(x, y, w, h, r); c.fill();
+  if (stroke) { c.strokeStyle = stroke; c.lineWidth = 1.6; c.stroke(); }
 }
 
 export function circle(c: C2, x: number, y: number, r: number, fill: string, stroke: string | null = COL.line, w = 1.5) {

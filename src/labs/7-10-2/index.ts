@@ -110,7 +110,7 @@ export default kit.defineLab({
       const ax = Math.sin(TILT * rad) * 20, ay = Math.cos(TILT * rad) * 20;
       kit.line(ctx, ex - ax, ey + ay, ex + ax, ey - ay, D.ink, 1.5);
       kit.txt(ctx, T.N, ex + ax + 6, ey - ay - 4, { size: 10 });
-      kit.txt(ctx, dateText(day), ox, oy + ry + 36, { size: 15, weight: 600 });
+      kit.txt(ctx, dateText(day), ox, 40, { size: 15, weight: 600 });
       // 2. side view: sunlight from the left
       const sx = 150, sy = 330, R = 70;
       kit.txt(ctx, T.side, sx, 214, { size: 12, color: D.mute });
