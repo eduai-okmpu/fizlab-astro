@@ -66,7 +66,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = rE.read();
       if (a === null || !melted) { c.msg.say(S.need); return; }
-      const V = Math.round(alloyVolume(M, w, pair().a.rho, pair().b.rho) * 10) / 10, r = M / V, ok = Math.abs(a - r) <= 0.03 * r;
+      const V = Math.round(alloyVolume(M, w, pair().a.rho, pair().b.rho)), r = M / V, ok = Math.abs(a - r) <= 0.03 * r;
       table.add({ w, V, r: a, ok });
       pts.points.push([w * 100, a]); pts.points.sort((x, y) => x[0] - y[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(r, 2)));
@@ -91,7 +91,7 @@ export default kit.defineLab({
       { head: S.col.n, cell: (_, i) => String(i + 1) },
       { head: S.col.w, cell: (r) => c.n(r.w * 100, 0) },
       { head: S.col.m, cell: () => c.n(M, 0) },
-      { head: S.col.V, cell: (r) => c.n(r.V, 1) },
+      { head: S.col.V, cell: (r) => c.n(r.V, 0) },
       { head: S.col.r, cell: (r) => c.n(r.r, 2) },
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
     ]);
@@ -140,7 +140,7 @@ export default kit.defineLab({
       }
       kit.txt(ctx, c.t('Пеш', 'Furnace'), 390, 80, { size: 12, color: D.mute });
       if (melted && anim >= 1) {
-        const V = Math.round(alloyVolume(M, w, p.a.rho, p.b.rho) * 10) / 10;
+        const V = Math.round(alloyVolume(M, w, p.a.rho, p.b.rho));
         // ingot on a balance
         kit.box(ctx, 500, 250, 150, 22, '#e9ecef', D.metalDark, 6);
         kit.box(ctx, 535, 230, 80, 20, p.a.color, D.line, 3);
