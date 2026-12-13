@@ -9,7 +9,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     theory: [
       'Атмосфералық қысым үстіңгі ауа қабатының салмағынан пайда болады. Жоғары көтерілген сайын үстіміздегі ауа азаяды, сондықтан қысым төмендейді.',
       'Теңіз деңгейінде қалыпты қысым $p_0 = 760$ мм сын. бағ. $= 101 325$ Па. $1$ мм сын. бағ. $= 133,3$ Па.',
-      'Жер бетіне жақын жерде әр $11–12$ м көтерілгенде қысым шамамен $1$ мм сын. бағ. төмендейді: $$Δp/Δh ≈ 1 "мм сын. бағ."/12 "м"$$ Биікте ауа сиректейді, сондықтан қысым біркелкі емес, баяулай кемиді.',
+      'Жер бетіне жақын жерде әр $11–12$ м көтерілгенде қысым шамамен $1$ мм сын. бағ. төмендейді: $${Δp}/{Δh} ≈ {1 "мм сын. бағ."}/{12 "м"}$$ Биікте ауа сиректейді, сондықтан қысым біркелкі емес, баяулай кемиді.',
     ],
     steps: [
       'Орынды таңдаңыз немесе биіктікті жүгірткімен өзгертіңіз.',
@@ -29,7 +29,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     theory: [
       'Atmospheric pressure comes from the weight of the air above. The higher you go, the less air is above you, so the pressure falls.',
       'Normal pressure at sea level is $p_0 = 760$ mmHg $= 101 325$ Pa. $1$ mmHg $= 133,3$ Pa.',
-      'Near the ground the pressure falls by about $1$ mmHg for every $11–12$ m of climb: $$Δp/Δh ≈ 1 "mmHg"/12 "m"$$ Higher up the air is thinner, so the pressure falls more and more slowly.',
+      'Near the ground the pressure falls by about $1$ mmHg for every $11–12$ m of climb: $${Δp}/{Δh} ≈ {1 "mmHg"}/{12 "m"}$$ Higher up the air is thinner, so the pressure falls more and more slowly.',
     ],
     steps: [
       'Choose a place, or change the height with the slider.',
@@ -115,7 +115,7 @@ export default kit.defineLab({
       // sea, mountain and height scale
       ctx.fillStyle = 'rgba(116,192,252,0.35)'; ctx.fillRect(0, yOf(0), 70, BASE - yOf(0) + 30);
       ctx.fillStyle = '#e9ecef'; ctx.strokeStyle = D.metalDark; ctx.lineWidth = 1.5; ctx.beginPath();
-      ctx.moveTo(FOOT_X - 10, BASE + 30); ctx.lineTo(FOOT_X, yOf(0)); ctx.lineTo(180, yOf(800)); ctx.lineTo(260, yOf(2500)); ctx.lineTo(300, yOf(2300)); ctx.lineTo(PEAK_X, yOf(7010)); ctx.lineTo(520, yOf(3000)); ctx.lineTo(560, BASE + 30); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.moveTo(FOOT_X - 10, BASE + 30); ctx.lineTo(FOOT_X, yOf(0)); ctx.lineTo(PEAK_X, yOf(7010)); ctx.lineTo(470, yOf(4200)); ctx.lineTo(500, yOf(4600)); ctx.lineTo(545, BASE + 30); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(PEAK_X, yOf(7010)); ctx.lineTo(PEAK_X - 30, yOf(5200)); ctx.lineTo(PEAK_X + 22, yOf(5600)); ctx.closePath(); ctx.fill();
       kit.box(ctx, 8, TOP - 10, 44, BASE - TOP + 40, '#fff', D.rule, 4);
       kit.scale(ctx, { x: 46, y: yOf(0), from: 0, to: 7, px: (yOf(0) - yOf(1000)), minor: 0.5, major: 1, vertical: true, side: -1, tick: 8, size: 10, fmt: (v: number) => String(v) });
@@ -131,7 +131,9 @@ export default kit.defineLab({
       kit.circle(ctx, mx, my, 7, D.ac, '#fff', 2);
       kit.txt(ctx, `${h} ${c.t('м', 'm')}`, mx + 12, my + 12, { size: 12, align: 'left', color: D.ac, weight: 600, bg: '#fff' });
       dial(700, 170, 105, shown);
-      kit.inset(ctx, [700 - 60, 170 - 120, 120, 70], [600, 300, 200, 117], () => dial(700, 170, 105, shown), S.zoom);
+      const ang = Math.PI * 0.75 + ((Math.min(MAX, Math.max(MIN, shown)) - MIN) / (MAX - MIN)) * Math.PI * 1.5;
+      const tx = 700 + Math.cos(ang) * 92, ty = 170 + Math.sin(ang) * 92;
+      kit.inset(ctx, [tx - 45, ty - 26, 90, 52], [600, 300, 200, 116], () => dial(700, 170, 105, shown), S.zoom);
     });
     c.msg.say(c.t('Орынды таңдап, барометрдің көрсетуін жазыңыз.', 'Choose a place and enter what the barometer shows.'));
   },

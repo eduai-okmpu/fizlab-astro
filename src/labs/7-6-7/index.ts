@@ -8,8 +8,8 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     equipment: ['Гидравликалық пресс моделі (кіші және үлкен поршеньдер)', 'Манометр', 'Сызғыш'],
     theory: [
       'Паскаль заңы: сұйыққа түсірілген қысым оның әр нүктесіне өзгеріссіз беріледі. Сондықтан екі поршеньде қысым бірдей: $$F_1/S_1 = F_2/S_2$$',
-      'Демек үлкен поршеньдегі күш: $$F_2 = F_1 S_2/S_1$$ Пресс күштен $S_2/S_1$ есе ұтыс береді.',
-      'Бірақ үлкен поршень сонша есе аз жылжиды: $$h_2 = h_1 S_1/S_2$$ Жұмыстан ұтыс жоқ: $F_1 h_1 = F_2 h_2$.',
+      'Демек үлкен поршеньдегі күш: $$F_2 = {F_1 S_2}/{S_1}$$ Пресс күштен $S_2/S_1$ есе ұтыс береді.',
+      'Бірақ үлкен поршень сонша есе аз жылжиды: $$h_2 = {h_1 S_1}/{S_2}$$ Жұмыстан ұтыс жоқ: $F_1 h_1 = F_2 h_2$.',
     ],
     steps: [
       'Поршеньдердің аудандарын $S_1$, $S_2$ таңдап, кіші поршеньге $F_1$ күшін түсіріңіз.',
@@ -28,8 +28,8 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     equipment: ['A model hydraulic press (small and large pistons)', 'A pressure gauge', 'A ruler'],
     theory: [
       'Pascal’s law: pressure applied to a liquid passes on unchanged to every point of it. So the pressure on the two pistons is the same: $$F_1/S_1 = F_2/S_2$$',
-      'So the force on the large piston is $$F_2 = F_1 S_2/S_1$$ The press multiplies the force by $S_2/S_1$.',
-      'But the large piston moves that many times less: $$h_2 = h_1 S_1/S_2$$ There is no gain in work: $F_1 h_1 = F_2 h_2$.',
+      'So the force on the large piston is $$F_2 = {F_1 S_2}/{S_1}$$ The press multiplies the force by $S_2/S_1$.',
+      'But the large piston moves that many times less: $$h_2 = {h_1 S_1}/{S_2}$$ There is no gain in work: $F_1 h_1 = F_2 h_2$.',
     ],
     steps: [
       'Choose the piston areas $S_1$ and $S_2$ and apply a force $F_1$ to the small piston.',
@@ -131,7 +131,7 @@ export default kit.defineLab({
       kit.line(ctx, 330, BASE, 330, 300, D.metalDark, 3);
       gauge(330, 250, 52, shownP);
       kit.inset(ctx, [278, 198, 104, 104], [700, 40, 180, 180], () => gauge(330, 250, 52, shownP), S.zoom);
-      if (stroke > 0.99) kit.txt(ctx, `h₁ = ${H1} ${c.t('см', 'cm')}`, X1 + w1 / 2 + 8, (TOPL + y1) / 2, { size: 12, align: 'left', color: D.mute });
+      if (stroke > 0.05) { kit.line(ctx, X1 - w1 / 2 - 10, TOPL - 10, X1 - w1 / 2 - 10, y1 - 10, D.mute, 1); kit.txt(ctx, `h₁ = ${c.n(stroke * H1, 0)} ${c.t('см', 'cm')}`, X1 - w1 / 2 - 16, (TOPL + y1) / 2 - 10, { size: 12, align: 'right', color: D.mute }); }
     });
     c.msg.say(c.t('Аудандар мен күшті таңдап, манометрден қысымды оқыңыз.', 'Choose the areas and the force, and read the pressure on the gauge.'));
   },

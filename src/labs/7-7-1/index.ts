@@ -9,7 +9,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     theory: [
       'Тұрақты күштің жұмысы: $$A = Fs$$ Мұнда $F$ — күш, $s$ — күш бағытындағы орын ауыстыру. Жұмыстың бірлігі — джоуль: $1$ Дж $= 1$ Н$·$м.',
       '$F(s)$ графигінде $A = Fs$ — тіктөртбұрыштың ауданы. Күш өзгерсе де, жұмыс график астындағы фигураның ауданына тең.',
-      'Күш біркелкі $0$-ден $F$-ке дейін өссе, фигура — үшбұрыш: $$A = Fs/2$$',
+      'Күш біркелкі $0$-ден $F$-ке дейін өссе, фигура — үшбұрыш: $$A = {Fs}/2$$',
     ],
     steps: [
       '«Тарту» батырмасын басыңыз. Брусок жылжығанда динамометр көрсетуі графикке түседі.',
@@ -19,7 +19,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     questions: [
       'Неге жұмыс график астындағы ауданға тең?',
-      'Серіппені созғанда күш біркелкі өседі. Жұмыс неге $Fs$ емес, $Fs/2$-ге тең?',
+      'Серіппені созғанда күш біркелкі өседі. Жұмыс неге $Fs$ емес, ${Fs}/2$-ге тең?',
       'Тордың бір кішкентай шаршысы қанша джоульге сәйкес келеді?',
     ],
   },
@@ -29,7 +29,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     theory: [
       'The work of a constant force is $$A = Fs$$ where $F$ is the force and $s$ the displacement along the force. Work is measured in joules: $1$ J $= 1$ N$·$m.',
       'On an $F(s)$ graph, $A = Fs$ is the area of a rectangle. Even when the force changes, the work equals the area under the graph.',
-      'When the force grows evenly from $0$ to $F$, the shape is a triangle: $$A = Fs/2$$',
+      'When the force grows evenly from $0$ to $F$, the shape is a triangle: $$A = {Fs}/2$$',
     ],
     steps: [
       'Press "Pull". As the block moves, the balance reading is plotted on the graph.',
@@ -39,7 +39,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     questions: [
       'Why is the work equal to the area under the graph?',
-      'When a spring is stretched the force grows evenly. Why is the work $Fs/2$ and not $Fs$?',
+      'When a spring is stretched the force grows evenly. Why is the work ${Fs}/2$ and not $Fs$?',
       'How many joules does one small square of the grid stand for?',
     ],
   },

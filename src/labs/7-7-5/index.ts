@@ -9,7 +9,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     theory: [
       'Баспалдақпен көтерілгенде адам өз салмағын $h$ биіктікке көтереді: $$A = mgh$$',
       'Биіктік — бір баспалдақтың биіктігі мен баспалдақтар санының көбейтіндісі: $h = n h_1$.',
-      'Қуат: $$N = A/t = mgh/t$$',
+      'Қуат: $$N = A/t = {mgh}/t$$',
     ],
     steps: [
       'Өз массаңызды $m$ орнатыңыз. Сызғыштан бір баспалдақтың биіктігін $h_1$ миллиметрге дейін дәл оқыңыз.',
@@ -29,7 +29,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     theory: [
       'Climbing stairs, a person lifts their own weight through a height $h$: $$A = mgh$$',
       'The height is the height of one step times the number of steps: $h = n h_1$.',
-      'The power is $$N = A/t = mgh/t$$',
+      'The power is $$N = A/t = {mgh}/t$$',
     ],
     steps: [
       'Set your own mass $m$. Read the height of one step $h_1$ on the ruler, to the nearest millimetre.',

@@ -14,7 +14,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       '«Пішіні әр түрлі ыдыстар» күйінде су құйып, деңгейлерді салыстырыңыз.',
       '«U-түтік» күйіне ауысыңыз. Сол жақ иінге май құйып, май бағанасының биіктігін $h_"м"$ белгілеңіз.',
       'Шекарадан бастап оң жақ иіндегі су бағанасының биіктігін $h_"с"$ ұлғайтқыштардан оқып жазыңыз.',
-      'Май мөлшерін өзгертіп, кемінде 4 өлшеу жасаңыз. Кестеде майдың тығыздығы $$ρ_"м" = ρ_"с" h_"с"/h_"м"$$ есептеледі.',
+      'Май мөлшерін өзгертіп, кемінде 4 өлшеу жасаңыз. Кестеде майдың тығыздығы $$ρ_"м" = {ρ_"с" h_"с"}/{h_"м"}$$ есептеледі.',
     ],
     questions: [
       'Пішіні әр түрлі ыдыстарда су деңгейі бірдей ме?',
@@ -33,7 +33,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'In "Vessels of different shapes", pour in water and compare the levels.',
       'Switch to "U-tube". Pour oil into the left arm and set the height of the oil column $h_"o"$.',
       'Read through the magnifiers the height $h_"w"$ of the water column in the right arm, measured from the boundary, and enter it.',
-      'Change the amount of oil and take at least 4 readings. The table works out the density of the oil, $$ρ_"o" = ρ_"w" h_"w"/h_"o"$$',
+      'Change the amount of oil and take at least 4 readings. The table works out the density of the oil, $$ρ_"o" = {ρ_"w" h_"w"}/{h_"o"}$$',
     ],
     questions: [
       'Is the water level the same in vessels of different shapes?',

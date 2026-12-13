@@ -8,7 +8,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     equipment: ['Ұзындығы 100 м трасса', 'Екі жарық қақпасы бар секундомер', 'Тарту күшін өлшейтін құрал (динамометр)'],
     theory: [
       'Қуат — жұмыстың сол жұмыс істелген уақытқа қатынасы: $$N = A/t$$ Қуаттың бірлігі — ватт: $1$ Вт $= 1$ Дж/с. $1$ кВт $= 1000$ Вт.',
-      'Тарту күші $F$ көлікті $s$ жолға жылжытса, жұмыс $A = Fs$. Сондықтан $$N = Fs/t = Fv$$',
+      'Тарту күші $F$ көлікті $s$ жолға жылжытса, жұмыс $A = Fs$. Сондықтан $$N = {Fs}/t = Fv$$',
     ],
     steps: [
       'Көлікті таңдап, «Бастау» батырмасын басыңыз. Көлік бірінші қақпадан өткенде секундомер іске қосылып, екіншісінде тоқтайды.',
@@ -27,7 +27,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     equipment: ['A 100 m track', 'A stopwatch with two light gates', 'A gauge for the pulling force'],
     theory: [
       'Power is the work done divided by the time it takes: $$N = A/t$$ Power is measured in watts: $1$ W $= 1$ J/s. $1$ kW $= 1000$ W.',
-      'When the pulling force $F$ moves a vehicle a distance $s$, the work is $A = Fs$. So $$N = Fs/t = Fv$$',
+      'When the pulling force $F$ moves a vehicle a distance $s$, the work is $A = Fs$. So $$N = {Fs}/t = Fv$$',
     ],
     steps: [
       'Choose a vehicle and press "Start". The stopwatch starts when the vehicle passes the first gate and stops at the second.',
