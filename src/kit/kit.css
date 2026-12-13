@@ -60,5 +60,6 @@
 .kit-concl textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 .kit-lab math{font-size:1.08em}
 .kit-lab math[display=block]{margin:6px 0}
+.kit-lab math mfrac{math-style:normal}
 .kit-canvas.is-drag{cursor:grab}
 @media(max-width:700px){.kit-sheet{grid-template-columns:1fr}}

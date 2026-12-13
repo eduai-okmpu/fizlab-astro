@@ -55,8 +55,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Штативке ілінген маятник және секундомер', hyp: 'Менің болжамым: период тәуелді', hm: 'массаға', hl: 'ұзындыққа', ha: 'ауытқу бұрышына', hn: 'ешнәрсеге', len: 'Жіптің ұзындығы l', mass: 'Жүктің массасы m', amp: 'Ауытқу бұрышы α', speed: 'Жылдамдық', swings: 'тербеліс', running: 'Маятник тербеліп жатыр, секундомер 10 тербелісті санайды.', done: (t: string, T: string) => `10 тербеліс: t = ${t} с, период T = ${T} с. Нәтиже кестеге жазылды.`, ready: 'Болжамды таңдап, «Бастау» батырмасын басыңыз.', col: { n: '№', l: 'l, м', m: 'm, г', a: 'α, °', t: 't (10 терб.), с', T: 'T, с' }, chart: 'Периодтың жіп ұзындығына тәуелділігі', cx: 'l, м', cy: 'T, с', meas: 'өлшеу', theo: 'T = 2π√(l/g)' },
-      { scene: 'A pendulum on a stand and a stopwatch', hyp: 'My hypothesis: the period depends on', hm: 'the mass', hl: 'the length', ha: 'the starting angle', hn: 'none of these', len: 'Thread length l', mass: 'Mass m', amp: 'Starting angle α', speed: 'Speed', swings: 'swings', running: 'The pendulum is swinging; the stopwatch counts 10 swings.', done: (t: string, T: string) => `10 swings: t = ${t} s, period T = ${T} s. Recorded in the table.`, ready: 'Choose a hypothesis and press "Start".', col: { n: 'No.', l: 'l, m', m: 'm, g', a: 'α, °', t: 't (10 swings), s', T: 'T, s' }, chart: 'Period against thread length', cx: 'l, m', cy: 'T, s', meas: 'measured', theo: 'T = 2π√(l/g)' },
+      { scene: 'Штативке ілінген маятник және секундомер', hyp: 'Менің болжамым: период тәуелді', hm: 'массаға', hl: 'ұзындыққа', ha: 'ауытқу бұрышына', hn: 'ешнәрсеге', len: 'Жіптің ұзындығы l', mass: 'Жүктің массасы m', amp: 'Ауытқу бұрышы α', speed: 'Жылдамдық', swings: 'тербеліс', running: 'Маятник тербеліп жатыр, секундомер 10 тербелісті санайды.', done: (t: string, T: string) => `10 тербеліс: t = ${t} с, период T = ${T} с. Нәтиже кестеге жазылды.`, ready: 'Болжамды таңдап, «Бастау» батырмасын басыңыз.', col: { n: '№', l: 'l, м', m: 'm, г', a: 'α, °', t: 't (10 терб.), с', T: 'T, с' }, chart: 'Периодтың жіп ұзындығына тәуелділігі', cx: 'l, м', cy: 'T, с', meas: 'өлшеу', theo: 'теория' },
+      { scene: 'A pendulum on a stand and a stopwatch', hyp: 'My hypothesis: the period depends on', hm: 'the mass', hl: 'the length', ha: 'the starting angle', hn: 'none of these', len: 'Thread length l', mass: 'Mass m', amp: 'Starting angle α', speed: 'Speed', swings: 'swings', running: 'The pendulum is swinging; the stopwatch counts 10 swings.', done: (t: string, T: string) => `10 swings: t = ${t} s, period T = ${T} s. Recorded in the table.`, ready: 'Choose a hypothesis and press "Start".', col: { n: 'No.', l: 'l, m', m: 'm, g', a: 'α, °', t: 't (10 swings), s', T: 'T, s' }, chart: 'Period against thread length', cx: 'l, m', cy: 'T, s', meas: 'measured', theo: 'theory' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx;
@@ -93,9 +93,9 @@ export default kit.defineLab({
       // protractor
       ctx.strokeStyle = kit.COL.rule; ctx.lineWidth = 1;
       for (let d = -30; d <= 30; d += 5) {
-        const a = (d * Math.PI) / 180, r1 = 56, r2 = d % 10 ? 62 : 68;
+        const a = (d * Math.PI) / 180, r1 = 118, r2 = d % 10 ? 125 : 132;
         kit.line(ctx, PIV.x + r1 * Math.sin(a), PIV.y + r1 * Math.cos(a), PIV.x + r2 * Math.sin(a), PIV.y + r2 * Math.cos(a), kit.COL.mute, 1);
-        if (!(d % 10)) kit.txt(ctx, `${Math.abs(d)}°`, PIV.x + 80 * Math.sin(a), PIV.y + 80 * Math.cos(a), { size: 10, color: kit.COL.mute });
+        if (!(d % 10)) kit.txt(ctx, `${Math.abs(d)}°`, PIV.x + 146 * Math.sin(a), PIV.y + 146 * Math.cos(a), { size: 11, color: kit.COL.mute });
       }
       kit.line(ctx, PIV.x, PIV.y, PIV.x, PIV.y + l * PXM + 30, kit.COL.rule, 1, [4, 4]);
       const bx = PIV.x + l * PXM * Math.sin(th), by = PIV.y + l * PXM * Math.cos(th);

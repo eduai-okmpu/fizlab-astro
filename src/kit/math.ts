@@ -72,10 +72,12 @@ class Parser {
       return el('msqrt', a);
     }
     if (c === '"') {
+      // a space before the opening quote means a unit after a number: keep a gap
+      const gap = this.i > 0 && this.s[this.i - 1] === ' ' ? '\u2009' : '';
       const j = this.s.indexOf('"', this.i + 1);
       const text = this.s.slice(this.i + 1, j < 0 ? undefined : j);
       this.i = j < 0 ? this.s.length : j + 1;
-      return el('mtext', text);
+      return el('mtext', gap + text);
     }
     if (isDigit(c)) {
       let j = this.i;

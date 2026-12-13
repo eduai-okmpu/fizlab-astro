@@ -4,11 +4,11 @@ import { TOOLS, caliperParts, micrometerParts, readingOk, vernierLine, type Tool
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
-    aim: 'Штангенциркуль мен микрометрдің шкалаларын оқуды үйреніп, денелердің өлшемін $0{,}1$ мм және $0{,}01$ мм дәлдікпен өлшеу.',
-    equipment: ['Штангенциркуль (нониус бойынша дәлдігі $0{,}1$ мм)', 'Микрометр (дәлдігі $0{,}01$ мм)', 'Өлшенетін денелер: брусок, шайба, түтік, сым, қағаз, тиын'],
+    aim: 'Штангенциркуль мен микрометрдің шкалаларын оқуды үйреніп, денелердің өлшемін $0,1$ мм және $0,01$ мм дәлдікпен өлшеу.',
+    equipment: ['Штангенциркуль (нониус бойынша дәлдігі $0,1$ мм)', 'Микрометр (дәлдігі $0,01$ мм)', 'Өлшенетін денелер: брусок, шайба, түтік, сым, қағаз, тиын'],
     theory: [
-      'Штангенциркульде негізгі шкала (мм) мен нониус бар. Нониустың 10 бөлігі $9$ мм-ге тең, сондықтан бір бөлігі $0{,}9$ мм. Нәтиже: $$L = N + k·0{,}1 "мм"$$ мұндағы $N$ — нониус нөлінің сол жағындағы бүтін миллиметрлер, $k$ — негізгі шкаланың бір сызығымен дәл келген нониус сызығының нөмірі.',
-      'Микрометрде гильзадағы шкала $0{,}5$ мм сайын белгіленген, барабанда $50$ бөлік бар, бір айналым $0{,}5$ мм. Нәтиже: $$L = S + k·0{,}01 "мм"$$ мұндағы $S$ — барабан жиегінің сол жағындағы гильза көрсетуі, $k$ — барабанның гильза сызығымен дәл келген бөлігі.',
+      'Штангенциркульде негізгі шкала (мм) мен нониус бар. Нониустың 10 бөлігі $9$ мм-ге тең, сондықтан бір бөлігі $0,9$ мм. Нәтиже: $$L = N + k·0,1 "мм"$$ мұндағы $N$ — нониус нөлінің сол жағындағы бүтін миллиметрлер, $k$ — негізгі шкаланың бір сызығымен дәл келген нониус сызығының нөмірі.',
+      'Микрометрде гильзадағы шкала $0,5$ мм сайын белгіленген, барабанда $50$ бөлік бар, бір айналым $0,5$ мм. Нәтиже: $$L = S + k·0,01 "мм"$$ мұндағы $S$ — барабан жиегінің сол жағындағы гильза көрсетуі, $k$ — барабанның гильза сызығымен дәл келген бөлігі.',
     ],
     steps: [
       'Құралды таңдаңыз. Дене құралдың тістерінің арасына қысылады.',
@@ -114,17 +114,16 @@ export default kit.defineLab({
         kit.line(ctx, X, BB, X, BB + len, hot ? D.red : D.ink, hot ? 2 : 1);
         if (i % 2 === 0) kit.txt(ctx, String(i), X, BB + 26, { size: 10, color: hot ? D.red : D.mute });
       }
-      kit.txt(ctx, '0,1 mm', xs + 140, BB + 32, { size: 9, color: D.mute });
     }
 
     // ---------- micrometer ----------
-    const AN = 150, SL0 = 330, MP = 20, LINE = 205;
+    const AN = 150, SL0 = 330, MP = 20, LINE = 120;
     function micrometer(x: number) {
       const face = AN + x * 8, xT = SL0 + x * MP;
       // frame
       ctx.strokeStyle = '#7d8592'; ctx.lineWidth = 16; ctx.beginPath();
-      ctx.moveTo(AN - 30, LINE); ctx.lineTo(AN - 30, LINE + 110); ctx.quadraticCurveTo(AN - 30, LINE + 150, AN + 20, LINE + 150);
-      ctx.lineTo(SL0 - 30, LINE + 150); ctx.quadraticCurveTo(SL0, LINE + 150, SL0, LINE + 40); ctx.stroke();
+      ctx.moveTo(AN - 18, LINE + 10); ctx.lineTo(AN - 18, LINE + 90); ctx.quadraticCurveTo(AN - 18, LINE + 124, AN + 24, LINE + 124);
+      ctx.lineTo(SL0 - 30, LINE + 124); ctx.quadraticCurveTo(SL0 + 10, LINE + 124, SL0 + 10, LINE + 24); ctx.stroke();
       kit.box(ctx, AN - 36, LINE - 16, 36, 32, '#c9ccd3', D.metalDark, 2);
       // object
       ctx.fillStyle = obj === 0 ? '#c78b54' : obj === 1 ? '#f3f0e6' : '#d8b25a';
@@ -165,11 +164,11 @@ export default kit.defineLab({
       if (tool === 'caliper') {
         caliper(shown);
         const xs = X0 + shown * PX;
-        kit.inset(ctx, [xs - 18, 96, 186, 70], [440, 290, 440, 140], () => caliper(shown), S.zoom);
+        kit.inset(ctx, [xs - 12, 98, 170, 60], [440, 282, 440, 150], () => caliper(shown), S.zoom);
       } else {
         micrometer(shown);
         const xT = SL0 + shown * MP;
-        kit.inset(ctx, [xT - 90, LINE - 45, 150, 90], [560, 30, 320, 160], () => micrometer(shown), S.zoom);
+        kit.inset(ctx, [xT - 110, LINE - 36, 200, 72], [300, 272, 560, 160], () => micrometer(shown), S.zoom);
       }
       kit.txt(ctx, `${tool === 'caliper' ? S.cal : S.mic}: ${OBJ[tool][obj][c.lang]}`, 16, 18, { align: 'left', size: 14, weight: 600 });
     });
