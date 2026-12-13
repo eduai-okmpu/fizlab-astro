@@ -8,4 +8,6 @@ import type { LabModule } from '../kit/types';
  *
  * Labs not listed show the "being prepared" note.
  */
-export const registry: Record<string, () => Promise<LabModule>> = {};
+export const registry: Record<string, () => Promise<LabModule>> = {
+  '8-1-1': () => import('./8-1-1/index').then((m) => m.default),
+};

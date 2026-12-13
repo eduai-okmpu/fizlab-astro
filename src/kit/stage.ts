@@ -1,0 +1,45 @@
+/**
+ * A Canvas 2D stage with a fixed logical size (e.g. 900×420) that scales to
+ * the width of its box and stays sharp on high-DPI screens. Draw in logical
+ * units; the stage handles the rest.
+ */
+export interface Stage {
+  canvas: HTMLCanvasElement;
+  ctx: CanvasRenderingContext2D;
+  /** Logical width and height you draw in. */
+  w: number;
+  h: number;
+  /** Call at the start of every frame: resets the transform and clears. */
+  begin(): CanvasRenderingContext2D;
+  destroy(): void;
+}
+
+export function createStage(parent: HTMLElement, w: number, h: number, label: string): Stage {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'kit-canvas';
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', label);
+  canvas.style.aspectRatio = `${w} / ${h}`;
+  parent.append(canvas);
+  const ctx = canvas.getContext('2d')!;
+  let scale = 1;
+  const fit = () => {
+    const cw = canvas.clientWidth || w;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round((cw * h / w) * dpr);
+    scale = canvas.width / w;
+  };
+  const ro = new ResizeObserver(fit);
+  ro.observe(canvas);
+  fit();
+  return {
+    canvas, ctx, w, h,
+    begin() {
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      return ctx;
+    },
+    destroy() { ro.disconnect(); canvas.remove(); },
+  };
+}

@@ -1,0 +1,65 @@
+import { createStage } from './stage';
+import { num } from './format';
+import type { Lang } from './types';
+
+export interface Series { name: string; color: string; points: [number, number][] }
+
+/**
+ * A small line chart on Canvas 2D: axes with round ticks, any number of
+ * series, redrawn on demand. Enough for T(t), x(t), U(I) and the like.
+ */
+export function lineChart(parent: HTMLElement, o: {
+  label: string; xLabel: string; yLabel: string; lang: Lang;
+  x: [number, number]; y: [number, number]; autoX?: boolean;
+}) {
+  const st = createStage(parent, 640, 240, o.label);
+  st.canvas.classList.add('kit-chart');
+  const series: Series[] = [];
+  const pad = { l: 48, r: 14, t: 14, b: 34 };
+  const niceStep = (span: number) => {
+    const raw = span / 6, p = 10 ** Math.floor(Math.log10(raw)), m = raw / p;
+    return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+  };
+  const draw = () => {
+    const c = st.begin();
+    let [x0, x1] = o.x; const [y0, y1] = o.y;
+    if (o.autoX) for (const s of series) for (const [x] of s.points) x1 = Math.max(x1, x);
+    const W = st.w - pad.l - pad.r, H = st.h - pad.t - pad.b;
+    const X = (x: number) => pad.l + ((x - x0) / (x1 - x0 || 1)) * W;
+    const Y = (y: number) => pad.t + (1 - (y - y0) / (y1 - y0 || 1)) * H;
+    c.font = '12px Inter, system-ui, sans-serif';
+    c.lineWidth = 1;
+    const sx = niceStep(x1 - x0), sy = niceStep(y1 - y0);
+    c.fillStyle = '#62656f'; c.strokeStyle = '#e3e4e9';
+    c.textAlign = 'center'; c.textBaseline = 'top';
+    for (let x = Math.ceil(x0 / sx) * sx; x <= x1 + 1e-9; x += sx) {
+      c.beginPath(); c.moveTo(X(x), pad.t); c.lineTo(X(x), pad.t + H); c.stroke();
+      c.fillText(num(x, sx < 1 ? 1 : 0, o.lang), X(x), pad.t + H + 6);
+    }
+    c.textAlign = 'right'; c.textBaseline = 'middle';
+    for (let y = Math.ceil(y0 / sy) * sy; y <= y1 + 1e-9; y += sy) {
+      c.beginPath(); c.moveTo(pad.l, Y(y)); c.lineTo(pad.l + W, Y(y)); c.stroke();
+      c.fillText(num(y, sy < 1 ? 1 : 0, o.lang), pad.l - 6, Y(y));
+    }
+    c.strokeStyle = '#14110f';
+    c.beginPath(); c.moveTo(pad.l, pad.t); c.lineTo(pad.l, pad.t + H); c.lineTo(pad.l + W, pad.t + H); c.stroke();
+    c.fillStyle = '#14110f'; c.textAlign = 'right'; c.textBaseline = 'bottom';
+    c.fillText(o.xLabel, pad.l + W, st.h - 1);
+    c.textAlign = 'left'; c.textBaseline = 'top';
+    c.fillText(o.yLabel, pad.l + 6, pad.t);
+    for (const s of series) {
+      if (s.points.length < 2) continue;
+      c.strokeStyle = s.color; c.lineWidth = 2.2; c.beginPath();
+      s.points.forEach(([x, y], i) => (i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y))));
+      c.stroke();
+    }
+  };
+  draw();
+  return {
+    el: st.canvas,
+    add(s: Series) { series.push(s); return s; },
+    clear() { for (const s of series) s.points.length = 0; draw(); },
+    draw,
+    destroy: st.destroy,
+  };
+}
