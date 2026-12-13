@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import { t, otherLang, type Lang } from '../i18n';
+import { catalogueHref, href } from '../lib/labs';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** Same page in the other language. */
+  altHref: string;
+}
+const { lang, title, description, altHref } = Astro.props;
+const u = t(lang);
+const other = otherLang(lang);
+const LABEL = { kk: 'Қазақша', en: 'English' } as const;
+const selfHref = Astro.url.pathname;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+    <link rel="alternate" hreflang={other} href={altHref} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body data-lang={lang}>
+    <header><div class="wrap">
+      <a class="brand" href={catalogueHref(lang)}><b>FizLab</b><span>{u.kick}</span></a>
+      <nav class="lang" aria-label="Language">
+        {(['kk', 'en'] as const).map((l) =>
+          l === lang
+            ? <a href={selfHref} aria-current="true" lang={l}>{LABEL[l]}</a>
+            : <a href={altHref} lang={l} data-setlang={l}>{LABEL[l]}</a>
+        )}
+      </nav>
+    </div></header>
+    <slot />
+    <footer><div class="wrap"><p>{u.f1}</p><p>{u.f2}</p></div></footer>
+    <script>
+      // Remember the chosen language so the site root opens it next time.
+      document.querySelectorAll<HTMLElement>('[data-setlang]').forEach((a) =>
+        a.addEventListener('click', () => {
+          try { localStorage.setItem('fl-lang', JSON.stringify(a.dataset.setlang)); } catch {}
+        }),
+      );
+      try { localStorage.setItem('fl-lang', JSON.stringify(document.body.dataset.lang)); } catch {}
+    </script>
+  </body>
+</html>

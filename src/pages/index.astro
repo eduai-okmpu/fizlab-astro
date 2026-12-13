@@ -1,0 +1,21 @@
+---
+import { href } from '../lib/labs';
+const kk = href('kk/');
+const en = href('en/');
+---
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FizLab · Физика зертханасы 7–11</title>
+    <meta http-equiv="refresh" content={`0; url=${kk}`} />
+    <link rel="canonical" href={kk} />
+    <script is:inline define:vars={{ kk, en }}>
+      var l = 'kk';
+      try { l = JSON.parse(localStorage.getItem('fl-lang') || '"kk"'); } catch (e) {}
+      location.replace(l === 'en' ? en : kk);
+    </script>
+  </head>
+  <body><p><a href={kk}>Қазақша</a> · <a href={en}>English</a></p></body>
+</html>

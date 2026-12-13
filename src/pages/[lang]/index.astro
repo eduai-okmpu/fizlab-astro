@@ -1,0 +1,133 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, t, otherLang, type Lang } from '../../i18n';
+import { getLabs, toClient, catalogueHref, BASE } from '../../lib/labs';
+import {
+  defaultState, filtered, renderFacts, renderGrades, renderList, renderNav, renderTypes, resultLine, type Ctx, type CLab,
+} from '../../lib/catalogue-render';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const u = t(lang);
+const labs = (await getLabs()).map(toClient) as CLab[];
+const ctx: Ctx = { lang, u, base: BASE, labs };
+const s = defaultState();
+const list = filtered(ctx, s);
+const SORTS = ['curr', 'az', 'type', 'favs'] as const;
+---
+<Base lang={lang} title={`${u.title} 7–11`} description={u.lead} altHref={catalogueHref(otherLang(lang))}>
+  <div class="wrap intro">
+    <div><h1>{u.title}</h1><p>{u.lead}</p></div>
+    <div class="facts" set:html={renderFacts(ctx)} />
+  </div>
+
+  <div class="controls"><div class="wrap">
+    <div class="grades" id="tiles" role="group" aria-label={u.dGrade} set:html={renderGrades(ctx, s)} />
+    <div class="tools">
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" aria-label={u.q} placeholder={u.q}></label>
+      <div class="types" id="tchips" role="group" aria-label={u.dType} set:html={renderTypes(ctx, s)} />
+    </div>
+  </div></div>
+
+  <div class="wrap body">
+    <nav id="nav" aria-label={u.modulesTitle} set:html={renderNav(ctx, s, list)} />
+    <main>
+      <div class="listbar"><p class="res" id="res">{resultLine(ctx, list.length)}</p><div class="opts">
+        <label class="check"><input type="checkbox" id="c-fav"><span>{u.fav}</span></label>
+        <label class="check"><input type="checkbox" id="c-ph"><span>{u.hasSim}</span></label>
+        <select id="sort" aria-label="Sort">{SORTS.map((v) => <option value={v}>{u.sort[v]}</option>)}</select>
+      </div></div>
+      <div id="out" set:html={renderList(ctx, s, list)} />
+    </main>
+  </div>
+
+  <dialog id="dlg" aria-labelledby="d-title">
+    <div class="dh"><button class="x" id="d-x" aria-label={u.close}>×</button><div class="kind" id="d-tag"></div><h3 id="d-title"></h3></div>
+    <div class="db"><dl id="d-dl"></dl><p class="note" id="d-soon"></p><div class="acts" id="d-act"></div></div>
+  </dialog>
+
+  <script type="application/json" id="labs-data" set:html={JSON.stringify({ lang, base: BASE, suffix: '', labs })} />
+  <script>
+    import { t, type Lang } from '../../i18n';
+    import {
+      defaultState, filtered, renderGrades, renderList, renderNav, renderTypes, resultLine, typeName, fmt, esc, labUrl,
+      type Ctx, type CState,
+    } from '../../lib/catalogue-render';
+
+    const raw = JSON.parse(document.getElementById('labs-data')!.textContent!);
+    const lang = raw.lang as Lang;
+    const c: Ctx = { lang, u: t(lang), base: raw.base, suffix: raw.suffix, labs: raw.labs };
+    const u = c.u;
+    const byId = Object.fromEntries(c.labs.map((l) => [l.id, l]));
+    const store = {
+      get<T>(k: string, d: T): T { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+      set(k: string, v: unknown) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+    };
+    const S: CState = { ...defaultState(), sort: store.get('fl-sort', 'curr'), favs: new Set(store.get<string[]>('fl-favs', [])) };
+    const $ = (id: string) => document.getElementById(id)!;
+
+    function render() {
+      const list = filtered(c, S);
+      $('res').textContent = resultLine(c, list.length);
+      const nav = $('nav');
+      nav.innerHTML = renderNav(c, S, list);
+      nav.hidden = !nav.innerHTML;
+      $('out').innerHTML = renderList(c, S, list);
+    }
+    const grades = () => { $('tiles').innerHTML = renderGrades(c, S); };
+    const types = () => { $('tchips').innerHTML = renderTypes(c, S); };
+
+    function toggleFav(id: string) {
+      S.favs.has(id) ? S.favs.delete(id) : S.favs.add(id);
+      store.set('fl-favs', [...S.favs]);
+      if (S.fav || S.sort === 'favs') render();
+      else document.querySelectorAll(`[data-f="${id}"]`).forEach((b) => {
+        const f = S.favs.has(id);
+        b.setAttribute('aria-pressed', String(f));
+        b.setAttribute('aria-label', f ? u.remFav : u.addFav);
+      });
+    }
+
+    let cur = '';
+    function openLab(id: string) {
+      const l = byId[id]; if (!l) return; cur = id;
+      const f = S.favs.has(id);
+      $('d-tag').textContent = typeName(u, l.t) + ' · ' + fmt(u.grade, { n: l.g });
+      $('d-title').textContent = lang === 'kk' ? l.kk : l.en;
+      $('d-dl').innerHTML = `<dt>${u.dModule}</dt><dd>${l.code} ${esc(lang === 'kk' ? l.mk : l.me)}</dd>` +
+        (l.n ? `<dt>${u.dNo}</dt><dd>${fmt(u.num, { n: l.n })}</dd>` : '') +
+        (l.ph ? `<dt>${u.dSim}</dt><dd>${esc(l.ph)}</dd>` : '');
+      $('d-soon').textContent = u.soon;
+      $('d-act').innerHTML = `<a class="btn pri" href="${labUrl(c, l)}">${u.page}</a>` +
+        (l.u ? `<a class="btn" href="${esc(l.u)}" target="_blank" rel="noopener">${u.open}</a>` : '') +
+        `<button class="btn" id="d-fav">${f ? u.remFav : u.addFav}</button>`;
+      const d = $('dlg') as HTMLDialogElement;
+      if (!d.open) d.showModal();
+    }
+    const closeDlg = () => ($('dlg') as HTMLDialogElement).close();
+
+    ($('sort') as HTMLSelectElement).value = S.sort;
+    $('q').addEventListener('input', (e) => { S.q = (e.target as HTMLInputElement).value; render(); });
+    $('sort').addEventListener('change', (e) => { S.sort = (e.target as HTMLSelectElement).value as CState['sort']; store.set('fl-sort', S.sort); render(); });
+    $('c-fav').addEventListener('change', (e) => { S.fav = (e.target as HTMLInputElement).checked; render(); });
+    $('c-ph').addEventListener('change', (e) => { S.ph = (e.target as HTMLInputElement).checked; render(); });
+    $('tiles').addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-g]'); if (!b) return; S.g = +b.dataset.g!; grades(); render(); });
+    $('tchips').addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-t]'); if (!b) return; S.t = b.dataset.t as CState['t']; types(); render(); });
+    $('out').addEventListener('click', (e) => {
+      const me = e as MouseEvent;
+      const fb = (e.target as Element).closest<HTMLElement>('[data-f]');
+      if (fb) { toggleFav(fb.dataset.f!); return; }
+      if (me.ctrlKey || me.metaKey || me.shiftKey || me.button !== 0) return; // let new-tab clicks open the lab page
+      const r = (e.target as Element).closest<HTMLElement>('[data-id]');
+      if (r) { e.preventDefault(); openLab(r.dataset.id!); }
+    });
+    $('d-x').addEventListener('click', closeDlg);
+    $('dlg').addEventListener('click', (e) => {
+      if ((e.target as Element).id === 'd-fav') { toggleFav(cur); openLab(cur); return; }
+      if (e.target === $('dlg')) closeDlg();
+    });
+    render();
+  </script>
+</Base>

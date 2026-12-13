@@ -1,0 +1,106 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { LANGS, t, fmt, otherLang, type Lang } from '../../../i18n';
+import { getLabs, title, moduleName, labHref, catalogueHref, anchor, type Lab } from '../../../lib/labs';
+
+export async function getStaticPaths() {
+  const labs = await getLabs();
+  return LANGS.flatMap((lang) =>
+    labs.map((lab, i) => ({
+      params: { lang, slug: lab.id },
+      props: {
+        lab,
+        prev: labs[i - 1]?.data.module === lab.data.module ? labs[i - 1] : undefined,
+        next: labs[i + 1]?.data.module === lab.data.module ? labs[i + 1] : undefined,
+      },
+    })),
+  );
+}
+interface Props { lab: Lab; prev?: Lab; next?: Lab }
+const { lab, prev, next } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const u = t(lang);
+const d = lab.data;
+const { Content } = await render(lab);
+const kind = u.types[d.type][0];
+const gradeName = fmt(u.grade, { n: d.grade });
+const cat = catalogueHref(lang);
+---
+<Base lang={lang} title={`${title(lab, lang)} · ${u.title}`} description={`${kind} · ${gradeName} · ${d.module} ${moduleName(lab, lang)}`} altHref={labHref(otherLang(lang), lab.id)}>
+  <main class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={cat}>← {u.back}</a><span>·</span>
+      <a href={`${cat}#grade-${d.grade}`}>{gradeName}</a><span>·</span>
+      <a href={`${cat}#${anchor(d.module)}`}>{d.module} {moduleName(lab, lang)}</a>
+    </nav>
+    <div class="lab-head">
+      <div class="kind">{kind}{d.officialNo ? ` ${fmt(u.num, { n: d.officialNo })}` : ''} · {gradeName}</div>
+      <h1>{title(lab, lang)}</h1>
+    </div>
+
+    <div class="lab-grid">
+      <article>
+        <section class="stage" id="lab-stage" data-slug={lab.id} data-lang={lang} aria-label={u.stage}>
+          <div>
+            <h2>{u.stage}</h2>
+            <p>{u.stageSoon}</p>
+          </div>
+        </section>
+        <div class="lab-body"><Content /></div>
+        {(prev || next) && (
+          <nav class="pager" aria-label={u.modulesTitle}>
+            {prev && <a href={labHref(lang, prev.id)}><small>← {u.prev}</small>{title(prev, lang)}</a>}
+            {next && <a class="nx" href={labHref(lang, next.id)}><small>{u.next} →</small>{title(next, lang)}</a>}
+          </nav>
+        )}
+      </article>
+
+      <aside class="side">
+        <dl>
+          <dt>{u.dGrade}</dt><dd>{gradeName}</dd>
+          <dt>{u.dModule}</dt><dd>{d.module} {moduleName(lab, lang)}</dd>
+          <dt>{u.dType}</dt><dd>{kind}</dd>
+          {d.officialNo && <><dt>{u.dNo}</dt><dd>{fmt(u.num, { n: d.officialNo })}</dd></>}
+          {d.simulation && <><dt>{u.dSim}</dt><dd>{d.simulation}</dd></>}
+        </dl>
+        <div class="acts">
+          {d.prototypeUrl && <a class="btn pri" href={d.prototypeUrl} target="_blank" rel="noopener">{u.open}</a>}
+          <button class="btn" id="fav" data-id={lab.id} data-add={u.addFav} data-rem={u.remFav} aria-pressed="false">{u.addFav}</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    import { registry } from '../../../labs/registry';
+
+    // Favourites: same browser storage as the catalogue.
+    const fb = document.getElementById('fav') as HTMLButtonElement;
+    const key = 'fl-favs';
+    const read = (): string[] => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
+    const paint = () => {
+      const on = read().includes(fb.dataset.id!);
+      fb.setAttribute('aria-pressed', String(on));
+      fb.textContent = on ? fb.dataset.rem! : fb.dataset.add!;
+    };
+    fb.addEventListener('click', () => {
+      const s = new Set(read()); const id = fb.dataset.id!;
+      s.has(id) ? s.delete(id) : s.add(id);
+      try { localStorage.setItem(key, JSON.stringify([...s])); } catch {}
+      paint();
+    });
+    paint();
+
+    // Interactive part: loaded only if this lab has one (see src/labs/registry.ts).
+    const stage = document.getElementById('lab-stage') as HTMLElement;
+    const load = registry[stage.dataset.slug!];
+    if (load) {
+      load().then((m) => {
+        stage.innerHTML = '';
+        m.mount(stage, { lang: stage.dataset.lang as 'kk' | 'en' });
+        addEventListener('pagehide', () => m.destroy(), { once: true });
+      });
+    }
+  </script>
+</Base>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n';
+import { catalogueHref } from '../lib/labs';
+const u = t('kk');
+const e = t('en');
+---
+<Base lang="kk" title={`${u.notFound} · FizLab`} altHref={catalogueHref('en')}>
+  <main class="wrap nf">
+    <h1>{u.notFound}</h1>
+    <p>{u.notFoundLead} <a href={catalogueHref('kk')}>{u.back}</a></p>
+    <p lang="en">{e.notFoundLead} <a href={catalogueHref('en')}>{e.back}</a></p>
+  </main>
+</Base>
