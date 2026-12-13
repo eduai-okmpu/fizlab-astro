@@ -11,6 +11,8 @@ export interface Stage {
   h: number;
   /** Call at the start of every frame: resets the transform and clears. */
   begin(): CanvasRenderingContext2D;
+  /** Pointer position in logical units. */
+  point(e: { clientX: number; clientY: number }): [number, number];
   /** Called after the canvas is resized (which clears it); still pictures redraw here. */
   onResize?: () => void;
   destroy(): void;
@@ -43,6 +45,10 @@ export function createStage(parent: HTMLElement, w: number, h: number, label: st
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
       ctx.clearRect(0, 0, w, h);
       return ctx;
+    },
+    point(e) {
+      const r = canvas.getBoundingClientRect();
+      return [((e.clientX - r.left) / (r.width || 1)) * w, ((e.clientY - r.top) / (r.height || 1)) * h];
     },
     destroy() { ro.disconnect(); canvas.remove(); },
   };

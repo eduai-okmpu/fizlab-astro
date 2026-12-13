@@ -34,3 +34,31 @@
 .kit-table th:first-child,.kit-table td:first-child{text-align:left}
 .kit-table th{font-weight:600;color:var(--mute);font-size:13px}
 .kit-empty{color:var(--mute);text-align:left !important}
+/* Worksheet around the experiment (kit/lab.ts) */
+.kit-sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 36px;font-size:15px;line-height:1.55}
+.kit-sheet h3,.kit-concl h3,.kit-work-h{font-size:15px;font-weight:600;margin:0 0 6px}
+.kit-sheet p{margin:0 0 8px}
+.kit-sheet ul,.kit-sheet ol,.kit-concl ol{margin:0;padding-left:1.25em}
+.kit-sheet li,.kit-concl li{margin:3px 0}
+.kit-sheet-a{display:grid;gap:16px;align-content:start}
+.kit-theory{padding:12px 16px;background:var(--soft);border-radius:6px}
+.kit-theory p:last-child{margin-bottom:0}
+.kit-steps{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:12px}
+.kit-steps summary{cursor:pointer;list-style:none}
+.kit-steps summary::-webkit-details-marker{display:none}
+.kit-steps summary h3{display:inline}
+.kit-steps summary::after{content:"▾";color:var(--mute);margin-left:8px;font-size:13px}
+.kit-steps:not([open]) summary::after{content:"▸"}
+.kit-steps ol{margin-top:8px}
+.kit-work{display:grid;gap:14px;border-top:1px solid var(--ink);padding-top:14px}
+.kit-readout{margin:0;font-size:15px;font-variant-numeric:tabular-nums}
+.kit-ok{color:#2f8a4a;font-weight:600}
+.kit-bad{color:#b3261e;font-weight:600}
+.kit-concl{display:grid;gap:10px;border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
+.kit-concl label{font-size:14px;color:var(--mute)}
+.kit-concl textarea{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--rule);border-radius:6px;resize:vertical;min-height:90px;color:var(--ink);background:var(--bg)}
+.kit-concl textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.kit-lab math{font-size:1.08em}
+.kit-lab math[display=block]{margin:6px 0}
+.kit-canvas.is-drag{cursor:grab}
+@media(max-width:700px){.kit-sheet{grid-template-columns:1fr}}

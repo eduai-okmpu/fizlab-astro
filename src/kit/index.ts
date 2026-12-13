@@ -8,3 +8,6 @@ export * from './stage';
 export * from './controls';
 export * from './table';
 export * from './chart';
+export * from './math';
+export * from './draw';
+export * from './lab';

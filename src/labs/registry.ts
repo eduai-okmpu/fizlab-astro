@@ -9,5 +9,15 @@ import type { LabModule } from '../kit/types';
  * Labs not listed show the "being prepared" note.
  */
 export const registry: Record<string, () => Promise<LabModule>> = {
+  '7-1-1': () => import('./7-1-1/index').then((m) => m.default),
+  '7-1-2': () => import('./7-1-2/index').then((m) => m.default),
+  '7-1-3': () => import('./7-1-3/index').then((m) => m.default),
+  '7-2-1': () => import('./7-2-1/index').then((m) => m.default),
+  '7-2-2': () => import('./7-2-2/index').then((m) => m.default),
+  '7-2-3': () => import('./7-2-3/index').then((m) => m.default),
+  '7-2-4': () => import('./7-2-4/index').then((m) => m.default),
+  '7-2-5': () => import('./7-2-5/index').then((m) => m.default),
+  '7-2-6': () => import('./7-2-6/index').then((m) => m.default),
+  '7-2-7': () => import('./7-2-7/index').then((m) => m.default),
   '8-1-1': () => import('./8-1-1/index').then((m) => m.default),
 };

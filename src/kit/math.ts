@@ -1,0 +1,129 @@
+/**
+ * Formulas as MathML, written in a tiny plain-text syntax, so fractions are
+ * always stacked (never "m/V" on one line) and no math library is needed.
+ * Browsers draw MathML natively.
+ *
+ *   fx('ρ = m/V')               ρ = m over V
+ *   fx('η = {A_п}/{A_т}·100%')   braces group a numerator or denominator
+ *   fx('E_k = {mv^2}/2')         ^ and _ add a superscript or subscript
+ *   fx('T = 2π√{l/g}')           √{…} is a square root
+ *   fx('"const"')                quotes give upright text
+ *
+ * Latin and Greek letters become italic variables; a run of Cyrillic letters
+ * (a word such as "пайд") stays upright as one name.
+ */
+const NS = 'http://www.w3.org/1998/Math/MathML';
+const el = (tag: string, ...kids: (Element | string)[]): Element => {
+  const e = document.createElementNS(NS, tag);
+  for (const k of kids) typeof k === 'string' ? (e.textContent = k) : e.append(k);
+  return e;
+};
+
+const OPS = '=+−-·×()[]%≈<>≤≥→⇒:;|!∙⋅∼~';
+const isLetter = (c: string) => /[A-Za-zα-ωΑ-Ωϑφ]/.test(c);
+const isCyr = (c: string) => /[А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(c);
+const isDigit = (c: string) => /[0-9]/.test(c);
+
+class Parser {
+  i = 0;
+  constructor(private s: string) {}
+  peek() { return this.s[this.i]; }
+
+  /** A sequence of atoms until the end or a closing brace. */
+  seq(): Element[] {
+    const out: Element[] = [];
+    while (this.i < this.s.length && this.peek() !== '}') {
+      const c = this.peek();
+      if (c === ' ') { this.i++; continue; }
+      if (c === '/') {
+        this.i++;
+        const num = out.pop() ?? el('mrow');
+        const den = this.atom() ?? el('mrow');
+        out.push(el('mfrac', num, den));
+        continue;
+      }
+      if (c === '_' || c === '^') {
+        const base = out.pop() ?? el('mrow');
+        this.i++;
+        const a = this.atom() ?? el('mrow');
+        if (c === '_' && this.peek() === '^') { this.i++; out.push(el('msubsup', base, a, this.atom() ?? el('mrow'))); }
+        else out.push(el(c === '_' ? 'msub' : 'msup', base, a));
+        continue;
+      }
+      const a = this.atom();
+      if (a) out.push(a);
+    }
+    return out;
+  }
+
+  atom(): Element | null {
+    while (this.peek() === ' ') this.i++;
+    const c = this.peek();
+    if (c === undefined) return null;
+    if (c === '{') {
+      this.i++;
+      const kids = this.seq();
+      if (this.peek() === '}') this.i++;
+      return kids.length === 1 ? kids[0] : el('mrow', ...kids);
+    }
+    if (c === '√') {
+      this.i++;
+      const a = this.atom() ?? el('mrow');
+      return el('msqrt', a);
+    }
+    if (c === '"') {
+      const j = this.s.indexOf('"', this.i + 1);
+      const text = this.s.slice(this.i + 1, j < 0 ? undefined : j);
+      this.i = j < 0 ? this.s.length : j + 1;
+      return el('mtext', text);
+    }
+    if (isDigit(c)) {
+      let j = this.i;
+      while (j < this.s.length && (isDigit(this.s[j]) || ((this.s[j] === ',' || this.s[j] === '.') && isDigit(this.s[j + 1] ?? '')))) j++;
+      const t = this.s.slice(this.i, j); this.i = j;
+      return el('mn', t);
+    }
+    if (isCyr(c)) {
+      let j = this.i;
+      while (j < this.s.length && (isCyr(this.s[j]) || this.s[j] === '.')) j++;
+      const t = this.s.slice(this.i, j); this.i = j;
+      const m = el('mi', t); m.setAttribute('mathvariant', 'normal');
+      return m;
+    }
+    if (isLetter(c)) {
+      this.i++;
+      const m = el('mi', c);
+      if (/[ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ]/.test(c)) m.setAttribute('mathvariant', 'normal');
+      return m;
+    }
+    this.i++;
+    if (c === '-') return el('mo', '−');
+    if (c === '*') return el('mo', '·');
+    if (c === ',') return el('mo', ',');
+    if (OPS.includes(c) || c === 'π') return c === 'π' ? el('mi', 'π') : el('mo', c);
+    return el('mi', c);
+  }
+}
+
+/** One formula as a <math> element. */
+export function fx(src: string, block = false): Element {
+  const p = new Parser(src);
+  const kids = p.seq();
+  const m = el('math', el('mrow', ...kids));
+  if (block) m.setAttribute('display', 'block');
+  m.setAttribute('aria-label', src.replace(/[{}"]/g, ''));
+  return m;
+}
+
+/** Text with $…$ inline formulas and $$…$$ display formulas. */
+export function rich(text: string): DocumentFragment {
+  const f = document.createDocumentFragment();
+  const parts = text.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/);
+  for (const part of parts) {
+    if (!part) continue;
+    if (part.startsWith('$$')) f.append(fx(part.slice(2, -2), true));
+    else if (part.startsWith('$')) f.append(fx(part.slice(1, -1)));
+    else f.append(part);
+  }
+  return f;
+}
