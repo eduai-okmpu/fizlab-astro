@@ -55,5 +55,11 @@ export const registry: Record<string, () => Promise<LabModule>> = {
   '7-8-3': () => import('./7-8-3/index').then((m) => m.default),
   '7-8-4': () => import('./7-8-4/index').then((m) => m.default),
   '7-8-5': () => import('./7-8-5/index').then((m) => m.default),
+  '7-9-1': () => import('./7-9-1/index').then((m) => m.default),
+  '7-9-2': () => import('./7-9-2/index').then((m) => m.default),
+  '7-9-3': () => import('./7-9-3/index').then((m) => m.default),
+  '7-9-4': () => import('./7-9-4/index').then((m) => m.default),
+  '7-9-5': () => import('./7-9-5/index').then((m) => m.default),
+  '7-9-6': () => import('./7-9-6/index').then((m) => m.default),
   '8-1-1': () => import('./8-1-1/index').then((m) => m.default),
 };
