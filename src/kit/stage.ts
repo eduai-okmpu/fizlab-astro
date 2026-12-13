@@ -11,6 +11,8 @@ export interface Stage {
   h: number;
   /** Call at the start of every frame: resets the transform and clears. */
   begin(): CanvasRenderingContext2D;
+  /** Called after the canvas is resized (which clears it); still pictures redraw here. */
+  onResize?: () => void;
   destroy(): void;
 }
 
@@ -29,11 +31,13 @@ export function createStage(parent: HTMLElement, w: number, h: number, label: st
     canvas.width = Math.round(cw * dpr);
     canvas.height = Math.round((cw * h / w) * dpr);
     scale = canvas.width / w;
+    api?.onResize?.();
   };
+  let api: Stage | undefined;
   const ro = new ResizeObserver(fit);
   ro.observe(canvas);
   fit();
-  return {
+  return api = {
     canvas, ctx, w, h,
     begin() {
       ctx.setTransform(scale, 0, 0, scale, 0, 0);

@@ -54,6 +54,7 @@ export function lineChart(parent: HTMLElement, o: {
       c.stroke();
     }
   };
+  st.onResize = draw;
   draw();
   return {
     el: st.canvas,
