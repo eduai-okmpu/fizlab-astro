@@ -9,12 +9,12 @@ import { LIQUIDS, liquid, massKg, mixTemperature, heatStep, relax, type LiquidId
 import { STR } from './strings';
 
 /* ---------- scene geometry (logical px) ---------- */
-const W = 900, H = 380;
+const W = 900, H = 470;
 const PX = 34;              // px of height per litre in a beaker
 const BW = 110, BH = 112;   // beaker inner width and height (3.3 L)
 const CW = 120, CH = 193;   // calorimeter inner width and height (6.2 L)
-const TABLE = 322;          // table top
-const PLATE = 300;          // hot plate top
+const TABLE = 382;          // table top
+const PLATE = 360;          // hot plate top
 const REST = { hot: { x: 160, y: PLATE }, cold: { x: 740, y: TABLE } };
 const CAL = { x: 450, y: TABLE };
 const ROOM_T = 20;
@@ -180,7 +180,7 @@ const lab: LabModule & { _stop?: () => void; _alive?: boolean } = {
 
     /* ---------- drawing ---------- */
     const ctx = stage.ctx;
-    const thermo = (x: number, top: number, bot: number, T: number, label: string) => {
+    const thermo = (x: number, top: number, bot: number, T: number, label: string, labelY?: number) => {
       const span = bot - top, Y = (t: number) => bot - (kit.clamp(t, 0, 100) / 100) * span;
       ctx.lineWidth = 1.4; ctx.strokeStyle = '#8a8d97'; ctx.fillStyle = '#fff';
       ctx.beginPath(); ctx.roundRect(x - 5, top - 8, 10, span + 14, 5); ctx.fill(); ctx.stroke();
@@ -189,7 +189,7 @@ const lab: LabModule & { _stop?: () => void; _alive?: boolean } = {
       ctx.strokeStyle = '#8a8d97'; ctx.lineWidth = 1;
       for (let t = 0; t <= 100; t += 10) { const y = Y(t); ctx.beginPath(); ctx.moveTo(x + 5, y); ctx.lineTo(x + (t % 50 ? 9 : 12), y); ctx.stroke(); }
       ctx.fillStyle = '#14110f'; ctx.font = '600 14px Inter, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-      ctx.fillText(`${label} = ${n1(T)} °C`, x, top - 12);
+      ctx.fillText(`${label} = ${n1(T)} °C`, x, labelY ?? top - 12);
     };
     const beakerPath = (pts: Pt[], lip: number) => {
       // open-top glass: left lip, walls, bottom, right lip
@@ -266,11 +266,11 @@ const lab: LabModule & { _stop?: () => void; _alive?: boolean } = {
       ctx.fillStyle = '#d9dbe1'; ctx.fillRect(0, TABLE, W, 4);
       ctx.font = '14px Inter, system-ui, sans-serif'; ctx.fillStyle = '#62656f'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       ctx.fillText(S.hot, REST.hot.x, TABLE + 14); ctx.fillText(S.cal, CAL.x, TABLE + 14); ctx.fillText(S.cold, REST.cold.x, TABLE + 14);
-      ctx.fillText(`${S.time}: ${n1(time)} ${kit.unit('s', lang)}`, CAL.x, 8);
+      ctx.fillText(`${S.time}: ${n1(time)} ${kit.unit('s', lang)}`, CAL.x, TABLE + 56);
       drawPlate(T); drawCal(); drawSteam(T);
-      thermo(REST.hot.x + 92, 150, 288, hot.t, 't₁');
-      thermo(REST.cold.x - 92, 172, 310, cold.t, 't₂');
-      thermo(CAL.x, 86, 290, cal.T, 'θ');
+      thermo(REST.hot.x + 92, 210, 348, hot.t, 't₁');
+      thermo(REST.cold.x - 92, 232, 370, cold.t, 't₂');
+      thermo(CAL.x, 150, 350, cal.T, 'θ', TABLE + 52);
       drawStream();
       // a beaker in the air is drawn last, over everything
       for (const v of [hot, cold].sort((a, b) => Number(!!a.pose) - Number(!!b.pose))) if (!v.poured || v.pose) drawBeaker(v);
