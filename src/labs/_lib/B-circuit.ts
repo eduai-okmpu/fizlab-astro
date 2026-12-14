@@ -274,3 +274,64 @@ export function rheostatPic(c: C2, x: number, y: number, w: number, k: number, l
   if (lbl) kit.txt(c, lbl, x + w / 2, y + 44, { size: 12, color: D.mute });
   return sx;
 }
+
+/* ---------------- electrostatics (8.4) ---------------- */
+
+/** A dial scale from min to max (min may be negative, for a centre-zero meter). */
+export interface Range { min: number; max: number; minor: number; major: number; digits?: number }
+
+const dialAngle = (v: number, s: Range) => {
+  const p = (v - s.min) / (s.max - s.min);
+  return -SWEEP + 2 * SWEEP * Math.max(-0.03, Math.min(1.03, p));
+};
+
+/** A dial instrument like `meter`, but for any range, e.g. −60…+60 nC on an electrometer or ±40 mN on a force sensor. */
+export function dial(c: C2, m: MeterGeo, value: number, s: Range, o: { letter: string; unit?: string; lang?: kit.Lang; title?: string }) {
+  const { cx, cy, R } = geo(m), fmt = (v: number) => (v > 0 && s.min < 0 ? '+' : '') + tidy(v, s.digits ?? 3, o.lang ?? 'en');
+  kit.box(c, m.x, m.y, m.w, m.h, '#2f3440', '#1d2027', 10);
+  kit.box(c, m.x + 8, m.y + 8, m.w - 16, m.h - 34, '#fbfaf5', '#9aa0ab', 6);
+  c.strokeStyle = D.ink; c.lineWidth = 1.2;
+  c.beginPath(); c.arc(cx, cy, R, -Math.PI / 2 - SWEEP, -Math.PI / 2 + SWEEP); c.stroke();
+  const n = Math.round((s.max - s.min) / s.minor);
+  for (let i = 0; i <= n; i++) {
+    const v = s.min + i * s.minor, a = dialAngle(v, s);
+    const isMaj = Math.abs(v / s.major - Math.round(v / s.major)) < 1e-6;
+    const isMid = !isMaj && Math.abs((2 * v) / s.major - Math.round((2 * v) / s.major)) < 1e-6;
+    const L = isMaj ? 11 : isMid ? 8 : 5, sx = Math.sin(a), sy = -Math.cos(a);
+    c.lineWidth = isMaj ? 1.4 : 1;
+    c.beginPath(); c.moveTo(cx + sx * R, cy + sy * R); c.lineTo(cx + sx * (R + L), cy + sy * (R + L)); c.stroke();
+    if (isMaj) kit.txt(c, fmt(Math.abs(v) < 1e-9 ? 0 : v), cx + sx * (R + 21), cy + sy * (R + 21), { size: 10 });
+  }
+  kit.txt(c, o.letter, cx, cy - R * 0.42, { size: o.letter.length > 2 ? 13 : 18, weight: 700 });
+  if (o.title) kit.txt(c, o.title, cx, m.y + 18, { size: 10, color: D.mute });
+  const a = dialAngle(value, s);
+  kit.line(c, cx, cy, cx + Math.sin(a) * (R + 6), cy - Math.cos(a) * (R + 6), D.red, 1.6);
+  kit.circle(c, cx, cy, 5, '#2f3440', null);
+  if (o.unit) kit.txt(c, o.unit, cx, m.y + m.h - 13, { size: 11, color: '#e8e9ee' });
+}
+
+/** The scene rectangle around a dial's needle tip, for a magnifier. */
+export function dialSpot(m: MeterGeo, value: number, s: Range): [number, number, number, number] {
+  const { cx, cy, R } = geo(m), a = dialAngle(value, s);
+  const x = cx + Math.sin(a) * (R + 6), y = cy - Math.cos(a) * (R + 6);
+  return [x - 34, y - 16, 68, 34];
+}
+
+/** "+" or "−" signs scattered over a disc of radius r: one sign per `per` coulombs, at most `max`. */
+export function signs(c: C2, x: number, y: number, r: number, q: number, per: number, max = 14) {
+  const n = Math.min(max, Math.round(Math.abs(q) / per));
+  const ch = q > 0 ? '+' : '−', col = q > 0 ? D.red : D.ac;
+  for (let i = 0; i < n; i++) {
+    const a = i * 2.39996, d = r * 0.78 * Math.sqrt((i + 0.5) / Math.max(n, 1));
+    kit.txt(c, ch, x + Math.cos(a) * d, y + Math.sin(a) * d, { size: 13, weight: 700, color: col });
+  }
+}
+
+/** A small charged ball with signs on it. */
+export function chargedBall(c: C2, x: number, y: number, r: number, q: number, per: number, fill = '#e7e9ee') {
+  const g = c.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(1, fill);
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = D.line; c.lineWidth = 1.4; c.stroke();
+  signs(c, x, y, r, q, per, Math.max(1, Math.round(r / 3)));
+}

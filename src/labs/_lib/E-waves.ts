@@ -135,3 +135,81 @@ export function bar(c: C2, x: number, base: number, w: number, v: number, px: nu
   kit.line(c, x - 3, base, x + w + 3, base, D.line, 1.5);
   if (label) kit.txt(c, label, x + w / 2, base + (hh < 0 ? -10 : 12), { size: 11 });
 }
+
+/**
+ * Drag on a canvas: `grab(x, y)` says whether to start, `move(x, y)` follows the
+ * pointer, `drop(x, y)` ends. Coordinates are logical (stage units).
+ */
+export function drag(st: kit.Stage, grab: (x: number, y: number) => boolean, move: (x: number, y: number) => void, drop?: (x: number, y: number) => void) {
+  let on = false, lx = 0, ly = 0;
+  st.canvas.style.touchAction = 'none';
+  st.canvas.addEventListener('pointerdown', (e) => {
+    const [x, y] = st.point(e);
+    if (!grab(x, y)) return;
+    on = true; lx = x; ly = y; st.canvas.setPointerCapture?.(e.pointerId); move(x, y);
+  });
+  st.canvas.addEventListener('pointermove', (e) => { if (on) { [lx, ly] = st.point(e); move(lx, ly); } });
+  const end = () => { if (on) { on = false; drop?.(lx, ly); } };
+  st.canvas.addEventListener('pointerup', end);
+  st.canvas.addEventListener('pointercancel', end);
+}
+
+/** A labelled text box (for words, not numbers). */
+export function textBox(label: string, width = '9em') {
+  const id = `t${Math.random().toString(36).slice(2, 8)}`;
+  const box = kit.h('input', { id, type: 'text', class: 'kit-num', style: `width:${width};text-align:left`, autocomplete: 'off', spellcheck: 'false' });
+  const el = kit.h('div', { class: 'kit-field' }, kit.h('label', { for: id, text: label }), box);
+  return { el, box, get value() { return box.value; }, set value(v: string) { box.value = v; } };
+}
+
+/** A soft sine tone through Web Audio, if the browser has it; silent otherwise. */
+export class Tone {
+  private ac: AudioContext | null = null;
+  private osc: OscillatorNode | null = null;
+  private gain: GainNode | null = null;
+  /** Start (or retune) the tone at f Hz and level 0…1. */
+  set(f: number, level: number) {
+    try {
+      const AC = (globalThis as unknown as { AudioContext?: typeof AudioContext }).AudioContext;
+      if (!AC) return;
+      if (!this.ac) {
+        this.ac = new AC(); this.gain = this.ac.createGain(); this.gain.gain.value = 0; this.gain.connect(this.ac.destination);
+        this.osc = this.ac.createOscillator(); this.osc.type = 'sine'; this.osc.connect(this.gain); this.osc.start();
+      }
+      this.osc!.frequency.setTargetAtTime(f, this.ac.currentTime, 0.01);
+      this.gain!.gain.setTargetAtTime(Math.max(0, Math.min(1, level)) * 0.15, this.ac.currentTime, 0.008);
+    } catch { /* no sound */ }
+  }
+  /** Mute without closing. */
+  off() { try { if (this.ac && this.gain) this.gain.gain.setTargetAtTime(0, this.ac.currentTime, 0.008); } catch { /* ignore */ } }
+  /** Close the audio context. */
+  close() { try { this.ac?.close(); } catch { /* ignore */ } this.ac = null; this.osc = null; this.gain = null; }
+}
+
+const SUP: Record<string, string> = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+/** "a·10ⁿ" with a superscript exponent and a decimal comma in Kazakh. */
+export function sci(v: number, digits: number, lang: kit.Lang): string {
+  if (!Number.isFinite(v) || v === 0) return kit.num(v, digits, lang);
+  let e = Math.floor(Math.log10(Math.abs(v)));
+  let m = v / 10 ** e;
+  if (Math.abs(Number(m.toFixed(digits))) >= 10) { m /= 10; e += 1; }
+  if (e === 0) return kit.num(m, digits, lang);
+  const ex = String(e).split('').map((ch) => SUP[ch] ?? ch).join('');
+  return `${kit.numShort(m, digits, lang)}·10${ex}`;
+}
+
+/** A loudspeaker facing right, centred at (x, y). */
+export function speaker(c: C2, x: number, y: number, s = 1) {
+  kit.box(c, x - 18 * s, y - 14 * s, 14 * s, 28 * s, '#596070', null, 2);
+  c.fillStyle = '#868e96'; c.beginPath();
+  c.moveTo(x - 4 * s, y - 12 * s); c.lineTo(x + 14 * s, y - 26 * s); c.lineTo(x + 14 * s, y + 26 * s); c.lineTo(x - 4 * s, y + 12 * s); c.closePath(); c.fill();
+  c.strokeStyle = D.line; c.lineWidth = 1.5; c.stroke();
+}
+
+/** A microphone on a short stand, its head at (x, y), facing left. */
+export function mic(c: C2, x: number, y: number) {
+  kit.line(c, x + 6, y, x + 6, y + 60, D.metalDark, 3);
+  kit.box(c, x - 14, y + 58, 40, 6, D.metalDark, null, 2);
+  kit.box(c, x - 4, y - 8, 26, 16, '#495057', null, 7);
+  kit.circle(c, x - 4, y, 9, '#adb5bd', D.line, 1.5);
+}
