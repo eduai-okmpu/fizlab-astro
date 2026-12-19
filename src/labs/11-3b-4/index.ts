@@ -23,7 +23,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     questions: [
       'Неге бірінші максимум $ΔU$ емес, сәл үлкенірек кернеуде байқалады?',
       'Неге ток нөлге дейін түспейді?',
-      'Неонда кернеу артқан сайын жарқыраған қабаттар саны неге көбейеді?',
+      'Кестеңіздегі көрші максимумдардың орташа $ΔU$ аралығы бойынша сынап атомының қозу энергиясын $ΔE$ және шығарылатын сәуленің толқын ұзындығын $λ$ табыңыз. Оны $253,7 "нм"$-мен салыстырыңыз.',
       'Бұл тәжірибе Бор постулаттарының қайсысын растайды?',
     ],
   },
@@ -45,7 +45,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     questions: [
       'Why is the first maximum seen at a slightly higher voltage than $ΔU$?',
       'Why does the current not fall to zero?',
-      'Why does the number of glowing layers in neon grow as the voltage rises?',
+      'From the mean spacing $ΔU$ of neighbouring maxima in your table, find the excitation energy $ΔE$ of the mercury atom and the wavelength $λ$ of the light it gives off. Compare it with $253.7 "nm"$.',
       'Which of Bohr’s postulates does this experiment confirm?',
     ],
   },
@@ -137,17 +137,27 @@ export default kit.defineLab({
       ctx.strokeStyle = D.orange; ctx.lineWidth = 1.5; ctx.beginPath(); for (let k = 0; k <= 8; k++) ctx.lineTo(KX - 14 + (k % 2) * 5, TY - 24 + k * 6); ctx.stroke();
       for (let y = TY - 40; y <= TY + 40; y += 8) kit.line(ctx, GX, y, GX, y + 4, D.metalDark, 2);
       kit.box(ctx, AX, TY - 36, 8, 72, '#8d939e', D.metalDark, 2);
-      kit.txt(ctx, S.cath, KX, TY + 70, { size: 11, color: D.mute }); kit.txt(ctx, S.grid, GX, TY + 70, { size: 11, color: D.mute }); kit.txt(ctx, S.an, AX + 6, TY + 70, { size: 11, color: D.mute });
+      kit.txt(ctx, S.cath, KX - 8, TY + 68, { size: 11, color: D.mute, align: 'right' }); kit.txt(ctx, S.grid, GX - 8, TY + 68, { size: 11, color: D.mute, align: 'right' }); kit.txt(ctx, S.an, AX + 14, TY + 68, { size: 11, color: D.mute, align: 'left' });
       for (const e of els) kit.circle(ctx, e.x, e.y, 2.6, '#2f6fdf', null);
       for (const f of flashes) kit.circle(ctx, f.x, f.y, 3 + 6 * (0.5 - f.t), gas.id === 'Ne' ? `rgba(255,120,50,${f.t * 1.6})` : `rgba(122,79,194,${f.t * 1.6})`, null);
       kit.txt(ctx, gas.id === 'Ne' ? S.glow : `${S.uv}, λ ≈ ${c.n(emission(gas.dE), 0)} ${c.t('нм', 'nm')}`, 220, TY - 70, { size: 11, color: gas.id === 'Ne' ? D.orange : D.violet });
-      // circuit and meters
+      // circuit: the source U between cathode and grid with the voltmeter across it;
+      // anode → nanoammeter → retarding cell (1,5 V) → grid
       ctx.strokeStyle = D.line; ctx.lineWidth = 2; ctx.beginPath();
-      ctx.moveTo(KX, TY + 30); ctx.lineTo(KX, 260); ctx.lineTo(150, 260); ctx.moveTo(250, 260); ctx.lineTo(GX, 260); ctx.lineTo(GX, TY + 44);
-      ctx.moveTo(AX + 4, TY + 36); ctx.lineTo(AX + 4, 300); ctx.lineTo(420, 300); ctx.stroke();
-      kit.box(ctx, 150, 244, 100, 32, '#f2f3f6', D.line, 4); kit.txt(ctx, `0…${gas.Umax} ${S.V}`, 200, 260, { size: 12, weight: 600 });
-      N.lcd(ctx, 50, 330, 150, `${c.n(U, 1)} ${S.V}`, S.vm);
-      N.lcd(ctx, 250, 330, 150, `${c.n(shown, 1)} ${S.nA}`, S.am);
+      ctx.moveTo(KX, TY + 30); ctx.lineTo(KX, 250); ctx.lineTo(150, 250); ctx.moveTo(250, 250); ctx.lineTo(GX, 250); ctx.lineTo(GX, TY + 44);
+      ctx.moveTo(120, 250); ctx.lineTo(120, 323); ctx.lineTo(134, 323);
+      ctx.moveTo(280, 250); ctx.lineTo(280, 323); ctx.lineTo(266, 323);
+      ctx.moveTo(AX + 4, TY + 36); ctx.lineTo(AX + 4, 296);
+      ctx.moveTo(AX + 4, 358); ctx.lineTo(AX + 4, 404); ctx.lineTo(352, 404);
+      ctx.moveTo(338, 404); ctx.lineTo(300, 404); ctx.lineTo(300, 250);
+      ctx.stroke();
+      kit.line(ctx, 352, 392, 352, 416, D.ink, 2); kit.line(ctx, 344, 397, 344, 411, D.ink, 4);
+      kit.txt(ctx, c.t('тежеуші 1,5 В', 'retarding 1.5 V'), 344, 432, { size: 11, color: D.mute });
+      for (const [x, y] of [[120, 250], [280, 250], [300, 250]] as [number, number][]) kit.circle(ctx, x, y, 3, D.line, null);
+      kit.box(ctx, 150, 234, 100, 32, '#f2f3f6', D.line, 4); kit.txt(ctx, `U: 0…${gas.Umax} ${S.V}`, 200, 250, { size: 12, weight: 600 });
+      N.lcd(ctx, 140, 306, 120, `${c.n(U, 1)} ${S.V}`, S.vm);
+      N.lcd(ctx, AX - 60, 306, 120, `${c.n(shown, 1)} ${S.nA}`, S.am);
+      kit.txtWrap(ctx, c.t('Анодқа тек тордан кейін 1,5 эВ-тан көп энергиясы қалған электрондар жетеді.', 'Only electrons with more than 1.5 eV left after the grid reach the anode.'), 30, 392, 250, { size: 11, color: D.mute, align: 'left' });
       // I(U) curve
       const imax = gas.a * (gas.Umax - gas.Uc) ** 1.5;
       const ys = imax > 60 ? 20 : 10;

@@ -111,7 +111,7 @@ export default kit.defineLab({
       // bell jar
       ctx.fillStyle = 'rgba(220,232,245,0.25)'; ctx.strokeStyle = D.glass; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(CX, CY, 160, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      kit.txt(ctx, S.jar, CX + 110, CY + 130, { size: 12, color: D.mute });
+      kit.txt(ctx, S.jar, CX - 118, CY + 118, { size: 12, color: D.mute });
       // the balance, turned by phi (counterclockwise on screen)
       const ca = Math.cos(phi), sa = Math.sin(phi);
       const end = (s: number): [number, number] => [CX + s * ARMPX * ca, CY - s * ARMPX * sa];
@@ -122,8 +122,8 @@ export default kit.defineLab({
       ctx.save(); ctx.translate(CX, CY); ctx.rotate(-phi); kit.box(ctx, -8, -3, 16, 6, '#cfd8e6', D.line, 1); ctx.restore();
       kit.circle(ctx, CX, CY, 4, D.ink, null);
       kit.txt(ctx, S.fiber, CX, CY + 22, { size: 11, color: D.mute });
-      kit.txt(ctx, VANES[0][L], rx, ry - 24, { size: 11, color: vi === 0 ? D.ink : D.mute, weight: vi === 0 ? 600 : 400 });
-      kit.txt(ctx, VANES[1][L], lx, ly + 26, { size: 11, color: vi === 1 ? D.ink : D.mute, weight: vi === 1 ? 600 : 400 });
+      kit.txt(ctx, VANES[0][L], CX + 70, CY - 34, { size: 11, color: vi === 0 ? D.ink : D.mute, weight: vi === 0 ? 600 : 400, bg: 'rgba(255,255,255,0.8)' });
+      kit.txt(ctx, VANES[1][L], CX - 80, CY + 46, { size: 11, color: vi === 1 ? D.ink : D.mute, weight: vi === 1 ? 600 : 400, bg: 'rgba(255,255,255,0.8)' });
       // laser on the chosen vane: black from below, mirror from above (both turn the arm the same way)
       const lit = vi === 0 ? [rx, ry + 6, CY + 168, 1] : [lx, ly - 6, CY - 168, -1];
       kit.box(ctx, lit[0] - 12, vi === 0 ? lit[2] : lit[2] - 34, 24, 34, '#3d4048', null, 4);
@@ -136,7 +136,12 @@ export default kit.defineLab({
       }
       // instruments and data
       N.lcd(ctx, 40, 320, 130, `${c.n(P, 2)} ${S.Wt}`, S.meter);
-      kit.inset(ctx, [sx - 24, SY - 8, 48, 34], [20, 150, 220, 130], () => { scaleAt(); kit.box(ctx, sx - 1, SY - 2, 2, 26, 'rgba(214,69,53,0.9)', null, 0); }, S.mag);
+      kit.inset(ctx, [sx - 24, SY - 6, 48, 30], [20, 150, 220, 130], () => {
+        // the magnifier shows a label every 10 mm, so the reading needs no counting from the main scale
+        kit.box(ctx, CX - 150 * PXMM - 10, SY - 4, 300 * PXMM + 20, 30, '#fbfaf4', null, 0);
+        kit.scale(ctx, { x: CX - 150 * PXMM, y: SY, from: -150, to: 150, px: PXMM, minor: 1, major: 10, side: -1, tick: 6, size: 3, fmt: (v) => c.n(v, 0) });
+        kit.box(ctx, sx - 0.5, SY - 2, 1, 26, 'rgba(214,69,53,0.9)', null, 0);
+      }, S.mag);
       kit.txt(ctx, `k = ${c.n(K * 1e9, 1)}·10⁻⁹ ${c.t('Н·м/рад', 'N·m/rad')}`, 660, 220, { size: 12, align: 'left' });
       kit.txt(ctx, `r = ${c.n(ARM * 100, 1)} ${c.t('см', 'cm')}`, 660, 244, { size: 12, align: 'left' });
       kit.txt(ctx, `L = ${c.n(LS, 1)} ${c.t('м', 'm')}`, 660, 268, { size: 12, align: 'left' });

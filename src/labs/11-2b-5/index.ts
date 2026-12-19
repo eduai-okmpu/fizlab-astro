@@ -4,7 +4,7 @@ import { PRISMS, RAD, nAt, path, indexFromMin, randomN } from './physics';
 import { laser, refract, reflect } from '../_lib/C-optics';
 import { drag } from '../_lib/C-magnet';
 import { nmColor } from '../_lib/M-wave';
-import { arcScale } from '../_lib/Q-optics-rel';
+import { protractor, card } from '../_lib/QA-B';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -54,7 +54,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 };
 
 type P = [number, number];
-const W = 900, H = 470, AP: P = [300, 110], LS = 300, YEL = '#d98a00', R = 80;
+const W = 900, H = 440, AP: P = [300, 50], LS = 340, YEL = '#d98a00', R = 190, PW = 636;
 const COLS = ['#1c7ed6', '#7048e8', '#0b7285', '#e8590c'];
 const SPEC = [410, 450, 490, 530, 570, 589, 620, 680];
 const unit = (v: P): P => { const l = Math.hypot(v[0], v[1]); return [v[0] / l, v[1] / l]; };
@@ -70,8 +70,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Үшжақты призма, жарық көзі, сәуленің жолы және ауытқу бұрышын өлшейтін транспортир', pr: 'Призма', A: 'Сындырушы бұрыш A', a: 'Түсу бұрышы α₁', light: 'Жарық', lights: { mono: 'Сары (589 нм)', white: 'Ақ жарық' }, dev: 'Ауытқу бұрышы δ', need: 'Ауытқу бұрышын градуспен жазыңыз.', tir: 'Сәуле екінші жағынан шықпайды: толық ішкі шағылу.', ok: 'Дұрыс!', bad: (v: string) => `Алшақ. Транспортир бойынша δ ≈ ${v}°.`, zoom: 'Ұлғайтқыш: δ', tirC: 'Толық ішкі шағылу', col: { n: '№', p: 'Призма', A: 'A, °', a: 'α₁, °', d: 'δ, °', nn: 'n (δ = δmin болса)', ch: 'Тексеру' }, chart: 'Ауытқу бұрышының түсу бұрышына тәуелділігі', ax: ['α₁, °', 'δ, °'] },
-      { scene: 'A triangular prism, a light source, the path of the ray and a protractor that measures the deviation', pr: 'Prism', A: 'Refracting angle A', a: 'Angle of incidence α₁', light: 'Light', lights: { mono: 'Yellow (589 nm)', white: 'White light' }, dev: 'Angle of deviation δ', need: 'Enter the angle of deviation in degrees.', tir: 'The ray does not leave the second face: total internal reflection.', ok: 'Correct!', bad: (v: string) => `Too far off. On the protractor δ ≈ ${v}°.`, zoom: 'Magnifier: δ', tirC: 'Total internal reflection', col: { n: 'No.', p: 'Prism', A: 'A, °', a: 'α₁, °', d: 'δ, °', nn: 'n (if δ = δmin)', ch: 'Check' }, chart: 'Angle of deviation against angle of incidence', ax: ['α₁, °', 'δ, °'] },
+      { scene: 'Үшжақты призма, жарық көзі, сәуленің жолы және ауытқу бұрышын өлшейтін транспортир', pr: 'Призма', A: 'Сындырушы бұрыш A', a: 'Түсу бұрышы α₁', light: 'Жарық', lights: { mono: 'Сары (589 нм)', white: 'Ақ жарық' }, dev: 'Ауытқу бұрышы δ', need: 'Ауытқу бұрышын градуспен жазыңыз.', tir: 'Сәуле екінші жағынан шықпайды: толық ішкі шағылу.', ok: 'Дұрыс!', bad: (v: string) => `Алшақ. Транспортир бойынша δ ≈ ${v}°.`, zoom: 'Ұлғайтқыш: δ', tirC: 'Толық ішкі шағылу', scr: 'Алыс экрандағы дақ', more: 'δ артады →', col: { n: '№', p: 'Призма', A: 'A, °', a: 'α₁, °', d: 'δ, °', nn: 'n (δ = δmin болса)', ch: 'Тексеру' }, chart: 'Ауытқу бұрышының түсу бұрышына тәуелділігі', ax: ['α₁, °', 'δ, °'] },
+      { scene: 'A triangular prism, a light source, the path of the ray and a protractor that measures the deviation', pr: 'Prism', A: 'Refracting angle A', a: 'Angle of incidence α₁', light: 'Light', lights: { mono: 'Yellow (589 nm)', white: 'White light' }, dev: 'Angle of deviation δ', need: 'Enter the angle of deviation in degrees.', tir: 'The ray does not leave the second face: total internal reflection.', ok: 'Correct!', bad: (v: string) => `Too far off. On the protractor δ ≈ ${v}°.`, zoom: 'Magnifier: δ', tirC: 'Total internal reflection', scr: 'Spot on a distant screen', more: 'δ grows →', col: { n: 'No.', p: 'Prism', A: 'A, °', a: 'α₁, °', d: 'δ, °', nn: 'n (if δ = δmin)', ch: 'Check' }, chart: 'Angle of deviation against angle of incidence', ax: ['α₁, °', 'δ, °'] },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -113,7 +113,7 @@ export default kit.defineLab({
       const nin = unit([L[1] - AP[1], -(L[0] - AP[0])]), ang = Math.atan2(nin[1], nin[0]) - a * RAD;
       return { L, Rt, p1, nin, din: [Math.cos(ang), Math.sin(ang)] as P };
     };
-    drag(st, (x, y) => { const g = geom(); return Math.hypot(x - (g.p1[0] - g.din[0] * 170), y - (g.p1[1] - g.din[1] * 170)) < 45; }, (x, y) => {
+    drag(st, (x, y) => { const g = geom(); return Math.hypot(x - (g.p1[0] - g.din[0] * 150), y - (g.p1[1] - g.din[1] * 150)) < 45; }, (x, y) => {
       const g = geom(), ang = Math.atan2(g.nin[1], g.nin[0]) - Math.atan2(g.p1[1] - y, g.p1[0] - x);
       aS.set(kit.clamp(Math.round(ang / RAD), 10, 85));
     });
@@ -140,39 +140,55 @@ export default kit.defineLab({
 
     const scene = () => {
       const g = geom(), n = nD();
-      ctx.fillStyle = '#fdfdfb'; ctx.fillRect(0, 0, 632, H);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, PW, H);
       ctx.fillStyle = PRISMS[pi].id === 'water' ? 'rgba(126,186,236,0.35)' : 'rgba(170,215,230,0.4)'; ctx.strokeStyle = '#4b7fb8'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(AP[0], AP[1]); ctx.lineTo(g.L[0], g.L[1]); ctx.lineTo(g.Rt[0], g.Rt[1]); ctx.closePath(); ctx.fill(); ctx.stroke();
-      kit.txt(ctx, `A = ${A}°`, AP[0], AP[1] + 40, { size: 12, color: '#2c5d8f' });
+      // the refracting angle at the top
+      ctx.strokeStyle = '#2c5d8f'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(AP[0], AP[1], 30, Math.PI / 2 + (A / 2) * RAD, Math.PI / 2 - (A / 2) * RAD, true); ctx.stroke();
+      kit.txt(ctx, `A = ${A}°`, AP[0], AP[1] + 46, { size: 12, color: '#2c5d8f' });
+      kit.txt(ctx, PRISMS[pi][c.lang], (g.L[0] + g.Rt[0]) / 2, g.L[1] - 16, { size: 12, color: '#2c5d8f' });
       kit.line(ctx, g.p1[0] - g.nin[0] * 60, g.p1[1] - g.nin[1] * 60, g.p1[0] + g.nin[0] * 40, g.p1[1] + g.nin[1] * 40, D.mute, 1, [5, 4]);
-      const lx = g.p1[0] - g.din[0] * 170, ly = g.p1[1] - g.din[1] * 170;
+      const lx = g.p1[0] - g.din[0] * 150, ly = g.p1[1] - g.din[1] * 150;
       kit.line(ctx, lx, ly, g.p1[0], g.p1[1], white ? '#9aa0aa' : YEL, 2.4);
       laser(ctx, lx, ly, Math.atan2(g.din[1], g.din[0]));
-      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 632, H); ctx.clip();
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, PW, H); ctx.clip();
       let out: { e: P; d2: P } | null = null;
       if (white) for (const nm of SPEC) { const r = trace(nAt(n, PRISMS[pi].B, nm), nmColor(nm, 0.9), 1.6); if (nm === 589) out = r; }
       else out = trace(n, YEL, 2.4);
-      ctx.restore();
-      if (!out) { kit.txt(ctx, S.tirC, 316, 445, { size: 15, weight: 700, color: D.red }); return null; }
-      // the protractor where the incident ray and the emerging ray (extended back) meet
+      if (!out) { ctx.restore(); kit.txt(ctx, S.tirC, 316, H - 20, { size: 15, weight: 700, color: D.red }); return null; }
+      // a protractor laid where the incident ray and the emerging ray (extended back) meet
       const k = cross(g.p1, g.din, out.e, out.d2);
-      if (!k) return null;
+      if (!k) { ctx.restore(); return null; }
       const q: P = [g.p1[0] + g.din[0] * k.t, g.p1[1] + g.din[1] * k.t];
-      kit.line(ctx, g.p1[0], g.p1[1], q[0] + g.din[0] * (R + 20), q[1] + g.din[1] * (R + 20), white ? '#9aa0aa' : YEL, 1.2, [5, 4]);
-      kit.line(ctx, out.e[0], out.e[1], q[0], q[1], YEL, 1.2, [5, 4]);
-      arcScale(ctx, q[0], q[1], R, Math.atan2(g.din[1], g.din[0]), 80, 1);
-      kit.circle(ctx, q[0], q[1], 2.5, D.ink, null);
-      return [q[0] + out.d2[0] * R, q[1] + out.d2[1] * R] as P;
+      protractor(ctx, q[0], q[1], R, Math.atan2(g.din[1], g.din[0]), 70);
+      kit.line(ctx, g.p1[0], g.p1[1], q[0] + g.din[0] * (R + 24), q[1] + g.din[1] * (R + 24), white ? '#9aa0aa' : YEL, 1.3, [6, 4]);
+      kit.line(ctx, out.e[0], out.e[1], q[0], q[1], YEL, 1.3, [6, 4]);
+      ctx.restore();
+      return [q[0] + out.d2[0] * (R - 6), q[1] + out.d2[1] * (R - 6)] as P;
     };
 
     c.loop(() => {
       st.begin();
       const x = scene();
-      if (x) kit.inset(ctx, [x[0] - 22, x[1] - 16, 44, 32], [645, 20, 240, 175], () => { scene(); }, S.zoom);
-      kit.txt(ctx, `α₁ = ${a}°`, 650, 230, { size: 15, align: 'left', weight: 600 });
-      kit.txt(ctx, `A = ${A}°`, 650, 256, { size: 14, align: 'left' });
-      kit.txt(ctx, PRISMS[pi].n ? `n = ${c.n(nD(), PRISMS[pi].n < 1.4 ? 3 : 2)}` : 'n = ?', 650, 280, { size: 14, align: 'left' });
-      kit.txt(ctx, 'δ = α₁ + α₂ − A', 650, 312, { size: 13, align: 'left', color: D.mute });
+      kit.line(ctx, PW, 0, PW, H, D.rule, 1);
+      if (x) kit.inset(ctx, [x[0] - 24, x[1] - 17, 48, 34], [652, 14, 236, 168], () => { scene(); }, S.zoom);
+      else { kit.box(ctx, 652, 14, 236, 168, D.soft, D.line, 0); kit.txt(ctx, S.tirC, 770, 98, { size: 13, color: D.red, weight: 600 }); }
+      card(ctx, 652, 196, 236, [`α₁ = ${a}°`, `A = ${A}°`, PRISMS[pi].n ? `n = ${c.n(nD(), PRISMS[pi].n < 1.4 ? 3 : 2)}` : 'n = ?', 'δ = α₁ + α₂ − A'], { size: 14, gap: 24 });
+      // the spot on a far screen: one yellow line, or a spectrum spread by dispersion
+      const sx = 652, sy = 336, sw = 236, sh = 44, mid = sx + sw / 2;
+      kit.txt(ctx, S.scr, sx, sy - 12, { size: 12, color: D.mute, align: 'left' });
+      kit.box(ctx, sx, sy, sw, sh, '#24262c', D.line, 3);
+      const dY = path(a, A, nD()).dev;
+      if (dY !== null) {
+        const nms = white ? [400, 420, 440, 460, 480, 500, 520, 540, 560, 580, 600, 620, 640, 660, 680, 700] : [589];
+        for (const nm of nms) {
+          const dv = path(a, A, nAt(nD(), PRISMS[pi].B, nm)).dev;
+          if (dv === null) continue;
+          const X = mid + (dv - dY) * 45;
+          if (X > sx + 2 && X < sx + sw - 2) { ctx.fillStyle = white ? nmColor(nm, 0.95) : YEL; ctx.fillRect(X - (white ? 4 : 1.5), sy + 4, white ? 8 : 3, sh - 8); }
+        }
+      }
+      kit.txt(ctx, S.more, sx + sw, sy + sh + 13, { size: 11, color: D.mute, align: 'right' });
     });
     c.msg.say(c.t('Жарық көзін бұрып, ауытқу бұрышын ұлғайтқыштағы транспортир бойынша оқыңыз.', 'Turn the light source and read the angle of deviation on the protractor in the magnifier.'));
   },

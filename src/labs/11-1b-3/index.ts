@@ -1,22 +1,22 @@
 /** 11.1B-3 Thomson's formula: a radio LC circuit with a variable air capacitor and plug-in coils; measure the period on an oscilloscope, plot T² against C and find L. */
 import * as kit from '../../kit';
 import * as L from '../_lib/L-osc';
-import { scopeScreen, inductor } from '../_lib/K-mag';
-import { wire } from '../_lib/B-circuit';
-import { COILS, capacitance, thomson, inductanceFrom } from './physics';
+import { scopeScreen, inductor, coilSide } from '../_lib/K-mag';
+import { wire, cell } from '../_lib/B-circuit';
+import { COILS, CMIN, CMAX, capacitance, thomson, inductanceFrom } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
     aim: 'Тербелмелі контурдың тербеліс периодының конденсатор сыйымдылығы мен катушка индуктивтілігіне тәуелділігін зерттеу, Томсон формуласын тексеру және катушканың индуктивтілігін анықтау.',
-    equipment: ['Айнымалы сыйымдылықты ауа конденсаторы ($50$–$500$ пФ)', 'Ауыстырмалы катушкалар', 'Өшпейтін тербелістер генераторы (контурды қоректендіреді)', 'Осциллограф'],
+    equipment: ['Айнымалы сыйымдылықты ауа конденсаторы ($50$–$500$ пФ)', 'Ауыстырмалы катушкалар ($100$, $250$, $500$ мкГн)', 'Ток көзі және ауыстырып-қосқыш (конденсаторды зарядтап, катушкаға қосады)', 'Осциллограф'],
     theory: [
-      'Конденсатор мен катушкадан тұратын контурда электромагниттік тербелістер пайда болады. Олардың периоды Томсон формуласымен анықталады: $$T = 2π√{LC}$$',
+      'Зарядталған конденсаторды катушкаға қосқанда контурда электромагниттік тербелістер пайда болады: конденсатордың электр өрісінің энергиясы катушканың магнит өрісінің энергиясына айналады және керісінше. Сымдардың кедергісі әсерінен тербелістер біртіндеп өшеді, бірақ кедергі аз болса, олардың периоды Томсон формуласымен анықталады: $$T = 2π√{LC}$$',
       'Айнымалы конденсатордың роторын бұрғанда пластиналардың бір-бірін жабатын ауданы өзгереді, сондықтан сыйымдылық $C = {ε_0 S}/d$ өзгереді. Радиоқабылдағыш дәл осылай станцияға бапталады.',
       'Формуланы квадраттасақ: $T^2 = 4π^2 L · C$. Демек $T^2(C)$ графигі — координат басынан өтетін түзу, оның еңісі $4π^2 L$. Осыдан $$L = {T^2}/{4π^2 C}$$',
     ],
     steps: [
       'Катушканы таңдаңыз. Ротордың бұрылу бұрышын өзгертіп, конденсатор сыйымдылығын $C$ орнатыңыз (шкаладан оқыңыз).',
-      'Осциллографтың уақыт масштабын тербелістер анық көрінетіндей етіп таңдаңыз. Бірнеше толық тербелістің уақытын бөліктер бойынша өлшеп, периодты $T$ (мкс) табыңыз.',
+      'Ауыстырып-қосқыш конденсаторды кезекпен батареяға және катушкаға қосады, осциллограф әр жолы өшетін тербелістерді көрсетеді. «Уақыт масштабын» тербелістер анық көрінетіндей етіп таңдаңыз. $N$ толық тербеліс неше бөлікке $n$ созылатынын санап, периодты табыңыз: $T = {n · "масштаб"}/N$ (мкс).',
       'Периодты енгізіп, кестеге жазыңыз. Сыйымдылықтың $5$–$6$ мәні үшін қайталаңыз.',
       '$T^2(C)$ графигінің еңісінен катушканың индуктивтілігін табыңыз. Басқа катушкамен қайталаңыз.',
     ],
@@ -29,15 +29,15 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
   en: {
     aim: 'To study how the period of an LC circuit depends on the capacitance and the inductance, to test Thomson’s formula and to find the inductance of a coil.',
-    equipment: ['A variable air capacitor ($50$–$500$ pF)', 'Plug-in coils', 'A generator of undamped oscillations that feeds the circuit', 'An oscilloscope'],
+    equipment: ['A variable air capacitor ($50$–$500$ pF)', 'Plug-in coils ($100$, $250$ and $500$ µH)', 'A battery and a two-way switch (it charges the capacitor and then connects it to the coil)', 'An oscilloscope'],
     theory: [
-      'Electromagnetic oscillations arise in a circuit made of a capacitor and a coil. Their period is given by Thomson’s formula: $$T = 2π√{LC}$$',
+      'When a charged capacitor is connected to a coil, electromagnetic oscillations start in the circuit: the energy of the electric field of the capacitor turns into the energy of the magnetic field of the coil and back. The resistance of the wires makes the oscillations die away slowly, but when it is small their period is given by Thomson’s formula: $$T = 2π√{LC}$$',
       'Turning the rotor of a variable capacitor changes the overlapping area of the plates and so the capacitance $C = {ε_0 S}/d$. This is how a radio is tuned to a station.',
       'Squaring the formula gives $T^2 = 4π^2 L · C$. So the graph of $T^2$ against $C$ is a straight line through the origin with gradient $4π^2 L$. Hence $$L = {T^2}/{4π^2 C}$$',
     ],
     steps: [
       'Choose a coil. Turn the rotor to set the capacitance $C$ (read it on the dial).',
-      'Choose a time base on which the oscillations are clear. Measure the time of several full oscillations in divisions and find the period $T$ (µs).',
+      'The switch connects the capacitor in turn to the battery and to the coil, and each time the oscilloscope shows the damped oscillations. Choose a "Time base" on which they are clear. Count how many divisions $n$ the first $N$ full oscillations take and find the period: $T = {n · "time base"}/N$ (µs).',
       'Enter the period and record it. Repeat for $5$–$6$ values of the capacitance.',
       'Find the inductance of the coil from the gradient of the $T^2(C)$ graph. Repeat with another coil.',
     ],
@@ -51,17 +51,18 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 };
 
 const W = 900, H = 470;
-const SC: L.Screen = { x: 40, y: 36, w: 500, h: 240, nx: 10, ny: 6 };
+const SC: L.Screen = { x: 40, y: 30, w: 500, h: 250, nx: 10, ny: 6 };
 const TB = [0.1, 0.2, 0.5, 1]; // µs per division
 const COLORS = ['#2f6fdf', '#d9480f', '#2b8a3e'];
-const CX = 720, CY = 150, R = 86;
+const CX = 728, CY = 164, R = 86;
+const DECAY = 0.08; // fall of ln(amplitude) per period: the oscillations die away slowly
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Айнымалы ауа конденсаторы, катушка және осциллограф экраны', coil: 'Катушка', ang: 'Ротордың бұрылу бұрышы', tb: 'Уақыт масштабы', T: 'Период T', need: 'Периодты микросекундпен енгізіңіз.', ok: 'Дұрыс өлшедіңіз!', bad: (v: string) => `Алшақ: T ≈ ${v} мкс. Бірнеше тербелістің уақытын қайта өлшеңіз.`, rotor: 'ротор', stator: 'статор', gen: 'генератор', col: { n: '№', L: 'Катушка', C: 'C, пФ', T: 'T, мкс', T2: 'T², мкс²', Tt: '2π√(LC), мкс', Lc: 'L = T²/(4π²C), мкГн', lam: 'λ = cT, м', ch: 'Тексеру' }, chart: 'Период квадратының сыйымдылыққа тәуелділігі' },
-      { scene: 'A variable air capacitor, a coil and an oscilloscope screen', coil: 'Coil', ang: 'Rotor angle', tb: 'Time base', T: 'Period T', need: 'Enter the period in microseconds.', ok: 'Measured correctly!', bad: (v: string) => `Too far off: T ≈ ${v} µs. Measure the time of several oscillations again.`, rotor: 'rotor', stator: 'stator', gen: 'generator', col: { n: 'No.', L: 'Coil', C: 'C, pF', T: 'T, µs', T2: 'T², µs²', Tt: '2π√(LC), µs', Lc: 'L = T²/(4π²C), µH', lam: 'λ = cT, m', ch: 'Check' }, chart: 'Square of the period against capacitance' },
+      { scene: 'Айнымалы ауа конденсаторы, катушка және осциллограф экраны', coil: 'Катушка', ang: 'Ротордың бұрылу бұрышы', tb: 'Уақыт масштабы', T: 'Период T', need: 'Периодты микросекундпен енгізіңіз.', ok: 'Дұрыс өлшедіңіз!', bad: (v: string) => `Алшақ: T ≈ ${v} мкс. Бірнеше тербелістің уақытын қайта өлшеңіз.`, rotor: 'ротор', stator: 'статор', bat: 'батарея', key: 'К', toScope: 'осциллографқа', coils: 'Ауыстырмалы катушкалар', col: { n: '№', L: 'Катушка', C: 'C, пФ', T: 'T, мкс', T2: 'T², мкс²', Tt: '2π√(LC), мкс', Lc: 'L = T²/(4π²C), мкГн', lam: 'λ = cT, м', ch: 'Тексеру' }, chart: 'Период квадратының сыйымдылыққа тәуелділігі' },
+      { scene: 'A variable air capacitor, a coil and an oscilloscope screen', coil: 'Coil', ang: 'Rotor angle', tb: 'Time base', T: 'Period T', need: 'Enter the period in microseconds.', ok: 'Measured correctly!', bad: (v: string) => `Too far off: T ≈ ${v} µs. Measure the time of several oscillations again.`, rotor: 'rotor', stator: 'stator', bat: 'battery', key: 'K', toScope: 'to the scope', coils: 'Plug-in coils', col: { n: 'No.', L: 'Coil', C: 'C, pF', T: 'T, µs', T2: 'T², µs²', Tt: '2π√(LC), µs', Lc: 'L = T²/(4π²C), µH', lam: 'λ = cT, m', ch: 'Check' }, chart: 'Square of the period against capacitance' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL, us = L.u('us', c.lang), pF = L.u('pF', c.lang), uH = L.u('uH', c.lang), dv = L.u('div', c.lang);
@@ -109,8 +110,8 @@ export default kit.defineLab({
       ctx.fillStyle = 'rgba(29,43,216,0.35)'; ctx.beginPath(); ctx.moveTo(CX, CY); ctx.arc(CX, CY, R - 6, r0, r0 + Math.PI); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = D.ac; ctx.lineWidth = 1.5; ctx.stroke();
       kit.circle(ctx, CX, CY, 7, D.metalDark, null);
-      for (let q = 0; q <= 180; q += 20) {
-        const cc = capacitance(q) * 1e12, aa = Math.PI / 2 + (q * Math.PI) / 180, maj = q % 40 === 0;
+      for (let cc = 50; cc <= 500; cc += 25) {
+        const q = ((cc - CMIN * 1e12) / ((CMAX - CMIN) * 1e12)) * 180, aa = Math.PI / 2 + (q * Math.PI) / 180, maj = cc % 100 === 0 || cc === 50;
         kit.line(ctx, CX + (R + 14) * Math.cos(aa), CY + (R + 14) * Math.sin(aa), CX + (R + (maj ? 26 : 20)) * Math.cos(aa), CY + (R + (maj ? 26 : 20)) * Math.sin(aa), D.ink, 1.2);
         if (maj) kit.txt(ctx, c.n(cc, 0), CX + (R + 42) * Math.cos(aa), CY + (R + 42) * Math.sin(aa), { size: 10, color: D.mute });
       }
@@ -118,25 +119,46 @@ export default kit.defineLab({
       kit.arrow(ctx, CX + 20 * Math.cos(pa), CY + 20 * Math.sin(pa), CX + (R + 24) * Math.cos(pa), CY + (R + 24) * Math.sin(pa), D.red, 2, 8);
     };
 
-    c.loop((dt) => {
+    c.loop((dt, t) => {
       shownAng += (ang - shownAng) * Math.min(1, dt * 6);
       const T = thomson(Lh(), C()) * 1e6, span = 10 * tb;
       st.begin();
+      // the scope: damped oscillations on the capacitor, started each time the switch connects it to the coil
       scopeScreen(ctx, SC);
-      L.denseTrace(ctx, SC, (u) => 2 * Math.sin((2 * Math.PI * u * span) / T), '#2b8a3e', 1500, 2);
-      kit.txt(ctx, `${c.n(tb, 1)} ${us}/${dv}`, SC.x + SC.w, SC.y + SC.h + 40, { size: 12, align: 'right', color: D.mute });
+      L.denseTrace(ctx, SC, (u) => { const tt = u * span; return 2.4 * Math.exp((-DECAY * tt) / T) * Math.cos((2 * Math.PI * tt) / T); }, '#2b8a3e', 1500, 2);
+      kit.txt(ctx, `${c.n(tb, 1)} ${us}/${dv}`, SC.x + SC.w, SC.y + SC.h + 14, { size: 11, align: 'right', color: '#e8e9ee' });
       // variable capacitor seen from the front, with its pF dial
       capPic(shownAng);
       kit.txt(ctx, S.stator, CX - 60, CY + 6, { size: 11, color: '#fff' });
-      kit.txt(ctx, `C = ${c.n(C() * 1e12, 0)} ${pF}`, CX, CY + R + 66, { size: 14, weight: 600 });
-      // schematic: generator, L and C in parallel
-      wire(ctx, [[80, 350], [80, 330], [330, 330], [330, 350]]); wire(ctx, [[80, 430], [80, 450], [330, 450], [330, 430]]);
-      kit.box(ctx, 50, 350, 60, 80, '#e9eaee', D.line, 6); kit.txt(ctx, S.gen, 80, 390, { size: 10, color: D.mute }); kit.txt(ctx, '~', 80, 372, { size: 20 });
-      wire(ctx, [[200, 330], [200, 340]]); wire(ctx, [[200, 440], [200, 450]]);
-      ctx.save(); ctx.translate(200, 390); ctx.rotate(Math.PI / 2); inductor(ctx, -50, 50, 0, false, 4); ctx.restore();
-      kit.txt(ctx, `L = ${Math.round(Lh() * 1e6)} ${uH}`, 226, 390, { size: 12, align: 'left' });
-      L.capacitor(ctx, 330, 350, 330, 430, '', true);
-      kit.txt(ctx, 'C', 362, 390, { size: 13, align: 'left' });
+      kit.txt(ctx, `C = ${c.n(C() * 1e12, 0)} ${pF}`, CX, CY + R + 64, { size: 14, weight: 600 });
+      // schematic: battery, two-way switch, the variable capacitor and the coil
+      const yt = 340, yb = 446, xc = 280, xl = 430, toCoil = (t % 1.6) > 0.35;
+      cell(ctx, 80, yb, 80, yt, { label: S.bat, side: -1 });
+      wire(ctx, [[80, yt], [214, yt]]);
+      wire(ctx, [[346, yt], [xl, yt], [xl, yt + 14]]);
+      kit.circle(ctx, 214, yt, 4, '#fff', D.ink, 1.4); kit.circle(ctx, 346, yt, 4, '#fff', D.ink, 1.4);
+      wire(ctx, [[xc, yt + 30], [xc, yt + 22]]);
+      kit.circle(ctx, xc, yt + 22, 4, D.ink, null);
+      kit.line(ctx, xc, yt + 22, toCoil ? 343 : 217, yt + 4, D.ink, 2.6);
+      kit.txt(ctx, S.key, xc, yt - 12, { size: 13, weight: 600 });
+      L.capacitor(ctx, xc, yt + 30, xc, yb, '', true);
+      kit.txt(ctx, 'C', xc + 30, (yt + 30 + yb) / 2 + 14, { size: 13, align: 'left' });
+      ctx.save(); ctx.translate(xl, (yt + 14 + yb) / 2); ctx.rotate(Math.PI / 2); inductor(ctx, -(yb - yt - 14) / 2, (yb - yt - 14) / 2, 0, false, 4); ctx.restore();
+      kit.txt(ctx, `L = ${Math.round(Lh() * 1e6)} ${uH}`, xl + 18, (yt + yb) / 2, { size: 12, align: 'left' });
+      wire(ctx, [[80, yb], [xl, yb]]);
+      // probes from the capacitor to the scope
+      for (const y of [yt + 30, yb]) kit.circle(ctx, xc, y, 3.5, D.ink, null);
+      kit.line(ctx, xc, yt + 30, 236, yt + 58, 'rgba(29,43,216,0.6)', 1.2, [4, 3]);
+      kit.line(ctx, xc, yb, 236, yb - 20, 'rgba(29,43,216,0.6)', 1.2, [4, 3]);
+      kit.txt(ctx, `${S.toScope} ←`, 232, (yt + 30 + yb) / 2 + 2, { size: 11, align: 'right', color: D.ac });
+      // the three plug-in coils; the one in use is highlighted
+      kit.txt(ctx, S.coils, 760, 368, { size: 11, color: D.mute });
+      COILS.forEach((q, i) => {
+        const x = 668 + i * 92, on = i === li;
+        kit.box(ctx, x - 36, 380, 72, 52, on ? '#eef1ff' : '#f4f5f7', on ? D.ac : D.line, 6);
+        coilSide(ctx, x - 22, 388, 44, 18, 8 + 4 * i);
+        kit.txt(ctx, `${['A', 'B', 'C'][i]}: ${Math.round(q * 1e6)} ${uH}`, x, 422, { size: 11, weight: on ? 700 : 400, color: on ? D.ac : D.ink });
+      });
     });
     c.msg.say(c.t('Ротордың бұрышын өзгертіп, әр жолы осциллографтан периодты өлшеңіз.', 'Turn the rotor and measure the period on the oscilloscope each time.'));
   },

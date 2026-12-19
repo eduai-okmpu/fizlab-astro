@@ -1,7 +1,8 @@
 /** 11.1B-1 Resonance in an LC circuit: a series R, L, C driven by a generator; read the current on a milliammeter against frequency and find the resonance. */
 import * as kit from '../../kit';
 import * as L from '../_lib/L-osc';
-import { meter, meterSym, needleSpot, wire, resistor, readOk } from '../_lib/B-circuit';
+import { meterSym, needleSpot, wire, resistor, readOk } from '../_lib/B-circuit';
+import { zoom, meterAC, acFlow } from '../_lib/QA-A';
 import { inductor, lcd } from '../_lib/K-mag';
 import { U, LH, RCOIL, CAPS, RES, RANGES, current, resonance, quality, uC, uL } from './physics';
 
@@ -16,9 +17,9 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Конденсаторды $C$ және резисторды $R$ таңдаңыз. Генератор жиілігін $200$ Гц-тен бастап біртіндеп арттырыңыз.',
-      'Әр жиілікте миллиамперметрдің өлшеу шегін таңдап, ток күшін $I$ ұлғайтқыштан оқыңыз да, кестеге жазыңыз. Резонанс маңында жиілікті жиірек өзгертіңіз.',
+      'Әр жиілікте «Миллиамперметр шегін» тілше шкаладан шықпайтындай етіп таңдаңыз. Ток күшін $I$ ұлғайтқыштан оқып, енгізіңіз де, «Кестеге жазу» батырмасын басыңыз. Резонанс маңында жиілікті жиірек өзгертіңіз.',
       'Графиктен ток ең үлкен болатын жиілікті $ν_0$ табыңыз. Оны $1/{2π√{LC}}$ мәнімен салыстырыңыз.',
-      'Басқа кедергімен немесе басқа конденсатормен резонанстық қисықты қайта алыңыз.',
+      'Басқа кедергімен немесе басқа конденсатормен резонанстық қисықты қайта алыңыз. Резонанста $U_C$ мен $U_L$ вольтметрлерінің көрсетулерін генератор кернеуімен $U$ салыстырыңыз.',
     ],
     questions: [
       'Резонанстық жиілік қандай шамаларға тәуелді? Кедергіге тәуелді ме?',
@@ -37,9 +38,9 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Choose the capacitor $C$ and the resistor $R$. Raise the generator frequency step by step, starting at $200$ Hz.',
-      'At each frequency choose the milliammeter range, read the current $I$ in the magnifier and record it. Take smaller steps near the resonance.',
+      'At each frequency choose a "Milliammeter range" that keeps the needle on the scale. Read the current $I$ in the magnifier, enter it and press "Record in the table". Take smaller steps near the resonance.',
       'Find on the graph the frequency $f_0$ where the current is largest. Compare it with $1/{2π√{LC}}$.',
-      'Take the resonance curve again with another resistor or another capacitor.',
+      'Take the resonance curve again with another resistor or another capacitor. At resonance compare the readings $U_C$ and $U_L$ of the voltmeters with the generator voltage $U$.',
     ],
     questions: [
       'What does the resonance frequency depend on? Does it depend on the resistance?',
@@ -51,8 +52,8 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 };
 
 const W = 900, H = 450;
-const MA = { x: 640, y: 24, w: 230, h: 170 };
-const ZOOM: [number, number, number, number] = [640, 206, 230, 84];
+const MA = { x: 676, y: 140, w: 204, h: 166 };
+const ZOOM: [number, number, number, number] = [676, 336, 204, 80];
 const COLORS = ['#2f6fdf', '#d9480f', '#2b8a3e', '#7a4fc2', '#d9a400', '#0b7285', '#c2255c', '#5c940d', '#868e96'];
 
 export default kit.defineLab({
@@ -106,29 +107,43 @@ export default kit.defineLab({
       const I = Inow(), rg = RANGES[ri], shown = Math.min(I, rg.max * 1.05);
       st.begin();
       L.generator(ctx, 20, 150, 170, S.gen, String(f), hz, f / 400);
-      kit.txt(ctx, `U = ${U} ${V}`, 105, 280, { size: 12, color: D.mute });
-      // the series circuit
-      wire(ctx, [[170, 234], [210, 234], [210, 80], [240, 80]]);
-      wire(ctx, [[144, 234], [144, 330], [330, 330]]);
-      resistor(ctx, 240, 80, 340, 80, `R = ${R} ${om}`, '#fff', -1);
-      inductor(ctx, 340, 500, 80, true);
-      kit.txt(ctx, `L = ${LH * 1000} ${L.u('mH', c.lang)}`, 420, 44, { size: 13 });
-      wire(ctx, [[500, 80], [570, 80], [570, 150]]);
-      L.capacitor(ctx, 570, 150, 570, 250, `C = ${c.n(Cf() * 1e6, 1)} ${uF}`);
-      wire(ctx, [[570, 250], [570, 330], [430, 330]]);
-      meterSym(ctx, 330, 330, 430, 330, 'mA', true, false);
-      // current through the circuit as a pulsing glow on the wire
-      const g = Math.min(1, I / 100) * (0.5 + 0.5 * Math.sin(2 * Math.PI * 1.2 * t));
-      if (g > 0.03) wire(ctx, [[210, 150], [210, 80]], `rgba(214,69,53,${(0.6 * g).toFixed(2)})`, 4);
-      // instruments
-      const pic = () => meter(ctx, MA, shown, rg, { letter: 'mA', unit: mA, lang: c.lang, title: '~' });
+      kit.txt(ctx, `U = ${U} ${V} (~)`, 105, 280, { size: 12, color: D.mute });
+      kit.txt(ctx, `Q ≈ ${c.n(quality(Rt(), LH, Cf()), 1)}`, 105, 302, { size: 12, color: D.mute });
+      // the series circuit: R, L (with its voltmeter above), C (with its voltmeter on the right), milliammeter
+      const yt = 96, yb = 384, xc = 560;
+      wire(ctx, [[170, 234], [204, 234], [204, yt], [226, yt]]);
+      resistor(ctx, 226, yt, 326, yt, `R = ${R} ${om}`, '#fff', -1);
+      inductor(ctx, 326, 496, yt, true);
+      kit.txt(ctx, `L = ${LH * 1000} ${L.u('mH', c.lang)}`, 411, yt + 24, { size: 13 });
+      wire(ctx, [[496, yt], [xc, yt], [xc, 160]]);
+      L.capacitor(ctx, xc, 160, xc, 280, '');
+      kit.txt(ctx, `C = ${c.n(Cf() * 1e6, 1)} ${uF}`, xc - 30, 220, { size: 13, align: 'right' });
+      wire(ctx, [[xc, 280], [xc, yb], [436, yb]]);
+      meterSym(ctx, 336, yb, 436, yb, 'mA', true, false);
+      wire(ctx, [[336, yb], [144, yb], [144, 234]]);
+      // voltmeters across the coil and across the capacitor
+      wire(ctx, [[341, yt], [341, 40]]); wire(ctx, [[481, yt], [481, 40]]);
+      meterSym(ctx, 341, 40, 481, 40, 'V', true, true);
+      for (const x of [341, 481]) kit.circle(ctx, x, yt, 3.5, D.ink, null);
+      wire(ctx, [[xc, 150], [626, 150], [626, 180]]); wire(ctx, [[xc, 290], [626, 290], [626, 260]]);
+      meterSym(ctx, 626, 180, 626, 260, 'V', true, true);
+      for (const y of [150, 290]) kit.circle(ctx, xc, y, 3.5, D.ink, null);
+      kit.line(ctx, 497, 36, 676, 50, 'rgba(29,43,216,0.35)', 1, [3, 3]);
+      kit.line(ctx, 642, 222, 676, 104, 'rgba(29,43,216,0.35)', 1, [3, 3]);
+      // alternating current: charges swing back and forth, further when the current is larger
+      const amp = Math.min(11, (I / 100) * 11), ph = 2 * Math.PI * 0.9 * t;
+      acFlow(ctx, [[204, 234], [204, yt], [226, yt]], ph, amp);
+      acFlow(ctx, [[496, yt], [xc, yt], [xc, 160]], ph, amp);
+      acFlow(ctx, [[xc, 280], [xc, yb], [436, yb]], ph, amp);
+      acFlow(ctx, [[336, yb], [144, yb], [144, 242]], ph, amp);
+      // instruments: the two digital voltmeters, the milliammeter and its magnifier
+      sub('U', 'L', 682, 50);
+      lcd(ctx, 716, 32, 164, 36, c.n(uL(f, Rt(), LH, Cf()), 2), V);
+      sub('U', 'C', 682, 104);
+      lcd(ctx, 716, 86, 164, 36, c.n(uC(f, Rt(), LH, Cf()), 2), V);
+      const pic = () => meterAC(ctx, MA, shown, rg, 'mA', mA, c.lang);
       pic();
-      kit.inset(ctx, needleSpot(MA, shown, rg), ZOOM, pic, S.zoom);
-      sub('U', 'C', 650, 330);
-      lcd(ctx, 700, 312, 170, 36, c.n(uC(f, Rt(), LH, Cf()), 2), V);
-      sub('U', 'L', 650, 382);
-      lcd(ctx, 700, 364, 170, 36, c.n(uL(f, Rt(), LH, Cf()), 2), V);
-      kit.txt(ctx, `Q ≈ ${c.n(quality(Rt(), LH, Cf()), 1)}`, 330, 400, { size: 13, color: D.mute });
+      zoom(ctx, needleSpot(MA, shown, rg), ZOOM, pic, S.zoom);
     });
     c.msg.say(c.t('Жиілікті өзгерте отырып, әр жолы ток күшін миллиамперметрден оқып жазыңыз.', 'Change the frequency and each time read the current on the milliammeter and record it.'));
   },

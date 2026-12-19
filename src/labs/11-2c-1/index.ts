@@ -117,8 +117,8 @@ export default kit.defineLab({
       lightClock(ctx, x - 8, SY + 50, 18, tau);
       kit.txt(ctx, `v = ${c.n(b, 2)}c,  γ = ?`, 620, 40, { size: 14, align: 'left', weight: 600 });
       // light clock in the two frames
-      const gb = gamma(b) * b, L = Math.min(70, 105 / gb), hs = halfShift(L, b), yb = 430;
-      kit.txt(ctx, S.onShip, 60, yb - 92, { size: 12, color: D.mute }); kit.txt(ctx, S.fromEarth, 120 + hs, yb - 92, { size: 12, color: D.mute });
+      const gb = gamma(b) * b, L = Math.min(100, 110 / gb), hs = halfShift(L, b), yb = 430;
+      kit.txt(ctx, S.onShip, 60, yb - L - 24, { size: 12, color: D.mute }); kit.txt(ctx, S.fromEarth, 120 + hs, yb - L - 24, { size: 12, color: D.mute });
       for (const [mx, my] of [[60, yb], [60, yb - L], [120, yb], [120 + hs, yb - L], [120 + 2 * hs, yb]] as [number, number][]) kit.line(ctx, mx - 14, my + (my === yb ? 4 : -4), mx + 14, my + (my === yb ? 4 : -4), '#5d7896', 3);
       kit.arrow(ctx, 56, yb, 56, yb - L, '#c78a00', 2, 8); kit.arrow(ctx, 64, yb - L, 64, yb, '#c78a00', 2, 8);
       kit.arrow(ctx, 120, yb, 120 + hs, yb - L, '#c78a00', 2, 8); kit.arrow(ctx, 120 + hs, yb - L, 120 + 2 * hs, yb, '#c78a00', 2, 8);
@@ -130,8 +130,9 @@ export default kit.defineLab({
       // the clocks
       dial(ctx, 480, 340, 95, T, { full: 60, minor: 0.5, major: 5, unit: sec });
       kit.txt(ctx, S.earth, 480, 466, { size: 13, weight: 600 });
-      const a = (T / 60) * Math.PI * 2 - Math.PI / 2, tx = 480 + Math.cos(a) * 88, ty = 340 + Math.sin(a) * 88;
-      kit.inset(ctx, [tx - 22, ty - 15, 44, 30], [630, 200, 250, 170], () => dial(ctx, 480, 340, 95, T, { full: 60, minor: 0.5, major: 5 }), S.zoom);
+      // the magnifier looks at the tip of the hand and the nearest number on the dial
+      const a = (T / 60) * Math.PI * 2 - Math.PI / 2, tx = 480 + Math.cos(a) * 80, ty = 340 + Math.sin(a) * 80;
+      kit.inset(ctx, [tx - 34, ty - 24, 68, 48], [630, 200, 250, 176], () => dial(ctx, 480, 340, 95, T, { full: 60, minor: 0.5, major: 5 }), S.zoom);
       kit.box(ctx, 630, 392, 250, 44, '#1f2a1f', D.line, 4);
       kit.txt(ctx, `${c.n(tau, 1)} ${sec}`, 868, 414, { size: 20, weight: 700, color: '#8ef58e', align: 'right' });
       kit.txt(ctx, S.shipClock, 755, 452, { size: 12, color: D.mute });
@@ -149,6 +150,11 @@ export default kit.defineLab({
       kit.scale(ctx, { x: RX, y: RY, from: 0, to: 120, px: PXM, minor: 1, major: 10, side: -1, tick: 11, size: 10 });
       kit.txt(ctx, m, RX + 120 * PXM + 22, RY + 15, { size: 11, color: D.mute });
       if (tail > -300) {
+        if (done && zoom) {
+          // outline of the same ship at rest, for comparison
+          ctx.strokeStyle = D.mute; ctx.lineWidth = 1.2; ctx.setLineDash([5, 4]); ctx.strokeRect(tail, 168, l0 * PXM, 24); ctx.setLineDash([]);
+          kit.txt(ctx, c.t(`тыныштықтағы ұзындығы l₀ = ${l0} м`, `length at rest l₀ = ${l0} m`), tail + 4, 158, { size: 11, color: D.mute, align: 'left' });
+        }
         ship(ctx, tail + lp / 2, 230, lp, 34);
         if (done) { kit.line(ctx, tail, 205, tail, RY, D.red, 1, [4, 3]); kit.line(ctx, tail + lp, 205, tail + lp, RY, D.red, 1, [4, 3]); }
       }
@@ -159,6 +165,7 @@ export default kit.defineLab({
         kit.txt(ctx, S.photo, 20, 60, { size: 13, align: 'left', color: D.mute });
         const nx = tail + lp;
         kit.inset(ctx, [nx - 30, RY - 8, 60, 30], [560, 372, 320, 100], () => { lenDraw(false); }, S.zoom);
+        kit.txtWrap(ctx, c.t('Сурет кеменің құйрығы сызғыштың нөлінен өткен сәтте Жерден түсірілді. Кеменің ұзындығын оның тұмсығының тұсынан оқыңыз.', 'The photo was taken from Earth as the tail of the ship passed the zero of the ruler. Read the length of the ship where its nose is.'), 20, 392, 500, { size: 12, color: D.mute, align: 'left' });
       }
       return tail + lp;
     };

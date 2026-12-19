@@ -23,7 +23,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     questions: [
       'Неге сутегінің спектрі сызықтық болады?',
       'Бальмер сериясының қай сызығының толқын ұзындығы ең үлкен? Ол қандай түсті?',
-      'Сутегі атомын иондау үшін ең кемі қандай энергия қажет?',
+      'Графигіңізден Ридберг тұрақтысының қандай мәні шықты? Ол $R = 1,097·10^7 "м"^{-1}$ мәнінен қаншалықты ауытқиды? Барлық сериялардың нүктелері бір түзудің бойында жата ма?',
       'Неге Бор моделі көп электронды атомдарды түсіндіре алмайды?',
     ],
   },
@@ -46,7 +46,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     questions: [
       'Why is the spectrum of hydrogen a line spectrum?',
       'Which Balmer line has the longest wavelength? What colour is it?',
-      'What is the least energy needed to ionise a hydrogen atom?',
+      'What value of the Rydberg constant did your graph give? How far is it from $R = 1.097·10^7 "m"^{-1}$? Do the points of all the series lie on one line?',
       'Why can the Bohr model not explain atoms with many electrons?',
     ],
   },
@@ -85,7 +85,6 @@ export default kit.defineLab({
       if (a === null || !emitted || n >= m) { c.msg.say(n >= m ? S.bad_mn : S.need); return; }
       const t = wavelength(m, n), ok = Math.abs(a - t) <= 0.005 * t;
       table.add({ m, n, l: a, ok });
-      if (!seen.some((s) => s.m === m && s.n === n)) seen.push({ m, n });
       dots.points.push([factor(m, n), 1000 / a]);
       if (new Set(dots.points.map((p) => p[0])).size >= 2) { const R = rydbergFrom(dots.points.map(([x, y]) => [x, y * 1e6])); fit.points = [[0, 0], [1, R / 1e6]]; res.set(S.res(c.n(R / 1e7, 3))); }
       chart.draw();
@@ -110,7 +109,7 @@ export default kit.defineLab({
 
     c.loop((dt) => {
       phase += dt;
-      if (anim >= 0) { anim += dt / 1.6; if (anim > 1) anim = -1; }
+      if (anim >= 0) { anim += dt / 1.6; if (anim > 1) { anim = -1; if (n < m && !seen.some((q) => q.m === m && q.n === n)) seen.push({ m, n }); } }
       const lam = n < m ? wavelength(m, n) : 0;
       const orbR = (k: number) => 16 + 25 * (k - 1);
       st.begin();
@@ -150,8 +149,9 @@ export default kit.defineLab({
         for (const s of seen) if (series(s.n) === b.s) { const l = wavelength(s.m, s.n); ctx.fillStyle = lineCol(l); ctx.fillRect(X(l) - 1.5, b.y, 3, 44); }
         if (anim > 0.9 && series(n) === b.s && n < m) { ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillRect(X(lam) - 1, b.y, 2, 44); }
         kit.txt(ctx, S.ser[b.s], bx, b.y - 10, { size: 11, align: 'left', color: D.mute });
-        kit.txt(ctx, c.n(b.x0, 0), bx, b.y + 56, { size: 10, align: 'left', color: D.mute });
-        kit.txt(ctx, `${c.n(b.x1, 0)} ${S.nm}`, bx + bw, b.y + 56, { size: 10, align: 'right', color: D.mute });
+        const sc = b.s === 'lyman' ? [1, 10] : b.s === 'balmer' ? [10, 100] : [50, 500];
+        kit.scale(ctx, { x: bx, y: b.y + 44, from: b.x0, to: b.x1, px: bw / (b.x1 - b.x0), minor: sc[0], major: sc[1], side: -1, tick: 8, size: 9, fmt: (v) => c.n(v, 0) });
+        kit.txt(ctx, S.nm, bx + bw + 4, b.y + 50, { size: 10, align: 'left', color: D.mute });
       }
       kit.txtWrap(ctx, c.t('hc = 1240 эВ·нм. Фотон энергиясы hν = Em − En, толқын ұзындығы λ = hc/(hν).', 'hc = 1240 eV·nm. Photon energy hν = Em − En, wavelength λ = hc/(hν).'), 700, 410, 185, { size: 11, color: D.mute, align: 'left' });
     });

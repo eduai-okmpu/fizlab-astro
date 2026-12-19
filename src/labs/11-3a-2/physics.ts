@@ -25,11 +25,11 @@ export const detectorPower = (T: number): number => ((exitance(T) * AP * AD) / (
 export const sigmaFrom = (P: number, T: number): number => (P * 1e-3 * Math.PI * R * R) / (AP * AD * T ** 4);
 /** Meter ranges of the radiometer, mW: full scale, smallest and labelled divisions. */
 export const RANGES = [
-  { max: 3, minor: 0.1, major: 0.5 },
+  { max: 3, minor: 0.1, major: 1 },
   { max: 10, minor: 0.2, major: 2 },
-  { max: 30, minor: 1, major: 5 },
+  { max: 30, minor: 1, major: 10 },
   { max: 100, minor: 2, major: 20 },
-  { max: 300, minor: 10, major: 50 },
+  { max: 300, minor: 10, major: 100 },
 ];
 /** The smallest range that shows power P without going off scale. */
 export const rangeFor = (P: number) => RANGES.find((r) => P <= r.max * 0.97) ?? RANGES[RANGES.length - 1];

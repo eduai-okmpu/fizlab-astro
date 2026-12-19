@@ -2,7 +2,7 @@
 import * as kit from '../../kit';
 import { mark } from '../_lib/D-mech';
 import { sci } from '../_lib/E-waves';
-import { CEPHEIDS, LY_PER_PC, plMag, fromModulus, fromParallax, meanMag, magAt, timeAxis } from './physics';
+import { CEPHEIDS, LY_PER_PC, plMag, fromModulus, fromParallax, meanMag, magAt, timeAxis, modulus } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -17,7 +17,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'Цефеиданы таңдаңыз. Телескоптағы жұлдыздың жарықтығы өзгереді, ал оң жақта оның жарқырау қисығы $m(t)$ жазылады (жоғарыда — жарық, төменде — күңгірт).',
       'Қисықтан екі көрші максимумның (ең жарық нүктелердің) арасындағы уақытты — $P$ периодын оқып, енгізіңіз.',
       'Ең жарық және ең күңгірт шамаларды оқып, олардың орташасын $⟨m⟩$ енгізіңіз. Кестеге жазыңыз: $M$ және $d$ есептеледі.',
-      'Параллаксы белгілі цефеидалар үшін екі әдіспен табылған қашықтықты салыстырыңыз. Содан кейін басқа галактикалардағы цефеидаларға дейінгі қашықтықты табыңыз.',
+      'Параллаксы белгілі цефеидалар үшін екі әдіспен табылған қашықтықты салыстырыңыз. $M("lg" P)$ графигінде параллакс бойынша табылған $M$ нүктелері түзу бойында жата ма? Содан кейін басқа галактикалардағы цефеидаларға дейінгі қашықтықты табыңыз.',
     ],
     questions: [
       'Цефеида Дельтасының қашықтығы екі әдіспен бірдей шықты ма? Неге цефеидаларды «стандартты шам» деп атайды?',
@@ -38,7 +38,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'Choose a Cepheid. Its brightness in the telescope changes, and its light curve $m(t)$ is drawn on the right (bright at the top, faint at the bottom).',
       'Read the time between two neighbouring maxima (brightest points) — the period $P$ — and enter it.',
       'Read the brightest and the faintest magnitudes and enter their mean $⟨m⟩$. Record: $M$ and $d$ are worked out.',
-      'For Cepheids with known parallaxes compare the distances found by the two methods. Then find the distances of Cepheids in other galaxies.',
+      'For Cepheids with known parallaxes compare the distances found by the two methods. On the graph of $M("lg" P)$, do the points of $M$ found from the parallax lie on the line? Then find the distances of Cepheids in other galaxies.',
     ],
     questions: [
       'Did the two methods give the same distance for Delta Cephei? Why are Cepheids called “standard candles”?',
@@ -57,8 +57,8 @@ export default kit.defineLab({
   mount(c) {
     const L = c.lang;
     const S = c.t(
-      { scene: 'Телескоптағы цефеида және оның жарқырау қисығы m(t)', cep: 'Цефеида', P: 'Период P', mm: 'Орташа шама ⟨m⟩', day: 'тәул.', restart: 'Бақылауды қайта бастау', tel: 'Телескоп', t: 'Уақыт t, тәул.', m: 'Жұлдыздық шама m', plx: (p: string, d: string) => `Параллакс p = ${p} мсек  →  d = ${d}`, noPlx: 'Параллаксы өлшенбейді: тым алыс', time: (v: string) => `Бақылау: t = ${v} тәул.`, need: 'P мен ⟨m⟩ мәндерін енгізіңіз.', wait: 'Қисық толық жазылғанша күтіңіз.', ok: 'Дұрыс оқылды!', bad: (p: string, m: string) => `Қате. P = ${p} тәул., ⟨m⟩ = ${m}.`, pc: 'пк', kpc: 'кпк', Mpc: 'Мпк', bright: 'жарығырақ', faint: 'күңгірттеу', col: { n: '№', s: 'Цефеида', P: 'P, тәул.', m: '⟨m⟩', M: 'M', mod: 'm − M', d: 'd', ly: 'd, жарық жылы', dp: 'd параллакс бойынша', ch: 'Тексеру' }, start: 'Цефеиданы таңдап, жарқырау қисығы жазылғанша бақылаңыз.' },
-      { scene: 'A Cepheid in the telescope and its light curve m(t)', cep: 'Cepheid', P: 'Period P', mm: 'Mean magnitude ⟨m⟩', day: 'd', restart: 'Restart the record', tel: 'Telescope', t: 'Time t, days', m: 'Magnitude m', plx: (p: string, d: string) => `Parallax p = ${p} mas  →  d = ${d}`, noPlx: 'No measurable parallax: too far', time: (v: string) => `Observing: t = ${v} days`, need: 'Enter P and ⟨m⟩.', wait: 'Wait until the whole curve is recorded.', ok: 'Read correctly!', bad: (p: string, m: string) => `Wrong. P = ${p} d, ⟨m⟩ = ${m}.`, pc: 'pc', kpc: 'kpc', Mpc: 'Mpc', bright: 'brighter', faint: 'fainter', col: { n: 'No.', s: 'Cepheid', P: 'P, d', m: '⟨m⟩', M: 'M', mod: 'm − M', d: 'd', ly: 'd, light years', dp: 'd from parallax', ch: 'Check' }, start: 'Choose a Cepheid and watch until its light curve is recorded.' },
+      { scene: 'Телескоптағы цефеида және оның жарқырау қисығы m(t)', cep: 'Цефеида', P: 'Период P', mm: 'Орташа шама ⟨m⟩', day: 'тәул.', restart: 'Бақылауды қайта бастау', tel: 'Телескоп', t: 'Уақыт t, тәул.', m: 'Жұлдыздық шама m', plx: (p: string, d: string) => `Параллакс p = ${p} мсек  →  d = ${d}`, noPlx: 'Параллаксы өлшенбейді: тым алыс', time: (v: string) => `Бақылау: t = ${v} тәул.`, need: 'P мен ⟨m⟩ мәндерін енгізіңіз.', wait: 'Қисық толық жазылғанша күтіңіз.', ok: 'Дұрыс оқылды!', bad: (p: string, m: string) => `Қате. P = ${p} тәул., ⟨m⟩ = ${m}.`, pc: 'пк', kpc: 'кпк', Mpc: 'Мпк', bright: 'жарығырақ', faint: 'күңгірттеу', plc: 'Период–жарқырау тәуелділігі: M мен lg P', plLine: 'M = −2,43(lg P − 1) − 4,05', plCal: 'M параллакс бойынша', plFar: 'алыс цефеидалар', col: { n: '№', s: 'Цефеида', P: 'P, тәул.', m: '⟨m⟩', M: 'M', mod: 'm − M', d: 'd', ly: 'd, жарық жылы', dp: 'd параллакс бойынша', ch: 'Тексеру' }, start: 'Цефеиданы таңдап, жарқырау қисығы жазылғанша бақылаңыз.' },
+      { scene: 'A Cepheid in the telescope and its light curve m(t)', cep: 'Cepheid', P: 'Period P', mm: 'Mean magnitude ⟨m⟩', day: 'd', restart: 'Restart the record', tel: 'Telescope', t: 'Time t, days', m: 'Magnitude m', plx: (p: string, d: string) => `Parallax p = ${p} mas  →  d = ${d}`, noPlx: 'No measurable parallax: too far', time: (v: string) => `Observing: t = ${v} days`, need: 'Enter P and ⟨m⟩.', wait: 'Wait until the whole curve is recorded.', ok: 'Read correctly!', bad: (p: string, m: string) => `Wrong. P = ${p} d, ⟨m⟩ = ${m}.`, pc: 'pc', kpc: 'kpc', Mpc: 'Mpc', bright: 'brighter', faint: 'fainter', plc: 'Period–luminosity relation: M against lg P', plLine: 'M = −2.43(lg P − 1) − 4.05', plCal: 'M from the parallax', plFar: 'distant Cepheids', col: { n: 'No.', s: 'Cepheid', P: 'P, d', m: '⟨m⟩', M: 'M', mod: 'm − M', d: 'd', ly: 'd, light years', dp: 'd from parallax', ch: 'Check' }, start: 'Choose a Cepheid and watch until its light curve is recorded.' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -79,6 +79,9 @@ export default kit.defineLab({
       table.add({ s: x[L], P, m, plx: x.plx, ok });
       c.msg.say(ok ? S.ok : S.bad(c.n(x.P, 2), c.n(meanMag(x), 2)));
       const M = plMag(P);
+      if (x.plx) { calib.points.push([Math.log10(P), m - modulus(fromParallax(x.plx / 1000))]); calib.points.sort((a, b) => a[0] - b[0]); }
+      else far.points.push([Math.log10(P), M]);
+      chart.draw();
       c.result({ cepheid: x.id, P, m, M, d: fromModulus(m, M), correct: ok ? 1 : 0 });
     }, 'pri');
     c.panel(c.group('', cS.el, c.acts(rB)), c.group('', pE.el, mE.el, c.acts(recB)));
@@ -94,6 +97,12 @@ export default kit.defineLab({
       { head: S.col.dp, cell: (r) => (r.plx ? fmtD(fromParallax(r.plx / 1000)) : '—') },
       { head: S.col.ch, cell: (r) => mark(r.ok) },
     ]);
+
+    const chart = c.chart({ title: S.plc, xLabel: 'lg P', yLabel: 'M', x: [0.4, 1.8], y: [-7.5, -2], legend: true });
+    chart.add({ name: S.plLine, color: '#9aa1ad', points: [[0.4, plMag(10 ** 0.4)], [1.8, plMag(10 ** 1.8)]], dash: [5, 4] });
+    const calib = chart.add({ name: S.plCal, color: D.red, points: [], dots: true });
+    const far = chart.add({ name: S.plFar, color: D.ac, points: [], dots: true });
+    chart.draw();
 
     c.loop((dt) => {
       const x = cep(), ax = timeAxis(x.P), { top, bot } = yAxis();

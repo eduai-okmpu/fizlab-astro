@@ -41,3 +41,11 @@ export function curve(A: number): number {
 }
 /** Energy released (MeV) when the binding per nucleon of A nucleons rises from e1 to e2. */
 export const released = (A: number, e1: number, e2: number): number => A * (e2 - e1);
+/** Card values a student works with: m(¹H) and mₙ to 6 decimals, 1 u·c² = 931.5 MeV. */
+export const CARD = { mH: 1.007825, mn: 1.008665, uc2: 931.5 };
+/** Atomic mass as printed on the data card (6 decimals), u. */
+export const cardMass = (M: number): number => Math.round(M * 1e6) / 1e6;
+/** Mass defect a student gets from the card values, u. */
+export const cardDefect = (Z: number, A: number, M: number): number => Z * CARD.mH + (A - Z) * CARD.mn - cardMass(M);
+/** Binding energy per nucleon a student gets from the card values, MeV. */
+export const cardEps = (Z: number, A: number, M: number): number => (cardDefect(Z, A, M) * CARD.uc2) / A;

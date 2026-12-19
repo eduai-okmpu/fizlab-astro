@@ -52,7 +52,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 };
 
 const W = 900, H = 480;
-const PX = 470, PY = 44, PW = 400, PH = 270, XMAX = 5000;
+const PX = 470, PY = 44, PW = 400, PH = 250, XMAX = 10000;
 const MX = 330, MY = 385, MW = 170;
 
 export default kit.defineLab({
@@ -123,16 +123,16 @@ export default kit.defineLab({
       kit.box(ctx, 374, 172, 8, 26, '#1f1f1f', null, 1);
       kit.txt(ctx, S.det, 400, 140, { size: 12, color: D.mute });
       kit.line(ctx, 410, 185, 430, 185, D.line, 2); kit.line(ctx, 430, 185, 430, 300, D.line, 2); kit.line(ctx, 430, 300, MX + 40, 300, D.line, 2); kit.line(ctx, MX + 40, 300, MX + 40, MY - 61, D.line, 2);
-      const meter = () => F.meter(ctx, { x: MX, y: MY, w: MW, value: shown, max: rg.max, minor: rg.minor, major: rg.major, unit: S.mW, fmt: (v) => c.n(v, rg.max < 5 ? 1 : 0) });
+      const meter = () => F.meter(ctx, { x: MX, y: MY, w: MW, value: shown, max: rg.max, minor: rg.minor, major: rg.major, unit: S.mW, fmt: (v) => c.n(v, rg.major < 1 ? 1 : 0) });
       meter();
       kit.txt(ctx, S.range(c.n(rg.max, 0)), MX, MY + MW * 0.36 + 14, { size: 11, color: D.mute });
       kit.inset(ctx, [MX - 58, MY - 52, 116, 50], [30, 320, 200, 100], meter, c.t('Ұлғайтқыш', 'Magnifier'));
       // spectrum: Planck and the classical curve
       const pk = planck(peakNm(T), T), y1 = pk * 1.2 / 1000, ys = niceStep(y1);
-      const { X, Y } = F.plotFrame(ctx, { x: PX, y: PY, w: PW, h: PH, x0: 0, x1: XMAX, y0: 0, y1, xStep: 1000, yStep: ys, xLabel: S.x, yLabel: S.y, fmtX: (v) => c.n(v, 0), fmtY: (v) => c.n(v, ys < 1 ? 1 : 0) });
+      const { X, Y } = F.plotFrame(ctx, { x: PX, y: PY, w: PW, h: PH, x0: 0, x1: XMAX, y0: 0, y1, xStep: 2000, yStep: ys, xLabel: S.x, yLabel: S.y, fmtX: (v) => c.n(v, 0), fmtY: (v) => c.n(v, ys < 1 ? 1 : 0) });
       ctx.fillStyle = 'rgba(122,79,194,0.08)'; ctx.fillRect(X(380), PY, X(750) - X(380), PH);
       for (let nm = 380; nm < 750; nm += 6) { ctx.fillStyle = F.wavelengthColor(nm, 0.9); ctx.fillRect(X(nm), PY + PH - 6, X(nm + 6) - X(nm) + 0.5, 6); }
-      kit.txt(ctx, S.vis, X(565), PY + PH - 14, { size: 10, color: D.mute });
+      kit.txt(ctx, S.vis, X(750) + 4, PY + PH - 12, { size: 10, color: D.mute, align: 'left' });
       ctx.save(); ctx.beginPath(); ctx.rect(PX, PY, PW, PH); ctx.clip();
       if (showRJ) {
         ctx.strokeStyle = D.ac; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.beginPath();
@@ -145,13 +145,17 @@ export default kit.defineLab({
       ctx.restore();
       const xp = X(Math.min(XMAX, peakNm(T)));
       kit.line(ctx, xp, Y(pk / 1000), xp, PY + PH, D.orange, 1, [3, 3]);
-      kit.txt(ctx, S.peak(c.n(peakNm(T), 0)), Math.min(xp + 6, PX + PW - 90), Y(pk / 1000) - 12, { size: 11, align: 'left', color: D.orange, weight: 600 });
-      kit.line(ctx, PX + PW - 150, PY + 14, PX + PW - 126, PY + 14, D.orange, 2.5); kit.txt(ctx, S.planck, PX + PW - 120, PY + 14, { size: 11, align: 'left' });
+      kit.txt(ctx, S.peak(c.n(peakNm(T), 0)), Math.min(xp + 6, PX + PW - 90), Y(pk / 1000) - 12, { size: 11, align: 'left', color: D.orange, weight: 600, bg: 'rgba(255,255,255,0.85)' });
+      // legend under the plot, so it never meets the peak label
+      const LY = PY + PH + 48;
+      kit.line(ctx, PX, LY, PX + 24, LY, D.orange, 2.5); kit.txt(ctx, S.planck, PX + 30, LY, { size: 12, align: 'left' });
       if (showRJ) {
-        kit.line(ctx, PX + PW - 150, PY + 32, PX + PW - 126, PY + 32, D.ac, 2, [6, 4]); kit.txt(ctx, S.rj, PX + PW - 120, PY + 32, { size: 11, align: 'left' });
-        kit.txt(ctx, `← ${S.cat}`, X(1100), PY + 14, { size: 11, align: 'left', color: D.ac, weight: 600 });
+        kit.line(ctx, PX + 170, LY, PX + 194, LY, D.ac, 2, [6, 4]); kit.txt(ctx, S.rj, PX + 200, LY, { size: 12, align: 'left' });
+        // where the classical curve leaves the top of the plot
+        let xe = XMAX; for (let nm = 300; nm <= XMAX; nm += 20) if (rayleighJeans(nm, T) / 1000 <= y1) { xe = nm; break; }
+        kit.txt(ctx, `${S.cat} ↑`, Math.min(X(xe) + 4, PX + PW - 4), PY + 12, { size: 11, align: X(xe) + 140 > PX + PW ? 'right' : 'left', color: D.ac, weight: 600, bg: 'rgba(255,255,255,0.85)' });
       }
-      kit.txtWrap(ctx, c.t(`Шыңдағы фотон энергиясы hν = ${c.n(N.HC / peakNm(T), 2)} эВ. Толық сәуле шығарғыштық σT⁴ = ${c.n(N.SIGMA * T ** 4 / 1000, 1)} кВт/м².`, `Photon energy at the peak hν = ${c.n(N.HC / peakNm(T), 2)} eV. Total exitance σT⁴ = ${c.n(N.SIGMA * T ** 4 / 1000, 1)} kW/m².`), PX, PY + PH + 50, PW, { size: 12, color: D.mute, align: 'left' });
+      kit.txtWrap(ctx, c.t(`Шыңдағы фотон энергиясы hν = ${c.n(N.HC / peakNm(T), 2)} эВ. Қисық астындағы аудан — толық сәуле шығарғыштық M; ол T⁴-ке пропорционал.`, `Photon energy at the peak hν = ${c.n(N.HC / peakNm(T), 2)} eV. The area under the curve is the total exitance M, which grows as T⁴.`), PX, PY + PH + 76, PW, { size: 12, color: D.mute, align: 'left' });
     });
     c.msg.say(c.t('Температураны өзгертіп, радиометр көрсетуін оқыңыз.', 'Change the temperature and read the radiometer.'));
   },

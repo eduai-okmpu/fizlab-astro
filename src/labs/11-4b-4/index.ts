@@ -121,6 +121,10 @@ export default kit.defineLab({
       st.begin();
       // ── the galaxy in the telescope
       kit.box(ctx, 14, 14, 230, 112, '#eef2f8', D.line, 6);
+      ctx.save(); ctx.beginPath(); ctx.rect(14, 14, 230, 112); ctx.clip();
+      for (let i = 0; i < 26; i++) kit.circle(ctx, 20 + ((i * 97) % 220), 20 + ((i * 53) % 100), i % 7 === 0 ? 1.4 : 0.8, 'rgba(98,101,111,0.7)', null);
+      for (let i = 0; i < 5; i++) { ctx.fillStyle = 'rgba(200,180,140,0.45)'; ctx.beginPath(); ctx.ellipse(30 + ((i * 71) % 200), 24 + ((i * 37) % 90), 3 + (i % 3), 1.6 + (i % 2), i, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
       const rx = Math.max(10, Math.min(95, 1400 / g.d)), gr = ctx.createRadialGradient(129, 70, 0, 129, 70, rx);
       gr.addColorStop(0, 'rgba(255,244,214,1)'); gr.addColorStop(0.3, 'rgba(232,206,160,0.85)'); gr.addColorStop(1, 'rgba(200,190,170,0)');
       ctx.save(); ctx.translate(129, 70); ctx.scale(1, g.shape); ctx.translate(-129, -70);
@@ -129,8 +133,8 @@ export default kit.defineLab({
       kit.txt(ctx, S.dist(c.n(g.d, Number.isInteger(g.d) ? 0 : 1)), 260, 58, { size: 12, align: 'left' });
       kit.txt(ctx, S.lines, 260, 84, { size: 12, align: 'left', color: D.mute });
       // ── the spectra
-      kit.txt(ctx, S.lab, SX0, LAB_Y - 10, { size: 12, align: 'left', weight: 600 });
-      kit.txt(ctx, S.spec, SX0, GAL_Y - 8, { size: 12, align: 'left', weight: 600 });
+      kit.txt(ctx, S.lab, SX1, LAB_Y - 10, { size: 12, align: 'right', weight: 600 });
+      kit.txt(ctx, S.spec, SX1, GAL_Y - 8, { size: 12, align: 'right', weight: 600 });
       strip(LAB_Y, [LAMBDA_K, LAMBDA_H]);
       strip(GAL_Y, [lk, lh]);
       kit.txt(ctx, 'K', X(LAMBDA_K), LAB_Y - 10, { size: 12, weight: 700 });
@@ -138,7 +142,7 @@ export default kit.defineLab({
       kit.line(ctx, X(LAMBDA_K), LAB_Y + SH, X(LAMBDA_K), GAL_Y + SH, 'rgba(20,17,15,0.45)', 1, [3, 3]);
       if (lk - LAMBDA_K > 0.6) kit.arrow(ctx, X(LAMBDA_K), GAL_Y - 6, X(lk), GAL_Y - 6, D.red, 1.5, 6);
       scaleNm(false);
-      kit.txt(ctx, S.nm, SX1 + 2, GAL_Y + SH + 20, { size: 11, color: D.mute, align: 'left' });
+      kit.txt(ctx, `λ, ${S.nm}`, SX1, GAL_Y + SH + 36, { size: 11, color: D.mute, align: 'right' });
       kit.inset(ctx, [X(lk) - 38, GAL_Y + 6, 76, 50], [14, 286, 300, 198], () => { strip(GAL_Y, [lk, lh]); scaleNm(true); }, S.zoom);
       // ── the expanding Universe
       kit.box(ctx, 330, 286, W - 344, 198, D.soft, D.rule, 8);

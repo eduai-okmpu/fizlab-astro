@@ -69,7 +69,7 @@ export default kit.defineLab({
     const tone = new E.Tone();
     c.onDestroy(() => tone.close());
     const fSel = c.select<string>({ label: S.f0, options: FREQS.map((q) => ({ value: String(q), text: `${q} ${hz}` })), value: String(f0), onChange: (v) => { f0 = Number(v); } });
-    const vS = c.slider({ label: S.vs, unit: ms1, min: 0, max: 120, step: 5, value: vs, onInput: (v) => { vs = v; fronts = []; xs = vs ? 150 : 450; } });
+    const vS = c.slider({ label: S.vs, unit: ms1, min: 0, max: 60, step: 5, value: vs, onInput: (v) => { vs = v; fronts = []; xs = vs ? 150 : 450; } });
     const hSel = c.select<string>({ label: S.hear, options: [{ value: 'off', text: S.off }, { value: 'a', text: S.ahead }, { value: 'b', text: S.behind }], value: 'off', onChange: (v) => { hear = v; if (v === 'off') tone.off(); } });
     const aE = c.entry({ label: S.fa, unit: hz });
     const bE = c.entry({ label: S.fb, unit: hz });
@@ -81,7 +81,7 @@ export default kit.defineLab({
       const ok = Math.abs(fa - ta) <= 0.03 * ta && Math.abs(fb - tb) <= 0.03 * tb;
       table.add({ f0, vs, fa, fb, ok });
       pa.points.push([vs, fa]); pb.points.push([vs, fb]); pa.points.sort((p, q) => p[0] - q[0]); pb.points.sort((p, q) => p[0] - q[0]);
-      la.points = []; lb.points = []; for (let v = 0; v <= 120; v += 5) { la.points.push([v, heard(f0, v, 1)]); lb.points.push([v, heard(f0, v, -1)]); }
+      la.points = []; lb.points = []; for (let v = 0; v <= 60; v += 5) { la.points.push([v, heard(f0, v, 1)]); lb.points.push([v, heard(f0, v, -1)]); }
       chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(ta, 0), c.n(tb, 0)));
       c.result({ f0_Hz: f0, vs_ms: vs, f_ahead_Hz: fa, f_behind_Hz: fb, vs_from_data: speedFrom(fa, fb) });
@@ -98,7 +98,7 @@ export default kit.defineLab({
       { head: S.col.vc, cell: (r) => c.n(speedFrom(r.fa, r.fb), 1) },
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
     ]);
-    const chart = c.chart({ title: S.chart, xLabel: c.t('vк, м/с', 'vs, m/s'), yLabel: c.t('ν, Гц', 'f, Hz'), x: [0, 120], y: [0, 1400], legend: true });
+    const chart = c.chart({ title: S.chart, xLabel: c.t('vк, м/с', 'vs, m/s'), yLabel: c.t('ν, Гц', 'f, Hz'), x: [0, 60], y: [300, 1100], legend: true });
     const la = chart.add({ name: '', color: '#d9480f', points: [], dash: [5, 4] });
     const lb = chart.add({ name: '', color: '#2f6fdf', points: [], dash: [5, 4] });
     const pa = chart.add({ name: S.A, color: '#d9480f', points: [], dots: true });
@@ -113,7 +113,7 @@ export default kit.defineLab({
     const micAt = (x: number, dir: 1 | -1, label: string) => {
       kit.line(ctx, x, YS + 8, x, ROAD + 30, D.metalDark, 3);
       kit.box(ctx, x - 8, YS - 10, 16, 22, '#495057', null, 7);
-      kit.txt(ctx, label, x + dir * 4, ROAD + 64, { size: 11, align: dir > 0 ? 'right' : 'left', color: D.mute });
+      kit.txt(ctx, label, x - dir * 16, YS - 2, { size: 13, weight: 700, color: D.ink, bg: 'rgba(255,255,255,0.85)' });
     };
     const scope = (s: L.Screen, f: number, title: string) => {
       scopeScreen(ctx, s);
@@ -139,7 +139,7 @@ export default kit.defineLab({
       car(xs);
       if (vs > 0) kit.arrow(ctx, xs + 50, ROAD - 64, xs + 50 + 12 + vs / 3, ROAD - 64, D.ac, 2.5, 9);
       kit.txt(ctx, `${c.t('vк', 'vs')} = ${vs} ${ms1} (${c.n(kmh(vs), 0)} ${L.u('kmh', c.lang)})`, xs, ROAD - 84, { size: 12, weight: 600, bg: 'rgba(255,255,255,0.85)' });
-      micAt(860, 1, S.micA); micAt(40, -1, S.micB);
+      micAt(860, 1, '1'); micAt(40, -1, '2');
       scope(SB, heard(f0, vs, -1), S.micB);
       scope(SA, heard(f0, vs, 1), S.micA);
       kit.txt(ctx, S.schem, 450, 484, { size: 11, color: D.mute });

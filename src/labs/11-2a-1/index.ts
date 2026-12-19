@@ -1,6 +1,6 @@
 /** 11.2A-1 Observing interference (two slits), diffraction (one slit) and polarisation (two polaroids) on a screen. */
 import * as kit from '../../kit';
-import { SOURCES, SEEN, L_MM, twoSlits, oneSlit, spacing, centralWidth, malus, seen, type Mode } from './physics';
+import { SOURCES, SEEN, L_MM, lambdaFromFringes, lambdaFromCentral, twoSlits, oneSlit, spacing, centralWidth, malus, seen, type Mode } from './physics';
 import { nmRgb, nmColor, whiteMix, strip, mmRuler, polaroid, type RGB } from '../_lib/M-wave';
 import { drag } from '../_lib/C-magnet';
 
@@ -16,13 +16,13 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       '«Құбылыс» тізімінен екі саңылауды таңдаңыз. Жарық көзін ауыстырып, экрандағы суретті бақылаңыз. Саңылаулар арақашықтығын $d$ өзгертіңіз.',
-      'Экранда не көргеніңізді «Не байқадыңыз?» тізімінен таңдап, кестеге жазыңыз. Әр жарық көзі үшін қайталаңыз.',
-      'Бір саңылауға ауысыңыз. Саңылау енін $a$ өзгертіп, орталық жолақтың енін бақылаңыз. Бақылауды кестеге жазыңыз.',
+      'Экранда не көргеніңізді «Не байқадыңыз?» тізімінен таңдаңыз. Лазер жарығында экранның миллиметрлік шкаласы бойынша бес жолақ аралығының ұзындығын $l = 5Δx$ өлшеп, енгізіңіз де, кестеге жазыңыз. Кестеде $λ = {Δx d}/L$ есептеледі. Әр жарық көзі үшін қайталаңыз.',
+      'Бір саңылауға ауысыңыз. Саңылау енін $a$ өзгертіп, орталық жолақтың енін бақылаңыз. Орталық жолақтың енін $l$ (екі жағындағы бірінші күңгірт жолақтардың арасы) шкаламен өлшеп, бақылаумен бірге кестеге жазыңыз. Кестеде $λ = {a l}/{2L}$ есептеледі.',
       'Поляроидтарға ауысыңыз. Анализаторды бұрып (тышқанмен немесе сырғытпамен), $φ = 0°$, $45°$, $90°$ кезінде экранның жарықтығын бақылаңыз және жазыңыз.',
     ],
     questions: [
       'Саңылаулар арақашықтығы $d$ артқанда интерференциялық жолақтар қалай өзгереді? Толқын ұзындығы артқанда ше?',
-      'Неліктен саңылау тарылған сайын дифракциялық орталық жолақ кеңейеді?',
+      'Кестедегі интерференция мен дифракция бойынша табылған $λ$ мәндерін лазердің толқын ұзындығымен салыстырыңыз. Неліктен саңылау тарылған сайын орталық жолақ кеңейеді?',
       'Ақ жарықта неге орталық жолақ ақ, ал қалғандары түрлі түсті болады?',
       'Поляризация құбылысы жарық туралы не дәлелдейді? Дыбыс толқынын поляризациялауға бола ма?',
     ],
@@ -38,13 +38,13 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Choose two slits in the "Phenomenon" list. Change the light source and watch the screen. Change the slit separation $d$.',
-      'Choose what you see on the screen in the "What do you see?" list and record it. Repeat for each light source.',
-      'Switch to one slit. Change the slit width $a$ and watch the width of the central band. Record what you see.',
+      'Choose what you see on the screen in the "What do you see?" list. With a laser, measure on the millimetre scale of the screen the length of five fringe spacings $l = 5Δx$, enter it and record it. The table works out $λ = {Δx d}/L$. Repeat for each light source.',
+      'Switch to one slit. Change the slit width $a$ and watch the width of the central band. Measure the width $l$ of the central band (between the first dark fringes on either side) on the scale and record it with what you see. The table works out $λ = {a l}/{2L}$.',
       'Switch to polaroids. Turn the analyser (with the mouse or the slider) and watch the brightness of the screen at $φ = 0°$, $45°$, $90°$. Record it.',
     ],
     questions: [
       'How do the interference fringes change when the slit separation $d$ grows? When the wavelength grows?',
-      'Why does the central diffraction band get wider when the slit gets narrower?',
+      'Compare the values of $λ$ found from interference and from diffraction in your table with the wavelength of the laser. Why does the central band get wider when the slit gets narrower?',
       'Why is the central fringe white in white light while the others are coloured?',
       'What does polarisation prove about light? Can a sound wave be polarised?',
     ],
@@ -57,30 +57,44 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Жарық көзі, саңылаулар немесе поляроидтар, экран және ондағы сурет', mode: 'Құбылыс', modes: { two: 'Интерференция (екі саңылау)', one: 'Дифракция (бір саңылау)', pol: 'Поляризация (екі поляроид)' }, src: 'Жарық көзі', d: 'Саңылаулар арақашықтығы d', a: 'Саңылау ені a', phi: 'Анализатор бұрышы φ', seen: 'Не байқадыңыз?', ok: 'Дұрыс!', bad: (s: string) => `Қате. Экранда: ${s}.`, face: 'Экран (алдынан көрінісі), мм', curve: 'Экрандағы интенсивтілік I(x)', curveP: 'Интенсивтіліктің анализатор бұрышына тәуелділігі I(φ)', pol: 'поляризатор', an: 'анализатор', lamp: 'шам', col: { n: '№', m: 'Құбылыс', s: 'Жарық көзі', p: 'Параметр', o: 'Бақылау', ch: 'Тексеру' } },
-      { scene: 'A light source, slits or polaroids, a screen and the picture on it', mode: 'Phenomenon', modes: { two: 'Interference (two slits)', one: 'Diffraction (one slit)', pol: 'Polarisation (two polaroids)' }, src: 'Light source', d: 'Slit separation d', a: 'Slit width a', phi: 'Analyser angle φ', seen: 'What do you see?', ok: 'Correct!', bad: (s: string) => `Wrong. The screen shows: ${s}.`, face: 'Screen (front view), mm', curve: 'Intensity on the screen I(x)', curveP: 'Intensity against the analyser angle I(φ)', pol: 'polariser', an: 'analyser', lamp: 'lamp', col: { n: 'No.', m: 'Phenomenon', s: 'Source', p: 'Setting', o: 'Observation', ch: 'Check' } },
+      { scene: 'Жарық көзі, саңылаулар немесе поляроидтар, экран және ондағы сурет', mode: 'Құбылыс', modes: { two: 'Интерференция (екі саңылау)', one: 'Дифракция (бір саңылау)', pol: 'Поляризация (екі поляроид)' }, src: 'Жарық көзі', d: 'Саңылаулар арақашықтығы d', a: 'Саңылау ені a', phi: 'Анализатор бұрышы φ', seen: 'Не байқадыңыз?', l: 'Өлшенген ұзындық l', l2: 'l = 5Δx (бес жолақ аралығы)', l1: 'l — орталық жолақтың ені', needL: 'Шкала бойынша l ұзындығын миллиметрмен жазыңыз.', badL: (v: string) => `Ұзындық алшақ: l ≈ ${v} мм.`, ok: 'Дұрыс!', bad: (s: string) => `Қате. Экранда: ${s}.`, face: 'Экран (алдынан көрінісі), мм', curve: 'Экрандағы интенсивтілік I(x)', curveP: 'Интенсивтіліктің анализатор бұрышына тәуелділігі I(φ)', pol: 'поляризатор', an: 'анализатор', lamp: 'шам', col: { n: '№', m: 'Құбылыс', s: 'Жарық көзі', p: 'Параметр', o: 'Бақылау', l: 'l, мм', lam: 'λ, нм', ch: 'Тексеру' } },
+      { scene: 'A light source, slits or polaroids, a screen and the picture on it', mode: 'Phenomenon', modes: { two: 'Interference (two slits)', one: 'Diffraction (one slit)', pol: 'Polarisation (two polaroids)' }, src: 'Light source', d: 'Slit separation d', a: 'Slit width a', phi: 'Analyser angle φ', seen: 'What do you see?', l: 'Measured length l', l2: 'l = 5Δx (five fringe spacings)', l1: 'l is the width of the central band', needL: 'Enter the length l from the scale in millimetres.', badL: (v: string) => `The length is off: l ≈ ${v} mm.`, ok: 'Correct!', bad: (s: string) => `Wrong. The screen shows: ${s}.`, face: 'Screen (front view), mm', curve: 'Intensity on the screen I(x)', curveP: 'Intensity against the analyser angle I(φ)', pol: 'polariser', an: 'analyser', lamp: 'lamp', col: { n: 'No.', m: 'Phenomenon', s: 'Source', p: 'Setting', o: 'Observation', l: 'l, mm', lam: 'λ, nm', ch: 'Check' } },
     );
     const mm = c.t('мм', 'mm');
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
     let mode: Mode = 'two', si = 0, d = 0.25, a = 0.1, phi = 0, oi = 0;
     const nm = () => (mode === 'pol' ? 0 : SOURCES[si].nm);
-    const sync = () => { srcS.setDisabled(mode === 'pol'); dS.setDisabled(mode !== 'two'); aS.setDisabled(mode !== 'one'); phS.setDisabled(mode !== 'pol'); };
+    const sync = () => {
+      srcS.setDisabled(mode === 'pol'); dS.setDisabled(mode !== 'two'); aS.setDisabled(mode !== 'one'); phS.setDisabled(mode !== 'pol');
+      const on = mode !== 'pol' && nm() !== 0; lE.el.classList.toggle('is-off', !on); lNote.set(on ? (mode === 'two' ? S.l2 : S.l1) : '');
+    };
     const mS = c.select<Mode>({ label: S.mode, options: (['two', 'one', 'pol'] as Mode[]).map((m) => ({ value: m, text: S.modes[m] })), value: 'two', onChange: (v) => { mode = v; sync(); } });
-    const srcS = c.select<string>({ label: S.src, options: SOURCES.map((s, i) => ({ value: String(i), text: s[c.lang] })), value: '0', onChange: (v) => { si = Number(v); } });
+    const srcS = c.select<string>({ label: S.src, options: SOURCES.map((s, i) => ({ value: String(i), text: s[c.lang] })), value: '0', onChange: (v) => { si = Number(v); sync(); } });
     const dS = c.slider({ label: S.d, unit: mm, min: 0.1, max: 0.5, step: 0.01, value: d, digits: 2, onInput: (v) => { d = v; } });
     const aS = c.slider({ label: S.a, unit: mm, min: 0.05, max: 0.3, step: 0.01, value: a, digits: 2, onInput: (v) => { a = v; } });
     const phS = c.slider({ label: S.phi, unit: '°', min: 0, max: 180, step: 1, value: phi, digits: 0, onInput: (v) => { phi = v; } });
     const oS = c.select<string>({ label: S.seen, options: SEEN.map((s, i) => ({ value: String(i), text: s[c.lang] })), value: '0', onChange: (v) => { oi = Number(v); } });
-    type Row = { m: Mode; s: string; p: string; o: number; ok: boolean };
+    const lE = c.entry({ label: S.l, unit: mm });
+    const lNote = c.note('');
+    /** The length the student measures: five fringe spacings, or the width of the central band; null if nothing to measure. */
+    const lTrue = () => (mode === 'pol' || nm() === 0 ? null : mode === 'two' ? 5 * spacing(nm(), d) : centralWidth(nm(), a));
+    type Row = { m: Mode; s: string; p: string; o: number; l: number | null; lam: number | null; ok: boolean };
     const setting = () => (mode === 'two' ? `d = ${c.n(d, 2)} ${mm}` : mode === 'one' ? `a = ${c.n(a, 2)} ${mm}` : `φ = ${c.n(phi, 0)}°`);
     const recB = c.button(c.w.record, () => {
-      const truth = seen(mode, nm(), phi), ok = SEEN[oi].id === truth;
-      table.add({ m: mode, s: mode === 'pol' ? S.lamp : SOURCES[si][c.lang], p: setting(), o: oi, ok });
-      c.msg.say(ok ? S.ok : S.bad(SEEN.find((x) => x.id === truth)![c.lang].toLowerCase()));
-      c.result({ mode, source: mode === 'pol' ? 'lamp' : SOURCES[si].id, setting: setting(), seen: SEEN[oi].id, correct: ok ? 1 : 0 });
+      const truth = seen(mode, nm(), phi), okSeen = SEEN[oi].id === truth, lt = lTrue();
+      let l: number | null = null, lam: number | null = null, okL = true;
+      if (lt !== null) {
+        l = lE.read();
+        if (l === null || l <= 0) { c.msg.say(S.needL); return; }
+        okL = Math.abs(l - lt) <= 1 + 1e-9;
+        lam = mode === 'two' ? lambdaFromFringes(l, 5, d) : lambdaFromCentral(l, a);
+      }
+      table.add({ m: mode, s: mode === 'pol' ? S.lamp : SOURCES[si][c.lang], p: setting(), o: oi, l, lam, ok: okSeen && okL });
+      c.msg.say(!okSeen ? S.bad(SEEN.find((x) => x.id === truth)![c.lang].toLowerCase()) : !okL ? S.badL(c.n(lt!, 1)) : S.ok);
+      c.result({ mode, source: mode === 'pol' ? 'lamp' : SOURCES[si].id, setting: setting(), seen: SEEN[oi].id, l_mm: l ?? '', lambda_nm: lam === null ? '' : Math.round(lam), correct: okSeen && okL ? 1 : 0 });
     }, 'pri');
-    c.panel(c.group('', mS.el, srcS.el, dS.el, aS.el, phS.el), c.group('', oS.el, c.acts(recB)));
+    c.panel(c.group('', mS.el, srcS.el, dS.el, aS.el, phS.el), c.group('', oS.el, lE.el, lNote.el, c.acts(recB)));
     sync();
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
@@ -88,6 +102,8 @@ export default kit.defineLab({
       { head: S.col.s, cell: (r) => r.s },
       { head: S.col.p, cell: (r) => r.p },
       { head: S.col.o, cell: (r) => SEEN[r.o][c.lang] },
+      { head: S.col.l, cell: (r) => (r.l === null ? '—' : c.n(r.l, 1)) },
+      { head: S.col.lam, cell: (r) => (r.lam === null ? '—' : c.n(r.lam, 0)) },
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
     ]);
 
@@ -162,8 +178,8 @@ export default kit.defineLab({
     c.loop((_, t) => {
       st.begin();
       schematic(t);
-      const info = mode === 'two' ? (nm() ? [`λ = ${nm()} ${c.t('нм', 'nm')}`, `d = ${c.n(d, 2)} ${mm}`, `Δx = λL/d = ${c.n(spacing(nm(), d), 2)} ${mm}`] : [`λ ≈ 400–700 ${c.t('нм', 'nm')}`, `d = ${c.n(d, 2)} ${mm}`])
-        : mode === 'one' ? (nm() ? [`λ = ${nm()} ${c.t('нм', 'nm')}`, `a = ${c.n(a, 2)} ${mm}`, `2λL/a = ${c.n(centralWidth(nm(), a), 1)} ${mm}`] : [`λ ≈ 400–700 ${c.t('нм', 'nm')}`, `a = ${c.n(a, 2)} ${mm}`])
+      const info = mode === 'two' ? (nm() ? [`λ = ${nm()} ${c.t('нм', 'nm')}`, `d = ${c.n(d, 2)} ${mm}`, `L = ${c.n(L_MM / 1000, 1)} ${c.t('м', 'm')}`, 'Δx = λL / d'] : [`λ ≈ 400–700 ${c.t('нм', 'nm')}`, `d = ${c.n(d, 2)} ${mm}`])
+        : mode === 'one' ? (nm() ? [`λ = ${nm()} ${c.t('нм', 'nm')}`, `a = ${c.n(a, 2)} ${mm}`, `L = ${c.n(L_MM / 1000, 1)} ${c.t('м', 'm')}`, c.t('ені = 2λL / a', 'width = 2λL / a')] : [`λ ≈ 400–700 ${c.t('нм', 'nm')}`, `a = ${c.n(a, 2)} ${mm}`])
         : [`φ = ${c.n(phi, 0)}°`, `I/I₀ = ${c.n(malus(phi), 2)}`];
       info.forEach((s, i) => kit.txt(ctx, s, 600, 60 + i * 26, { size: 14, align: 'left', weight: i === info.length - 1 ? 600 : 400 }));
       kit.txt(ctx, S.face, SX, 214, { size: 11, align: 'left', color: D.mute });

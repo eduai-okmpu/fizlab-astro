@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import * as L from '../_lib/L-osc';
 import { scopeScreen } from '../_lib/K-mag';
+import { card } from '../_lib/QA-B';
 import { cap, pu, radarScreen, radarSweep, aircraft } from '../_lib/P-ac';
 import { PULSE, PRF, TIMEBASES, distance, delay, minRange, maxRange, echoHeight, makeTargets, delayOk, type Target } from './physics';
 
@@ -60,8 +61,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Радиолокатордың шолу индикаторы, қашықтық индикаторы және антенна', tg: 'Антенна бағыты', tgs: (k: number) => `${k}-ұшаққа`, tb: 'Уақыт масштабы', t: 'Жаңғырықтың кешігуі t', need: 'Уақытты микросекундпен енгізіңіз.', off: 'Жаңғырық экраннан тыс — үлкенірек уақыт масштабын таңдаңыз.', ok: 'Дұрыс өлшедіңіз!', bad: (v: string) => `Алшақ: t ≈ ${v} мкс.`, fresh: 'Жаңа нысаналар', ppi: 'Шолу индикаторы', ascope: 'Қашықтық индикаторы', pulse: 'импульс', echo: 'жаңғырық', aim: 'антенна', col: { n: '№', k: 'Ұшақ', t: 't, мкс', s: 's = ct/2, км', ch: 'Тексеру' }, chart: 'Нысанаға дейінгі қашықтықтың жаңғырық кешігуіне тәуелділігі' },
-      { scene: 'The plan display and the range display of a radar, and its aerial', tg: 'Point the aerial at', tgs: (k: number) => `aircraft ${k}`, tb: 'Time base', t: 'Echo delay t', need: 'Enter the time in microseconds.', off: 'The echo is off the screen: choose a longer time base.', ok: 'Measured correctly!', bad: (v: string) => `Too far off: t ≈ ${v} µs.`, fresh: 'New targets', ppi: 'Plan display', ascope: 'Range display', pulse: 'pulse', echo: 'echo', aim: 'aerial', col: { n: 'No.', k: 'Aircraft', t: 't, µs', s: 's = ct/2, km', ch: 'Check' }, chart: 'Distance to the target against the echo delay' },
+      { scene: 'Радиолокатордың шолу индикаторы, қашықтық индикаторы және антенна', tg: 'Антенна бағыты', tgs: (k: number) => `${k}-ұшаққа`, tb: 'Уақыт масштабы', t: 'Жаңғырықтың кешігуі t', need: 'Уақытты микросекундпен енгізіңіз.', off: 'Жаңғырық экраннан тыс — үлкенірек уақыт масштабын таңдаңыз.', ok: 'Дұрыс өлшедіңіз!', bad: (v: string) => `Алшақ: t ≈ ${v} мкс.`, fresh: 'Жаңа нысаналар', ppi: 'Шолу индикаторы', ascope: 'Қашықтық индикаторы', pulse: 'импульс', echo: 'жаңғырық', aim: 'антенна', zoom: 'Ұлғайтқыш', col: { n: '№', k: 'Ұшақ', t: 't, мкс', s: 's = ct/2, км', ch: 'Тексеру' }, chart: 'Нысанаға дейінгі қашықтықтың жаңғырық кешігуіне тәуелділігі' },
+      { scene: 'The plan display and the range display of a radar, and its aerial', tg: 'Point the aerial at', tgs: (k: number) => `aircraft ${k}`, tb: 'Time base', t: 'Echo delay t', need: 'Enter the time in microseconds.', off: 'The echo is off the screen: choose a longer time base.', ok: 'Measured correctly!', bad: (v: string) => `Too far off: t ≈ ${v} µs.`, fresh: 'New targets', ppi: 'Plan display', ascope: 'Range display', pulse: 'pulse', echo: 'echo', aim: 'aerial', zoom: 'Magnifier', col: { n: 'No.', k: 'Aircraft', t: 't, µs', s: 's = ct/2, km', ch: 'Check' }, chart: 'Distance to the target against the echo delay' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL, us = pu('us', c.lang), km = pu('km', c.lang);
@@ -114,26 +115,23 @@ export default kit.defineLab({
       kit.txt(ctx, `${S.ppi}, ${km}`, CX, 26, { size: 12, weight: 600, color: D.mute });
       // range display: the outgoing pulse at t = 0 and the echo of the target the aerial points at
       const te = truth(), span = 10 * tb, w = 0.06 * tb, hE = echoHeight(tg.s, tg.sigma), lock = Math.abs(d) < 0.05;
-      scopeScreen(ctx, SC, `${S.ascope}: ${tb} ${pu('usdiv', c.lang)}`);
-      L.denseTrace(ctx, SC, (u) => {
-        const tm = u * span, g = (x: number) => Math.exp(-0.5 * ((tm - x) / w) ** 2);
-        const grass = 0.08 * (1 + Math.sin(tm * 0.91 + t * 37) * Math.sin(tm * 0.37 - t * 23));
-        return -2.5 + 4.3 * g(0.5) + (lock ? hE * g(te) : 0) + grass;
-      }, '#2b8a3e', 1600, 1.6);
-      if (lock && te <= span) cap(ctx, S.echo, SC.x + (te / span) * SC.w, SC.y + 12, D.green, 11, 600);
+      const scope = () => {
+        scopeScreen(ctx, SC, `${S.ascope}: ${tb} ${pu('usdiv', c.lang)}`);
+        L.denseTrace(ctx, SC, (u) => {
+          const tm = u * span, g = (x: number) => Math.exp(-0.5 * ((tm - x) / w) ** 2);
+          const grass = 0.08 * (1 + Math.sin(tm * 0.91 + t * 37) * Math.sin(tm * 0.37 - t * 23));
+          return -2.5 + 4.3 * g(0.5) + (lock ? hE * g(te) : 0) + grass;
+        }, '#2b8a3e', 1600, 1.6);
+        // a time ruler along the bottom edge, over the noise: a tick every small division
+        for (let i = 0; i <= SC.nx * 5; i++) { const X = SC.x + (i * SC.w) / (SC.nx * 5), Lt = i % 5 === 0 ? 16 : 10; kit.line(ctx, X, SC.y + SC.h, X, SC.y + SC.h - Lt, D.ink, i % 5 === 0 ? 1.4 : 1); }
+      };
+      scope();
+      if (lock && te <= span) cap(ctx, S.echo, SC.x + (te / span) * SC.w, Math.max(SC.y + 28, SC.y + SC.h / 2 - (hE - 2.5) * (SC.h / SC.ny) - 14), D.green, 11, 600);
       cap(ctx, S.pulse, SC.x + 30, SC.y + 12, D.ink, 11);
-      // the aerial and the radar's data
-      const ax = 520, ay = 380;
-      kit.box(ctx, ax - 8, ay, 16, 50, D.metalDark, null, 2); kit.box(ctx, ax - 40, ay + 46, 80, 10, D.metal, D.line, 2);
-      const sw = Math.cos(aim) * 34;
-      ctx.fillStyle = '#dfe2e8'; ctx.strokeStyle = D.line; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.ellipse(ax, ay - 14, Math.max(4, Math.abs(sw)), 30, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      kit.txt(ctx, S.aim, ax, ay + 70, { size: 11, color: D.mute });
-      kit.txt(ctx, `τ = ${PULSE * 1e6} ${us}`, 620, 330, { size: 13, align: 'left' });
-      kit.txt(ctx, `F = ${PRF} ${L.u('Hz', c.lang)}`, 620, 356, { size: 13, align: 'left' });
-      kit.txt(ctx, `c = 3·10⁸ ${L.u('ms1', c.lang)}`, 620, 382, { size: 13, align: 'left' });
-      kit.txt(ctx, c.t(`Ең кіші қашықтық ${c.n(minRange(), 0)} м, ең үлкені ${c.n(maxRange() / 1000, 0)} км`, `Shortest range ${c.n(minRange(), 0)} m, longest ${c.n(maxRange() / 1000, 0)} km`), 620, 408, { size: 12, align: 'left', color: D.mute });
-      kit.txt(ctx, `${c.t('Бағыт', 'Bearing')}: ${tg.bearing}°`, 620, 434, { size: 12, align: 'left', color: D.mute });
+      // a magnifier on the foot of the echo and the time ruler
+      const xe = lock && te <= span ? SC.x + (te / span) * SC.w : SC.x + 20;
+      kit.inset(ctx, [xe - 42, SC.y + SC.h - 66, 84, 66], [450, 284, 250, 166], scope, S.zoom);
+      card(ctx, 720, 284, 166, [`τ = ${PULSE * 1e6} ${us}`, `F = ${PRF} ${L.u('Hz', c.lang)}`, `c = 3·10⁸ ${L.u('ms1', c.lang)}`, `s min = ${c.n(minRange(), 0)} ${c.t('м', 'm')}`, `s max = ${c.n(maxRange() / 1000, 0)} ${km}`, `${c.t('Бағыт', 'Bearing')}: ${tg.bearing}°`], { size: 13, gap: 25 });
     });
     c.msg.say(c.t('Антеннаны ұшаққа бағыттап, жаңғырықтың кешігуін қашықтық индикаторынан оқыңыз.', 'Point the aerial at an aircraft and read the delay of the echo on the range display.'));
   },

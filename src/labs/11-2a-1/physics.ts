@@ -50,3 +50,9 @@ export function seen(mode: Mode, nm: number, angle: number): (typeof SEEN)[numbe
   if (nm === 0) return 'colour';
   return mode === 'two' ? 'eq' : 'wide';
 }
+
+/** Wavelength, nm, from the length l mm of N fringe spacings with slits d mm apart: λ = (l/N)·d/L. */
+export const lambdaFromFringes = (l: number, N: number, d: number, L = L_MM): number => ((l / N) * d * 1e6) / L;
+
+/** Wavelength, nm, from the width l mm of the central band behind a slit a mm wide: λ = a·l/(2L). */
+export const lambdaFromCentral = (l: number, a: number, L = L_MM): number => (a * l * 1e6) / (2 * L);

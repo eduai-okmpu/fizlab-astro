@@ -3,7 +3,7 @@ import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import * as L from '../_lib/L-osc';
 import { scopeScreen } from '../_lib/K-mag';
-import { osc, resultant, resultantPhase, beatPeriod, rad } from './physics';
+import { osc, resultant, resultantPhase, beatPeriod, envelope, rad } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -134,6 +134,9 @@ export default kit.defineLab({
         L.denseTrace(ctx, SC, (u) => osc(A2, g2, phi, u * span), 'rgba(217,72,15,0.75)', n, 1.4);
       }
       L.denseTrace(ctx, SC, (u) => osc(A1, f1, 0, u * span) + osc(A2, g2, phi, u * span), '#2b8a3e', n, 2.2);
+      if (mode === 'beats' && Math.abs(g2 - f1) > 0.05) for (const sg of [1, -1]) {
+        ctx.setLineDash([5, 4]); L.denseTrace(ctx, SC, (u) => sg * envelope(A1, A2, f1, g2, phi, u * span), 'rgba(98,101,111,0.8)', 600, 1.3); ctx.setLineDash([]);
+      }
       kit.txt(ctx, `1 ${V}/${dv}`, SC.x, SC.y + SC.h + 40, { size: 12, align: 'left', color: D.mute });
       kit.txt(ctx, `${tb} ${ms}/${dv}`, SC.x + SC.w, SC.y + SC.h + 40, { size: 12, align: 'right', color: D.mute });
       if (all) { kit.txt(ctx, '— x₁', SC.x + 110, SC.y + SC.h + 40, { size: 12, color: '#2f6fdf' }); kit.txt(ctx, '— x₂', SC.x + 180, SC.y + SC.h + 40, { size: 12, color: '#d9480f' }); }

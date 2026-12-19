@@ -118,7 +118,7 @@ export default kit.defineLab({
     };
     const scale = (major: number, size: number) => kit.scale(ctx, { x: SX, y: SY + SH, from: LAM0, to: LAM1, px: SW / (LAM1 - LAM0), minor: 5, major, side: -1, tick: 10, size, color: '#14110f' });
     c.loop((dt, T) => {
-      const g = gas(), colr = TUBE[src === 'abs' ? 'lamp' : g ?? 'lamp'];
+      const g = gas(), colr = src === 'unk' ? '#e4dfee' : TUBE[src === 'abs' ? 'lamp' : g ?? 'lamp'];
       st.begin();
       // the spectroscope seen from above
       kit.box(ctx, 40, 66, 26, 70, colr, D.line, 10);
@@ -131,7 +131,7 @@ export default kit.defineLab({
       ctx.beginPath(); ctx.moveTo(280, 140); ctx.lineTo(340, 140); ctx.lineTo(310, 88); ctx.closePath(); ctx.fill(); ctx.stroke();
       kit.txt(ctx, S.prism, 310, 156, { size: 11, color: D.mute });
       ctx.save(); ctx.translate(345, 112); ctx.rotate(-0.35); kit.box(ctx, 0, -12, 160, 24, '#c9ced6', D.line, 3); kit.box(ctx, 160, -8, 22, 16, '#3d4048', null, 2); ctx.restore();
-      kit.txt(ctx, S.tel, 430, 56, { size: 11, color: D.mute });
+      kit.txt(ctx, S.tel, 478, 106, { size: 11, color: D.mute });
       for (let k = 0; k < 6; k++) { const nm = 420 + k * 55; kit.line(ctx, 310, 115, 345 + 40 * Math.cos(-0.35 - 0.06 + k * 0.024), 112 + 40 * Math.sin(-0.35 - 0.06 + k * 0.024), F.wavelengthColor(nm, 0.7), 1.5); }
       const kind = src === 'lamp' ? S.type.lamp : src === 'abs' ? S.type.abs : S.type.line;
       kit.txt(ctx, kind, 560, 80, { size: 15, weight: 700, align: 'left' });
@@ -147,6 +147,12 @@ export default kit.defineLab({
       // magnifier on the crosshair with 10 nm labels
       kit.inset(ctx, [cx - 60, SY + 44, 120, 48], [300, 340, 300, 120], () => { strip(); scale(10, 6); kit.line(ctx, cx, SY - 10, cx, SY + SH + 12, D.red, 0.5, [2, 1]); }, S.mag);
       kit.txtWrap(ctx, c.t('Көздеу сызығын жолақты сүйреп немесе жүгірткімен жылжытыңыз. Шкаланың ең кіші бөлігі — 5 нм.', 'Move the crosshair by dragging along the strip or with the slider. The smallest division is 5 nm.'), 40, 360, 240, { size: 12, color: D.mute, align: 'left' });
+      // the student's own readings for this source, to compare sources and name the unknown gas
+      const mine = table.rows.filter((r) => r.s === src).map((r) => r.l).slice(-6);
+      kit.box(ctx, 640, 340, 240, 120, '#f7f7f9', D.line, 6);
+      kit.txt(ctx, c.t('Осы көздің өлшенген сызықтары', 'Lines measured for this source'), 652, 356, { size: 12, weight: 600, align: 'left' });
+      if (!mine.length) kit.txt(ctx, c.t('әзірге жоқ', 'none yet'), 652, 382, { size: 12, color: D.mute, align: 'left' });
+      mine.forEach((l, i) => kit.txt(ctx, `${c.n(l, 1)} ${S.nm}`, 652 + (i % 2) * 112, 382 + Math.floor(i / 2) * 24, { size: 13, align: 'left' }));
     });
     c.msg.say(c.t('Жарық көзін таңдап, спектрді бақылаңыз.', 'Choose a light source and look at its spectrum.'));
   },

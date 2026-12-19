@@ -131,10 +131,10 @@ export default kit.defineLab({
       kit.txt(ctx, S.front, SCX, 24, { size: 12, weight: 600 });
       kit.txt(ctx, S.mm, SCX + SCR * PXMM + 20, SCY + 28, { size: 10, color: D.mute });
       if (rr < SCR * PXMM) {
-        kit.inset(ctx, [SCX - rr - 12, SCY - 8, 24, 30], [20, 405, 140, 66], screen, S.mag(S.left));
-        kit.inset(ctx, [SCX + rr - 12, SCY - 8, 24, 30], [170, 405, 140, 66], screen, S.mag(S.right));
+        kit.inset(ctx, [SCX - rr - 36, SCY - 4, 72, 26], [462, 404, 196, 72], screen, S.mag(S.left));
+        kit.inset(ctx, [SCX + rr - 36, SCY - 4, 72, 26], [670, 404, 196, 72], screen, S.mag(S.right));
       }
-      kit.txtWrap(ctx, c.t('Экрандағы сызғыштың нөлі — сақиналардың центрі. Диаметр = сол жақ + оң жақ оқулар.', 'The ruler’s zero is at the centre of the rings. Diameter = left reading + right reading.'), 330, 430, 560, { size: 12, color: D.mute, align: 'left' });
+      kit.txtWrap(ctx, c.t('Экрандағы сызғыштың нөлі — сақиналардың центрі. Диаметр = сол жақ + оң жақ оқулар.', 'The ruler’s zero is at the centre of the rings. Diameter = left reading + right reading.'), 20, 430, 400, { size: 12, color: D.mute, align: 'left' });
     });
     c.msg.say(c.t('Кернеуді өзгертіп, сақиналардың өлшемін бақылаңыз.', 'Change the voltage and watch the size of the rings.'));
   },

@@ -1,7 +1,8 @@
 /** 11.1B-2 How a transformer is built and how it works: assemble the core (closed, without the yoke, or none), choose secondary taps and read U₂; watch the no-load primary current. */
 import * as kit from '../../kit';
 import * as L from '../_lib/L-osc';
-import { meter, needleSpot, wire, readOk } from '../_lib/B-circuit';
+import { meterSym, needleSpot, wire, readOk } from '../_lib/B-circuit';
+import { zoom, meterAC } from '../_lib/QA-A';
 import { lcd } from '../_lib/K-mag';
 import { CORES, PRIMARY, TAPS, RANGES, secondary, noLoadCurrent, bestRange } from './physics';
 
@@ -122,6 +123,7 @@ export default kit.defineLab({
       lcd(ctx, 34, 236, 100, 34, c.n(U1, 1), V);
       kit.txt(ctx, `50 ${L.u('Hz', c.lang)}`, 84, 296, { size: 12, color: D.mute });
       kit.txt(ctx, 'I₁', 30, 382, { size: 14, weight: 600, align: 'left' });
+      kit.line(ctx, 181, 214, 150, 362, 'rgba(29,43,216,0.35)', 1, [3, 3]);
       lcd(ctx, 52, 364, 130, 36, I1 < 1 ? c.n(I1 * 1000, 0) : c.n(I1, 2), I1 < 1 ? L.u('mA', c.lang) : L.u('A', c.lang));
       if (I1 > 0.5) kit.txt(ctx, S.hot, 120, 420, { size: 12, weight: 600, color: D.red });
       // core: U-shaped part, and the yoke on top (lifted off when removed)
@@ -143,24 +145,25 @@ export default kit.defineLab({
       coil(ctx, 218, 170, 80, 150, nd(N1));
       coil(ctx, 442, 160, 80, 170, 14);
       kit.txt(ctx, `N₁ = ${N1}`, 258, 410, { size: 14, weight: 600 });
-      wire(ctx, [[144, 200], [218, 200]]); wire(ctx, [[144, 290], [218, 290]]);
+      meterSym(ctx, 144, 200, 218, 200, 'A', true, true); wire(ctx, [[144, 290], [218, 290]]);
       // secondary taps along the right side of the coil (0 at the bottom)
+      const tapY = (n: number) => 330 - ((TAPS.indexOf(n as (typeof TAPS)[number]) + 1) * 156) / TAPS.length;
+      const yt = tapY(N2);
+      wire(ctx, [[542, yt], [585, yt], [585, 400], [MV.x + 24, 400], [MV.x + 24, MV.y + MV.h - 7]], D.red, 1.6);
+      wire(ctx, [[542, 330], [575, 330], [575, 420], [MV.x + MV.w - 24, 420], [MV.x + MV.w - 24, MV.y + MV.h - 7]], D.ink, 1.6);
       TAPS.forEach((n) => {
-        const y = 325 - (n / 800) * 160, on = n === N2;
+        const y = tapY(n), on = n === N2;
         kit.line(ctx, 522, y, 534, y, D.ink, 1.2);
         kit.circle(ctx, 538, y, 4, on ? D.red : '#fff', D.ink, 1.2);
-        kit.txt(ctx, String(n), 548, y, { size: 10, align: 'left', color: on ? D.red : D.mute });
+        kit.txt(ctx, String(n), 548, y, { size: 10, align: 'left', color: on ? D.red : D.mute, bg: '#fff' });
       });
-      kit.circle(ctx, 538, 335, 4, '#fff', D.ink, 1.2); kit.txt(ctx, '0', 548, 335, { size: 10, align: 'left', color: D.mute });
-      const yt = 325 - (N2 / 800) * 160;
-      wire(ctx, [[542, yt], [585, yt], [585, 400], [MV.x + 24, 400], [MV.x + 24, MV.y + MV.h - 7]], D.red, 1.6);
-      wire(ctx, [[542, 335], [575, 335], [575, 420], [MV.x + MV.w - 24, 420], [MV.x + MV.w - 24, MV.y + MV.h - 7]], D.ink, 1.6);
+      kit.line(ctx, 522, 330, 534, 330, D.ink, 1.2); kit.circle(ctx, 538, 330, 4, '#fff', D.ink, 1.2); kit.txt(ctx, '0', 548, 330, { size: 10, align: 'left', color: D.mute, bg: '#fff' });
       kit.txt(ctx, `N₂ = ${N2}`, 482, 410, { size: 14, weight: 600 });
       // voltmeter and its magnifier
       const v = Math.min(U2, rg.max * 1.05);
-      const pic = () => meter(ctx, MV, v, rg, { letter: 'V', unit: V, lang: c.lang, title: '~' });
+      const pic = () => meterAC(ctx, MV, v, rg, 'V', V, c.lang);
       pic();
-      kit.inset(ctx, needleSpot(MV, v, rg), ZOOM, pic, S.zoom);
+      zoom(ctx, needleSpot(MV, v, rg), ZOOM, pic, S.zoom);
     });
     c.msg.say(c.t('Өзекшені жинап, екінші реттік тармақтарды ауыстыра отырып, U₂ кернеуін өлшеңіз.', 'Assemble the core and measure U₂ for different secondary taps.'));
   },

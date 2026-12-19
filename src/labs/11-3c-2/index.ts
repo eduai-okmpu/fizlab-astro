@@ -1,7 +1,7 @@
 /** 11.3C-2 Nuclear binding energy: from the masses of an atom, a hydrogen atom and a neutron find the mass defect and the binding energy per nucleon of many nuclei and build the binding energy curve. */
 import * as kit from '../../kit';
 import * as F from '../_lib/F-nuclear';
-import { NUCLIDES, massDefect, bindingMeV, perNucleon, curve, sup, M_H, M_N } from './physics';
+import { NUCLIDES, massDefect, bindingMeV, perNucleon, curve, sup, M_H, M_N, cardDefect, cardEps, cardMass } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -74,8 +74,9 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const d = dE.read(), e = eE.read();
       if (d === null || e === null) { c.msg.say(S.need); return; }
-      const x = nu(), td = massDefect(x.Z, x.A, x.M), te = perNucleon(x.Z, x.A, x.M);
-      const okD = Math.abs(d - td) <= 5e-6, okE = Math.abs(e - te) <= 0.01;
+      const x = nu(), td = cardDefect(x.Z, x.A, x.M), te = cardEps(x.Z, x.A, x.M);
+      const okD = Math.abs(d - td) <= 3e-6 || Math.abs(d - massDefect(x.Z, x.A, x.M)) <= 3e-6;
+      const okE = Math.abs(e - te) <= 0.01 || Math.abs(e - perNucleon(x.Z, x.A, x.M)) <= 0.01;
       table.add({ k: ni, dm: d, e, okD, okE });
       pts.points.push([x.A, e]); pts.points.sort((a, b) => a[0] - b[0]);
       if (!done.includes(ni)) done.push(ni);
@@ -112,13 +113,13 @@ export default kit.defineLab({
       kit.line(ctx, lx, ly, rx, ry, D.metalDark, 6);
       kit.circle(ctx, bx, by, 6, D.ink, null);
       const pan = (px: number, py: number) => {
-        kit.line(ctx, px, py, px - 50, py + 70, D.mute, 1); kit.line(ctx, px, py, px + 50, py + 70, D.mute, 1);
-        ctx.strokeStyle = D.line; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px - 62, py + 70); ctx.quadraticCurveTo(px, py + 90, px + 62, py + 70); ctx.stroke();
-        return py + 70;
+        kit.line(ctx, px, py, px - 56, py + 92, D.mute, 1); kit.line(ctx, px, py, px + 56, py + 92, D.mute, 1);
+        ctx.strokeStyle = D.line; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px - 66, py + 92); ctx.quadraticCurveTo(px, py + 112, px + 66, py + 92); ctx.stroke();
+        return py + 92;
       };
       const lp = pan(lx, ly), rp = pan(rx, ry);
-      const r = Math.max(3, Math.min(9, 30 / (0.52 * Math.sqrt(x.A))));
-      F.nucleus(ctx, lx, lp - 0.52 * r * Math.sqrt(x.A) - 4, x.Z, N, r);
+      const r = Math.max(2.6, Math.min(9, 24 / (0.52 * Math.sqrt(x.A))));
+      F.nucleus(ctx, lx, lp + 4 - 0.52 * r * Math.sqrt(x.A) - r, x.Z, N, r);
       // a heap of separate nucleons (at most 21 drawn)
       const shown = Math.min(21, x.A), zs = Math.round((shown * x.Z) / x.A);
       for (let i = 0; i < shown; i++) { const row = Math.floor(i / 7), col = i % 7; F.nucleon(ctx, rx - 42 + col * 14 + (row % 2) * 7, rp - 8 - row * 12, 6, i < zs); }
@@ -128,7 +129,7 @@ export default kit.defineLab({
       // data card
       kit.box(ctx, 30, 330, 440, 130, '#fbfbfc', D.line, 6);
       kit.txt(ctx, S.card, 44, 346, { size: 12, weight: 700, align: 'left' });
-      const rows = [`M(${name(ni)}) = ${c.n(x.M, 6)} ${S.u}`, S.mH, S.mn, S.uc];
+      const rows = [`M(${name(ni)}) = ${c.n(cardMass(x.M), 6)} ${S.u}`, S.mH, S.mn, S.uc];
       rows.forEach((s, i) => kit.txt(ctx, s, 44, 372 + i * 22, { size: 14, align: 'left', weight: i === 0 ? 600 : 400 }));
       // binding curve
       const f = F.plotFrame(ctx, { x: PX, y: PY, w: PW, h: PH, x0: 0, x1: 240, y0: 0, y1: 10, xStep: 40, yStep: 2, xLabel: 'A', yLabel: S.yl, fmtX: (v) => c.n(v, 0), fmtY: (v) => c.n(v, 0) });

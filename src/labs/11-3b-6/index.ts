@@ -149,14 +149,19 @@ export default kit.defineLab({
       });
       // magnifier on the scale
       const yl = yOf(energy(n, L));
-      kit.inset(ctx, [AX - 46, yl - 22, 70, 44], [610, 56, 260, 150], scaleAt, S.mag);
+      kit.inset(ctx, [AX - 46, yl - 22, 70, 44], [610, 56, 260, 150], () => {
+        // finer labels in the magnifier: every second small division is numbered
+        kit.line(ctx, AX, Y0, AX, Y1 - 6, D.ink, 1.5);
+        kit.scale(ctx, { x: AX, y: Y0, from: 0, to: g.max, px: (Y0 - Y1) / g.max, minor: g.minor, major: 2 * g.minor, vertical: true, side: -1, tick: 7, size: 3.6, fmt: (v) => c.n(v, dig(g.minor * 2)) });
+        kit.line(ctx, AX + 1, yl, x0(), yl, D.red, 0.8, [2, 1.5]);
+      }, S.mag);
       // facts on the right
       const P = probability(n, u - 0.125, u + 0.125), lam = wavelengthN(n, L);
       const lines = [
         `λₙ = 2L/n = ${c.n(lam, 2)} ${S.nm}`,
         c.t(`Детектордағы ықтималдық: P = ${c.n(P, 2)}`, `Probability in the detector: P = ${c.n(P, 2)}`),
         n > 1 ? c.t(`Фотон (n = ${n} → ${n - 1}): λ = ${c.n(photonNm(n, n - 1, L), 0)} нм`, `Photon (n = ${n} → ${n - 1}): λ = ${c.n(photonNm(n, n - 1, L), 0)} nm`) : c.t('Негізгі күй: төмен деңгей жоқ', 'Ground state: no lower level'),
-        c.t(`h²/(8m) = ${c.n(K, 3)} эВ·нм²`, `h²/(8m) = ${c.n(K, 3)} eV·nm²`),
+        c.t(`Түйіндер саны: n − 1 = ${n - 1}`, `Number of nodes: n − 1 = ${n - 1}`),
       ];
       lines.forEach((s, i) => kit.txt(ctx, s, 610, 236 + i * 24, { size: 13, align: 'left', color: i === 1 ? D.ac : D.ink }));
       kit.box(ctx, 610, 336, 260 * P, 12, 'rgba(29,43,216,0.55)', null, 2); kit.box(ctx, 610, 336, 260, 12, 'transparent', D.line, 2);

@@ -3,11 +3,11 @@ import { LN2, rng } from '../_lib/R-nuclear11.ts';
 import { fitLine } from '../_lib/N-quantum.ts';
 export { rng };
 
-/** Isotopes with short half-lives T (s) that a school lab can watch decay. */
+/** Isotopes with short half-lives T (s) that a school lab can watch decay; `step` is the stopwatch interval Δt (s) between readings. */
 export const ISOTOPES = [
-  { id: 'Rn220', sym: '²²⁰Rn', kk: 'Радон-220 (торон), α', en: 'Radon-220 (thoron), α', T: 55.6 },
-  { id: 'Ba137m', sym: '¹³⁷ᵐBa', kk: 'Барий-137m, γ', en: 'Barium-137m, γ', T: 153.1 },
-  { id: 'I128', sym: '¹²⁸I', kk: 'Йод-128, β⁻', en: 'Iodine-128, β⁻', T: 1499 },
+  { id: 'Rn220', sym: '²²⁰Rn', kk: 'Радон-220 (торон), α', en: 'Radon-220 (thoron), α', T: 55.6, step: 20 },
+  { id: 'Ba137m', sym: '¹³⁷ᵐBa', kk: 'Барий-137m, γ', en: 'Barium-137m, γ', T: 153.1, step: 60 },
+  { id: 'I128', sym: '¹²⁸I', kk: 'Йод-128, β⁻', en: 'Iodine-128, β⁻', T: 1499, step: 600 },
 ];
 
 /** Decay constant λ = ln2/T, 1/s. */
@@ -33,3 +33,5 @@ export function fromLog(pts: [number, number][]): { lambda: number; T: number; N
   const { a, b } = fitLine(q);
   return b < 0 ? { lambda: -b, T: LN2 / -b, N0: Math.exp(a) } : null;
 }
+/** The next reading moment after t on a grid of step Δt. */
+export const nextMark = (t: number, step: number): number => (Math.floor(t / step + 1e-9) + 1) * step;

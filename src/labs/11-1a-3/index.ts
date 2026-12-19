@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import * as L from '../_lib/L-osc';
+import { zoomGraph, type Win } from '../_lib/QA-A';
 import { K, A0, MEDIA, beta, periodD, displacement, nthMax, critical, betaFrom, decrement } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -16,9 +17,9 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Ортаны және жүктің массасын таңдаңыз. «Жүкті жіберу» батырмасын басыңыз: жүк $A_0 = 5$ см ауытқудан босатылады, датчик $8$ с бойы графикті жазады.',
-      'Максимумның нөмірін $n$ таңдаңыз. Ұлғайтқыштан $n$-ші максимумның амплитудасын $A_n$ оқып, енгізіңіз де, кестеге жазыңыз.',
-      'Әр орта үшін бірнеше максимумды өлшеңіз. Кестеде $β = {ln(A_0/A_n)}/{t_n}$ есептеледі.',
-      'Глицеринде тәжірибе жасап, қозғалыс сипатын бақылаңыз.',
+      '«Максимум нөмірі $n$» жүгірткісімен максимумды таңдаңыз. Төмендегі ұлғайтылған графиктен оның уақытын $t_n$ және амплитудасын $A_n$ оқып, енгізіңіз де, «Кестеге жазу» батырмасын басыңыз.',
+      'Әр орта үшін кемінде $4$ максимумды өлшеңіз. Кестеде $β = {ln(A_0/A_n)}/{t_n}$ есептеледі, графикте нүктелер теориялық экспонентамен салыстырылады.',
+      'Массаны өзгертіп, өлшеулерді қайталаңыз. Соңында глицеринде тәжірибе жасап, қозғалыс сипатын бақылаңыз.',
     ],
     questions: [
       'Бір ортада әр түрлі максимумдар бойынша табылған $β$ мәндері бірдей ме? Бұл нені дәлелдейді?',
@@ -38,9 +39,9 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Choose the medium and the mass of the load. Press "Release the load": it is let go from $A_0 = 5$ cm and the sensor records the graph for $8$ s.',
-      'Choose the number of the maximum $n$. Read its amplitude $A_n$ in the magnifier, enter it and record it.',
-      'Measure several maxima for each medium. The table works out $β = {ln(A_0/A_n)}/{t_n}$.',
-      'Try glycerol and watch how the load moves.',
+      'Choose a maximum with the "Number of the maximum n" slider. On the magnified graph below read its time $t_n$ and its amplitude $A_n$, enter them and press "Record in the table".',
+      'Measure at least $4$ maxima in each medium. The table works out $β = {ln(A_0/A_n)}/{t_n}$, and the graph compares your points with the theoretical exponential.',
+      'Change the mass and repeat. Finally try glycerol and watch how the load moves.',
     ],
     questions: [
       'Are the values of $β$ found from different maxima in one medium the same? What does this show?',
@@ -55,40 +56,43 @@ const W = 900, H = 500, SX = 170, YEQ = 190, PXC = 7, TMAX = 8;
 const P: L.Plot = { x: 344, y: 50, w: 516, h: 200, x0: 0, x1: TMAX, y0: -5, y1: 5 };
 const COLORS = ['#868e96', '#2f6fdf', '#d9822b', '#8f6b2f'];
 const MASSES = [0.2, 0.4];
+const WIN = 0.2; // s, half-width of the magnified graph
+const Z: Win = { x: 400, y: 330, w: 460, h: 120, x0: 0, x1: 1, y0: 0, y1: 1 };
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Қалақшасы сұйыққа батырылған серіппелі маятник, қозғалыс датчигі, x(t) графигі және ұлғайтқыш', med: 'Орта', m: 'Жүктің массасы m', go: 'Жүкті жіберу', n: 'Максимум нөмірі n', A: 'Амплитуда Aₙ', need: 'Алдымен жүкті жіберіп, датчик графикті жазып болғанша күтіңіз, сосын Aₙ мәнін (см) енгізіңіз.', far: 'Бұл максимум графиктен тыс. Кішірек n алыңыз.', aper: 'Глицеринде тербеліс жоқ — қозғалыс апериодты. Максимумдар болмайды.', ok: 'Дұрыс оқылды!', bad: (v: string) => `Алшақ: Aₙ ≈ ${v} см.`, zoom: 'Ұлғайтқыш', xl: 't, с', yl: 'x, см', col: { n: '№', med: 'Орта', m: 'm, кг', k: 'n', t: 'tₙ, с', A: 'Aₙ, см', ln: 'ln(A₀/Aₙ)', b: 'β, 1/с', ch: 'Тексеру' }, chart: 'Максимумдар амплитудасының уақытқа тәуелділігі' },
-      { scene: 'A mass on a spring with its vane in a liquid, a motion sensor, the x(t) graph and a magnifier', med: 'Medium', m: 'Mass of the load m', go: 'Release the load', n: 'Number of the maximum n', A: 'Amplitude Aₙ', need: 'First release the load and wait while the sensor records the graph, then enter Aₙ in cm.', far: 'This maximum is off the graph. Take a smaller n.', aper: 'In glycerol there are no oscillations: the motion is aperiodic and has no maxima.', ok: 'Read correctly!', bad: (v: string) => `Too far off: Aₙ ≈ ${v} cm.`, zoom: 'Magnifier', xl: 't, s', yl: 'x, cm', col: { n: 'No.', med: 'Medium', m: 'm, kg', k: 'n', t: 'tₙ, s', A: 'Aₙ, cm', ln: 'ln(A₀/Aₙ)', b: 'β, 1/s', ch: 'Check' }, chart: 'Amplitude of the maxima against time' },
+      { scene: 'Қалақшасы сұйыққа батырылған серіппелі маятник, қозғалыс датчигі, x(t) графигі және ұлғайтқыш', med: 'Орта', m: 'Жүктің массасы m', go: 'Жүкті жіберу', n: 'Максимум нөмірі n', tn: 'Уақыт tₙ', A: 'Амплитуда Aₙ', need: 'Алдымен жүкті жіберіп, датчик осы максимумды жазып болғанша күтіңіз, сосын tₙ (с) мен Aₙ (см) мәндерін енгізіңіз.', wait: 'Датчик бұл максимумды әлі жазған жоқ', press: '«Жүкті жіберу» батырмасын басыңыз', far: 'Бұл максимум графиктен тыс. Кішірек n алыңыз.', aper: 'Глицеринде тербеліс жоқ — қозғалыс апериодты. Максимумдар болмайды.', ok: 'Дұрыс оқылды!', bad: (t: string, v: string) => `Алшақ: tₙ ≈ ${t} с, Aₙ ≈ ${v} см.`, zoom: 'Ұлғайтылған график', xl: 't, с', yl: 'x, см', col: { n: '№', med: 'Орта', m: 'm, кг', k: 'n', t: 'tₙ, с', A: 'Aₙ, см', ln: 'ln(A₀/Aₙ)', b: 'β, 1/с', ch: 'Тексеру' }, chart: 'Максимумдар амплитудасының уақытқа тәуелділігі' },
+      { scene: 'A mass on a spring with its vane in a liquid, a motion sensor, the x(t) graph and a magnifier', med: 'Medium', m: 'Mass of the load m', go: 'Release the load', n: 'Number of the maximum n', tn: 'Time tₙ', A: 'Amplitude Aₙ', need: 'First release the load and wait until the sensor has recorded this maximum, then enter tₙ in s and Aₙ in cm.', wait: 'The sensor has not recorded this maximum yet', press: 'Press "Release the load"', far: 'This maximum is off the graph. Take a smaller n.', aper: 'In glycerol there are no oscillations: the motion is aperiodic and has no maxima.', ok: 'Read correctly!', bad: (t: string, v: string) => `Too far off: tₙ ≈ ${t} s, Aₙ ≈ ${v} cm.`, zoom: 'Magnified graph', xl: 't, s', yl: 'x, cm', col: { n: 'No.', med: 'Medium', m: 'm, kg', k: 'n', t: 'tₙ, s', A: 'Aₙ, cm', ln: 'ln(A₀/Aₙ)', b: 'β, 1/s', ch: 'Check' }, chart: 'Amplitude of the maxima against time' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL, cm = L.u('cm', c.lang);
     let mi = 1, m = 0.2, n = 1, ts = 0, run = false;
     const med = () => MEDIA[mi];
     const b = () => med().b;
-    const reset = () => { run = false; ts = 0; aE.clear(); };
+    const reset = () => { run = false; ts = 0; aE.clear(); tnE.clear(); };
     const mdSel = c.select<string>({ label: S.med, options: MEDIA.map((q, i) => ({ value: String(i), text: q[c.lang] })), value: '1', onChange: (v) => { mi = Number(v); reset(); } });
     const mSel = c.select<string>({ label: S.m, options: MASSES.map((q) => ({ value: String(q), text: `${c.n(q, 1)} ${L.u('kg', c.lang)}` })), value: '0.2', onChange: (v) => { m = Number(v); reset(); } });
     const goB = c.button(S.go, () => { run = true; ts = 0; });
-    const nS = c.slider({ label: S.n, unit: '', min: 1, max: 10, step: 1, value: 1, onInput: (v) => { n = v; aE.clear(); } });
+    const nS = c.slider({ label: S.n, unit: '', min: 1, max: 10, step: 1, value: 1, onInput: (v) => { n = v; aE.clear(); tnE.clear(); } });
+    const tnE = c.entry({ label: S.tn, unit: L.u('s', c.lang) });
     const aE = c.entry({ label: S.A, unit: cm });
     type Row = { mi: number; m: number; n: number; t: number; A: number; ok: boolean };
     const recB = c.button(c.w.record, () => {
       if (b() >= critical(K, m)) { c.msg.say(S.aper); return; }
-      const T = periodD(K, m, b()), tn = n * T, a = aE.read();
-      if (tn > TMAX) { c.msg.say(S.far); return; }
-      if (a === null || a <= 0 || !run || ts < tn) { c.msg.say(S.need); return; }
-      const At = nthMax(A0, K, m, b(), n), ok = Math.abs(a - At) <= 0.1;
-      table.add({ mi, m, n, t: tn, A: a, ok });
-      pts[mi].points.push([tn, a]); pts[mi].points.sort((p, q) => p[0] - q[0]);
+      const T = periodD(K, m, b()), tn = n * T, a = aE.read(), tr = tnE.read();
+      if (tn + WIN > TMAX) { c.msg.say(S.far); return; }
+      if (a === null || a <= 0 || tr === null || tr <= 0 || !run || ts < tn + WIN) { c.msg.say(S.need); return; }
+      const At = nthMax(A0, K, m, b(), n), ok = Math.abs(a - At) <= 0.06 && Math.abs(tr - tn) <= 0.02;
+      table.add({ mi, m, n, t: tr, A: a, ok });
+      pts[mi].points.push([tr, a]); pts[mi].points.sort((p, q) => p[0] - q[0]);
       env[mi].points = []; for (let t = 0; t <= TMAX; t += 0.1) env[mi].points.push([t, A0 * Math.exp(-beta(b(), m) * t)]);
       chart.draw();
-      c.msg.say(ok ? S.ok : S.bad(c.n(At, 2)));
-      c.result({ medium: med().id, m_kg: m, n, t_s: tn, A_cm: a, beta: betaFrom(A0, a, tn), decrement: decrement(K, m, b()) });
+      c.msg.say(ok ? S.ok : S.bad(c.n(tn, 2), c.n(At, 2)));
+      c.result({ medium: med().id, m_kg: m, n, t_s: tr, A_cm: a, beta: betaFrom(A0, a, tr), decrement: decrement(K, m, b()) });
     }, 'pri');
-    c.panel(c.group('', mdSel.el, mSel.el, c.acts(goB)), c.group('', nS.el, aE.el, c.acts(recB)));
+    c.panel(c.group('', mdSel.el, mSel.el, c.acts(goB)), c.group('', nS.el, tnE.el, aE.el, c.acts(recB)));
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
       { head: S.col.med, cell: (r) => MEDIA[r.mi][c.lang] },
@@ -126,20 +130,25 @@ export default kit.defineLab({
       ctx.fillStyle = med().color; ctx.fillRect(SX - 70, BT + 12, 140, BB - BT - 12);
       ctx.strokeStyle = D.glass; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(SX - 70, BT); ctx.lineTo(SX - 70, BB); ctx.lineTo(SX + 70, BB); ctx.lineTo(SX + 70, BT); ctx.stroke();
       kit.txt(ctx, med()[c.lang], SX, BB + 16, { size: 12, weight: 600 });
-      kit.txt(ctx, `k = ${K} ${L.u('Nm', c.lang)}`, 252, 410, { size: 12, align: 'left' });
-      kit.txt(ctx, `A₀ = ${A0} ${cm}`, 252, 430, { size: 12, align: 'left' });
+      kit.txt(ctx, `k = ${K} ${L.u('Nm', c.lang)}`, 258, 396, { size: 12, align: 'left' });
+      kit.txt(ctx, `A₀ = ${A0} ${cm}`, 258, 416, { size: 12, align: 'left' });
       // the graph, the chosen maximum and the magnifier
       graph();
-      const T = periodD(K, m, b()), tn = n * T;
-      if (Number.isFinite(T) && tn <= TMAX) {
+      const T = periodD(K, m, b()), tn = n * T, col = COLORS[mi] === '#868e96' ? '#495057' : COLORS[mi];
+      if (Number.isFinite(T) && tn + WIN <= TMAX) {
         L.cursor(ctx, P, tn, D.violet, `n = ${n}`);
-        const X = L.px(P, tn), Y = L.py(P, nthMax(A0, K, m, b(), n));
-        kit.inset(ctx, [X - 40, Y - 22, 80, 44], [540, 318, 320, 150], graph, S.zoom);
+        const An = nthMax(A0, K, m, b(), n), y0 = Math.floor(An * 2) / 2 - 0.5;
+        const win: Win = { ...Z, x0: Math.round((tn - WIN) * 50) / 50, x1: Math.round((tn - WIN) * 50) / 50 + 2 * WIN, y0, y1: y0 + 1.5 };
+        ctx.strokeStyle = 'rgba(122,79,194,0.6)'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
+        ctx.strokeRect(L.px(P, win.x0), L.py(P, win.y1), L.px(P, win.x1) - L.px(P, win.x0), L.py(P, win.y0) - L.py(P, win.y1)); ctx.setLineDash([]);
+        const ready = run && ts >= tn + WIN;
+        zoomGraph(ctx, win, (t) => (ready ? displacement(A0, K, m, b(), t) : NaN), { mx: 0.1, my: 0.5, nx: 5, ny: 5, dx: 1, dy: 1, lang: c.lang, color: col, xl: S.xl, yl: S.yl, title: `${S.zoom}, n = ${n}` });
+        if (!ready) kit.txtWrap(ctx, run ? S.wait : S.press, Z.x + Z.w / 2, Z.y + Z.h / 2 - 8, Z.w - 30, { size: 12, color: D.mute, align: 'center' });
       } else {
-        kit.box(ctx, 540, 318, 320, 150, '#fff', D.line, 2);
-        kit.txtWrap(ctx, Number.isFinite(T) ? S.far : S.aper, 700, 380, 280, { size: 12, color: D.mute });
+        kit.box(ctx, Z.x - 44, Z.y - 24, Z.w + 58, Z.h + 52, '#f7f8fa', D.line, 6);
+        kit.txtWrap(ctx, Number.isFinite(T) ? S.far : S.aper, Z.x + Z.w / 2 - 22, Z.y + Z.h / 2 - 8, Z.w + 10, { size: 12, color: D.mute, align: 'center' });
       }
-      if (run && ts < TMAX) E.lcd(ctx, 420, 350, 130, `t = ${c.n(ts, 1)} ${L.u('s', c.lang)}`, { size: 15 });
+      E.lcd(ctx, 298, 472, 86, `${c.n(Math.min(ts, TMAX), 1)} ${L.u('s', c.lang)}`, { size: 14 });
     });
     c.msg.say(c.t('Ортаны таңдап, жүкті жіберіңіз, сосын максимумдардың амплитудасын ұлғайтқыштан оқыңыз.', 'Choose a medium, release the load and read the amplitudes of the maxima in the magnifier.'));
   },

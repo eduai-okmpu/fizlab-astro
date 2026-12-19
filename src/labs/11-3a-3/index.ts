@@ -53,7 +53,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 };
 
 const W = 900, H = 470;
-const TX = 230, TY = 210, RD = 140;
+const TX = 230, TY = 250, RD = 140;
 const PX = 480, PY = 50, PW = 390, PH = 260, X0 = 69, X1 = 77;
 
 export default kit.defineLab({
@@ -68,7 +68,7 @@ export default kit.defineLab({
     const ctx = st.ctx, D = kit.COL;
     let ti = 0, th = 30, cur = 71.5;
     let noise: number[] = [];
-    const makeNoise = () => { const r = F.rng(th * 7 + ti + 1); noise = Array.from({ length: 321 }, () => (r() - 0.5) * 16); };
+    const makeNoise = () => { const r = F.rng(th * 7 + ti + 1); noise = Array.from({ length: 321 }, () => (r() - 0.5) * 12); };
     makeNoise();
     const tSel = c.select<string>({ label: S.tg, options: TARGETS.map((x, i) => ({ value: String(i), text: x[L] })), value: '0', onChange: (v) => { ti = Number(v); makeNoise(); } });
     const aS = c.slider({ label: S.th, unit: '°', min: 0, max: 150, step: 5, value: th, onInput: (v) => { th = v; makeNoise(); lE.clear(); } });
@@ -78,7 +78,7 @@ export default kit.defineLab({
       const a = lE.read();
       if (a === null) { c.msg.say(S.need); return; }
       if (th === 0) { c.msg.say(S.zero); return; }
-      const t = scattered(th), ok = Math.abs(a - t) <= 0.15;
+      const t = scattered(th), ok = Math.abs(a - t) <= 0.1;
       table.add({ t: th, l: a, ok });
       dots.points.push([1 - Math.cos((th * Math.PI) / 180), a - L0]);
       const k = fitOrigin(dots.points);
@@ -114,7 +114,7 @@ export default kit.defineLab({
       st.begin();
       // angle scale around the target
       ctx.strokeStyle = D.rule; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(TX, TY, RD, -Math.PI * 150 / 180, 0); ctx.stroke();
-      for (let d = 0; d <= 150; d += 15) { const q = (d * Math.PI) / 180; kit.line(ctx, TX + (RD - 5) * Math.cos(q), TY - (RD - 5) * Math.sin(q), TX + (RD + 5) * Math.cos(q), TY - (RD + 5) * Math.sin(q), D.mute, 1); if (d % 30 === 0) kit.txt(ctx, `${d}°`, TX + (RD + 20) * Math.cos(q), TY - (RD + 20) * Math.sin(q), { size: 10, color: D.mute }); }
+      for (let d = 0; d <= 150; d += 15) { const q = (d * Math.PI) / 180; kit.line(ctx, TX + (RD - 5) * Math.cos(q), TY - (RD - 5) * Math.sin(q), TX + (RD + 5) * Math.cos(q), TY - (RD + 5) * Math.sin(q), D.mute, 1); if (d % 30 === 0) kit.txt(ctx, `${d}°`, TX + (RD - 18) * Math.cos(q), TY - (RD - 18) * Math.sin(q), { size: 10, color: D.mute }); }
       // tube and incident beam
       kit.box(ctx, 20, TY - 18, 90, 36, '#e9ecf1', D.line, 6);
       kit.txt(ctx, 'Mo', 65, TY, { size: 13, weight: 700 });
@@ -135,13 +135,14 @@ export default kit.defineLab({
       if (th > 0) { kit.arrow(ctx, TX, TY, TX + Math.cos(phi) * 95, TY + Math.sin(phi) * 95, '#2f6fdf', 1.6, 8); kit.txt(ctx, `${S.el}, φ = ${c.n(recoilAngle(th), 0)}°`, TX + Math.cos(phi) * 100 + 4, TY + Math.sin(phi) * 100 + 10, { size: 11, color: '#2f6fdf', align: 'left' }); }
       kit.line(ctx, TX, TY, dx, dy, 'rgba(154,95,208,0.6)', 2, [4, 4]);
       ctx.save(); ctx.translate(dx, dy); ctx.rotate(-a);
-      kit.box(ctx, 0, -14, 46, 28, '#dfe3ea', D.line, 4); kit.box(ctx, 46, -8, 18, 16, '#b7bcc6', D.line, 2);
+      kit.box(ctx, 10, -14, 46, 28, '#dfe3ea', D.line, 4); kit.box(ctx, 56, -8, 18, 16, '#b7bcc6', D.line, 2);
+      kit.line(ctx, 0, 0, 10, 0, D.line, 1.5);
       ctx.restore();
-      kit.txt(ctx, `${S.det}, θ = ${c.n(th, 0)}°`, Math.min(dx + 10, 420), dy - 30, { size: 11, color: D.mute, align: dx > 300 ? 'right' : 'center' });
+      kit.txt(ctx, `${S.det}: θ = ${c.n(th, 0)}°`, 20, 24, { size: 13, align: 'left', weight: 600 });
       // energies
-      kit.txt(ctx, `${S.e0}: ${c.n(keV(L0), 2)} ${S.kev}`, 20, 395, { size: 12, align: 'left' });
-      kit.txt(ctx, `${S.e1}: ${c.n(keV(scattered(th)), 2)} ${S.kev}`, 20, 417, { size: 12, align: 'left' });
-      kit.txt(ctx, `${S.ee}: ${c.n(recoilEnergy(th) * 1000, 0)} ${c.t('эВ', 'eV')}`, 20, 439, { size: 12, align: 'left' });
+      kit.txt(ctx, `${S.e0}: ${c.n(keV(L0), 2)} ${S.kev}`, 20, 412, { size: 12, align: 'left' });
+      kit.txt(ctx, `${S.e1}: ${c.n(keV(scattered(th)), 2)} ${S.kev}`, 20, 434, { size: 12, align: 'left' });
+      kit.txt(ctx, `${S.ee}: ${c.n(recoilEnergy(th) * 1000, 0)} ${c.t('эВ', 'eV')}`, 20, 456, { size: 12, align: 'left' });
       // spectrum
       const { X, Y } = F.plotFrame(ctx, { x: PX, y: PY, w: PW, h: PH, x0: X0, x1: X1, y0: 0, y1: 900, xStep: 1, yStep: 200, xLabel: S.x, yLabel: S.y(S.cps), fmtX: (v) => c.n(v, 0), fmtY: (v) => c.n(v, 0) });
       ctx.save(); ctx.beginPath(); ctx.rect(PX, PY, PW, PH); ctx.clip();
@@ -152,7 +153,7 @@ export default kit.defineLab({
       kit.txt(ctx, 'λ₀', X(L0), PY + 12, { size: 12, color: D.mute });
       kit.line(ctx, X(cur), PY, X(cur), PY + PH, D.ac, 1.5, [5, 4]);
       kit.txt(ctx, S.cur(c.n(cur, 2)), PX + PW, PY - 24, { size: 12, align: 'right', color: D.ac, weight: 600 });
-      kit.txtWrap(ctx, c.t(`Ығысу: Δλ = λ' − λ₀. Курсорды графикте сүйреңіз. λ_C = ${c.n(LC, 2)} пм.`, `Shift: Δλ = λ' − λ₀. Drag the cursor along the graph. λ_C = ${c.n(LC, 2)} pm.`), PX, PY + PH + 50, PW, { size: 12, color: D.mute, align: 'left' });
+      kit.txtWrap(ctx, c.t(`Түскен сәуле: λ₀ = ${c.n(L0, 2)} пм (Mo Kα). Ығысу Δλ = λ' − λ₀. Курсорды графикте сүйреңіз.`, `Incident rays: λ₀ = ${c.n(L0, 2)} pm (Mo Kα). Shift Δλ = λ' − λ₀. Drag the cursor along the graph.`), PX, PY + PH + 50, PW, { size: 12, color: D.mute, align: 'left' });
       kit.txt(ctx, `Δλ = ${c.n(cur - L0, 2)} ${S.pm} (${c.t('курсор', 'cursor')})`, PX, PY + PH + 100, { size: 12, align: 'left', color: D.ac });
     });
     c.msg.say(c.t('Курсорды ығысқан шыңға сүйреңіз.', 'Drag the cursor onto the shifted peak.'));

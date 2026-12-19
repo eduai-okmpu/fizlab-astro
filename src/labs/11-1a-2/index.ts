@@ -3,6 +3,7 @@ import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import * as L from '../_lib/L-osc';
 import { meter } from '../_lib/B-circuit';
+import { zoom } from '../_lib/QA-A';
 import { FREQS, TEMPS, TUBE, soundSpeed, resonances, loudness, level, speedFrom } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -17,7 +18,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Генератордың жиілігін $ν$ таңдаңыз. Су деңгейін түтіктің жоғарғы жағына жақын қойыңыз.',
-      'Су деңгейін біртіндеп түсіре отырып (ыдысты тінтуірмен жылжытыңыз немесе батырмаларды басыңыз), дыбыс деңгейі өлшегішінің тілшесін бақылаңыз. Бірінші резонанста ауа бағанының ұзындығын $L_1$ сызғыштан оқыңыз.',
+      'Су деңгейін біртіндеп түсіре отырып (ыдысты тінтуірмен жылжытыңыз немесе батырмаларды басыңыз), дыбыс деңгейі өлшегішінің тілшесін және «Дыбыс деңгейінің L-ге тәуелділігі» графигін бақылаңыз. Бірінші резонанста (график шыңында) ауа бағанының ұзындығын $L_1$ ұлғайтқыш арқылы сызғыштан оқыңыз.',
       'Су деңгейін әрі қарай түсіріп, екінші резонансты табыңыз, $L_2$ мәнін оқыңыз. Екі мәнді енгізіп, «Кестеге жазу» батырмасын басыңыз.',
       'Басқа жиіліктермен қайталаңыз. $λ(1/ν)$ графигінің еңісі дыбыс жылдамдығына тең.',
     ],
@@ -39,7 +40,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Choose the generator frequency $f$. Set the water level near the top of the tube.',
-      'Lower the water step by step (drag the reservoir with the mouse or press the buttons) and watch the needle of the sound level meter. At the first resonance read the length of the air column $L_1$ on the scale.',
+      'Lower the water step by step (drag the reservoir with the mouse or press the buttons) and watch the needle of the sound level meter and the graph "Sound level against L". At the first resonance (the peak of the graph) read the length of the air column $L_1$ on the scale in the magnifier.',
       'Lower the water further to the second resonance and read $L_2$. Enter both values and press "Record in the table".',
       'Repeat for the other frequencies. The gradient of the graph of $λ$ against $1/f$ is the speed of sound.',
     ],
@@ -54,25 +55,27 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 
 const W = 900, H = 520, X = 330, TOP = 160, PX = 3, TW = 40;
 const MM = { x: 640, y: 24, w: 220, h: 160 };
+const LG: L.Plot = { x: 620, y: 370, w: 250, h: 104, x0: 0, x1: 120, y0: 40, y1: 70 };
 const yOf = (cm: number) => TOP + cm * PX;
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Динамик астындағы шыны түтік, су деңгейін өзгертетін ыдыс, сызғыш, ұлғайтқыш және дыбыс деңгейін өлшегіш', f: 'Генератор жиілігі ν', t: 'Ауа температурасы', lvl: 'Су деңгейі', snd: 'Дыбыс: қосу / өшіру', L1: 'Бірінші резонанс L₁', L2: 'Екінші резонанс L₂', need: 'Екі резонанстық ұзындықты сантиметрмен енгізіңіз (L₂ > L₁).', ok: 'Дұрыс! Екі резонанс та табылды.', bad: (a: string, b: string) => `Алшақ: L₁ ≈ ${a} см, L₂ ≈ ${b} см. Тілше ең үлкен ауытқитын орынды дәлірек табыңыз.`, gen: 'Дыбыс генераторы', zoom: 'Ұлғайтқыш', drag: 'Ыдысты жоғары-төмен жылжытыңыз', meterT: 'Дыбыс деңгейі', col: { n: '№', f: 'ν, Гц', L1: 'L₁, см', L2: 'L₂, см', lam: 'λ = 2(L₂ − L₁), м', v: 'v = λν, м/с', vt: 'v (кесте), м/с', ch: 'Тексеру' }, chart: 'Толқын ұзындығының 1/ν шамасына тәуелділігі' },
-      { scene: 'A glass tube under a loudspeaker, a reservoir that sets the water level, a scale, a magnifier and a sound level meter', f: 'Generator frequency f', t: 'Air temperature', lvl: 'Water level', snd: 'Sound: on / off', L1: 'First resonance L₁', L2: 'Second resonance L₂', need: 'Enter both resonance lengths in centimetres (L₂ > L₁).', ok: 'Correct! Both resonances found.', bad: (a: string, b: string) => `Too far off: L₁ ≈ ${a} cm, L₂ ≈ ${b} cm. Find where the needle swings furthest more exactly.`, gen: 'Signal generator', zoom: 'Magnifier', drag: 'Drag the reservoir up and down', meterT: 'Sound level', col: { n: 'No.', f: 'f, Hz', L1: 'L₁, cm', L2: 'L₂, cm', lam: 'λ = 2(L₂ − L₁), m', v: 'v = λf, m/s', vt: 'v (table), m/s', ch: 'Check' }, chart: 'Wavelength against 1/f' },
+      { scene: 'Динамик астындағы шыны түтік, су деңгейін өзгертетін ыдыс, сызғыш, ұлғайтқыш және дыбыс деңгейін өлшегіш', f: 'Генератор жиілігі ν', t: 'Ауа температурасы', lvl: 'Су деңгейі', snd: 'Дыбыс: қосу / өшіру', L1: 'Бірінші резонанс L₁', L2: 'Екінші резонанс L₂', need: 'Екі резонанстық ұзындықты сантиметрмен енгізіңіз (L₂ > L₁).', ok: 'Дұрыс! Екі резонанс та табылды.', bad: (a: string, b: string) => `Алшақ: L₁ ≈ ${a} см, L₂ ≈ ${b} см. Тілше ең үлкен ауытқитын орынды дәлірек табыңыз.`, gen: 'Дыбыс генераторы', zoom: 'Ұлғайтқыш', drag: 'Ыдысты жоғары-төмен жылжытыңыз', meterT: 'Дыбыс деңгейі', log: 'Дыбыс деңгейінің L-ге тәуелділігі', col: { n: '№', f: 'ν, Гц', L1: 'L₁, см', L2: 'L₂, см', lam: 'λ = 2(L₂ − L₁), м', v: 'v = λν, м/с', vt: 'v (кесте), м/с', ch: 'Тексеру' }, chart: 'Толқын ұзындығының 1/ν шамасына тәуелділігі' },
+      { scene: 'A glass tube under a loudspeaker, a reservoir that sets the water level, a scale, a magnifier and a sound level meter', f: 'Generator frequency f', t: 'Air temperature', lvl: 'Water level', snd: 'Sound: on / off', L1: 'First resonance L₁', L2: 'Second resonance L₂', need: 'Enter both resonance lengths in centimetres (L₂ > L₁).', ok: 'Correct! Both resonances found.', bad: (a: string, b: string) => `Too far off: L₁ ≈ ${a} cm, L₂ ≈ ${b} cm. Find where the needle swings furthest more exactly.`, gen: 'Signal generator', zoom: 'Magnifier', drag: 'Drag the reservoir up and down', meterT: 'Sound level', log: 'Sound level against L', col: { n: 'No.', f: 'f, Hz', L1: 'L₁, cm', L2: 'L₂, cm', lam: 'λ = 2(L₂ − L₁), m', v: 'v = λf, m/s', vt: 'v (table), m/s', ch: 'Check' }, chart: 'Wavelength against 1/f' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL, cm = L.u('cm', c.lang), hz = L.u('Hz', c.lang);
     let f: number = FREQS[2], tC: number = 20, Lw = 8, sound = false, shown = 0;
+    const log = new Map<number, number>(); // water level (mm) → sound level seen at it, dB
     const tone = new E.Tone();
     c.onDestroy(() => tone.close());
     const v = () => soundSpeed(tC);
     const g = () => loudness(Lw / 100, v(), f);
     const move = (d: number) => { Lw = kit.clamp(Math.round((Lw + d) * 10) / 10, 5, TUBE * 100 - 5); };
-    const fSel = c.select<string>({ label: S.f, options: FREQS.map((q) => ({ value: String(q), text: `${q} ${hz}` })), value: String(f), onChange: (q) => { f = Number(q); l1E.clear(); l2E.clear(); } });
-    const tSel = c.select<string>({ label: S.t, options: TEMPS.map((q) => ({ value: String(q), text: `${q} °C` })), value: '20', onChange: (q) => { tC = Number(q); } });
+    const fSel = c.select<string>({ label: S.f, options: FREQS.map((q) => ({ value: String(q), text: `${q} ${hz}` })), value: String(f), onChange: (q) => { f = Number(q); l1E.clear(); l2E.clear(); log.clear(); } });
+    const tSel = c.select<string>({ label: S.t, options: TEMPS.map((q) => ({ value: String(q), text: `${q} °C` })), value: '20', onChange: (q) => { tC = Number(q); log.clear(); } });
     const sndB = c.button(S.snd, () => { sound = !sound; if (!sound) tone.off(); });
     const btn = (s: string, d: number) => c.button(s, () => move(d));
     const l1E = c.entry({ label: S.L1, unit: cm });
@@ -165,10 +168,17 @@ export default kit.defineLab({
       ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fillRect(RES[0], ry, 56, 70);
       ctx.fillStyle = D.water; ctx.fillRect(RES[0], ry + 30, 56, 40);
       ctx.strokeStyle = D.glass; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(RES[0], ry); ctx.lineTo(RES[0], ry + 70); ctx.lineTo(RES[0] + 56, ry + 70); ctx.lineTo(RES[0] + 56, ry); ctx.stroke();
-      kit.txtWrap(ctx, S.drag, RES[0] + 28, ry + 110 < H ? ry + 86 : ry - 40, 110, { size: 11, color: D.ac });
+      kit.txtWrap(ctx, S.drag, RES[0] + 28, ry - 30, 112, { size: 11, color: D.ac });
       // sound level meter and the magnifier on the water level
       meter(ctx, MM, shown, { max: 80, minor: 2, major: 10, digits: 0 }, { letter: c.t('дБ', 'dB'), unit: S.meterT, lang: c.lang });
-      kit.inset(ctx, [X - TW / 2 - 40, yw - 14, 70, 28], [620, 250, 250, 100], tube, S.zoom);
+      zoom(ctx, [X - TW / 2 - 40, yw - 14, 70, 28], [620, 226, 250, 92], tube, S.zoom);
+      // the logger: sound level against the length of the air column, filled in as the water moves
+      log.set(Math.round(Lw * 10), dB);
+      L.plotPanel(ctx, LG, { mx: 20, my: 10, nx: 2, ny: 2, xl: c.t('L, см', 'L, cm'), yl: c.t('дБ', 'dB'), lang: c.lang, dx: 0 });
+      ctx.fillStyle = D.ac;
+      for (const [k, d] of log) ctx.fillRect(L.px(LG, k / 10) - 1.5, L.py(LG, Math.min(LG.y1, d)) - 1.5, 3, 3);
+      L.cursor(ctx, LG, Lw, D.red, '');
+      kit.txt(ctx, S.log, LG.x + LG.w, LG.y - 12, { size: 11, align: 'right', color: D.mute });
     });
     c.msg.say(c.t('Су деңгейін төмен түсіре отырып, дыбыс күшейетін екі орынды табыңыз.', 'Lower the water and find the two places where the sound gets louder.'));
   },

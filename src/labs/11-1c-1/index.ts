@@ -3,6 +3,7 @@ import * as kit from '../../kit';
 import * as L from '../_lib/L-osc';
 import { meter, needleSpot, readOk } from '../_lib/B-circuit';
 import { cap, pu, fitRange } from '../_lib/P-ac';
+import { card } from '../_lib/QA-B';
 import { SCREENS, RANGES, type ScreenId, wavelength, detector, pattern } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -16,7 +17,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'Қабылдағыш вибратордағы детектор жоғары жиілікті тербелістерді түзетеді; микроамперметрдің көрсетуі қабылданған толқын қуатына пропорционал.',
     ],
     steps: [
-      'Қабылдағышты таратқыштың осіне перпендикуляр ($θ = 90°$) қойыңыз. Қашықтықты $r$ өзгерте отырып, микроамперметр көрсетуін $I$ оқып, кестеге жазыңыз.',
+      'Қабылдағыш вибратор әрқашан таратқышқа қаратылған, оның стерженьдері толқынның $vec E$ векторы бойымен бағытталған. Қабылдағышты таратқыштың осіне перпендикуляр ($θ = 90°$) қойыңыз. Қашықтықты $r$ өзгерте отырып, микроамперметр көрсетуін $I$ оқып, кестеге жазыңыз.',
       'Кестеде $I r^2$ көбейтіндісін салыстырыңыз. Ол тұрақты ма?',
       'Қабылдағышты тышқанмен немесе сырғытпамен басқа бұрыштарға жылжытып, $I(θ)$ тәуелділігін бақылаңыз.',
       'Вибраторлардың арасына шыны, ағаш және металл тақталарды қойып, сигналдың қалай өзгеретінін тексеріңіз.',
@@ -38,7 +39,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'The detector in the receiving dipole rectifies the high-frequency oscillations; the microammeter reading is proportional to the power received.',
     ],
     steps: [
-      'Put the receiver at right angles to the transmitter’s axis ($θ = 90°$). Change the distance $r$, read the microammeter $I$ each time and record it.',
+      'The receiving dipole always faces the transmitter, its rods along the wave’s field $vec E$. Put the receiver at right angles to the transmitter’s axis ($θ = 90°$). Change the distance $r$, read the microammeter $I$ each time and record it.',
       'Compare the products $I r^2$ in the table. Are they constant?',
       'Drag the receiver (or use the sliders) to other angles and watch how $I$ depends on $θ$.',
       'Put glass, wooden and metal plates between the dipoles and see how the signal changes.',
@@ -153,7 +154,8 @@ export default kit.defineLab({
         ctx.save(); ctx.translate(mx, my); ctx.rotate(a); kit.box(ctx, -5, -38, 10, 76, PLATE[sc], D.line, 2); ctx.restore();
       }
       // the receiver, parallel to the transmitter, with its detector box
-      L.dipole(ctx, p.x, p.y, 56, 0, D.red);
+      // the receiver is kept facing the transmitter, its rods along the wave's field E (square to the line joining them)
+      L.dipole(ctx, p.x, p.y, 56, ((th - 90) * Math.PI) / 180, D.red);
       kit.box(ctx, p.x + 8, p.y - 9, 26, 18, '#f2f3f6', D.line, 3);
       kit.txt(ctx, '→|', p.x + 21, p.y + 1, { size: 10, weight: 700 });
       kit.circle(ctx, p.x, p.y, 32, drag ? 'rgba(214,69,53,0.08)' : 'rgba(0,0,0,0)', 'rgba(214,69,53,0.35)', 1);
@@ -167,6 +169,7 @@ export default kit.defineLab({
       const pic = () => meter(ctx, MA, shown, rg, { letter: 'µA', unit: uA, lang: c.lang, title: '' });
       pic();
       kit.inset(ctx, needleSpot(MA, shown, rg), ZOOM, pic, S.zoom);
+      card(ctx, 650, 300, 220, [`I ∼ sin²θ / r²`, `θ = ${th}°:  sin²θ = ${c.n(pattern(th), 2)}`, `${c.t('Шкала шегі', 'Range')}: ${rg.max} ${uA}`], { size: 13, gap: 26 });
     });
     c.msg.say(c.t('Қабылдағышты жылжытып, микроамперметрдің көрсетуін оқыңыз және кестеге жазыңыз.', 'Move the receiver, read the microammeter and record it.'));
   },

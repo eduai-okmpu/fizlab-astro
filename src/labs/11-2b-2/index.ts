@@ -121,13 +121,23 @@ export default kit.defineLab({
     };
     const part1 = () => {
       const b = block();
-      kit.txt(ctx, `${S.core}, n₁ = ${c.n(f().n1, 2)}`, CX - 70, CY - 40, { size: 12, color: '#2c5d8f' });
-      kit.txt(ctx, `${S.clad}, n₂ = ${c.n(f().n2, 2)}`, CX - 70, CY + 40, { size: 12, color: '#2f6b3a' });
+      kit.txt(ctx, `${S.core}, n₁ = ${c.n(f().n1, 2)}`, CX - 70, CY - 40, { size: 12, color: '#2c5d8f', bg: 'rgba(255,255,255,0.8)' });
+      kit.txt(ctx, `${S.clad}, n₂ = ${c.n(f().n2, 2)}`, CX - 70, CY + 40, { size: 12, color: '#2f6b3a', bg: 'rgba(255,255,255,0.8)' });
       const ar = a * RAD, px = CX - Math.sin(ar) * (R + 8), py = CY - Math.cos(ar) * (R + 8);
       kit.inset(ctx, [px - 26, py - 18, 52, 36], [560, 24, 300, 200], block, `${S.zoom}: α`);
       kit.txt(ctx, `α = ${c.n(a, 1)}°`, 570, 262, { size: 16, align: 'left', weight: 600 });
       if (b === null) kit.txt(ctx, S.tir, 570, 296, { size: 16, align: 'left', weight: 700, color: D.red });
       else kit.txt(ctx, `${S.refr}: β = ${c.n(b, 1)}°`, 570, 296, { size: 13, align: 'left', color: b > 80 ? D.orange : D.ink });
+      // how the light divides between the reflected and the refracted ray
+      const Rf = b === null ? 1 : reflectance(f().n1, f().n2, a * RAD);
+      kit.txt(ctx, c.t('Жарық энергиясының бөлінуі', 'How the light energy divides'), 570, 336, { size: 12, align: 'left', color: D.mute });
+      [[c.t('шағылған', 'reflected'), Rf, D.red], [c.t('сынған', 'refracted'), 1 - Rf, D.orange]].forEach(([lbl, v, col], i) => {
+        const y = 352 + i * 30;
+        kit.box(ctx, 650, y, 200, 18, D.soft, D.rule, 3);
+        if ((v as number) > 0.002) kit.box(ctx, 650, y, 200 * (v as number), 18, col as string, null, 3);
+        kit.txt(ctx, lbl as string, 644, y + 9, { size: 12, align: 'right' });
+        kit.txt(ctx, `${c.n(100 * (v as number), 0)} %`, 856, y + 9, { size: 12, align: 'left' });
+      });
     };
 
     // ---- part 2: the fibre

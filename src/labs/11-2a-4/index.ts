@@ -136,7 +136,10 @@ export default kit.defineLab({
         if (r10 % 10 === 0 && r10 !== 0) kit.txt(ctx, String(Math.abs(r10 / 10)), X, MY + 19, { size: 10, color: '#fff', bg: 'rgba(20,22,28,0.6)' });
       }
       const X = MX + xc * PX;
-      kit.line(ctx, X, MY - Math.sqrt(Math.max(0, MR * MR - (X - MX) ** 2)), X, MY + Math.sqrt(Math.max(0, MR * MR - (X - MX) ** 2)), '#ffd43b', 1.5);
+      const hy = Math.sqrt(Math.max(0, MR * MR - (X - MX) ** 2));
+      kit.line(ctx, X, MY - hy, X, MY + hy, 'rgba(255,255,255,0.9)', 4);
+      kit.line(ctx, X, MY - hy, X, MY + hy, D.red, 1.6);
+      ctx.fillStyle = D.red; ctx.beginPath(); ctx.moveTo(X, MY - MR - 9); ctx.lineTo(X - 7, MY - MR - 21); ctx.lineTo(X + 7, MY - MR - 21); ctx.closePath(); ctx.fill();
       kit.txt(ctx, `${S.modes.rings}, ${LENSES[li][c.lang]}`, MX, MY + MR + 22, { size: 12, color: D.mute });
     };
 

@@ -149,8 +149,8 @@ export default kit.defineLab({
       rows.forEach(([a, b], j) => { kit.txt(ctx, a, RX + 16, 74 + j * 26, { size: 13, align: 'left', color: D.mute }); kit.txt(ctx, b, RX + 210, 74 + j * 26, { size: 13, weight: 600, align: 'left' }); });
       // planet and the Earth to scale
       kit.txt(ctx, S.scale, RX + 16, 222, { size: 11, color: D.mute, align: 'left' });
-      const rp = Math.max(1.5, (64 * p.R) / 69911), re = (64 * 6371) / 69911, cy = 300;
-      if (p.id === 'saturn') { ctx.strokeStyle = '#b89f5d'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(RX + 120, cy, rp * 2.1, rp * 0.6, -0.25, 0, Math.PI * 2); ctx.stroke(); }
+      const big = Math.max(p.R, 6371), rp = Math.max(1.5, (60 * p.R) / big), re = (60 * 6371) / big, cy = 300;
+      if (p.id === 'saturn') { ctx.strokeStyle = '#b89f5d'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(RX + 120, cy, rp * 1.75, rp * 0.5, -0.25, 0, Math.PI * 2); ctx.stroke(); }
       kit.circle(ctx, RX + 120, cy, rp, p.color, D.line, 1);
       kit.txt(ctx, p[L], RX + 120, cy + 76, { size: 11, color: D.mute });
       kit.circle(ctx, RX + 290, cy, re, PLANETS[2].color, D.line, 1);

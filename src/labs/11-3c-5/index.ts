@@ -2,7 +2,7 @@
 import * as kit from '../../kit';
 import * as F from '../_lib/F-nuclear';
 import * as N from '../_lib/N-quantum';
-import { CORE, kEff, reactivity, powerAfter, doubling, u235PerDay, FUELS } from './physics';
+import { CORE, kEff, reactivity, powerAfter, doubling, FUELS } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -138,7 +138,7 @@ export default kit.defineLab({
       kMeter();
       const A = (55 * Math.PI) / 180, ang = -A + ((Math.max(0.936, Math.min(1.064, k)) - 0.94) / 0.12) * 2 * A;
       const tx = MX + Math.sin(ang) * MW * 0.4, ty = MY + MW * 0.72 * 0.32 - Math.cos(ang) * MW * 0.4;
-      kit.inset(ctx, [tx - 34, ty - 22, 68, 40], [700, 30, 180, 106], kMeter, S.mag);
+      kit.inset(ctx, [tx - 44, ty - 26, 88, 52], [690, 30, 190, 112], kMeter, S.mag);
       const stt = Math.abs(reactivity(k)) < 2e-4 ? 1 : k > 1 ? 0 : 2;
       N.lcd(ctx, GX, 214, 130, c.n(P, P < 10 ? 2 : 0), S.Pw);
       kit.txt(ctx, `${c.n(P * CORE.nominalMW / 100, 0)} ${c.t('МВт', 'MW')} · ${S.state[stt]}`, GX + 140, 231, { size: 12, align: 'left', color: stt === 0 ? D.red : stt === 1 ? D.green : D.ac });
@@ -157,7 +157,7 @@ export default kit.defineLab({
         const e = Math.floor(Math.log10(u.J)), m = u.J / 10 ** e;
         kit.txt(ctx, `${c.n(m, 1)}·10^${e}`.replace(/\^(\d+)/, (_, d) => d.split('').map((x: string) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(x)]).join('')), 700, y + 48, { size: 12, align: 'left' });
       });
-      kit.txt(ctx, c.t(`3000 МВт: ≈ ${c.n(u235PerDay(3e9), 1)} кг ²³⁵U/тәул.`, `3000 MW: ≈ ${c.n(u235PerDay(3e9), 1)} kg ²³⁵U/day`), 790, 446, { size: 11, color: D.mute });
+      kit.txt(ctx, c.t('шкала логарифмдік; 1 бөліну ≈ 200 МэВ', 'logarithmic scale; 1 fission ≈ 200 MeV'), 790, 446, { size: 11, color: D.mute });
     });
     c.msg.say(c.t(`Стерженьдерді жылжытып, k өлшегішін бақылаңыз.`, 'Move the rods and watch the k meter.'));
   },

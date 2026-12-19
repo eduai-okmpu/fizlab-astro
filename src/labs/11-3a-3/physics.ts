@@ -30,9 +30,12 @@ export function recoilAngle(deg: number, l0 = L0): number {
 /** Planck constant from a measured Compton wavelength (pm): h = λ_C·m_e·c. */
 export const hFromLC = (lc: number): number => lc * 1e-12 * ME * C;
 
-/** Spectrometer signal at wavelength pm: unshifted and shifted peaks (Gaussian, width 0.35 pm), counts per second. */
+/** Width (standard deviation) of a line on the crystal spectrometer, pm: narrow enough to part the two peaks from θ = 30°. */
+export const WIDTH = 0.1;
+
+/** Spectrometer signal at wavelength pm: unshifted and shifted peaks (Gaussian, width WIDTH), counts per second. */
 export function signal(pm: number, deg: number, bound: number): number {
-  const g = (x: number, m: number) => Math.exp(-((x - m) ** 2) / (2 * 0.35 ** 2));
+  const g = (x: number, m: number) => Math.exp(-((x - m) ** 2) / (2 * WIDTH ** 2));
   const ang = (deg * Math.PI) / 180;
   return 400 * ((0.6 + 0.4 * Math.cos(ang) ** 2) * g(pm, scattered(deg)) + bound * 0.6 * g(pm, L0)) + 15;
 }

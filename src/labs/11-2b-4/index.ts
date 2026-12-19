@@ -3,6 +3,7 @@ import * as kit from '../../kit';
 import { TUBE, gamma, divisions, gammaFrom, magnifierObject, objectiveObject, type Kind } from './physics';
 import { lens, objArrow } from '../_lib/C-optics';
 import { trace, polyRay, eye } from '../_lib/Q-optics-rel';
+import { card } from '../_lib/QA-B';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -53,7 +54,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 450, AX = 200, VX = 745, VY = 190, VR = 125, OR = '#e8590c';
+const W = 900, H = 440, AX = 172, VX = 745, VY = 190, VR = 125, OR = '#e8590c', GR = '#2f8a4a';
 
 export default kit.defineLab({
   sheet,
@@ -104,42 +105,55 @@ export default kit.defineLab({
     const diag = chart.add({ name: '', color: '#adb5bd', points: [[0, 0], [10, 10]], dash: [5, 4] });
     const dots = chart.add({ name: '', color: D.ac, points: [], dots: true });
 
-    const fMark = (x: number) => { kit.circle(ctx, x, AX, 2.5, D.ink, null); kit.txt(ctx, 'F', x, AX + 12, { size: 11 }); };
-    const rays = (x0: number, y0: number, ms: number[], ls: { x: number; F: number }[], xEnd: number) => ms.map((m) => { const p = trace(x0, y0, m, ls, xEnd, AX); polyRay(ctx, p, OR); return p; });
+    const fMark = (x: number, lbl = 'F') => { kit.circle(ctx, x, AX, 3, D.ink, null); kit.txt(ctx, lbl, x, AX + 13, { size: 11, weight: 600 }); };
+    const go = (x0: number, y0: number, m: number, ls: { x: number; F: number }[], xEnd: number, col: string) => { const p = trace(x0, y0, m, ls, xEnd, AX); polyRay(ctx, p, col, 1.7); return p; };
+    const FORM = { mag: 'Γ = φ / φ₀ = d₀ / F', mic: 'Γ = φ / φ₀ = Δ·d₀ / (F₁·F₂)', tel: 'Γ = φ / φ₀ = F₁ / F₂' } as const;
 
     const diagram = () => {
-      kit.line(ctx, 15, AX, 575, AX, D.mute, 1, [8, 5]);
+      kit.line(ctx, 15, AX, 590, AX, D.mute, 1, [8, 5]);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 600, 330); ctx.clip();
       if (kind === 'mag') {
-        const k = 16, xl = 470, d = magnifierObject(f1()), xo = xl - d * k, xi = xl - 25 * k, ho = 14, hi = (ho * 25) / d;
-        lens(ctx, xl, AX, 62, 'conv'); fMark(xl - f1() * k); fMark(xl + f1() * k);
-        const ps = rays(xo, AX - ho, [0, ho / (xl - xo)], [{ x: xl, F: f1() * k }], xl + 60);
-        for (const p of ps) { const [x1, y1] = p[1], [x2, y2] = p[2]; kit.line(ctx, x1, y1, xi, y1 + ((y2 - y1) / (x2 - x1)) * (xi - x1), OR, 1, [4, 4]); }
+        const k = 16, xl = 480, d = magnifierObject(f1()), xo = xl - d * k, xi = xl - 25 * k, ho = 14, hi = (ho * 25) / d;
+        lens(ctx, xl, AX, 70, 'conv'); fMark(xl - f1() * k); fMark(xl + f1() * k, "F'");
+        [[0, OR], [ho / (xl - xo), GR]].forEach(([m, col]) => {
+          const p = go(xo, AX - ho, m as number, [{ x: xl, F: f1() * k }], xl + 70, col as string);
+          const [x1, y1] = p[1], [x2, y2] = p[2];
+          kit.line(ctx, x1, y1, xi, y1 + ((y2 - y1) / (x2 - x1)) * (xi - x1), col as string, 1, [4, 4]);
+        });
         objArrow(ctx, xo, AX, ho, D.ac); objArrow(ctx, xi, AX, hi, D.violet, true);
-        kit.txt(ctx, S.virt, xi, AX + 18, { size: 11, color: D.violet }); kit.txt(ctx, S.lensW, xl, AX - 76, { size: 11, color: D.mute });
+        kit.txt(ctx, S.virt, xi, AX + 18, { size: 11, color: D.violet });
+        kit.txt(ctx, `d₀ = 25 ${cm}`, (xi + xl) / 2, AX + 40, { size: 11, color: D.mute });
+        kit.arrow(ctx, (xi + xl) / 2 - 40, AX + 28, xi + 2, AX + 28, D.mute, 1, 6); kit.arrow(ctx, (xi + xl) / 2 + 40, AX + 28, xl - 2, AX + 28, D.mute, 1, 6);
+        kit.txt(ctx, S.lensW, xl, AX - 84, { size: 11, color: D.mute });
         eye(ctx, xl + 40, AX);
       } else if (kind === 'mic') {
-        const k = 17, d1 = objectiveObject(f1()), xo = 60, x1 = xo + d1 * k, xi = x1 + (f1() + TUBE) * k, x2 = xi + f2() * k, ho = 5, hi = (ho * TUBE) / f1();
-        lens(ctx, x1, AX, 40, 'conv'); lens(ctx, x2, AX, 135, 'conv');
-        fMark(x1 + f1() * k); fMark(x2 - f2() * k);
-        rays(xo, AX - ho, [0, ho / (x1 - xo)], [{ x: x1, F: f1() * k }, { x: x2, F: f2() * k }], x2 + 70);
+        const k = 17, d1 = objectiveObject(f1()), xo = 46, x1 = xo + d1 * k, xi = x1 + (f1() + TUBE) * k, x2 = xi + f2() * k, ho = 8, hi = (ho * TUBE) / f1();
+        const ls = [{ x: x1, F: f1() * k }, { x: x2, F: f2() * k }];
+        lens(ctx, x1, AX, 36, 'conv'); lens(ctx, x2, AX, 140, 'conv');
+        fMark(x1 + f1() * k, "F₁'"); fMark(x2 - f2() * k, 'F₂');
+        go(xo, AX - ho, 0, ls, x2 + 70, OR);
+        go(xo, AX - ho, ho / (x1 - xo), ls, x2 + 70, GR);
+        // the image is in the eyepiece's focal plane: the rays leave parallel to the line from it through the eyepiece centre
+        kit.line(ctx, xi, AX + hi, x2 + 70, AX + hi + ((AX - (AX + hi)) / (x2 - xi)) * (x2 + 70 - xi), D.mute, 1, [4, 4]);
         objArrow(ctx, xo, AX, ho, D.ac); objArrow(ctx, xi, AX, -hi, D.violet);
-        kit.txt(ctx, S.real, xi, AX - 14, { size: 11, color: D.violet });
-        kit.txt(ctx, S.obj, x1, AX + 56, { size: 11, color: D.mute }); kit.txt(ctx, S.eyep, x2, AX - 148, { size: 11, color: D.mute });
-        kit.txt(ctx, `Δ = ${TUBE} ${cm}`, (x1 + xi) / 2, AX - 14, { size: 11, color: D.mute });
+        kit.txt(ctx, S.real, xi - 8, AX + hi * 0.55, { size: 11, color: D.violet, align: 'right' });
+        kit.txt(ctx, S.obj, x1, AX + 52, { size: 11, color: D.mute }); kit.txt(ctx, S.eyep, x2, AX - 152, { size: 11, color: D.mute });
+        const xa = x1 + f1() * k;
+        kit.arrow(ctx, (xa + xi) / 2 - 30, AX - 26, xa + 2, AX - 26, D.mute, 1, 6); kit.arrow(ctx, (xa + xi) / 2 + 30, AX - 26, xi - 2, AX - 26, D.mute, 1, 6);
+        kit.txt(ctx, `Δ = ${TUBE} ${cm}`, (xa + xi) / 2, AX - 26, { size: 11, color: D.mute });
         eye(ctx, x2 + 30, AX);
       } else {
-        const k = 4, x1 = 70, x2 = x1 + (f1() + f2()) * k, m0 = 0.03;
-        lens(ctx, x1, AX, 58, 'conv'); lens(ctx, x2, AX, 40, 'conv'); fMark(x1 + f1() * k);
-        rays(20, AX - 40 - m0 * 50, [m0], [{ x: x1, F: f1() * k }, { x: x2, F: f2() * k }], x2 + 60);
-        rays(20, AX - m0 * 50, [m0], [{ x: x1, F: f1() * k }, { x: x2, F: f2() * k }], x2 + 60);
-        rays(20, AX + 40 - m0 * 50, [m0], [{ x: x1, F: f1() * k }, { x: x2, F: f2() * k }], x2 + 60);
-        kit.txt(ctx, S.far, 22, AX - 78, { size: 11, align: 'left', color: D.mute });
-        kit.txt(ctx, S.obj, x1, AX + 74, { size: 11, color: D.mute }); kit.txt(ctx, S.eyep, x2, AX - 56, { size: 11, color: D.mute });
-        eye(ctx, x2 + 30, AX);
+        const k = 4, x1 = 64, x2 = x1 + (f1() + f2()) * k, m0 = 0.035;
+        const ls = [{ x: x1, F: f1() * k }, { x: x2, F: f2() * k }];
+        lens(ctx, x1, AX, 64, 'conv'); lens(ctx, x2, AX, 40, 'conv'); kit.circle(ctx, x1 + f1() * k, AX, 3, D.ink, null); kit.txt(ctx, "F₁' = F₂", x1 + f1() * k - 6, AX - 16, { size: 11, weight: 600, align: 'right' });
+        for (const h of [-44, 0, 44]) go(16, AX + h - m0 * (x1 - 16), m0, ls, x2 + 70, OR);
+        kit.txt(ctx, S.far, 22, AX - 84, { size: 11, align: 'left', color: D.mute });
+        kit.txt(ctx, S.obj, x1, AX + 80, { size: 11, color: D.mute }); kit.txt(ctx, S.eyep, x2, AX - 56, { size: 11, color: D.mute });
+        kit.txt(ctx, `F₁ + F₂ = ${c.n(f1() + f2(), 1)} ${cm}`, (x1 + x2) / 2, AX + 80, { size: 11, color: D.mute });
+        eye(ctx, x2 + 34, AX);
       }
-      kit.txt(ctx, `${S.kinds[kind]}: ${fText(kind, f1(), f2())}`, 20, 380, { size: 14, align: 'left', weight: 600 });
-      if (kind === 'mic') kit.txt(ctx, `Δ = ${TUBE} ${cm}, d₀ = 25 ${cm}`, 20, 404, { size: 13, align: 'left', color: D.mute });
-      if (kind === 'mag') kit.txt(ctx, `d₀ = 25 ${cm}`, 20, 404, { size: 13, align: 'left', color: D.mute });
+      ctx.restore();
+      card(ctx, 20, 340, 560, [`${S.kinds[kind]}: ${fText(kind, f1(), f2())}`, `${FORM[kind]}${kind === 'mic' ? `,   Δ = ${TUBE} ${cm}, d₀ = 25 ${cm}` : kind === 'mag' ? `,   d₀ = 25 ${cm}` : ''}`], { size: 14, gap: 28 });
     };
 
     const view = () => {

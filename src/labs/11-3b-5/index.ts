@@ -1,6 +1,7 @@
 /** 11.3B-5 How a laser works: pump a four-level medium in a resonator, read the output power against the pump power and find the threshold and the slope efficiency. */
 import * as kit from '../../kit';
 import * as F from '../_lib/F-nuclear';
+import { sci } from '../_lib/Q-optics-rel';
 import { MEDIA, MIRRORS, output, inversion, photonEV, photonRate, fromPoints } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -124,7 +125,9 @@ export default kit.defineLab({
       if (mi === 0) for (let k = 0; k < 6; k++) { kit.box(ctx, 140 + k * 55, RY + 50, 30, 14, '#3d4048', null, 2); if (P > 0) kit.arrow(ctx, 155 + k * 55, RY + 48, 155 + k * 55, RY + 30, `rgba(217,130,43,${0.3 + 0.07 * P})`, 2, 7); }
       else { kit.box(ctx, 140, RY + 32, 20, 12, D.metalDark, null, 2); kit.box(ctx, 415, RY + 32, 20, 12, D.metalDark, null, 2); if (P > 0) { ctx.fillStyle = `rgba(255,110,140,${0.06 + 0.03 * P})`; ctx.fillRect(117, RY - 24, 341, 48); } }
       kit.txt(ctx, `${S.pump}: ${c.n(P, 1)} ${S.Wt}`, 288, RY + 80, { size: 12, color: D.orange, weight: 600 });
+      ctx.save(); ctx.beginPath(); ctx.rect(70, 50, 440, 170); ctx.clip();
       for (const p of ph) kit.circle(ctx, p.x, p.y, 2, `rgba(214,69,53,${p.t})`, null);
+      ctx.restore();
       const lc = mi === 0 ? '#8a3324' : F.wavelengthColor(m().nm);
       if (lasing) {
         const k = Math.min(1, shown / rng().max);
@@ -145,10 +148,14 @@ export default kit.defineLab({
       kit.arrow(ctx, 150, 300, 165, 328, D.mute, 1.2, 6); kit.txt(ctx, S.fast, 205, 300, { size: 10, align: 'left', color: D.mute });
       kit.arrow(ctx, 180, 332, 180, 408, lc, 3, 9); kit.txt(ctx, S.las, 205, 370, { size: 10, align: 'left', color: D.ink });
       kit.arrow(ctx, 150, 412, 165, 448, D.mute, 1.2, 6); kit.txt(ctx, S.fast, 205, 432, { size: 10, align: 'left', color: D.mute });
-      const n2 = 0.05 + 0.5 * inv, n1 = 0.05;
-      kit.box(ctx, 300, 330 - 4, 150 * n2, 8, D.red, null, 2); kit.box(ctx, 300, 410 - 4, 150 * n1, 8, '#9aa1ad', null, 2);
-      kit.txt(ctx, `N₂ > N₁: ${S.inv}`, 300, 300, { size: 11, align: 'left', color: inv > 0 ? D.red : D.mute });
-      kit.txtWrap(ctx, c.t(`Фотон энергиясы ${c.n(photonEV(m().nm), 2)} эВ. Секундына шамамен ${c.n(photonRate(Pout, m().nm) / 1e15, 1)}·10¹⁵ фотон шығады.`, `Photon energy ${c.n(photonEV(m().nm), 2)} eV. About ${c.n(photonRate(Pout, m().nm) / 1e15, 1)}·10¹⁵ photons leave per second.`), 470, 400, 410, { size: 12, color: D.mute, align: 'left' });
+      // populations of the two laser levels
+      const n2 = 0.03 + 0.6 * inv, n1 = 0.03;
+      kit.txt(ctx, c.t('Деңгейлердегі атомдар саны', 'Atoms on the levels'), 330, 300, { size: 11, align: 'left', color: D.mute });
+      kit.txt(ctx, 'N₂', 322, 330, { size: 12, align: 'right' }); kit.txt(ctx, 'N₁', 322, 410, { size: 12, align: 'right' });
+      kit.box(ctx, 330, 330 - 5, 120 * n2, 10, D.red, null, 2); kit.box(ctx, 330, 410 - 5, 120 * n1, 10, '#9aa1ad', null, 2);
+      kit.txt(ctx, inv > 0 ? `N₂ > N₁: ${S.inv}` : c.t('айдау жоқ: N₂ ≈ N₁ ≈ 0', 'no pump: N₂ ≈ N₁ ≈ 0'), 330, 370, { size: 12, align: 'left', color: inv > 0 ? D.red : D.mute, weight: 600 });
+      const rate = Pout > 0 ? sci(photonRate(Pout, m().nm), 1, L) : '0';
+      kit.txtWrap(ctx, c.t(`Фотон энергиясы ${c.n(photonEV(m().nm), 2)} эВ. Секундына шамамен ${rate} фотон шығады.`, `Photon energy ${c.n(photonEV(m().nm), 2)} eV. About ${rate} photons leave per second.`), 520, 400, 360, { size: 12, color: D.mute, align: 'left' });
     });
     c.msg.say(c.t('Айдау қуатын нөлден біртіндеп арттырыңыз.', 'Raise the pump power step by step from zero.'));
   },

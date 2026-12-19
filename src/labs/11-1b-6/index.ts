@@ -1,10 +1,11 @@
 /** 11.1B-6 Transmitting electric power over distance: choose the line voltage, length and wire section, read the line current and find how much power is lost as heat in the wires. */
 import * as kit from '../../kit';
 import * as L from '../_lib/L-osc';
-import { meter, meterSym, needleSpot, wire, readOk } from '../_lib/B-circuit';
-import { lcd } from '../_lib/K-mag';
-import { pu, pylon, transformerSym, house, cap, fitRange } from '../_lib/P-ac';
-import { P0, VOLTAGES, SECTIONS, RANGES, line, loss, sent, lineResistance } from './physics';
+import { meterSym, needleSpot, wire, readOk, type Pt } from '../_lib/B-circuit';
+import * as E from '../_lib/E-waves';
+import { pu, transformerSym, house, cap, fitRange } from '../_lib/P-ac';
+import { zoom, meterAC, acFlow } from '../_lib/QA-A';
+import { P0, VOLTAGES, SECTIONS, RANGES, line, loss, sent, lineResistance, lineCurrent, lossShare } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -54,22 +55,42 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 };
 
 const W = 900, H = 460, G = 400;
-const MA = { x: 300, y: 12, w: 210, h: 160 };
-const ZOOM: [number, number, number, number] = [528, 36, 180, 84];
-const PY = [270, 400, 530, 660];
+const MA = { x: 236, y: 10, w: 210, h: 160 };
+const ZOOM: [number, number, number, number] = [470, 46, 196, 84];
+const PY = [290, 420, 550, 680];
+const YU = 262, YL = 292, ARM = 22, SAG = 16;
 const COLORS = ['#2f6fdf', '#d9480f', '#2b8a3e', '#7a4fc2', '#d9a400', '#0b7285', '#c2255c', '#868e96'];
 type Row = { U: number; l: number; S: number; I: number; ok: boolean };
+
+/** A lattice tower of height h at (x, ground y) with two cross-arms; the conductors hang on the right-hand insulators. */
+function tower(c: CanvasRenderingContext2D, x: number, y: number, h: number) {
+  const top = y - h, D = kit.COL;
+  c.strokeStyle = D.metalDark; c.lineWidth = 1.6;
+  c.beginPath(); c.moveTo(x - 24, y); c.lineTo(x - 4, top); c.lineTo(x + 4, top); c.lineTo(x + 24, y); c.stroke();
+  c.lineWidth = 1;
+  for (let k = 0; k < 6; k++) {
+    const y1 = top + (h * k) / 6, y2 = top + (h * (k + 1)) / 6, w1 = 4 + (20 * k) / 6, w2 = 4 + (20 * (k + 1)) / 6;
+    c.beginPath(); c.moveTo(x - w1, y1); c.lineTo(x + w2, y2); c.moveTo(x + w1, y1); c.lineTo(x - w2, y2); c.stroke();
+  }
+  for (const ya of [YU - 10, YL - 10]) {
+    kit.line(c, x - ARM - 4, ya, x + ARM + 4, ya, D.metalDark, 2.4);
+    for (const s of [-1, 1]) kit.line(c, x + s * ARM, ya, x + s * ARM, ya + 10, '#8aa0b8', 3.5);
+  }
+}
+
+/** Points of a sagging span from (x0, y) to (x1, y). */
+const span = (x0: number, x1: number, y: number, sag: number): Pt[] => Array.from({ length: 13 }, (_, i) => { const k = i / 12; return [x0 + (x1 - x0) * k, y + 4 * sag * k * (1 - k)] as Pt; });
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Электр станциясы, трансформаторлар, электр беру желісінің тіректері, қала, амперметр және вольтметрлер', U: 'Беру кернеуі U', l: 'Желінің ұзындығы l', S: 'Сымның қимасы S', rg: 'Амперметр шегі', I: 'Желідегі ток I', need: 'Ток күшін ампермен енгізіңіз.', over: 'Тілше шкаладан шығып кетті — үлкенірек шекті таңдаңыз.', small: 'Тілше тым аз ауытқыған — кішірек шекті таңдаңыз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. Дұрыс мәні ${v} А.`, st: 'Электр станциясы', up: 'жоғарылатқыш', down: 'төмендеткіш', town: 'Қала', zoom: 'Ұлғайтқыш', hot: 'Сымдар қызып кетті!', col: { n: '№', U: 'U, кВ', l: 'l, км', S: 'S, мм²', I: 'I, А', R: 'R, Ом', dP: 'ΔP = I²R, кВт', P: 'P = UI, МВт', sh: 'ΔP/P, %', ch: 'Тексеру' }, chart: 'Шығын үлесінің беру кернеуіне тәуелділігі' },
-      { scene: 'A power station, transformers, pylons of a power line, a town, an ammeter and voltmeters', U: 'Transmission voltage U', l: 'Length of the line l', S: 'Wire cross-section S', rg: 'Ammeter range', I: 'Current in the line I', need: 'Enter the current in amperes.', over: 'The needle is off the scale: choose a larger range.', small: 'The needle moves too little: choose a smaller range.', ok: 'Correct!', bad: (v: string) => `Wrong. The right value is ${v} A.`, st: 'Power station', up: 'step-up', down: 'step-down', town: 'Town', zoom: 'Magnifier', hot: 'The wires are overheating!', col: { n: 'No.', U: 'U, kV', l: 'l, km', S: 'S, mm²', I: 'I, A', R: 'R, Ω', dP: 'ΔP = I²R, kW', P: 'P = UI, MW', sh: 'ΔP/P, %', ch: 'Check' }, chart: 'Lost share of power against the transmission voltage' },
+      { scene: 'Электр станциясы, трансформаторлар, электр беру желісінің тіректері, қала, амперметр және вольтметрлер', U: 'Беру кернеуі U', l: 'Желінің ұзындығы l', S: 'Сымның қимасы S', rg: 'Амперметр шегі', I: 'Желідегі ток I', need: 'Ток күшін ампермен енгізіңіз.', over: 'Тілше шкаладан шығып кетті — үлкенірек шекті таңдаңыз.', small: 'Тілше тым аз ауытқыған — кішірек шекті таңдаңыз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. Дұрыс мәні ${v} А.`, st: 'Электр станциясы', up: 'жоғарылатқыш', down: 'төмендеткіш', town: 'Қала', zoom: 'Ұлғайтқыш', hot: 'Сымдар қызып кетті!', u1: 'Желі басындағы кернеу U₁', u2: 'Желі соңындағы кернеу U₂', theo: 'теория', col: { n: '№', U: 'U, кВ', l: 'l, км', S: 'S, мм²', I: 'I, А', R: 'R, Ом', dP: 'ΔP = I²R, кВт', P: 'P = UI, МВт', sh: 'ΔP/P, %', ch: 'Тексеру' }, chart: 'Шығын үлесінің беру кернеуіне тәуелділігі' },
+      { scene: 'A power station, transformers, pylons of a power line, a town, an ammeter and voltmeters', U: 'Transmission voltage U', l: 'Length of the line l', S: 'Wire cross-section S', rg: 'Ammeter range', I: 'Current in the line I', need: 'Enter the current in amperes.', over: 'The needle is off the scale: choose a larger range.', small: 'The needle moves too little: choose a smaller range.', ok: 'Correct!', bad: (v: string) => `Wrong. The right value is ${v} A.`, st: 'Power station', up: 'step-up', down: 'step-down', town: 'Town', zoom: 'Magnifier', hot: 'The wires are overheating!', u1: 'Voltage at the start U₁', u2: 'Voltage at the end U₂', theo: 'theory', col: { n: 'No.', U: 'U, kV', l: 'l, km', S: 'S, mm²', I: 'I, A', R: 'R, Ω', dP: 'ΔP = I²R, kW', P: 'P = UI, MW', sh: 'ΔP/P, %', ch: 'Check' }, chart: 'Lost share of power against the transmission voltage' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL, A = L.u('A', c.lang), kV = pu('kV', c.lang), km = pu('km', c.lang), mm2 = pu('mm2', c.lang);
-    let U: number = 6, l = 50, Sx: number = 95, ri = 2, phase = 0;
+    let U: number = 6, l = 50, Sx: number = 95, ri = 2;
     const now = () => line(U, l, Sx);
     const uSel = c.select<string>({ label: S.U, options: VOLTAGES.map((q) => ({ value: String(q), text: `${q} ${kV}` })), value: '6', onChange: (v) => { U = Number(v); iE.clear(); } });
     const lS = c.slider({ label: S.l, unit: km, min: 10, max: 100, step: 10, value: l, onInput: (v) => { l = v; iE.clear(); } });
@@ -88,6 +109,11 @@ export default kit.defineLab({
       const key = `${l}-${Sx}`;
       if (!series.has(key)) series.set(key, chart.add({ name: `${l} ${km}, ${Sx} ${mm2}`, color: COLORS[series.size % COLORS.length], points: [], dots: true }));
       const s = series.get(key)!; s.points.push([U, (100 * loss(a, R)) / sent(U * 1000, a)]); s.points.sort((p, q) => p[0] - q[0]);
+      if (!theo.has(key)) {
+        const th = chart.add({ name: '', color: s.color, points: [], dash: [5, 4] });
+        for (let u = 6; u <= 220; u += 2) th.points.push([u, 100 * lossShare(u * 1000, lineCurrent(u * 1000, l, Sx), R)]);
+        theo.set(key, th);
+      }
       chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(I, 1)));
       c.result({ U_kV: U, l_km: l, S_mm2: Sx, I_A: a, R_ohm: R, loss_kW: loss(a, R) / 1000, loss_percent: (100 * loss(a, R)) / sent(U * 1000, a) });
@@ -107,56 +133,58 @@ export default kit.defineLab({
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('U, кВ', 'U, kV'), yLabel: 'ΔP/P, %', x: [0, 230], y: [0, 100], legend: true });
 
+    const theo = new Map<string, kit.Series>();
+    let swing = 0;
     c.loop((dt) => {
       const q = now(), rg = RANGES[ri], shown = Math.min(q.I, rg.max * 1.05);
-      phase += dt * Math.min(3, 0.4 + q.I / 60);
+      swing += dt * 2 * Math.PI * 0.8;
       st.begin();
-      ctx.fillStyle = D.sky; ctx.fillRect(0, 180, W, G - 180);
+      ctx.fillStyle = D.sky; ctx.fillRect(0, 184, W, G - 184);
       ctx.fillStyle = D.grass; ctx.fillRect(0, G, W, H - G);
-      // the station and the step-up transformer
-      kit.box(ctx, 24, 300, 110, 100, '#d6d9df', D.line, 3);
-      kit.box(ctx, 98, 236, 18, 64, '#b9bec7', D.line, 2);
-      kit.circle(ctx, 62, 350, 18, '#fff', D.ink, 2); kit.txt(ctx, 'G', 62, 351, { size: 15, weight: 700 });
-      cap(ctx, S.st, 79, 418, D.ink, 11);
-      transformerSym(ctx, 180, 340, 16, S.up);
-      wire(ctx, [[80, 350], [150, 340]], D.ink, 1.5);
-      // line: wires from the transformer through the ammeter and over the pylons
-      const tips = PY.map((x) => ({ x, y: pylon(ctx, x, G, 150) }));
+      // the station: a hall with a chimney, the generator inside
+      kit.box(ctx, 96, 250, 20, 70, '#b9bec7', D.line, 2);
+      kit.box(ctx, 20, 300, 120, 100, '#d6d9df', D.line, 3);
+      for (const x of [36, 104]) kit.box(ctx, x, 318, 20, 22, '#eef3fb', D.line, 2);
+      kit.circle(ctx, 80, 362, 17, '#fff', D.ink, 2); kit.txt(ctx, 'G', 80, 363, { size: 15, weight: 700 });
+      cap(ctx, S.st, 80, 418, D.ink, 11);
+      transformerSym(ctx, 180, 362, 16);
+      cap(ctx, S.up, 192, 438, D.mute, 11);
+      wire(ctx, [[97, 362], [155, 362]], D.ink, 1.6);
+      // pylons and the two wires of the line; they redden as they heat up
+      for (const x of PY) tower(ctx, x, G, 164);
       const heat = Math.min(1, q.share * 2), col = `rgb(${Math.round(60 + 190 * heat)},${Math.round(64 - 30 * heat)},${Math.round(72 - 40 * heat)})`;
-      for (const s of [-30, 30]) {
-        const pts: [number, number][] = tips.map((p) => [p.x + s, p.y]);
-        pts.push([745, 340 + s / 6]);
-        ctx.strokeStyle = col; ctx.lineWidth = 2 + 2 * heat; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-        for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; ctx.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + 18, x1, y1); }
-        ctx.stroke();
-        // moving charges along the top wire's spans
-        for (let i = 0; i < tips.length - 1; i++) {
-          const k = (phase + i * 0.37) % 1, x0 = tips[i].x + s, x1 = tips[i + 1].x + s, yy = tips[i].y + 18 * 4 * k * (1 - k) * 0.5;
-          kit.circle(ctx, x0 + (x1 - x0) * k, yy + 2, 2.6, D.red, null);
-        }
+      const amp = Math.min(10, 2 + q.I / 40);
+      for (const y of [YU, YL]) {
+        const pts: Pt[] = [];
+        for (let i = 0; i < PY.length - 1; i++) pts.push(...span(PY[i] + ARM, PY[i + 1] + ARM, y, SAG));
+        ctx.strokeStyle = col; ctx.lineWidth = 2 + 2 * heat; ctx.beginPath(); pts.forEach(([x, yy], i) => (i ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy))); ctx.stroke();
+        acFlow(ctx, pts, swing, amp, 'rgba(29,43,216,0.85)', 30);
       }
-      // the start of the two wires: one straight from the transformer, the other through the ammeter
-      wire(ctx, [[205, 342], [236, 342], [236, tips[0].y], [PY[0] - 30, tips[0].y]], D.ink, 1.5);
-      wire(ctx, [[180, 324], [180, 240], [186, 240]], D.ink, 1.5);
-      meterSym(ctx, 186, 240, 246, 240, 'A', true, true);
-      wire(ctx, [[246, 240], [PY[0] + 30, 240], [PY[0] + 30, tips[0].y]], D.ink, 1.5);
-      cap(ctx, `l = ${l} ${km},  S = ${Sx} ${mm2}`, 465, 212, D.ink, 12, 600);
-      if (q.share > 0.3) cap(ctx, S.hot, 465, 236, D.red, 12, 600);
-      // step-down transformer and the town
-      transformerSym(ctx, 760, 340, 16, S.down);
+      // from the step-up transformer to the first pylon: the upper wire goes through the ammeter
+      wire(ctx, [[189, 346], [189, YU], [200, YU]], D.ink, 1.6);
+      meterSym(ctx, 200, YU, 256, YU, 'A', true, true);
+      wire(ctx, [[256, YU], [PY[0] + ARM, YU]], D.ink, 1.6);
+      wire(ctx, [[196, 362], [222, 362], [222, YL], [PY[0] + ARM, YL]], D.ink, 1.6);
+      // from the last pylon down to the step-down transformer and the town
+      const xe = PY[PY.length - 1] + ARM;
+      wire(ctx, [[xe, YU], [761, YU], [761, 346]], col, 1.8);
+      wire(ctx, [[xe, YL], [740, YL], [740, 362], [745, 362]], col, 1.8);
+      transformerSym(ctx, 770, 362, 16);
+      cap(ctx, S.down, 760, 438, D.mute, 11);
+      wire(ctx, [[795, 362], [810, 362], [810, 386]], D.ink, 1.6);
       const glow = q.Pload / P0;
-      for (const [x, w] of [[810, 34], [848, 28], [880, 22]] as const) house(ctx, x, G, w, glow);
-      wire(ctx, [[776, 340], [800, 360]], D.ink, 1.5);
-      cap(ctx, S.town, 846, 418, D.ink, 11);
-      // meters: line ammeter with magnifier, voltmeters at both ends
-      const pic = () => meter(ctx, MA, shown, rg, { letter: 'A', unit: A, lang: c.lang, title: '~' });
+      for (const [x, w] of [[818, 34], [854, 28], [884, 22]] as const) house(ctx, x, G, w, glow);
+      cap(ctx, S.town, 852, 418, D.ink, 11);
+      cap(ctx, `l = ${l} ${km},  S = ${Sx} ${mm2}`, 485, 206, D.ink, 12, 600);
+      if (q.share > 0.3) cap(ctx, S.hot, 485, 230, D.red, 12, 600);
+      // instruments: the line ammeter with its magnifier, and the voltages at both ends
+      const pic = () => meterAC(ctx, MA, shown, rg, 'A', A, c.lang);
       pic();
-      kit.inset(ctx, needleSpot(MA, shown, rg), ZOOM, pic, S.zoom);
-      kit.txt(ctx, 'U₁', 30, 150, { size: 14, weight: 600, align: 'left' });
-      lcd(ctx, 60, 132, 150, 36, c.n(q.U / 1000, 2), kV);
-      kit.txt(ctx, 'U₂', 730, 150, { size: 14, weight: 600, align: 'left' });
-      lcd(ctx, 760, 132, 124, 36, c.n(Math.max(0, q.U2) / 1000, 2), kV);
-      kit.txt(ctx, `P₀ = ${c.n(P0 / 1e6, 0)} ${L.u('MW', c.lang)}`, 822, 100, { size: 12, color: D.mute });
+      zoom(ctx, needleSpot(MA, shown, rg), ZOOM, pic, S.zoom);
+      kit.line(ctx, 228, YU - 16, 300, MA.y + MA.h, 'rgba(29,43,216,0.35)', 1, [3, 3]);
+      E.lcd(ctx, 110, 92, 150, `${c.n(q.U / 1000, 2)} ${kV}`, { h: 40, size: 20, label: S.u1 });
+      E.lcd(ctx, 790, 92, 150, `${c.n(Math.max(0, q.U2) / 1000, 2)} ${kV}`, { h: 40, size: 20, label: S.u2 });
+      kit.txt(ctx, `P₀ = ${c.n(P0 / 1e6, 0)} ${L.u('MW', c.lang)}`, 790, 132, { size: 11, color: D.mute });
     });
     c.msg.say(c.t('Беру кернеуін өзгерте отырып, әр жолы желідегі токты амперметрден оқып жазыңыз.', 'Change the transmission voltage and each time read the current in the line on the ammeter and record it.'));
   },

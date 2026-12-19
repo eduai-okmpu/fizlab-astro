@@ -1,7 +1,7 @@
 /** 11.2B-3 The thin lens equation: a candle, a converging lens and a screen on an optical bench; d and f read on the bench scale. */
 import * as kit from '../../kit';
 import { LENSES, imageDist, focal, power, magnification, blur, sharp, randomF } from './physics';
-import { ray, lens, candle, flame, bench } from '../_lib/C-optics';
+import { ray, lens, flame, bench } from '../_lib/C-optics';
 import { drag } from '../_lib/C-magnet';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -17,7 +17,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     steps: [
       'Линзаны таңдаңыз. Линзаны орындық бойымен жылжытып (тышқанмен немесе сырғытпамен), шамнан линзаға дейінгі қашықтықты өзгертіңіз.',
       'Экранды жылжытып, «Экрандағы кескін» терезесінде жалынның ең анық кескінін алыңыз.',
-      'Орындықтың шкаласы бойынша $d$ және $f$ қашықтықтарын сантиметрмен анықтап, енгізіңіз де, кестеге жазыңыз. Кестеде $F = {df}/{d + f}$, $D$ және $Γ$ есептеледі.',
+      'Орындықтың шкаласы бойынша (ұлғайтқыштардағы қызыл көрсеткіштерге қарап) $d$ және $f$ қашықтықтарын сантиметрмен анықтап, енгізіңіз де, кестеге жазыңыз. Кестеде $F = {df}/{d + f}$, $D$ және $Γ$ есептеледі.',
       'Әр линза үшін $d$-ны өзгертіп, кемінде 4 рет өлшеңіз. Белгісіз линзаның фокус аралығын табыңыз.',
     ],
     questions: [
@@ -39,7 +39,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     steps: [
       'Choose a lens. Move the lens along the bench (with the mouse or the slider) to change the distance from the candle to the lens.',
       'Move the screen until the "Image on the screen" window shows the sharpest image of the flame.',
-      'Find the distances $d$ and $f$ in centimetres on the bench scale, enter them and record them. The table works out $F = {df}/{d + f}$, $D$ and $Γ$.',
+      'Find the distances $d$ and $f$ in centimetres on the bench scale (look at the red pointers in the magnifiers), enter them and record them. The table works out $F = {df}/{d + f}$, $D$ and $Γ$.',
       'For each lens change $d$ and measure at least 4 times. Find the focal length of the unknown lens.',
     ],
     questions: [
@@ -51,16 +51,16 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 450, AX = 265, BY = 385, X0 = 50, PX = 8, CAND = 10, HALF = 58, AP = 2.5;
+const W = 900, H = 452, AX = 232, BY = 418, X0 = 50, PX = 8, CAND = 10, HALF = 86, AP = 2.5, HOBJ = 64;
 const COLS = ['#1c7ed6', '#7048e8', '#0b7285', '#e8590c'];
+const RAYC = ['#e8590c', '#2f8a4a', '#7a4fc2'];
 const xOf = (cm: number) => X0 + cm * PX;
-
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Оптикалық орындықтағы шам, жинағыш линза және экран, экрандағы кескін', lens: 'Линза', lp: 'Линзаның орны', sp: 'Экранның орны', d: 'Қашықтық d', f: 'Қашықтық f', need: 'd және f қашықтықтарын сантиметрмен жазыңыз.', ok: (F: string) => `Дұрыс! F = ${F} см.`, blurry: 'Экрандағы кескін бұлдыр. Экранды жылжытып, анық кескін алыңыз.', bad: (d: string, f: string) => `Алшақ. Шкала бойынша d = ${d} см, f = ${f} см.`, view: 'Экрандағы кескін', virt: 'd < F: кескін жалған, экранда шықпайды', inf: 'd = F: сәулелер параллель', lensW: 'линза', screen: 'экран', col: { n: '№', l: 'Линза', d: 'd, см', f: 'f, см', F: 'F, см', D: 'D, дптр', G: 'Γ = f/d', ch: 'Тексеру' }, chart: '1/f-тің 1/d-ға тәуелділігі', ax: ['1/d, м⁻¹', '1/f, м⁻¹'] },
-      { scene: 'A candle, a converging lens and a screen on an optical bench, and the image on the screen', lens: 'Lens', lp: 'Lens position', sp: 'Screen position', d: 'Distance d', f: 'Distance f', need: 'Enter the distances d and f in centimetres.', ok: (F: string) => `Correct! F = ${F} cm.`, blurry: 'The image on the screen is blurred. Move the screen to get a sharp image.', bad: (d: string, f: string) => `Too far off. On the scale d = ${d} cm, f = ${f} cm.`, view: 'Image on the screen', virt: 'd < F: the image is virtual, not on the screen', inf: 'd = F: the rays leave parallel', lensW: 'lens', screen: 'screen', col: { n: 'No.', l: 'Lens', d: 'd, cm', f: 'f, cm', F: 'F, cm', D: 'D, dpt', G: 'Γ = f/d', ch: 'Check' }, chart: '1/f against 1/d', ax: ['1/d, m⁻¹', '1/f, m⁻¹'] },
+      { scene: 'Оптикалық орындықтағы шам, жинағыш линза және экран, экрандағы кескін', lens: 'Линза', lp: 'Линзаның орны', sp: 'Экранның орны', d: 'Қашықтық d', f: 'Қашықтық f', need: 'd және f қашықтықтарын сантиметрмен жазыңыз.', ok: (F: string) => `Дұрыс! F = ${F} см.`, blurry: 'Экрандағы кескін бұлдыр. Экранды жылжытып, анық кескін алыңыз.', bad: (d: string, f: string) => `Алшақ. Шкала бойынша d = ${d} см, f = ${f} см.`, view: 'Экрандағы кескін', virt: 'd < F: кескін жалған, экранда шықпайды', inf: 'd = F: сәулелер параллель', lensW: 'линза', screen: 'экран', zl: 'Линза', zs: 'Экран', col: { n: '№', l: 'Линза', d: 'd, см', f: 'f, см', F: 'F, см', D: 'D, дптр', G: 'Γ = f/d', ch: 'Тексеру' }, chart: '1/f-тің 1/d-ға тәуелділігі', ax: ['1/d, м⁻¹', '1/f, м⁻¹'] },
+      { scene: 'A candle, a converging lens and a screen on an optical bench, and the image on the screen', lens: 'Lens', lp: 'Lens position', sp: 'Screen position', d: 'Distance d', f: 'Distance f', need: 'Enter the distances d and f in centimetres.', ok: (F: string) => `Correct! F = ${F} cm.`, blurry: 'The image on the screen is blurred. Move the screen to get a sharp image.', bad: (d: string, f: string) => `Too far off. On the scale d = ${d} cm, f = ${f} cm.`, view: 'Image on the screen', virt: 'd < F: the image is virtual, not on the screen', inf: 'd = F: the rays leave parallel', lensW: 'lens', screen: 'screen', zl: 'Lens', zs: 'Screen', col: { n: 'No.', l: 'Lens', d: 'd, cm', f: 'f, cm', F: 'F, cm', D: 'D, dpt', G: 'Γ = f/d', ch: 'Check' }, chart: '1/f against 1/d', ax: ['1/d, m⁻¹', '1/f, m⁻¹'] },
     );
     const cm = c.t('см', 'cm');
     const st = c.stage(W, H, S.scene);
@@ -111,47 +111,76 @@ export default kit.defineLab({
 
     const pointer = (x: number) => { ctx.fillStyle = D.red; ctx.beginPath(); ctx.moveTo(x, BY + 1); ctx.lineTo(x - 5, BY - 7); ctx.lineTo(x + 5, BY - 7); ctx.closePath(); ctx.fill(); };
     const rod = (x: number, y: number) => { kit.box(ctx, x - 3, y, 6, BY - 8 - y, D.metal, D.metalDark, 1); kit.box(ctx, x - 14, BY - 10, 28, 8, D.metalDark, null, 2); pointer(x); };
+    // a candle whose base is at (x, y0) and whose flame tip is HOBJ·k above it; k < 0 draws it upside down
+    const candlePic = (x: number, y0: number, k: number, t: number, alpha = 1) => {
+      const s = Math.abs(k), dir = Math.sign(k) || 1;
+      ctx.save(); ctx.globalAlpha = alpha;
+      const bodyH = 38 * s, top = y0 - dir * bodyH;
+      ctx.fillStyle = '#f3ead2'; ctx.strokeStyle = '#b9a77a'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.rect(x - 7 * s, Math.min(y0, top), 14 * s, bodyH); ctx.fill(); ctx.stroke();
+      kit.line(ctx, x, top, x, top - dir * 3 * s, '#333', 1.5 * s);
+      ctx.restore();
+      flame(ctx, x, top - dir * 2 * s, k * (1 + 0.04 * Math.sin(t * 9)), alpha);
+    };
+    const RAYS = c.t(['1 — оске параллель сәуле', '2 — оптикалық центр арқылы', '3 — алдыңғы фокус арқылы'], ['1 — parallel to the axis', '2 — through the optical centre', '3 — through the front focus']);
+    const zoomPick = (x: number) => () => { bench(ctx, X0, BY, 100, PX); pointer(x); };
 
     c.loop((_, t) => {
       st.begin();
       const xc = xOf(CAND), xl = xOf(L), xs = xOf(Sx), Fp = F() * PX, d = L - CAND, f = imageDist(d, F()), s = Sx - L;
       bench(ctx, X0, BY, 100, PX);
       kit.line(ctx, 20, AX, 880, AX, D.mute, 1, [8, 5]);
-      // candle: the flame is centred on the axis
-      rod(xc, AX + 67); candle(ctx, xc, AX + 67, 50, t);
-      // rays from the tip of the flame (12 px above the axis)
-      const yt = AX - 12;
-      ctx.save(); ctx.beginPath(); ctx.rect(10, 178, 880, BY - 180); ctx.clip();
-      for (const m of [0, (AX - yt) / (xl - xc), (AX - yt) / (xl - Fp - xc)]) {
-        if (!Number.isFinite(m)) continue;
+      // the candle stands on the axis; its flame tip (the object point) is HOBJ above the axis
+      rod(xc, AX); candlePic(xc, AX, 1, t);
+      const yt = AX - HOBJ + 4;
+      // three characteristic rays from the flame tip
+      ctx.save(); ctx.beginPath(); ctx.rect(10, 140, 880, BY - 142); ctx.clip();
+      [0, (AX - yt) / (xl - xc), (AX - yt) / (xl - Fp - xc)].forEach((m, i) => {
+        if (!Number.isFinite(m)) return;
         const yh = yt + m * (xl - xc);
-        if (Math.abs(yh - AX) > HALF) continue;
-        const mo = m - (yh - AX) / Fp;
-        ray(ctx, xc, yt, xl, yh, { w: 1.5, color: '#e8590c' });
-        ray(ctx, xl, yh, xs, yh + mo * (xs - xl), { w: 1.5, color: '#e8590c' });
-        if (f < 0 && xl + f * PX > 20) kit.line(ctx, xl, yh, xl + f * PX, yh + mo * f * PX, '#e8590c', 1, [4, 4]);
+        if (Math.abs(yh - AX) > HALF - 2) return;
+        const mo = m - (yh - AX) / Fp, col = RAYC[i];
+        ray(ctx, xc, yt, xl, yh, { w: 1.6, color: col });
+        ray(ctx, xl, yh, xs, yh + mo * (xs - xl), { w: 1.6, color: col });
+        if (f < 0) kit.line(ctx, xl, yh, Math.max(20, xl + f * PX), yh + mo * (Math.max(20, xl + f * PX) - xl), col, 1, [4, 4]);
+      });
+      // a virtual image (d < F) is drawn dashed where the extended rays meet
+      if (f < 0 && xl + f * PX > 30) {
+        const k = magnification(d, -f);
+        if (k * HOBJ < AX - 150) { ctx.save(); ctx.setLineDash([4, 3]); candlePic(xl + f * PX, AX, k, t, 0.35); ctx.restore(); }
       }
       ctx.restore();
       // lens with its foci, and the screen
-      rod(xl, AX + HALF + 4); lens(ctx, xl, AX, HALF + 4, 'conv');
-      if (LENSES[li].F) for (const sgn of [-1, 1]) { kit.circle(ctx, xl + sgn * Fp, AX, 3, D.ink, null); kit.txt(ctx, 'F', xl + sgn * Fp, AX + 14, { size: 12, weight: 600 }); }
-      rod(xs, AX + 75); kit.box(ctx, xs - 4, AX - 75, 8, 150, '#fbfbf8', D.line, 2);
-      kit.txt(ctx, S.lensW, xl, AX - HALF - 14, { size: 11, color: D.mute });
-      kit.txt(ctx, S.screen, xs, AX - 88, { size: 11, color: D.mute });
-      // the view of the screen
-      const vx = 600, vy = 12, vw = 288, vh = 158, cx = vx + vw / 2, cy = vy + vh / 2 + 6;
+      rod(xl, AX + HALF + 2); lens(ctx, xl, AX, HALF, 'conv');
+      if (LENSES[li].F) for (const sgn of [-1, 1]) { kit.circle(ctx, xl + sgn * Fp, AX, 3.5, D.ink, null); kit.txt(ctx, 'F', xl + sgn * Fp + 2, AX + 14, { size: 12, weight: 600 }); }
+      rod(xs, AX + 150); kit.box(ctx, xs - 4, AX - 70, 8, 220, '#fbfbf8', D.line, 2);
+      kit.txt(ctx, S.lensW, xl, AX - HALF - 12, { size: 11, color: D.mute });
+      kit.txt(ctx, S.screen, xs, AX - 82, { size: 11, color: D.mute });
+      // the view of the screen: an inverted candle, sharp or blurred
+      const vx = 610, vy = 8, vw = 278, vh = 126, cx = vx + vw / 2;
       ctx.save(); kit.box(ctx, vx, vy, vw, vh, '#fbfbf8', D.line, 4); ctx.beginPath(); ctx.rect(vx, vy, vw, vh); ctx.clip();
-      const ms = s / d, k = Math.min(8, 1.25 * ms), rb = Math.min(70, blur(AP, f, s) * 10);
-      const n = rb < 0.6 ? 1 : 16, al = n === 1 ? 1 : Math.max(0.03, 0.5 / (1 + rb / 5));
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2, r = n === 1 ? 0 : rb * (i % 2 ? 0.55 : 1);
-        flame(ctx, cx + r * Math.cos(a), cy - 12 * k + r * Math.sin(a), -k, al);
+      if (f > 0 && Number.isFinite(f)) {
+        const k = Math.min(1.6, 1.2 * (s / d)), rb = Math.min(60, blur(AP, f, s) * 8);
+        const n = rb < 0.6 ? 1 : 16, al = n === 1 ? 1 : Math.max(0.04, 0.45 / (1 + rb / 6));
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2, r = n === 1 ? 0 : rb * (i % 2 ? 0.55 : 1);
+          candlePic(cx + r * Math.cos(a), vy + 18 + r * Math.sin(a), -k, t, al);
+        }
+      } else {
+        const g = ctx.createRadialGradient(cx, vy + vh / 2, 4, cx, vy + vh / 2, 110);
+        g.addColorStop(0, 'rgba(255,190,80,0.25)'); g.addColorStop(1, 'rgba(255,190,80,0)');
+        ctx.fillStyle = g; ctx.fillRect(vx, vy, vw, vh);
       }
       ctx.restore();
-      kit.txt(ctx, S.view, vx + 8, vy + 14, { size: 12, align: 'left', color: D.mute });
+      kit.txt(ctx, S.view, vx + 8, vy + 13, { size: 12, align: 'left', color: D.mute, bg: 'rgba(251,251,248,0.85)' });
       const info = f < 0 ? S.virt : Number.isFinite(f) ? '' : S.inf;
-      if (info) kit.txt(ctx, info, cx, vy + vh + 12, { size: 12, color: D.orange });
-      kit.txt(ctx, LENSES[li].F ? `F = ${c.n(F(), 0)} ${cm}` : 'F = ?', 20, 30, { size: 13, align: 'left', weight: 600 });
+      if (info) kit.txt(ctx, info, cx, vy + vh / 2, { size: 12, color: D.orange, weight: 600 });
+      // magnifiers on the bench scale under the lens and the screen pointers
+      kit.inset(ctx, [xl - 44, BY - 8, 88, 34], [20, 8, 160, 62], zoomPick(xl), S.zl);
+      kit.inset(ctx, [xs - 44, BY - 8, 88, 34], [190, 8, 160, 62], zoomPick(xs), S.zs);
+      kit.txt(ctx, LENSES[li].F ? `F = ${c.n(F(), 0)} ${cm}` : 'F = ?', 370, 22, { size: 14, align: 'left', weight: 600 });
+      RAYS.forEach((r, i) => kit.txt(ctx, r, 370, 48 + i * 18, { size: 12, align: 'left', color: RAYC[i] }));
+      kit.txt(ctx, c.t('шам: 10 см белгісінде', 'candle at the 10 cm mark'), 20, 92, { size: 12, align: 'left', color: D.mute });
     });
     c.msg.say(c.t('Экранды жылжытып, жалынның анық кескінін алыңыз, содан кейін d мен f-ті жазыңыз.', 'Move the screen to get a sharp image of the flame, then enter d and f.'));
   },

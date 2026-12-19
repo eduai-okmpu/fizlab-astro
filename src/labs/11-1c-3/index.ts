@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import * as L from '../_lib/L-osc';
 import { meter, needleSpot, readOk } from '../_lib/B-circuit';
+import { card } from '../_lib/QA-B';
 import { cap, pu, fitRange, wireGrid, eArrow } from '../_lib/P-ac';
 import { I0, RANGES, malus, received, field } from './physics';
 
@@ -50,7 +51,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 460, BY = 140;
+const W = 900, H = 470, BY = 130;
 const MA = { x: 650, y: 20, w: 220, h: 170 };
 const ZOOM: [number, number, number, number] = [650, 200, 220, 84];
 type Row = { phi: number; grid: boolean; beta: number; I: number; ok: boolean };
@@ -108,22 +109,23 @@ export default kit.defineLab({
       st.begin();
       // side view: the beam from the transmitter to the receiver, E drawn as oblique arrows (sideways tilts towards the viewer)
       kit.box(ctx, 20, BY + 70, 600, 8, D.table, D.line, 2);
-      L.horn(ctx, 90, BY, 1); kit.box(ctx, 40, BY + 12, 12, 58, D.metalDark, null, 1);
-      L.horn(ctx, 570, BY, -1); kit.box(ctx, 582, BY + 12, 12, 58, D.metalDark, null, 1);
-      cap(ctx, S.tx, 90, BY - 52, D.ink, 12, 600); cap(ctx, S.rx, 570, BY - 52, D.ink, 12, 600);
-      for (let x = 156; x <= 506; x += 14) {
+      L.horn(ctx, 96, BY, 1, 1.2); kit.box(ctx, 44, BY + 15, 14, 65, D.metalDark, null, 1);
+      L.horn(ctx, 564, BY, -1, 1.2); kit.box(ctx, 602, BY + 15, 14, 65, D.metalDark, null, 1);
+      cap(ctx, S.tx, 96, BY - 58, D.ink, 12, 600); cap(ctx, S.rx, 564, BY - 58, D.ink, 12, 600);
+      for (let x = 168; x <= 494; x += 14) {
         const past = grid && x > gx, A = Math.cos(0.09 * x - 6 * t) * (past ? fd.a : 1), d = ((past ? fd.dir : 0) * Math.PI) / 180;
         const ex = Math.sin(d) * 0.45 * 40 * A, ey = -Math.cos(d) * 40 * A;
         if (Math.abs(A) > 0.02) kit.line(ctx, x, BY, x + ex, BY + ey, D.red, 2);
       }
-      kit.line(ctx, 150, BY, 512, BY, D.mute, 1, [4, 4]);
-      if (grid) { kit.box(ctx, gx - 5, BY - 60, 10, 120, '#dfe2e8', D.line, 2); kit.line(ctx, gx, BY + 60, gx, BY + 78, D.metalDark, 3); cap(ctx, `${S.g}: β = ${beta}°`, gx, BY - 72, D.ink, 11); }
+      kit.line(ctx, 164, BY, 498, BY, D.mute, 1, [4, 4]);
+      if (grid) { kit.box(ctx, gx - 6, BY - 62, 12, 124, '#dfe2e8', D.line, 2); for (let y = BY - 56; y < BY + 60; y += 8) kit.line(ctx, gx - 6, y, gx + 6, y, D.metalDark, 0.8); kit.line(ctx, gx, BY + 62, gx, BY + 80, D.metalDark, 3); cap(ctx, `${S.g}: β = ${beta}°`, gx, BY - 74, D.ink, 11); }
       // the receiving horn turns about the beam: a small dial with its angle
-      kit.circle(ctx, 570, BY + 106, 18, '#fff', D.line, 1.5);
-      L.phasor(ctx, 570, BY + 106, 16, Math.PI / 2 - (shownPhi * Math.PI) / 180, D.ac);
-      kit.txt(ctx, `φ = ${phi}°`, 520, BY + 106, { size: 13, weight: 600, align: 'right' });
+      kit.circle(ctx, 564, BY + 112, 18, '#fff', D.line, 1.5);
+      L.phasor(ctx, 564, BY + 112, 16, Math.PI / 2 - (shownPhi * Math.PI) / 180, D.ac);
+      kit.txt(ctx, `φ = ${phi}°`, 538, BY + 112, { size: 13, weight: 600, align: 'right' });
       // front views along the beam
-      kit.txt(ctx, S.front, 30, 290, { size: 12, color: D.mute, align: 'left' });
+      kit.line(ctx, 20, 272, 620, 272, D.rule, 1);
+      kit.txt(ctx, S.front, 24, 290, { size: 12, color: D.mute, align: 'left' });
       eArrow(ctx, 110, 360, 42, 0); kit.circle(ctx, 110, 360, 50, 'rgba(0,0,0,0)', D.line, 1.2); kit.txt(ctx, S.tx, 110, 428, { size: 11, color: D.mute });
       if (grid) wireGrid(ctx, 300, 360, 44, beta, S.g);
       else { kit.circle(ctx, 300, 360, 50, 'rgba(0,0,0,0)', D.rule, 1.2); kit.txt(ctx, S.nog, 300, 360, { size: 11, color: D.mute }); }
@@ -134,12 +136,14 @@ export default kit.defineLab({
       eArrow(ctx, 490, 360, 46, shownPhi, D.ac);
       eArrow(ctx, 490, 360, 36 * fd.a, fd.dir, 'rgba(214,69,53,0.8)');
       kit.txt(ctx, S.rx, 490, 428, { size: 11, color: D.mute });
-      kit.txt(ctx, `E`, 160, 320, { size: 13, weight: 700, color: D.red }); kit.txt(ctx, `${c.t('рупор осі', 'horn axis')}`, 590, 300, { size: 11, color: D.ac });
+      // legend
+      kit.line(ctx, 30, 454, 52, 454, D.red, 3); kit.txt(ctx, c.t('E — толқынның электр өрісі', 'E — the electric field of the wave'), 58, 454, { size: 11, align: 'left' });
+      kit.line(ctx, 300, 454, 322, 454, D.ac, 3); kit.txt(ctx, c.t('қабылдағыш рупор осі', 'axis of the receiving horn'), 328, 454, { size: 11, align: 'left' });
       // microammeter
       const pic = () => meter(ctx, MA, shown, rg, { letter: 'µA', unit: uA, lang: c.lang, title: '' });
       pic();
       kit.inset(ctx, needleSpot(MA, shown, rg), ZOOM, pic, S.zoom);
-      kit.txt(ctx, `I₀ = ${I0} ${uA}`, 760, 310, { size: 12, color: D.mute });
+      card(ctx, 650, 300, 220, [`I₀ = ${I0} ${uA}`, `I = I₀ cos²φ`, grid ? `${S.g}: β = ${beta}°` : S.nog], { size: 13, gap: 26 });
     });
     c.msg.say(c.t('Қабылдағыш рупорды бұрап, әр бұрышта детектор тогын оқып жазыңыз.', 'Turn the receiving horn and read the detector current at each angle.'));
   },

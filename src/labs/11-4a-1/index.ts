@@ -174,7 +174,7 @@ export default kit.defineLab({
       if (!built.length) kit.txt(ctx, S.empty, BX + 190, 224, { size: 12, color: D.mute });
       if (built.length) {
         kit.txt(ctx, `Q = ${built.map((q) => frac(quarkCharge(q))).join(' ')} = ?`, BX + 190, 254, { size: 14, weight: 600 });
-        kit.txt(ctx, `B = ${c.n(baryonNumber(built), Number.isInteger(baryonNumber(built)) ? 0 : 2)}   S = ${intS(strangeness(built))}   C = ${intS(charm(built))}   B′ = ${intS(bottomness(built))}`, BX + 190, 278, { size: 12 });
+        kit.txt(ctx, `B = ${frac(baryonNumber(built))}   S = ${intS(strangeness(built))}   C = ${intS(charm(built))}   B′ = ${intS(bottomness(built))}`, BX + 190, 278, { size: 12 });
         kit.txt(ctx, kind ? S[kind] : S.none, BX + 190, 300, { size: 13, weight: 600, color: kind ? D.green : D.red });
       }
       // a picture of the hadron: quarks held together by gluons

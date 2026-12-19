@@ -127,8 +127,9 @@ export default kit.defineLab({
         const X = CX + (s.x / 10) * PX;
         ctx.globalAlpha = 0.25 + 0.75 * s.b;
         if (fine) kit.circle(ctx, X, 50, 0.9, col(), null);
-        else kit.circle(ctx, X, 46, 4, col(), null);
+        else kit.circle(ctx, X, 48, 4, col(), null);
         ctx.globalAlpha = 1;
+        if (!fine && Math.abs(s.k) <= 8) kit.txt(ctx, String(Math.abs(s.k)), X, 37, { size: 9, color: D.mute });
       }
     };
 
@@ -147,13 +148,13 @@ export default kit.defineLab({
       kit.box(ctx, CX - 10, gy + 14, 20, 42, '#3d4048', D.ink, 4);
       kit.circle(ctx, CX, gy + 46, 2.5 + 0.5 * Math.sin(t * 6), col(), null);
       // distance L
-      kit.line(ctx, 70, SCR, 70, gy, D.mute, 1, [4, 3]);
-      kit.txt(ctx, `L = ${L} ${c.t('см', 'cm')}`, 76, (SCR + gy) / 2, { size: 12, align: 'left', bg: 'rgba(255,255,255,0.85)' });
-      lcd(ctx, 120, 470, 170, `λ = ${LASERS[li].nm ? `${nm()} ${c.t('нм', 'nm')}` : '?'}`, { label: S.las, size: 15 });
-      lcd(ctx, 300, 470, 140, `d = ${c.n(period(N()), 2)} ${c.t('мкм', 'µm')}`, { label: S.gr, size: 15 });
+      kit.line(ctx, 862, SCR, 862, gy, D.mute, 1, [4, 3]); kit.line(ctx, 852, gy, 872, gy, D.mute, 1);
+      kit.txt(ctx, `L = ${L} ${c.t('см', 'cm')}`, 854, (SCR + gy) / 2, { size: 12, align: 'right', bg: 'rgba(255,255,255,0.85)' });
+      lcd(ctx, 640, 470, 170, `λ = ${LASERS[li].nm ? `${nm()} ${c.t('нм', 'nm')}` : '?'}`, { label: S.las, size: 15 });
+      lcd(ctx, 810, 470, 140, `d = ${c.n(period(N()), 2)} ${c.t('мкм', 'µm')}`, { label: S.gr, size: 15 });
       const tx = trueX(), sx = tx === null ? CX : CX + (tx / 10) * PX;
-      kit.inset(ctx, [sx - 22, 38, 44, 34], [620, 300, 260, 200], () => board(true), `${S.zoom}: k = ${k}`);
-      if (tx === null) kit.txtWrap(ctx, S.none, 750, 380, 230, { size: 12, color: D.red });
+      kit.inset(ctx, [sx - 13, 45, 26, 27], [24, 112, 300, 222], () => board(true), `${S.zoom}: k = ${k}`);
+      if (tx === null) kit.txtWrap(ctx, S.none, 174, 200, 260, { size: 12, color: D.red });
     });
     c.msg.say(c.t('Лазер мен торды таңдап, k-ші дақтың орнын ұлғайтқыштан миллиметрмен оқыңыз.', 'Choose a laser and a grating and read the position of the k-th spot in the magnifier in millimetres.'));
   },

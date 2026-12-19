@@ -59,8 +59,8 @@ export default kit.defineLab({
   mount(c) {
     const L = c.lang;
     const S = c.t(
-      { scene: 'Бета-санағыш немесе масс-спектрометр, деректер және ыдырау қисығы', smp: 'Үлгі', tc: 'Санау уақыты', min: 'мин', meas: 'Өлшеу', age: 'Үлгінің жасы t', yr: 'жыл', myr: 'млн жыл', first: 'Алдымен «Өлшеу» басыңыз.', need: 'Жасты енгізіңіз.', wait: 'Өлшеу жүріп жатыр…', ok: 'Дұрыс!', bad: (v: string) => `Қате. Өлшеуден шығатын жас ≈ ${v}.`, imp: 'импульстер', time: 't, мин', data: 'Деректер', bg: 'фон алынып тасталған', ms: 'Масс-спектрометр', src: 'ион көзі', mag: 'магнит', cur: (t: string, f: string) => `курсор: t = ${t}, N/N₀ = ${f}`, drag: 'Курсорды тінтуірмен жылжытыңыз', col: { i: '№', s: 'Үлгі', d: 'Өлшенді', f: 'N/N₀', a: 'Жасы', ch: 'Тексеру' }, chart: 'Аналық ядролар үлесінің уақытқа тәуелділігі (уақыт T бірлігімен)', ky: 'мың жыл', gy: 'млрд жыл' },
-      { scene: 'A beta counter or a mass spectrometer, the data and the decay curve', smp: 'Sample', tc: 'Counting time', min: 'min', meas: 'Measure', age: 'Age of the sample t', yr: 'years', myr: 'Myr', first: 'Press "Measure" first.', need: 'Enter the age.', wait: 'Measuring…', ok: 'Correct!', bad: (v: string) => `Wrong. The measurement gives an age of ≈ ${v}.`, imp: 'counts', time: 't, min', data: 'Data', bg: 'background subtracted', ms: 'Mass spectrometer', src: 'ion source', mag: 'magnet', cur: (t: string, f: string) => `cursor: t = ${t}, N/N₀ = ${f}`, drag: 'Drag the cursor with the mouse', col: { i: 'No.', s: 'Sample', d: 'Measured', f: 'N/N₀', a: 'Age', ch: 'Check' }, chart: 'Share of parent nuclei left against time (time in half-lives T)', ky: 'thousand years', gy: 'billion years' },
+      { scene: 'Бета-санағыш немесе масс-спектрометр, деректер және ыдырау қисығы', smp: 'Үлгі', tc: 'Санау уақыты', min: 'мин', meas: 'Өлшеу', age: 'Үлгінің жасы t', yr: 'жыл', myr: 'млн жыл', first: 'Алдымен «Өлшеу» басыңыз.', need: 'Жасты енгізіңіз.', wait: 'Өлшеу жүріп жатыр…', ok: 'Дұрыс!', bad: (v: string) => `Қате. Өлшеуден шығатын жас ≈ ${v}.`, imp: 'импульстер, N', time: 'уақыт t, мин', lead: 'қорғасын қорғаныс (фонды азайтады)', scaler: 'Импульс санағышы', data: 'Деректер', bg: 'фон алынып тасталған', ms: 'Масс-спектрометр', src: 'ион көзі', mag: 'магнит', cur: (t: string, f: string) => `курсор: t = ${t}, N/N₀ = ${f}`, drag: 'Курсорды тінтуірмен жылжытыңыз', col: { i: '№', s: 'Үлгі', d: 'Өлшенді', f: 'N/N₀', a: 'Жасы', ch: 'Тексеру' }, chart: 'Аналық ядролар үлесінің уақытқа тәуелділігі (уақыт T бірлігімен)', ky: 'мың жыл', gy: 'млрд жыл' },
+      { scene: 'A beta counter or a mass spectrometer, the data and the decay curve', smp: 'Sample', tc: 'Counting time', min: 'min', meas: 'Measure', age: 'Age of the sample t', yr: 'years', myr: 'Myr', first: 'Press "Measure" first.', need: 'Enter the age.', wait: 'Measuring…', ok: 'Correct!', bad: (v: string) => `Wrong. The measurement gives an age of ≈ ${v}.`, imp: 'counts, N', time: 'time t, min', lead: 'lead shield (cuts the background)', scaler: 'Pulse counter', data: 'Data', bg: 'background subtracted', ms: 'Mass spectrometer', src: 'ion source', mag: 'magnet', cur: (t: string, f: string) => `cursor: t = ${t}, N/N₀ = ${f}`, drag: 'Drag the cursor with the mouse', col: { i: 'No.', s: 'Sample', d: 'Measured', f: 'N/N₀', a: 'Age', ch: 'Check' }, chart: 'Share of parent nuclei left against time (time in half-lives T)', ky: 'thousand years', gy: 'billion years' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -121,10 +121,24 @@ export default kit.defineLab({
       st.begin();
       kit.txt(ctx, x[L], 240, 24, { size: 15, weight: 700 });
       if (C) {
-        kit.box(ctx, 40, 142, 64, 18, '#5b4a3a', D.line, 4);
-        kit.txt(ctx, `${c.n(MASS_G, 1)} ${c.t('г', 'g')} C`, 72, 176, { size: 11, color: D.mute });
-        F.geiger(ctx, { x: 340, y: 110, count: meas && meas.si === si ? String(Math.round(meas.N * p)) : '0', label: S.imp, tubeX: 110, tubeY: 150, flash: busy >= 0 && Math.sin(T * 40) > 0.6 ? 1 : 0 });
-        N.lcd(ctx, 290, 196, 110, c.n(meas ? (tcMin * p) : 0, 0), S.time);
+        // low-background counter: a lead castle with the sample under a Geiger tube
+        kit.box(ctx, 40, 66, 220, 176, '#8d929c', D.line, 4);
+        for (let yy = 66; yy < 242; yy += 22) kit.line(ctx, 40, yy, 260, yy, 'rgba(0,0,0,0.18)', 1);
+        kit.box(ctx, 66, 92, 168, 124, '#f4f5f7', D.line, 3);
+        kit.txt(ctx, S.lead, 150, 256, { size: 11, color: D.mute });
+        kit.box(ctx, 100, 190, 100, 14, '#5b4a3a', D.line, 3);
+        kit.box(ctx, 92, 204, 116, 6, D.metal, D.metalDark, 2);
+        kit.txt(ctx, `${c.n(MASS_G, 1)} ${c.t('г', 'g')} C`, 150, 182, { size: 11, color: D.mute });
+        const fl = busy >= 0 && Math.sin(T * 40) > 0.6;
+        kit.box(ctx, 132, 104, 36, 62, '#c9ced6', D.metalDark, 8);
+        kit.box(ctx, 134, 160, 32, 6, '#7a7f89', null, 2);
+        kit.line(ctx, 150, 110, 150, 158, fl ? '#ff5a3c' : '#8a909b', fl ? 2.5 : 1);
+        ctx.strokeStyle = '#333'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(150, 104); ctx.lineTo(150, 50); ctx.lineTo(300, 50); ctx.lineTo(300, 90); ctx.stroke();
+        kit.box(ctx, 290, 76, 180, 150, '#e9ecf1', D.line, 8);
+        kit.txt(ctx, S.scaler, 380, 90, { size: 11, weight: 600, color: D.mute });
+        N.lcd(ctx, 314, 104, 132, meas && meas.si === si ? String(Math.round(meas.N * p)) : '0', S.imp, { size: 18 });
+        N.lcd(ctx, 314, 166, 132, c.n(meas ? (meas.tc / 60) * p : 0, 0), S.time, { size: 16, h: 28 });
+        kit.circle(ctx, 456, 90, 5, fl ? '#ff5a3c' : '#7a2c22', D.line, 1);
       } else {
         const ox = 70, oy = 90, r6 = 150, r8 = 150 * Math.sqrt(238 / 206);
         ctx.fillStyle = 'rgba(122,79,194,0.12)'; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.arc(ox, oy, r8 + 20, 0.15, Math.PI / 2 - 0.15); ctx.closePath(); ctx.fill();

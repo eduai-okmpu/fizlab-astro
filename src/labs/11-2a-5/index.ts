@@ -2,7 +2,8 @@
 import * as kit from '../../kit';
 import { LAMPS, malus, middle, current } from './physics';
 import { polaroid } from '../_lib/M-wave';
-import { drag, dialMeter } from '../_lib/C-magnet';
+import { drag } from '../_lib/C-magnet';
+import { meter, needleSpot } from '../_lib/B-circuit';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -51,7 +52,10 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 460, AY = 120, P1 = 230, P2 = 345, PA = 460, PC = 570, MX = 760, MY = 330, MR = 110;
+const W = 900, H = 450, AY = 112, P1 = 240, P2 = 400, PA = 560, PC = 720, R = 44, VY = 250;
+const MA = { x: 640, y: 278, w: 240, h: 162 };
+const ZOOM: [number, number, number, number] = [340, 290, 280, 140];
+const SCALE = { max: 100, minor: 2, major: 20 };
 type Mode = 'two' | 'three';
 
 export default kit.defineLab({
@@ -98,41 +102,77 @@ export default kit.defineLab({
     const series = LAMPS.map((q, i) => chart.add({ name: q[c.lang], color: ['#d9480f', '#1c7ed6'][i], points: [], dots: true }));
 
     const turnTo = (x: number, y: number, cx: number) => { let g = (Math.atan2(x - cx, AY - y) / Math.PI) * 180; if (g < 0) g += 180; return Math.round(g / 5) * 5; };
-    drag(st, (x, y) => Math.hypot(x - (mode === 'two' ? PA : P2), y - AY) < 50, (x, y) => {
+    drag(st, (x, y) => Math.hypot(x - (mode === 'two' ? PA : P2), y - AY) < R + 26, (x, y) => {
       if (mode === 'two') pS.set(turnTo(x, y, PA)); else tS.set(Math.min(90, turnTo(x, y, P2)));
     });
 
-    const meter = () => dialMeter(ctx, MX, MY, MR, shown, { max: 100, minor: 2, major: 10, unit: S.uA, lang: c.lang, digits: 0 });
+    // a degree ring around a polaroid: 0° at the top, clockwise, with a pointer at the axis
+    const ring = (x: number, deg: number) => {
+      const r0 = R + 9;
+      for (let g = 0; g < 360; g += 5) {
+        const a = (g * Math.PI) / 180, L = g % 30 === 0 ? 8 : 4;
+        kit.line(ctx, x + Math.sin(a) * r0, AY - Math.cos(a) * r0, x + Math.sin(a) * (r0 + L), AY - Math.cos(a) * (r0 + L), D.ink, g % 30 === 0 ? 1.2 : 0.7);
+        if (g % 30 === 0 && g <= 150) kit.txt(ctx, String(g), x + Math.sin(a) * (r0 + 17), AY - Math.cos(a) * (r0 + 17), { size: 9, color: D.mute });
+      }
+      const a = (deg * Math.PI) / 180;
+      ctx.fillStyle = D.red; ctx.beginPath();
+      ctx.moveTo(x + Math.sin(a) * (r0 - 1), AY - Math.cos(a) * (r0 - 1));
+      ctx.lineTo(x + Math.sin(a - 0.07) * (r0 - 10), AY - Math.cos(a - 0.07) * (r0 - 10));
+      ctx.lineTo(x + Math.sin(a + 0.07) * (r0 - 10), AY - Math.cos(a + 0.07) * (r0 - 10)); ctx.closePath(); ctx.fill();
+    };
+    // the oscillation of E in a gap, seen along the beam: one line (polarised) or a star (natural light)
+    const vib = (x: number, degs: number[], amp: number) => {
+      kit.circle(ctx, x, VY, 20, '#fff', D.rule, 1.2);
+      if (amp < 0.08) { kit.txt(ctx, '0', x, VY, { size: 12, color: D.mute }); return; }
+      for (const g of degs) {
+        const r = (g * Math.PI) / 180, ux = Math.sin(r) * 16 * amp, uy = -Math.cos(r) * 16 * amp;
+        kit.arrow(ctx, x, VY, x + ux, VY + uy, D.orange, 1.8, 6); kit.arrow(ctx, x, VY, x - ux, VY - uy, D.orange, 1.8, 6);
+      }
+    };
+    const pic = () => meter(ctx, MA, shown, SCALE, { letter: 'µA', unit: S.uA, lang: c.lang, title: '' });
 
     c.loop((dt) => {
       shown += (reading() - shown) * Math.min(1, dt * 6);
       st.begin();
-      const aDeg = mode === 'two' ? phi : 90, k1 = 0.5, k2 = mode === 'two' ? 0.5 : 0.5 * malus(th), k3 = 0.5 * share();
-      const beam = (x1: number, x2: number, k: number) => { ctx.fillStyle = `rgba(255,205,60,${0.08 + 0.6 * k})`; ctx.fillRect(x1, AY - 12, x2 - x1, 24); };
-      beam(105, P1, 1); beam(P1, mode === 'three' ? P2 : PA, k1);
+      const aDeg = mode === 'two' ? phi : 90, k2 = mode === 'two' ? 0.5 : 0.5 * malus(th), k3 = 0.5 * share();
+      // optical bench rail and the beam, fainter after each polaroid
+      kit.box(ctx, 20, AY + 66, 760, 10, '#e9eaee', D.line, 3);
+      const beam = (x1: number, x2: number, k: number) => { ctx.fillStyle = `rgba(255,200,50,${(0.06 + 0.7 * k).toFixed(3)})`; ctx.fillRect(x1, AY - 13, x2 - x1, 26); };
+      beam(110, P1, 1); beam(P1, mode === 'three' ? P2 : PA, 0.5);
       if (mode === 'three') beam(P2, PA, k2);
-      beam(PA, PC - 20, k3);
-      // vibration of E before and after each polaroid
-      const vib = (x: number, deg: number, amp: number) => { const r = deg * Math.PI / 180, ux = Math.sin(r) * amp, uy = -Math.cos(r) * amp; if (amp > 0.6) kit.line(ctx, x - ux, AY + 72 - uy, x + ux, AY + 72 + uy, D.orange, 2); };
-      for (let i = 0; i < 4; i++) vib(165, i * 45, 12);
-      vib(mode === 'three' ? 290 : 345, 0, 12);
-      if (mode === 'three') vib(400, th, 12 * Math.sqrt(malus(th)));
-      vib(515, aDeg, 12 * Math.sqrt(share()));
-      kit.txt(ctx, 'E', 140, AY + 72, { size: 12, weight: 700, color: D.orange });
-      // lamp
-      kit.box(ctx, 30, AY - 26, 76, 52, '#e9ebef', D.line, 6); kit.circle(ctx, 68, AY, 14, '#ffe066', D.orange, 1.5);
-      kit.txt(ctx, LAMPS[li][c.lang], 68, AY + 44, { size: 11, color: D.mute });
-      polaroid(ctx, P1, AY, 36, 0, S.pol);
-      if (mode === 'three') polaroid(ctx, P2, AY, 36, th, `${S.mid}, θ = ${th}°`);
-      polaroid(ctx, PA, AY, 36, aDeg, mode === 'two' ? `${S.an}, φ = ${phi}°` : `${S.an}, 90°`);
-      // photocell and wires to the meter
-      kit.box(ctx, PC - 20, AY - 28, 44, 56, '#dfe4ec', D.line, 6); kit.circle(ctx, PC + 2, AY, 14, '#9fb3c8', D.line, 1.5);
-      kit.txt(ctx, S.cell, PC + 2, AY + 44, { size: 11, color: D.mute });
-      ctx.strokeStyle = D.red; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PC + 24, AY - 10); ctx.lineTo(MX - 40, AY - 10); ctx.lineTo(MX - 40, MY - MR - 12); ctx.stroke();
-      ctx.strokeStyle = D.ink; ctx.beginPath(); ctx.moveTo(PC + 24, AY + 10); ctx.lineTo(MX + 40, AY + 10); ctx.lineTo(MX + 40, MY - MR - 12); ctx.stroke();
-      const tip = meter();
-      kit.inset(ctx, [tip[0] - 45, tip[1] - 26, 90, 57], [40, 230, 330, 210], meter, S.zoom);
-      kit.txt(ctx, mode === 'two' ? `cos²φ = ${c.n(malus(phi), 3)}` : `cos²θ·sin²θ = ${c.n(middle(th), 3)}`, 400, 420, { size: 14, align: 'left', weight: 600 });
+      beam(PA, PC - 22, k3);
+      // stands
+      for (const x of [70, P1, ...(mode === 'three' ? [P2] : []), PA, PC]) kit.box(ctx, x - 4, AY + 30, 8, 36, D.metal, D.metalDark, 1);
+      // lamp in a housing
+      kit.box(ctx, 30, AY - 30, 80, 60, '#e9ebef', D.line, 8); kit.circle(ctx, 66, AY, 16, '#ffe066', D.orange, 1.5);
+      kit.box(ctx, 104, AY - 16, 8, 32, '#cfe1f3', D.line, 2);
+      kit.txt(ctx, LAMPS[li][c.lang], 70, AY + 88, { size: 11, color: D.mute });
+      polaroid(ctx, P1, AY, R, 0);
+      kit.txt(ctx, S.pol, P1, AY + 88, { size: 11, color: D.mute });
+      if (mode === 'three') { polaroid(ctx, P2, AY, R, th); ring(P2, th); kit.txt(ctx, `${S.mid}, θ = ${th}°`, P2, AY + 88, { size: 11, color: D.mute }); }
+      polaroid(ctx, PA, AY, R, aDeg); if (mode === 'two') ring(PA, phi);
+      kit.txt(ctx, mode === 'two' ? `${S.an}, φ = ${phi}°` : `${S.an}, 90°`, PA, AY + 88, { size: 11, color: D.mute });
+      // photocell
+      kit.box(ctx, PC - 22, AY - 30, 48, 60, '#dfe4ec', D.line, 6); kit.circle(ctx, PC + 2, AY, 15, '#9fb3c8', D.line, 1.5);
+      kit.txt(ctx, S.cell, PC + 2, AY + 88, { size: 11, color: D.mute });
+      // wires to the microammeter terminals
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = D.red; ctx.beginPath(); ctx.moveTo(PC + 26, AY - 12); ctx.lineTo(805, AY - 12); ctx.lineTo(805, 230); ctx.lineTo(MA.x + 24, 230); ctx.lineTo(MA.x + 24, MA.y + MA.h - 8); ctx.stroke();
+      ctx.strokeStyle = D.ink; ctx.beginPath(); ctx.moveTo(PC + 26, AY + 12); ctx.lineTo(820, AY + 12); ctx.lineTo(820, 245); ctx.lineTo(MA.x + MA.w - 24, 245); ctx.lineTo(MA.x + MA.w - 24, MA.y + MA.h - 8); ctx.stroke();
+      // E in each gap
+      kit.txt(ctx, c.t('E тербелісі:', 'E oscillation:'), 30, VY, { size: 12, align: 'left', color: D.orange, weight: 600 });
+      vib((110 + P1) / 2 + 10, [0, 45, 90, 135], 1);
+      if (mode === 'two') vib((P1 + PA) / 2, [0], Math.SQRT1_2);
+      else { vib((P1 + P2) / 2, [0], Math.SQRT1_2); vib((P2 + PA) / 2, [th], Math.sqrt(k2)); }
+      vib((PA + PC) / 2 - 10, [aDeg], Math.sqrt(k3));
+      // the microammeter and its magnifier
+      pic();
+      kit.inset(ctx, needleSpot(MA, shown, SCALE), ZOOM, pic, S.zoom);
+      const rows = mode === 'two'
+        ? [`φ = ${phi}°`, `cos φ = ${c.n(Math.cos((phi * Math.PI) / 180), 3)}`, `cos²φ = ${c.n(malus(phi), 3)}`]
+        : [`θ = ${th}°`, `cos²θ = ${c.n(malus(th), 3)}`, `cos²θ·sin²θ = ${c.n(middle(th), 3)}`];
+      kit.box(ctx, 30, 300, 280, 120, D.soft, D.rule, 6);
+      rows.forEach((r, i) => kit.txt(ctx, r, 48, 326 + i * 32, { size: i === 2 ? 16 : 14, align: 'left', weight: i === 2 ? 600 : 400 }));
     });
     c.msg.say(c.t('Анализаторды бұрап (тышқанмен немесе сырғытпамен), микроамперметр көрсетуін ұлғайтқыштан оқыңыз.', 'Turn the analyser (with the mouse or the slider) and read the microammeter in the magnifier.'));
   },

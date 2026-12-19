@@ -50,7 +50,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 500, CX = 14, CY = 14, CW = 540, CH = 472, VX = 112, VY = 250, PX = 10, AX = 300;
+const W = 900, H = 500, CX = 14, CY = 14, CW = 540, CH = 472, VX = 250, VY = 250, PX = 10, AX = 300;
 const POS = '#d64535', ELE = '#1d6fd8';
 
 export default kit.defineLab({
@@ -62,7 +62,7 @@ export default kit.defineLab({
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
-    let mode: 'pair' | 'ann' = 'pair', Eg = 4, share = 0.5, B = 0.2, EkP = 1, t = 0;
+    let mode: 'pair' | 'ann' = 'pair', Eg = 4, share = 0.5, B = 0.1, EkP = 1, t = 0;
     const kin = () => { const k = pairKinetic(Eg); return [k * share, k * (1 - share)] as const; };
     const diam = () => kin().map((k) => 2 * 100 * radius(pcOf(k), B)) as [number, number]; // cm: [electron, positron]
     const fits = () => Math.max(...diam()) <= 22;

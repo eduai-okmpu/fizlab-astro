@@ -17,7 +17,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     steps: [
       'Тізімнен жұлдызды таңдап, оның карточкасындағы $T$ мен $L$ мәндерін оқыңыз.',
       'Жұлдыз белгісін диаграммадағы өз орнына сүйреп апарыңыз. Осьтер логарифмдік екенін ескеріңіз: көрші сызықтардың арасы 10 есе.',
-      'Жұлдыздың тобын таңдап, «Тексеру» батырмасын басыңыз. Орны мен тобы кестеде тексеріліп, радиусы есептеледі.',
+      'Жұлдыздың тобын таңдаңыз. Оның радиусын $R/{R_☉} = √{L/{L_☉}}·(T_☉/T)^2$ формуласымен есептеп, енгізіңіз де, «Тексеру» батырмасын басыңыз. Орны, тобы және радиусы кестеде тексеріледі.',
       'Барлық жұлдыздарды орналастырыңыз. «Аймақтар» көрінісін қосып, тұрақты радиус сызықтарымен салыстырыңыз.',
     ],
     questions: [
@@ -38,7 +38,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     steps: [
       'Choose a star in the list and read $T$ and $L$ on its card.',
       'Drag the star marker to its place on the diagram. Remember the axes are logarithmic: neighbouring grid lines differ 10 times.',
-      'Choose the star’s group and press Check. Its place and group are checked in the table and its radius is worked out.',
+      'Choose the star’s group. Work out its radius from $R/{R_☉} = √{L/{L_☉}}·(T_☉/T)^2$, enter it and press Check. Its place, group and radius are checked in the table.',
       'Place all the stars. Turn on Regions and compare with the lines of equal radius.',
     ],
     questions: [
@@ -60,8 +60,8 @@ export default kit.defineLab({
   mount(c) {
     const L = c.lang;
     const S = c.t(
-      { scene: 'Герцшпрунг–Рассел диаграммасы және жұлдыз карточкасы', star: 'Жұлдыз', grp: 'Тобы', reg: 'Аймақтар', hide: 'жасыру', showR: 'көрсету', check: 'Тексеру', next: 'Келесі жұлдыз', g: { ms: 'бас тізбек', giant: 'гигант', super: 'асқын гигант', dwarf: 'ақ ергежейлі' } as Record<Group, string>, T: 'Температура T, К', Lum: 'Жарқырау L, L☉', K: 'К', card: 'Жұлдыз карточкасы', sp: 'спектрлік класы', drag: 'Белгіні диаграммаға сүйреңіз', out: 'Алдымен жұлдыз белгісін диаграммаға сүйреп апарыңыз.', ok: 'Тамаша! Орны да, тобы да дұрыс.', badP: 'Орны дұрыс емес: T мен L-ді логарифмдік осьтерден қайта табыңыз.', badG: (g: string) => `Орны дұрыс, бірақ тобы — ${g}.`, done: (k: number, n: number) => `Орналастырылды: ${k} / ${n}`, R: 'Радиусы', col: { n: '№', s: 'Жұлдыз', T: 'T, К', L: 'L, L☉', pos: 'Орны', g: 'Тобы', okg: 'Тобы дұрыс', R: 'R, R☉' }, start: 'Жұлдызды таңдап, белгісін диаграммадағы орнына сүйреңіз.' },
-      { scene: 'The Hertzsprung–Russell diagram and a star card', star: 'Star', grp: 'Group', reg: 'Regions', hide: 'hidden', showR: 'shown', check: 'Check', next: 'Next star', g: { ms: 'main sequence', giant: 'giant', super: 'supergiant', dwarf: 'white dwarf' } as Record<Group, string>, T: 'Temperature T, K', Lum: 'Luminosity L, L☉', K: 'K', card: 'Star card', sp: 'spectral class', drag: 'Drag the marker onto the diagram', out: 'First drag the star marker onto the diagram.', ok: 'Excellent! Both the place and the group are right.', badP: 'Wrong place: find T and L on the logarithmic axes again.', badG: (g: string) => `Right place, but the group is: ${g}.`, done: (k: number, n: number) => `Placed: ${k} / ${n}`, R: 'Radius', col: { n: 'No.', s: 'Star', T: 'T, K', L: 'L, L☉', pos: 'Place', g: 'Group', okg: 'Group right', R: 'R, R☉' }, start: 'Choose a star and drag its marker to its place on the diagram.' },
+      { scene: 'Герцшпрунг–Рассел диаграммасы және жұлдыз карточкасы', star: 'Жұлдыз', grp: 'Тобы', reg: 'Аймақтар', hide: 'жасыру', showR: 'көрсету', check: 'Тексеру', next: 'Келесі жұлдыз', g: { ms: 'бас тізбек', giant: 'гигант', super: 'асқын гигант', dwarf: 'ақ ергежейлі' } as Record<Group, string>, T: 'Температура T, К', Lum: 'Жарқырау L, L☉', K: 'К', card: 'Жұлдыз карточкасы', sp: 'спектрлік класы', drag: 'Белгіні диаграммаға сүйреңіз', out: 'Алдымен жұлдыз белгісін диаграммаға сүйреп апарыңыз.', ok: 'Тамаша! Орны да, тобы да дұрыс.', badP: 'Орны дұрыс емес: T мен L-ді логарифмдік осьтерден қайта табыңыз.', Rin: 'Радиусы R', needR: 'Жұлдыздың радиусын есептеп, енгізіңіз.', badR: (r: string) => `Орны мен тобы дұрыс, бірақ радиусы қате: R ≈ ${r} R☉.`, badG: (g: string) => `Орны дұрыс, бірақ тобы — ${g}.`, done: (k: number, n: number) => `Орналастырылды: ${k} / ${n}`, R: 'Радиусы', col: { n: '№', s: 'Жұлдыз', T: 'T, К', L: 'L, L☉', pos: 'Орны', g: 'Тобы', okg: 'Тобы дұрыс', R: 'R, R☉' }, start: 'Жұлдызды таңдап, белгісін диаграммадағы орнына сүйреңіз.' },
+      { scene: 'The Hertzsprung–Russell diagram and a star card', star: 'Star', grp: 'Group', reg: 'Regions', hide: 'hidden', showR: 'shown', check: 'Check', next: 'Next star', g: { ms: 'main sequence', giant: 'giant', super: 'supergiant', dwarf: 'white dwarf' } as Record<Group, string>, T: 'Temperature T, K', Lum: 'Luminosity L, L☉', K: 'K', card: 'Star card', sp: 'spectral class', drag: 'Drag the marker onto the diagram', out: 'First drag the star marker onto the diagram.', ok: 'Excellent! Both the place and the group are right.', badP: 'Wrong place: find T and L on the logarithmic axes again.', Rin: 'Radius R', needR: 'Work out the radius of the star and enter it.', badR: (r: string) => `Right place and group, but the radius is wrong: R ≈ ${r} R☉.`, badG: (g: string) => `Right place, but the group is: ${g}.`, done: (k: number, n: number) => `Placed: ${k} / ${n}`, R: 'Radius', col: { n: 'No.', s: 'Star', T: 'T, K', L: 'L, L☉', pos: 'Place', g: 'Group', okg: 'Group right', R: 'R, R☉' }, start: 'Choose a star and drag its marker to its place on the diagram.' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -73,19 +73,25 @@ export default kit.defineLab({
     const star = () => STARS[si];
     const inPlot = (x: number, y: number) => x >= PX0 && x <= PX0 + PW && y >= PY0 && y <= PY0 + PH;
     const lum = (v: number) => (v >= 1e4 || v < 0.01 ? sci(v, 2, L) : c.n(v, v < 1 ? 3 : v < 100 ? 1 : 0));
-    const pick = (i: number) => { si = i; mk = [...TRAY]; };
+    const pick = (i: number) => { si = i; mk = [...TRAY]; rE.clear(); };
+    const groupOf = new Map<string, Group>();
+    const fmtR = (R: number) => (R < 0.1 ? c.n(R, 4) : c.n(R, R < 10 ? 2 : 0));
 
     const sS = c.select<string>({ label: S.star, options: STARS.map((s, i) => ({ value: String(i), text: s[L] })), value: '0', onChange: (v) => pick(Number(v)) });
     const gS = c.select<Group>({ label: S.grp, options: (['ms', 'giant', 'super', 'dwarf'] as Group[]).map((g) => ({ value: g, text: S.g[g] })), value: 'ms', onChange: () => {} });
     const rS = c.select<'0' | '1'>({ label: S.reg, options: [{ value: '0', text: S.hide }, { value: '1', text: S.showR }], value: '0', onChange: (v) => { regions = v === '1'; } });
-    type Row = { s: string; T: number; L: number; pos: boolean; g: Group; okg: boolean };
+    const rE = c.entry({ label: S.Rin, unit: 'R☉' });
+    type Row = { s: string; T: number; L: number; pos: boolean; g: Group; okg: boolean; R: number; okR: boolean };
     const checkB = c.button(S.check, () => {
       const s = star();
       if (!inPlot(mk[0], mk[1])) { c.msg.say(S.out); return; }
+      const Rs = rE.read();
+      if (Rs === null) { c.msg.say(S.needR); return; }
+      const Rt = radius(s.L, s.T), okR = Math.abs(Rs - Rt) <= 0.05 * Rt;
       const pos = Math.hypot(mk[0] - X(s.T), mk[1] - Y(s.L)) <= 14, okg = gS.value === s.group;
-      table.add({ s: s[L], T: s.T, L: s.L, pos, g: gS.value, okg });
-      if (pos) placed.add(s.id);
-      c.msg.say(!pos ? S.badP : okg ? S.ok : S.badG(S.g[s.group]));
+      table.add({ s: s[L], T: s.T, L: s.L, pos, g: gS.value, okg, R: Rs, okR });
+      if (pos) { placed.add(s.id); groupOf.set(s.id, s.group); }
+      c.msg.say(!pos ? S.badP : !okg ? S.badG(S.g[s.group]) : okR ? S.ok : S.badR(fmtR(Rt)));
       c.result({ star: s.id, T: s.T, L: s.L, place: pos ? 1 : 0, group: okg ? 1 : 0, R: radius(s.L, s.T) });
     }, 'pri');
     const nextB = c.button(S.next, () => {
@@ -93,7 +99,7 @@ export default kit.defineLab({
       pick(j >= 0 ? j : (si + 1) % STARS.length);
       const el = sS.el.querySelector('select'); if (el) el.value = String(si); sS.value = String(si);
     });
-    c.panel(c.group('', sS.el, gS.el, rS.el), c.group('', c.acts(checkB, nextB)));
+    c.panel(c.group('', sS.el, gS.el, rS.el), c.group('', rE.el, c.acts(checkB, nextB)));
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
       { head: S.col.s, cell: (r) => r.s },
@@ -102,7 +108,7 @@ export default kit.defineLab({
       { head: S.col.pos, cell: (r) => mark(r.pos) },
       { head: S.col.g, cell: (r) => S.g[r.g] },
       { head: S.col.okg, cell: (r) => mark(r.okg) },
-      { head: S.col.R, cell: (r) => { const R = radius(r.L, r.T); return R < 0.1 ? c.n(R, 4) : c.n(R, R < 10 ? 2 : 0); } },
+      { head: S.col.R, cell: (r) => `${fmtR(r.R)} ${mark(r.okR)}` },
     ]);
     let grab = false;
     F.dragger(st, {
@@ -152,7 +158,7 @@ export default kit.defineLab({
         kit.txt(ctx, S.g.dwarf, X(14000), Y(0.0012), { size: 12, weight: 600, color: GCOL.dwarf });
       }
       for (const s of STARS) if (placed.has(s.id)) {
-        starDot(X(s.T), Y(s.L), s.T, 5);
+        starDot(X(s.T), Y(s.L), s.T, 5, GCOL[groupOf.get(s.id) ?? s.group]);
         const right = X(s.T) > PX0 + PW - 120;
         kit.txt(ctx, s[L], X(s.T) + (right ? -8 : 8), Y(s.L) - 7, { size: 9.5, align: right ? 'right' : 'left', color: D.line });
       }
@@ -167,7 +173,8 @@ export default kit.defineLab({
       kit.txt(ctx, `T = ${c.n(s.T, 0)} ${S.K}`, RX + 14, PY0 + 98, { size: 15, weight: 600, align: 'left' });
       kit.txt(ctx, `L = ${lum(s.L)} L☉`, RX + 14, PY0 + 126, { size: 15, weight: 600, align: 'left' });
       starDot(W - 58, PY0 + 60, s.T, 22);
-      if (placed.has(s.id)) kit.txt(ctx, `${S.R}: R = ${R < 0.1 ? c.n(R, 4) : c.n(R, R < 10 ? 2 : 0)} R☉`, RX + 14, PY0 + 160, { size: 13, color: GCOL[s.group], weight: 600, align: 'left' });
+      kit.txt(ctx, `T☉ = ${c.n(T_SUN, 0)} ${S.K}`, RX + 14, PY0 + 152, { size: 12, color: D.mute, align: 'left' });
+      if (placed.has(s.id)) kit.txt(ctx, `${S.R}: R = ${fmtR(R)} R☉`, RX + 14, PY0 + 178, { size: 13, color: GCOL[s.group], weight: 600, align: 'left' });
       kit.txt(ctx, spectralClass(s.T), W - 58, PY0 + 100, { size: 12, color: D.mute });
       // the tray and the marker
       ctx.setLineDash([4, 4]); kit.circle(ctx, TRAY[0], TRAY[1], 18, '#fff', D.mute, 1); ctx.setLineDash([]);
