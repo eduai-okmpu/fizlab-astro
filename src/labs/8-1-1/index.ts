@@ -1,12 +1,12 @@
 /**
  * 8.1-1 Comparing heat when mixing water (or other liquids) at different
- * temperatures. Moved from the single-file Physics Room prototype onto the
- * shared kit: same physics, light site design, Kazakh and English.
+ * temperatures: hot liquid warmed on a hot plate and cold liquid are poured
+ * into a calorimeter; θ is recorded and Q₁ = c₁m₁(t₁ − θ), Q₂ = c₂m₂(θ − t₂)
+ * are compared. Built on kit.defineLab with a Kazakh and English worksheet.
  */
 import * as kit from '../../kit';
-import type { LabModule, Lang } from '../../kit';
-import { LIQUIDS, liquid, massKg, mixTemperature, heatStep, relax, type LiquidId, type Portion } from './physics';
-import { STR } from './strings';
+import { LIQUIDS, liquid, massKg, mixTemperature, heat, heatStep, relax, type LiquidId, type Portion } from './physics';
+import { STR, SHEET } from './strings';
 
 /* ---------- scene geometry (logical px) ---------- */
 const W = 900, H = 470;
@@ -55,22 +55,17 @@ function liquidShape(inner: Pt[], volArea: number): Pt[] {
   return clipBelow(inner, (lo + hi) / 2);
 }
 
-const lab: LabModule & { _stop?: () => void; _alive?: boolean } = {
-  mount(el, opts) {
-    const lang: Lang = opts.lang;
+export default kit.defineLab({
+  sheet: SHEET,
+  mount(c) {
+    const lang = c.lang;
     const S = STR[lang];
     const L = kit.unit('L', lang);
-    const n1 = (v: number) => kit.num(v, 1, lang);
+    const n1 = (v: number) => c.n(v, 1);
     const lname = (id: LiquidId) => liquid(id)[lang];
     const motion = kit.reducedMotion() ? 0.15 : 1;
-    lab._alive = true;
-
-    el.classList.add('is-live');
-    const root = kit.h('div', { class: 'kit-lab' });
-    el.replaceChildren(root);
-    const stage = kit.createStage(root, W, H, S.scene);
-    const msg = kit.status();
-    root.append(msg.el);
+    const stage = c.stage(W, H, S.scene);
+    const msg = c.msg;
 
     /* ---------- state ---------- */
     const hot: Vessel = { side: 'hot', liq: 'water', V: 1.5, t: 20, poured: false, pose: null };
@@ -83,45 +78,39 @@ const lab: LabModule & { _stop?: () => void; _alive?: boolean } = {
     const liqOpts = LIQUIDS.map((l) => ({ value: l.id, text: l[lang] }));
     const fitBp = (v: Vessel, s: kit.Slider) => { const bp = liquid(v.liq).bp; if (v.t > bp) { v.t = bp; s.set(bp, true); } };
     const mk = (v: Vessel, title: string) => {
-      const tS = kit.slider({ label: S.temp, unit: '°C', min: 0, max: 100, step: 1, value: v.t, lang, onInput: (x) => { v.t = x; fitBp(v, tS); } });
-      const vS = kit.slider({ label: S.volume, unit: L, min: 0.2, max: 3, step: 0.1, value: v.V, lang, onInput: (x) => { v.V = x; } });
-      const lS = kit.select<LiquidId>({ label: S.liquid, options: liqOpts, value: v.liq, onChange: (x) => { v.liq = x; fitBp(v, tS); sync(); } });
-      const pourB = kit.button(S.pour, () => pour(v));
-      const group = kit.h('div', { class: 'kit-group' }, kit.h('h3', { text: title }), lS.el, vS.el, tS.el);
+      const tS = c.slider({ label: S.temp, unit: '°C', min: 0, max: 100, step: 1, value: v.t, onInput: (x) => { v.t = x; fitBp(v, tS); } });
+      const vS = c.slider({ label: S.volume, unit: L, min: 0.2, max: 3, step: 0.1, value: v.V, onInput: (x) => { v.V = x; } });
+      const lS = c.select<LiquidId>({ label: S.liquid, options: liqOpts, value: v.liq, onChange: (x) => { v.liq = x; fitBp(v, tS); sync(); } });
+      const pourB = c.button(S.pour, () => pour(v));
+      const group = c.group(title, lS.el, vS.el, tS.el);
       return { tS, vS, lS, pourB, group };
     };
     const ch = mk(hot, S.hot), cc = mk(cold, S.cold);
-    const heatB = kit.button(S.heatOn, () => { heating = !heating; if (heating) msg.say(S.heating); sync(); });
-    ch.group.append(kit.h('div', { class: 'kit-acts' }, heatB, ch.pourB));
-    cc.group.append(kit.h('div', { class: 'kit-acts' }, cc.pourB));
-    const resetB = kit.button(S.reset, () => reset(), 'ghost');
-    root.append(kit.h('div', { class: 'kit-panel' }, ch.group, cc.group), kit.h('div', { class: 'kit-acts' }, resetB));
+    const heatB = c.button(S.heatOn, () => { heating = !heating; if (heating) msg.say(S.heating); sync(); });
+    ch.group.append(c.acts(heatB, ch.pourB));
+    cc.group.append(c.acts(cc.pourB));
+    const resetB = c.button(S.reset, () => reset(), 'ghost');
+    c.panel(ch.group, cc.group, c.acts(resetB));
 
-    /* ---------- chart and results ---------- */
-    const chartBox = kit.h('section', { class: 'kit-group' }, kit.h('h3', { text: S.chart }));
-    root.append(chartBox);
-    const chart = kit.lineChart(chartBox, { label: S.chart, xLabel: S.chartX, yLabel: S.chartY, lang, x: [0, 20], y: [0, 100], autoX: true });
+    /* ---------- results and chart ---------- */
+    type Row = { l1: LiquidId; V1: number; t1: number; l2: LiquidId; V2: number; t2: number; th: number; Q1: number; Q2: number };
+    const kJ = (q: number) => c.n(q / 1000, 1);
+    const table = c.table<Row>([
+      { head: S.col.n, cell: (_, i) => String(i + 1) },
+      { head: S.col.l1, cell: (r) => lname(r.l1) }, { head: S.col.V1, cell: (r) => n1(r.V1) }, { head: S.col.t1, cell: (r) => n1(r.t1) },
+      { head: S.col.l2, cell: (r) => lname(r.l2) }, { head: S.col.V2, cell: (r) => n1(r.V2) }, { head: S.col.t2, cell: (r) => n1(r.t2) },
+      { head: S.col.th, cell: (r) => n1(r.th) },
+      { head: S.col.q1, cell: (r) => kJ(r.Q1) }, { head: S.col.q2, cell: (r) => kJ(r.Q2) },
+    ]);
+    const chart = c.chart({ title: S.chart, xLabel: S.chartX, yLabel: S.chartY, x: [0, 20], y: [0, 100], autoX: true });
     const line = chart.add({ name: 'θ', color: '#1d2bd8', points: [] });
-
-    type Row = { l1: LiquidId; V1: number; t1: number; l2: LiquidId; V2: number; t2: number; th: number };
-    const table = kit.resultsTable<Row>({
-      title: S.results, empty: S.empty, lang,
-      labels: { copy: S.copy, copied: S.copied, clear: S.clear, copyFail: S.copyFail },
-      columns: [
-        { head: S.col.n, cell: (_, i) => String(i + 1) },
-        { head: S.col.l1, cell: (r) => lname(r.l1) }, { head: S.col.V1, cell: (r) => n1(r.V1) }, { head: S.col.t1, cell: (r) => n1(r.t1) },
-        { head: S.col.l2, cell: (r) => lname(r.l2) }, { head: S.col.V2, cell: (r) => n1(r.V2) }, { head: S.col.t2, cell: (r) => n1(r.t2) },
-        { head: S.col.th, cell: (r) => n1(r.th) },
-      ],
-    });
-    root.append(table.el);
 
     /* ---------- behaviour ---------- */
     function sync() {
-      for (const [v, c] of [[hot, ch], [cold, cc]] as const) {
+      for (const [v, k] of [[hot, ch], [cold, cc]] as const) {
         const lock = v.poured || busy || (v === hot && heating);
-        c.tS.setDisabled(lock); c.vS.setDisabled(lock); c.lS.setDisabled(lock);
-        c.pourB.disabled = v.poured || busy || (v === hot && heating);
+        k.tS.setDisabled(lock); k.vS.setDisabled(lock); k.lS.setDisabled(lock);
+        k.pourB.disabled = v.poured || busy || (v === hot && heating);
       }
       heatB.disabled = hot.poured || busy || (!heating && hot.t >= liquid(hot.liq).bp);
       heatB.textContent = heating ? S.heatOff : S.heatOn;
@@ -140,7 +129,7 @@ const lab: LabModule & { _stop?: () => void; _alive?: boolean } = {
       v.pose = { px: from[0], py: from[1], a: 0 };
       const p = v.pose, ms = (x: number) => x * motion;
       await kit.tween(ms(550), (q) => { p.px = kit.lerp(from[0], to[0], q); p.py = kit.lerp(from[1], to[1], q) - Math.sin(q * Math.PI) * 30; p.a = dir * 20 * q; });
-      if (!lab._alive) return;
+      if (!c.alive()) return;
       await kit.tween(ms(350), (q) => { p.a = dir * (20 + 45 * q); });
       const V0 = v.V, l = liquid(v.liq), c0 = cal.V;
       cal.parts.push({ c: l.c, m: massKg(V0, l), t: v.t, V: V0, liq: v.liq, side: v.side });
@@ -158,8 +147,8 @@ const lab: LabModule & { _stop?: () => void; _alive?: boolean } = {
     function reset() {
       if (busy) return;
       heating = false; done = false; time = 0; chartOn = false;
-      for (const [v, c] of [[hot, ch], [cold, cc]] as const) {
-        v.poured = false; v.pose = null; v.V = c.vS.value; v.liq = c.lS.value; v.t = Math.min(c.tS.value, liquid(v.liq).bp);
+      for (const [v, k] of [[hot, ch], [cold, cc]] as const) {
+        v.poured = false; v.pose = null; v.V = k.vS.value; v.liq = k.lS.value; v.t = Math.min(k.tS.value, liquid(v.liq).bp);
       }
       cal.V = 0; cal.T = ROOM_T; cal.parts.length = 0;
       chart.clear();
@@ -168,13 +157,13 @@ const lab: LabModule & { _stop?: () => void; _alive?: boolean } = {
     }
 
     function finish() {
-      const h = cal.parts.find((x) => x.side === 'hot')!, c = cal.parts.find((x) => x.side === 'cold')!;
+      const h = cal.parts.find((x) => x.side === 'hot')!, k = cal.parts.find((x) => x.side === 'cold')!;
       const th = mixTemperature(cal.parts);
       cal.T = th; done = true;
       line.points.push([chartT, th]); chartOn = false; chart.draw();
-      const row: Row = { l1: h.liq, V1: h.V, t1: h.t, l2: c.liq, V2: c.V, t2: c.t, th };
-      table.add(row);
-      opts.onResult?.({ values: { liquid1: h.liq, V1_L: h.V, t1_C: h.t, liquid2: c.liq, V2_L: c.V, t2_C: c.t, theta_C: th } });
+      const Q1 = heat(h.c, h.m, h.t - th), Q2 = heat(k.c, k.m, th - k.t);
+      table.add({ l1: h.liq, V1: h.V, t1: h.t, l2: k.liq, V2: k.V, t2: k.t, th, Q1, Q2 });
+      c.result({ liquid1: h.liq, V1_L: h.V, t1_C: h.t, liquid2: k.liq, V2_L: k.V, t2_C: k.t, theta_C: Number(th.toFixed(2)), Q1_J: Math.round(Q1), Q2_J: Math.round(Q2) });
       msg.say(`${S.eq(n1(th))} ${S.again}`);
     }
 
@@ -230,7 +219,7 @@ const lab: LabModule & { _stop?: () => void; _alive?: boolean } = {
       const level = (cal.V * PX * BW) / CW;
       if (level > 0.5) {
         const acc = [0, 0, 0]; let tw = 0;
-        for (const p of cal.parts) { const c = liqRGB(p.liq, cal.T); acc.forEach((_, i) => (acc[i] += c[i] * p.V)); tw += p.V; }
+        for (const p of cal.parts) { const q = liqRGB(p.liq, cal.T); acc.forEach((_, i) => (acc[i] += q[i] * p.V)); tw += p.V; }
         ctx.fillStyle = rgb(tw ? acc.map((v) => v / tw) : tempRGB(cal.T), 0.85);
         ctx.fillRect(x0, b - level, CW, level);
       }
@@ -278,7 +267,7 @@ const lab: LabModule & { _stop?: () => void; _alive?: boolean } = {
 
     /* ---------- loop ---------- */
     let sample = 0;
-    const stopLoop = kit.startLoop((dt, T) => {
+    c.loop((dt, T) => {
       if (heating && !hot.poured) {
         const l = liquid(hot.liq);
         hot.t = heatStep(hot.t, l, hot.V, dt);
@@ -298,13 +287,6 @@ const lab: LabModule & { _stop?: () => void; _alive?: boolean } = {
       draw(T);
     });
 
-    lab._stop = () => { stopLoop(); chart.destroy(); stage.destroy(); };
     reset();
   },
-  destroy() {
-    lab._alive = false;
-    lab._stop?.();
-  },
-};
-
-export default lab;
+});

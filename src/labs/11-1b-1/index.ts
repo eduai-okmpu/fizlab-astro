@@ -111,7 +111,7 @@ export default kit.defineLab({
       wire(ctx, [[170, 234], [210, 234], [210, 80], [240, 80]]);
       wire(ctx, [[144, 234], [144, 330], [330, 330]]);
       resistor(ctx, 240, 80, 340, 80, `R = ${R} ${om}`, '#fff', -1);
-      inductor(ctx, 340, 80, 500, 80, true);
+      inductor(ctx, 340, 500, 80, true);
       kit.txt(ctx, `L = ${LH * 1000} ${L.u('mH', c.lang)}`, 420, 44, { size: 13 });
       wire(ctx, [[500, 80], [570, 80], [570, 150]]);
       L.capacitor(ctx, 570, 150, 570, 250, `C = ${c.n(Cf() * 1e6, 1)} ${uF}`);
