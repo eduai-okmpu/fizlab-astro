@@ -1,128 +1,197 @@
-/** 11.4B-1 The Hertzsprung–Russell diagram: drag real stars to their temperature and luminosity, name their group, and find their radii. */
+/** 11.4B-1 The Hertzsprung–Russell diagram: read the peak of each star's spectrum (Wien's law gives T) and its bolometric magnitude, with the parallax find L and R, and place the star on the diagram. */
 import * as kit from '../../kit';
 import * as F from '../_lib/F-nuclear';
 import { mark } from '../_lib/D-mech';
 import { sci } from '../_lib/E-waves';
-import { STARS, T_SUN, radius, msLum, spectralClass, type Group } from './physics';
+import { magnifier, readoutStrip } from '../_lib/QA-E';
+import { STARS, T_SUN, M_SUN, radius, msLum, spectrum, readPeak, peakNm, wienT, distPc, appMag, absFromApp, lumFrom, type Group } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
-    aim: 'Нақты жұлдыздарды Герцшпрунг–Рассел диаграммасына орналастыру, олардың негізгі топтарын (бас тізбек, гиганттар, асқын гиганттар, ақ ергежейлілер) анықтау және жұлдыздардың радиусын есептеу.',
-    equipment: ['Герцшпрунг–Рассел диаграммасының бланкісі (логарифмдік осьтер)', '21 жұлдыздың карточкасы (температурасы, жарқырауы, спектрлік класы)'],
+    aim: 'Жұлдыздардың спектрі мен жарқырауын өлшеу арқылы Герцшпрунг–Рассел диаграммасын құру: спектрдің максимумы бойынша температурасын, болометрлік жұлдыздық шамасы мен параллаксы бойынша жарқырауын, сосын радиусын анықтау және жұлдыздардың негізгі топтарын (бас тізбек, гиганттар, асқын гиганттар, ақ ергежейлілер) табу.',
+    equipment: ['Ғарыштық телескоптың спектрометрі (курсоры және сандық табло бар)', 'Болометр — жұлдыздың барлық толқын ұзындықтарындағы сәулесін өлшейтін фотометр (шкаласы $0,1^m$)', 'Жұлдыздардың параллакстар каталогы', 'Герцшпрунг–Рассел диаграммасының бланкісі (логарифмдік осьтер)'],
     theory: [
-      'Герцшпрунг–Рассел диаграммасы — жұлдыздардың жарқырауының $L$ олардың бетінің температурасына $T$ тәуелділігі. Температура осі оңнан солға қарай өседі, екі ось те логарифмдік. Спектрлік кластар: O, B, A, F, G, K, M (ыстықтан суыққа қарай).',
-      'Жұлдыздардың көпшілігі (Күн де) бас тізбекте жатыр: онда сутегі гелийге айналады, массасы үлкен жұлдыз ыстығырақ әрі жарығырақ. Бас тізбектен жоғары — гиганттар мен асқын гиганттар, төменгі сол жақта — ақ ергежейлілер.',
-      'Жұлдыздың жарқырауы Стефан–Больцман заңымен анықталады: $L = 4πR^2 σT^4$. Күннің бірліктерімен: $$L/{L_☉} = (R/{R_☉})^2·(T/{T_☉})^4$$ мұндағы $T_☉ = 5772$ К. Демек жұлдыздың радиусы $$R/{R_☉} = √{L/{L_☉}}·(T_☉/T)^2$$',
+      'Жұлдыз абсолют қара денеге жуық сәуле шығарады. Оның спектрінің максимумы Вин заңына бағынады: $λ_"max"T = b$, $b = 2,898·10^6$ нм·К. Демек жұлдыз бетінің температурасы $$T = b/{λ_"max"}$$ Ыстық жұлдыздың максимумы ультракүлгін аймақта, суық жұлдыздікі — инфрақызыл аймақта.',
+      'Жұлдызға дейінгі қашықтық жылдық параллакс $p$ бойынша табылады: $d = 1/p$ (парсек, $p$ — доғалық секундпен). Болометрлік көрінерлік жұлдыздық шама $m$ мен қашықтық бойынша абсолют шама: $M = m + 5 - 5 "lg" d$. Жұлдыздың жарқырауы (Күннің бірлігімен): $$L/{L_☉} = 10^{0,4(M_☉ - M)}$$ мұндағы $M_☉ = 4,74$.',
+      'Жарқырау Стефан–Больцман заңымен анықталады: $L = 4πR^2σT^4$. Күннің бірліктерімен $$R/{R_☉} = √{L/{L_☉}}·(T_☉/T)^2$$ мұндағы $T_☉ = 5772$ К.',
+      'Герцшпрунг–Рассел диаграммасы — $L$-дің $T$-ға тәуелділігі; температура осі оңнан солға қарай өседі, екі ось те логарифмдік. Жұлдыздардың көпшілігі бас тізбекте жатыр; одан жоғары — гиганттар мен асқын гиганттар, төменгі сол жақта — ақ ергежейлілер.',
     ],
     steps: [
-      'Тізімнен жұлдызды таңдап, оның карточкасындағы $T$ мен $L$ мәндерін оқыңыз.',
-      'Жұлдыз белгісін диаграммадағы өз орнына сүйреп апарыңыз. Осьтер логарифмдік екенін ескеріңіз: көрші сызықтардың арасы 10 есе.',
-      'Жұлдыздың тобын таңдаңыз. Оның радиусын $R/{R_☉} = √{L/{L_☉}}·(T_☉/T)^2$ формуласымен есептеп, енгізіңіз де, «Тексеру» батырмасын басыңыз. Орны, тобы және радиусы кестеде тексеріледі.',
-      'Барлық жұлдыздарды орналастырыңыз. «Аймақтар» көрінісін қосып, тұрақты радиус сызықтарымен салыстырыңыз.',
+      'Жұлдызды таңдаңыз. Спектрометрде курсорды (жүгірткімен немесе графикте тышқанмен) жылжытып, табло көрсететін қарқындылық $I$ ең үлкен болатын толқын ұзындығын $λ_"max"$ табыңыз. Максимумның маңында курсорды $0,5$ нм-ден жылжытыңыз.',
+      'Болометрдің шкаласынан (ұлғайтқышпен) жұлдыздың көрінерлік шамасын $m$ $0,1^m$ дәлдікпен оқыңыз. Жұлдыздың параллаксын $p$ карточкадан алыңыз.',
+      'Жұлдыздың тобын таңдап, $λ_"max"$ мен $m$ мәндерін енгізіңіз де, «Кестеге жазу» батырмасын басыңыз. Кестеде $T$, $d$, $L$ және $R$ есептеледі, жұлдыз диаграммада сіздің өлшеулеріңіз бойынша орналасады.',
+      'Әр топтан жұлдыздар алып, кемінде 10 жұлдызды өлшеңіз. «Аймақтар» көрінісін қосып, тұрақты радиус сызықтарымен салыстырыңыз.',
     ],
     questions: [
+      'Сіздің өлшеулеріңіз бойынша қай жұлдыз ең ыстық, қайсысы ең суық? Олардың спектр максимумдары спектрдің қай аймағында жатыр?',
       'Бетельгейзе мен Сириус B-ның радиустары неше есе ерекшеленеді? Мұны диаграммадан қалай байқауға болады?',
-      'Неге суық (қызыл) жұлдыз ыстық жұлдыздан жарығырақ болуы мүмкін?',
-      'Спика мен Проксима Кентавр — екеуі де бас тізбек жұлдыздары. Олардың массалары мен өмір сүру уақыттары туралы не айтуға болады?',
-      'Күн болашақта қызыл гигантқа, соңында ақ ергежейліге айналады. Оның диаграммадағы жолын сипаттаңыз.',
+      'Антарес пен Барнард жұлдызы — екеуі де M класты суық жұлдыздар. Сіздің өлшеулеріңіз бойынша олардың жарқыраулары неше есе ерекшеленеді? Мұның себебі неде?',
+      '$λ_"max"$-ты $1$ % қателікпен анықтау $T$ мен $R$-дің қателігіне қалай әсер етеді?',
     ],
   },
   en: {
-    aim: 'To place real stars on the Hertzsprung–Russell diagram, to find their main groups (main sequence, giants, supergiants, white dwarfs) and to work out the radii of the stars.',
-    equipment: ['A blank Hertzsprung–Russell diagram (logarithmic axes)', 'Cards for 21 stars (temperature, luminosity, spectral class)'],
+    aim: 'To build the Hertzsprung–Russell diagram from measurements of the spectra and the brightness of stars: to find each star’s temperature from the peak of its spectrum, its luminosity from its bolometric magnitude and parallax, then its radius, and to find the main groups of stars (main sequence, giants, supergiants, white dwarfs).',
+    equipment: ['The spectrometer of a space telescope (with a cursor and a digital display)', 'A bolometer: a photometer measuring a star’s light at all wavelengths (scale $0.1^m$)', 'A catalogue of stellar parallaxes', 'A blank Hertzsprung–Russell diagram (logarithmic axes)'],
     theory: [
-      'The Hertzsprung–Russell diagram shows the luminosity $L$ of stars against their surface temperature $T$. Temperature grows from right to left and both axes are logarithmic. The spectral classes are O, B, A, F, G, K, M (from hot to cool).',
-      'Most stars (the Sun too) lie on the main sequence, where hydrogen turns into helium; a more massive star is hotter and brighter. Above the main sequence are the giants and supergiants, at the lower left the white dwarfs.',
-      'The luminosity of a star follows the Stefan–Boltzmann law $L = 4πR^2 σT^4$. In solar units $$L/{L_☉} = (R/{R_☉})^2·(T/{T_☉})^4$$ where $T_☉ = 5772$ K. So the radius of a star is $$R/{R_☉} = √{L/{L_☉}}·(T_☉/T)^2$$',
+      'A star radiates nearly like a black body. The peak of its spectrum obeys Wien’s law $λ_"max"T = b$, $b = 2.898·10^6$ nm·K, so the surface temperature of the star is $$T = b/{λ_"max"}$$ A hot star peaks in the ultraviolet, a cool one in the infrared.',
+      'The distance to a star follows from its annual parallax $p$: $d = 1/p$ (parsecs, $p$ in seconds of arc). From the apparent bolometric magnitude $m$ and the distance, the absolute magnitude is $M = m + 5 - 5 "lg" d$, and the luminosity in solar units is $$L/{L_☉} = 10^{0.4(M_☉ - M)}$$ where $M_☉ = 4.74$.',
+      'The luminosity follows the Stefan–Boltzmann law $L = 4πR^2σT^4$. In solar units $$R/{R_☉} = √{L/{L_☉}}·(T_☉/T)^2$$ where $T_☉ = 5772$ K.',
+      'The Hertzsprung–Russell diagram shows $L$ against $T$; temperature grows from right to left and both axes are logarithmic. Most stars lie on the main sequence; above it are the giants and supergiants, at the lower left the white dwarfs.',
     ],
     steps: [
-      'Choose a star in the list and read $T$ and $L$ on its card.',
-      'Drag the star marker to its place on the diagram. Remember the axes are logarithmic: neighbouring grid lines differ 10 times.',
-      'Choose the star’s group. Work out its radius from $R/{R_☉} = √{L/{L_☉}}·(T_☉/T)^2$, enter it and press Check. Its place, group and radius are checked in the table.',
-      'Place all the stars. Turn on Regions and compare with the lines of equal radius.',
+      'Choose a star. On the spectrometer move the cursor (with its slider or by dragging on the graph) to find the wavelength $λ_"max"$ at which the intensity $I$ on the display is largest. Near the peak move the cursor in $0.5$ nm steps.',
+      'On the scale of the bolometer (with the magnifier) read the apparent magnitude $m$ of the star to $0.1^m$. Take the parallax $p$ of the star from its card.',
+      'Choose the group of the star, enter $λ_"max"$ and $m$, and press Record in the table. The table works out $T$, $d$, $L$ and $R$, and the star appears on the diagram where your measurements put it.',
+      'Measure at least 10 stars, some from each group. Turn on Regions and compare with the lines of equal radius.',
     ],
     questions: [
+      'From your measurements, which star is the hottest and which the coolest? In which part of the spectrum do their peaks lie?',
       'How many times does the radius of Betelgeuse differ from that of Sirius B? How can you see this on the diagram?',
-      'Why can a cool (red) star be brighter than a hot one?',
-      'Spica and Proxima Centauri are both main-sequence stars. What can you say about their masses and lifetimes?',
-      'In future the Sun will become a red giant and finally a white dwarf. Describe its path on the diagram.',
+      'Antares and Barnard’s Star are both cool class M stars. From your measurements, how many times do their luminosities differ? Why?',
+      'How does a $1$ % error in $λ_"max"$ affect the errors of $T$ and $R$?',
     ],
   },
 };
 
-const W = 900, H = 520, PX0 = 82, PY0 = 30, PW = 516, PH = 430, LT0 = 4.65, LT1 = 3.38, LL0 = -4.5, LL1 = 6, RX = 620;
+const W = 900, H = 560, PX0 = 540, PY0 = 34, PW = 338, PH = 446, LT0 = 4.65, LT1 = 3.38, LL0 = -4.5, LL1 = 6;
+const SX = 64, SY = 52, SW = 390, SH = 150, MX0 = 44, MX1 = 440, MY = 336, M0 = -2, M1 = 12;
 const GCOL: Record<Group, string> = { ms: '#2f8a4a', giant: '#d9822b', super: '#d64535', dwarf: '#1d6fd8' };
 const CLASSES: [string, number, number][] = [['O', 44000, 30000], ['B', 30000, 10000], ['A', 10000, 7500], ['F', 7500, 6000], ['G', 6000, 4900], ['K', 4900, 3700], ['M', 3700, 2400]];
 const SUP: Record<string, string> = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶' };
+const LIST = STARS.filter((s) => s.plx > 0);
+/** Where the lines of equal radius are labelled (the luminosity on each line, chosen to keep clear of the stars). */
+const RLAB = new Map([[0.01, 10 ** -2.6], [0.1, 10 ** -1.5], [1, 10 ** -0.5], [10, 10 ** 2.4], [100, 10 ** 4.3]]); // 1000 R☉ is labelled at the right edge
+/** Labels of close neighbours on the diagram: side (−1 left of the dot) and shift down. */
+const LPOS: Record<string, [number, number]> = { sirius: [-1, 3], antares: [-1, 9], deneb: [1, 2], pollux: [-1, 9] };
+/** Width of the spectrometer's window for a peak at p nm. */
+const spanFor = (p: number) => [250, 400, 600, 1000, 1500, 2000, 3000].find((v) => v >= 2.6 * p) ?? 3000;
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const L = c.lang;
     const S = c.t(
-      { scene: 'Герцшпрунг–Рассел диаграммасы және жұлдыз карточкасы', star: 'Жұлдыз', grp: 'Тобы', reg: 'Аймақтар', hide: 'жасыру', showR: 'көрсету', check: 'Тексеру', next: 'Келесі жұлдыз', g: { ms: 'бас тізбек', giant: 'гигант', super: 'асқын гигант', dwarf: 'ақ ергежейлі' } as Record<Group, string>, T: 'Температура T, К', Lum: 'Жарқырау L, L☉', K: 'К', card: 'Жұлдыз карточкасы', sp: 'спектрлік класы', drag: 'Белгіні диаграммаға сүйреңіз', out: 'Алдымен жұлдыз белгісін диаграммаға сүйреп апарыңыз.', ok: 'Тамаша! Орны да, тобы да дұрыс.', badP: 'Орны дұрыс емес: T мен L-ді логарифмдік осьтерден қайта табыңыз.', Rin: 'Радиусы R', needR: 'Жұлдыздың радиусын есептеп, енгізіңіз.', badR: (r: string) => `Орны мен тобы дұрыс, бірақ радиусы қате: R ≈ ${r} R☉.`, badG: (g: string) => `Орны дұрыс, бірақ тобы — ${g}.`, done: (k: number, n: number) => `Орналастырылды: ${k} / ${n}`, R: 'Радиусы', col: { n: '№', s: 'Жұлдыз', T: 'T, К', L: 'L, L☉', pos: 'Орны', g: 'Тобы', okg: 'Тобы дұрыс', R: 'R, R☉' }, start: 'Жұлдызды таңдап, белгісін диаграммадағы орнына сүйреңіз.' },
-      { scene: 'The Hertzsprung–Russell diagram and a star card', star: 'Star', grp: 'Group', reg: 'Regions', hide: 'hidden', showR: 'shown', check: 'Check', next: 'Next star', g: { ms: 'main sequence', giant: 'giant', super: 'supergiant', dwarf: 'white dwarf' } as Record<Group, string>, T: 'Temperature T, K', Lum: 'Luminosity L, L☉', K: 'K', card: 'Star card', sp: 'spectral class', drag: 'Drag the marker onto the diagram', out: 'First drag the star marker onto the diagram.', ok: 'Excellent! Both the place and the group are right.', badP: 'Wrong place: find T and L on the logarithmic axes again.', Rin: 'Radius R', needR: 'Work out the radius of the star and enter it.', badR: (r: string) => `Right place and group, but the radius is wrong: R ≈ ${r} R☉.`, badG: (g: string) => `Right place, but the group is: ${g}.`, done: (k: number, n: number) => `Placed: ${k} / ${n}`, R: 'Radius', col: { n: 'No.', s: 'Star', T: 'T, K', L: 'L, L☉', pos: 'Place', g: 'Group', okg: 'Group right', R: 'R, R☉' }, start: 'Choose a star and drag its marker to its place on the diagram.' },
+      { scene: 'Жұлдыздың спектрі курсорымен, болометр шкаласы ұлғайтқышпен, жұлдыз карточкасы және Герцшпрунг–Рассел диаграммасы', star: 'Жұлдыз', grp: 'Тобы', reg: 'Аймақтар', hide: 'жасыру', showR: 'көрсету', cur: 'Курсор λ', lam: 'λ_max', m: 'Шамасы m', nm: 'нм', mag: 'ᵐ', next: 'Келесі жұлдыз', g: { ms: 'бас тізбек', giant: 'гигант', super: 'асқын гигант', dwarf: 'ақ ергежейлі' } as Record<Group, string>, T: 'T, К', Lum: 'L, L☉', K: 'К', spec: 'Спектрометр: жұлдыздың спектрі', I: 'I, салыст. бірл.', uv: 'УК', ir: 'ИҚ', bolo: 'Болометр: көрінерлік болометрлік жұлдыздық шама m', zoom: 'Ұлғайтқыш', sp: 'Спектрлік класы', plx: 'Параллаксы (каталог)', consts: `b = 2,898·10⁶ нм·К,   T☉ = ${T_SUN} К,   M☉ = ${c.n(M_SUN, 2)}`, need: 'λ_max мен m мәндерін енгізіңіз.', ok: 'Тамаша! Оқулар да, тобы да дұрыс.', badR: (a: string, b: string) => `Оқулар алшақ: λ_max ≈ ${a} нм, m ≈ ${b}ᵐ.`, badG: (g: string) => `Оқулар дұрыс, бірақ жұлдыздың тобы — ${g}.`, done: (k: number, n: number) => `Өлшенді: ${k} / ${n}`, sun: 'Күн', col: { n: '№', s: 'Жұлдыз', lam: 'λ_max, нм', T: 'T, К', m: 'm', d: 'd, пк', L: 'L, L☉', R: 'R, R☉', g: 'Тобы', r: 'Оқу', okg: 'Тобы ✓' }, start: 'Курсорды жылжытып, спектрдің максимумын табыңыз; болометрден m-ді оқыңыз.' },
+      { scene: 'A star’s spectrum with a cursor, the bolometer scale with a magnifier, a star card and the Hertzsprung–Russell diagram', star: 'Star', grp: 'Group', reg: 'Regions', hide: 'hidden', showR: 'shown', cur: 'Cursor λ', lam: 'λ_max', m: 'Magnitude m', nm: 'nm', mag: 'mag', next: 'Next star', g: { ms: 'main sequence', giant: 'giant', super: 'supergiant', dwarf: 'white dwarf' } as Record<Group, string>, T: 'T, K', Lum: 'L, L☉', K: 'K', spec: 'Spectrometer: the spectrum of the star', I: 'I, arb. units', uv: 'UV', ir: 'IR', bolo: 'Bolometer: apparent bolometric magnitude m', zoom: 'Magnifier', sp: 'Spectral class', plx: 'Parallax (catalogue)', consts: `b = 2.898·10⁶ nm·K,   T☉ = ${T_SUN} K,   M☉ = ${c.n(M_SUN, 2)}`, need: 'Enter λ_max and m.', ok: 'Excellent! Both the readings and the group are right.', badR: (a: string, b: string) => `The readings are off: λ_max ≈ ${a} nm, m ≈ ${b} mag.`, badG: (g: string) => `The readings are right, but the star is a ${g}.`, done: (k: number, n: number) => `Measured: ${k} / ${n}`, sun: 'Sun', col: { n: 'No.', s: 'Star', lam: 'λ_max, nm', T: 'T, K', m: 'm', d: 'd, pc', L: 'L, L☉', R: 'R, R☉', g: 'Group', r: 'Readings', okg: 'Group ✓' }, start: 'Move the cursor to find the peak of the spectrum; read m on the bolometer.' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
     const X = (T: number) => PX0 + ((LT0 - Math.log10(T)) / (LT0 - LT1)) * PW;
     const Y = (Lum: number) => PY0 + ((LL1 - Math.log10(Lum)) / (LL1 - LL0)) * PH;
-    const TRAY: [number, number] = [RX + 133, 268];
-    let si = 0, mk: [number, number] = [...TRAY], regions = false;
-    const placed = new Set<string>();
-    const star = () => STARS[si];
-    const inPlot = (x: number, y: number) => x >= PX0 && x <= PX0 + PW && y >= PY0 && y <= PY0 + PH;
-    const lum = (v: number) => (v >= 1e4 || v < 0.01 ? sci(v, 2, L) : c.n(v, v < 1 ? 3 : v < 100 ? 1 : 0));
-    const pick = (i: number) => { si = i; mk = [...TRAY]; rE.clear(); };
-    const groupOf = new Map<string, Group>();
+    const MX = (m: number) => MX0 + ((m - M0) / (M1 - M0)) * (MX1 - MX0);
+    let si = 0, regions = false, lam = 0;
+    const star = () => LIST[si];
+    const gain = (i: number) => 0.62 + 0.3 * ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1;
+    const counts = () => Math.round(9000 * gain(si) * spectrum(lam, star().T));
+    const span = () => spanFor(peakNm(star().T));
+    const lumS = (v: number) => (v >= 1e4 || v < 0.01 ? sci(v, 2, L) : c.n(v, v < 1 ? 3 : v < 100 ? 1 : 0));
     const fmtR = (R: number) => (R < 0.1 ? c.n(R, 4) : c.n(R, R < 10 ? 2 : 0));
+    const done = new Map<string, { T: number; L: number; g: Group }>();
 
-    const sS = c.select<string>({ label: S.star, options: STARS.map((s, i) => ({ value: String(i), text: s[L] })), value: '0', onChange: (v) => pick(Number(v)) });
+    const sS = c.select<string>({ label: S.star, options: LIST.map((s, i) => ({ value: String(i), text: s[L] })), value: '0', onChange: (v) => pick(Number(v)) });
     const gS = c.select<Group>({ label: S.grp, options: (['ms', 'giant', 'super', 'dwarf'] as Group[]).map((g) => ({ value: g, text: S.g[g] })), value: 'ms', onChange: () => {} });
     const rS = c.select<'0' | '1'>({ label: S.reg, options: [{ value: '0', text: S.hide }, { value: '1', text: S.showR }], value: '0', onChange: (v) => { regions = v === '1'; } });
-    const rE = c.entry({ label: S.Rin, unit: 'R☉' });
-    type Row = { s: string; T: number; L: number; pos: boolean; g: Group; okg: boolean; R: number; okR: boolean };
-    const checkB = c.button(S.check, () => {
-      const s = star();
-      if (!inPlot(mk[0], mk[1])) { c.msg.say(S.out); return; }
-      const Rs = rE.read();
-      if (Rs === null) { c.msg.say(S.needR); return; }
-      const Rt = radius(s.L, s.T), okR = Math.abs(Rs - Rt) <= 0.05 * Rt;
-      const pos = Math.hypot(mk[0] - X(s.T), mk[1] - Y(s.L)) <= 14, okg = gS.value === s.group;
-      table.add({ s: s[L], T: s.T, L: s.L, pos, g: gS.value, okg, R: Rs, okR });
-      if (pos) { placed.add(s.id); groupOf.set(s.id, s.group); }
-      c.msg.say(!pos ? S.badP : !okg ? S.badG(S.g[s.group]) : okR ? S.ok : S.badR(fmtR(Rt)));
-      c.result({ star: s.id, T: s.T, L: s.L, place: pos ? 1 : 0, group: okg ? 1 : 0, R: radius(s.L, s.T) });
+    const cS = c.slider({ label: S.cur, unit: S.nm, min: 10, max: 3000, step: 0.5, value: 100, digits: 1, onInput: (v) => { lam = Math.min(v, span()); if (v > span()) cS.set(lam, true); } });
+    const lE = c.entry({ label: S.lam, unit: S.nm }), mE = c.entry({ label: S.m, unit: S.mag });
+    const pick = (i: number) => { si = i; lam = Math.round(span() * 0.82); cS.set(lam, true); lE.clear(); mE.clear(); };
+    type Row = { s: string; lam: number; m: number; T: number; d: number; L: number; R: number; g: Group; okR: boolean; okG: boolean };
+    const recB = c.button(c.w.record, () => {
+      const s = star(), l = lE.read(), m = mE.read();
+      if (l === null || m === null || l <= 0) { c.msg.say(S.need); return; }
+      const pk = readPeak(s.T), mt = appMag(s.L, s.plx);
+      const okR = Math.abs(l - pk) <= 0.02 * pk && Math.abs(m - mt) <= 0.05 + 1e-9, okG = gS.value === s.group;
+      const T = wienT(l), Lm = lumFrom(m, s.plx), R = radius(Lm, T);
+      table.add({ s: s[L], lam: l, m, T, d: distPc(s.plx), L: Lm, R, g: gS.value, okR, okG });
+      done.set(s.id, { T, L: Lm, g: gS.value });
+      c.msg.say(!okR ? S.badR(c.n(pk, 1), c.n(mt, 2)) : okG ? S.ok : S.badG(S.g[s.group]));
+      c.result({ star: s.id, lambda_nm: l, m, T_K: Math.round(T), L_sun: Lm, R_sun: R, readings: okR ? 1 : 0, group: okG ? 1 : 0 });
     }, 'pri');
     const nextB = c.button(S.next, () => {
-      const k = STARS.findIndex((s, i) => i > si && !placed.has(s.id)), j = k >= 0 ? k : STARS.findIndex((s) => !placed.has(s.id));
-      pick(j >= 0 ? j : (si + 1) % STARS.length);
-      const el = sS.el.querySelector('select'); if (el) el.value = String(si); sS.value = String(si);
+      const k = LIST.findIndex((s, i) => i > si && !done.has(s.id)), j = k >= 0 ? k : LIST.findIndex((s) => !done.has(s.id));
+      pick(j >= 0 ? j : (si + 1) % LIST.length);
+      (sS.el.querySelector('select') as HTMLSelectElement).value = String(si); sS.value = String(si);
     });
-    c.panel(c.group('', sS.el, gS.el, rS.el), c.group('', rE.el, c.acts(checkB, nextB)));
+    c.panel(c.group('', sS.el, cS.el, gS.el, rS.el), c.group('', lE.el, mE.el, c.acts(recB, nextB)));
+    pick(0);
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
       { head: S.col.s, cell: (r) => r.s },
-      { head: S.col.T, cell: (r) => c.n(r.T, 0) },
-      { head: S.col.L, cell: (r) => lum(r.L) },
-      { head: S.col.pos, cell: (r) => mark(r.pos) },
+      { head: S.col.lam, cell: (r) => c.n(r.lam, 1) },
+      { head: S.col.T, cell: (r) => c.n(Math.round(r.T / 10) * 10, 0) },
+      { head: S.col.m, cell: (r) => c.n(r.m, 2) },
+      { head: S.col.d, cell: (r) => c.n(r.d, r.d < 10 ? 2 : r.d < 100 ? 1 : 0) },
+      { head: S.col.L, cell: (r) => lumS(r.L) },
+      { head: S.col.R, cell: (r) => fmtR(r.R) },
       { head: S.col.g, cell: (r) => S.g[r.g] },
-      { head: S.col.okg, cell: (r) => mark(r.okg) },
-      { head: S.col.R, cell: (r) => `${fmtR(r.R)} ${mark(r.okR)}` },
+      { head: S.col.r, cell: (r) => mark(r.okR) },
+      { head: S.col.okg, cell: (r) => mark(r.okG) },
     ]);
-    let grab = false;
     F.dragger(st, {
-      pick: (x, y) => (Math.hypot(x - mk[0], y - mk[1]) < 16 ? 1 : null),
-      move: (_, x, y) => { grab = true; mk = [Math.max(10, Math.min(W - 10, x)), Math.max(10, Math.min(H - 10, y))]; },
-      drop: () => { grab = false; },
+      pick: (x, y) => (x >= SX - 6 && x <= SX + SW + 6 && y >= SY && y <= SY + SH + 8 ? 1 : null),
+      move: (_, x) => { lam = Math.max(10, Math.min(span(), Math.round(((x - SX) / SW) * span() * 2) / 2)); cS.set(lam, true); },
+      drop: () => {},
     });
 
-    const starDot = (x: number, y: number, T: number, r: number, ring?: string) => {
-      kit.circle(ctx, x, y, r, F.tempColor(T), ring ?? 'rgba(20,17,15,0.55)', ring ? 2 : 1);
+    const starDot = (x: number, y: number, T: number, r: number, ring?: string) => kit.circle(ctx, x, y, r, F.tempColor(T), ring ?? 'rgba(20,17,15,0.55)', ring ? 2 : 1);
+    /** The bolometer's scale (thin lines inside the magnifier, k is its scale). */
+    const boloScale = (k: number, m: number) => {
+      ctx.fillStyle = '#fbfaf5'; ctx.fillRect(MX0 - 12, MY - 24, MX1 - MX0 + 24, 40);
+      kit.line(ctx, MX0, MY, MX1, MY, D.ink, 1.2 / k);
+      for (let i = 0; i <= (M1 - M0) * 10; i++) {
+        const v = M0 + i / 10, x = MX(v), Lt = i % 10 === 0 ? 11 : i % 5 === 0 ? 8 : 5;
+        kit.line(ctx, x, MY, x, MY - Lt, D.ink, (i % 10 === 0 ? 1.2 : 0.7) / k);
+        if (i % 10 === 0) kit.txt(ctx, c.n(v, 0), x, MY - 18, { size: k > 1 ? 11 / k : 10, color: D.ink });
+      }
+      const x = MX(m);
+      ctx.fillStyle = D.red; ctx.beginPath(); ctx.moveTo(x, MY + 1); ctx.lineTo(x - 5, MY + 12); ctx.lineTo(x + 5, MY + 12); ctx.closePath(); ctx.fill();
+      kit.line(ctx, x, MY + 4, x, MY - 13, D.red, 1.4 / k);
     };
+
     c.loop(() => {
+      const s = star(), sp = span();
       st.begin();
-      // ── the diagram
+      // ── the spectrometer
+      kit.box(ctx, 14, 14, 456, 260, D.soft, D.rule, 8);
+      kit.txt(ctx, S.spec, 28, 30, { size: 13, weight: 700, align: 'left' });
+      ctx.fillStyle = '#fff'; ctx.fillRect(SX, SY, SW, SH);
+      const step = [25, 50, 100, 200, 250, 500].find((v) => sp / v <= 8) ?? 500;
+      for (let v = 0; v <= sp + 1e-9; v += step) { const x = SX + (v / sp) * SW; kit.line(ctx, x, SY, x, SY + SH, D.rule, 1); kit.txt(ctx, c.n(v, 0), x, SY + SH + 20, { size: 10, color: D.mute }); }
+      for (let q = 1; q <= 4; q++) kit.line(ctx, SX, SY + SH - (q * SH) / 4.4, SX + SW, SY + SH - (q * SH) / 4.4, D.rule, 1);
+      for (let x = 0; x < SW; x += 2) { const nm = ((x + 1) / SW) * sp; if (nm >= 380 && nm <= 750) { ctx.fillStyle = F.wavelengthColor(nm, 0.9); ctx.fillRect(SX + x, SY + SH + 2, 2.2, 6); } }
+      if (sp > 300) { const xv = SX + (380 / sp) * SW; kit.txt(ctx, S.uv, Math.max(SX + 12, xv - 14), SY + SH + 6, { size: 9, color: D.violet }); }
+      if (sp > 800) kit.txt(ctx, S.ir, Math.min(SX + SW - 10, SX + (750 / sp) * SW + 14), SY + SH + 6, { size: 9, color: D.red });
+      const yOf = (v: number) => SY + SH - (v * SH) / 1.1;
+      ctx.save(); ctx.beginPath(); ctx.rect(SX, SY, SW, SH); ctx.clip();
+      ctx.beginPath(); ctx.moveTo(SX, SY + SH);
+      for (let i = 0; i <= 700; i++) { const nm = Math.max(1, (i / 700) * sp); ctx.lineTo(SX + (i / 700) * SW, yOf(spectrum(nm, s.T))); }
+      ctx.lineTo(SX + SW, SY + SH); ctx.closePath(); ctx.fillStyle = 'rgba(122,79,194,0.10)'; ctx.fill();
+      ctx.strokeStyle = D.violet; ctx.lineWidth = 1.8; ctx.stroke();
+      const xc = SX + (lam / sp) * SW;
+      kit.line(ctx, xc, SY, xc, SY + SH, D.red, 1.4);
+      kit.circle(ctx, xc, yOf(spectrum(lam, s.T)), 4, '#fff', D.red, 2);
+      ctx.restore();
+      ctx.strokeStyle = D.line; ctx.lineWidth = 1.2; ctx.strokeRect(SX, SY, SW, SH);
+      ctx.fillStyle = D.red; ctx.beginPath(); ctx.moveTo(xc, SY - 1); ctx.lineTo(xc - 6, SY - 9); ctx.lineTo(xc + 6, SY - 9); ctx.closePath(); ctx.fill();
+      kit.txt(ctx, S.I, SX + 5, SY + 9, { size: 10, color: D.mute, align: 'left', bg: 'rgba(255,255,255,0.85)' });
+      kit.txt(ctx, `λ, ${S.nm}`, SX + SW, SY + SH + 34, { size: 11, align: 'right', color: D.ink });
+      readoutStrip(ctx, 28, 238, 300, [[`λ = ${c.n(lam, 1)} ${S.nm}`, '#ffc078'], [`I = ${counts()}`, '#8ef58e']]);
+      // ── the bolometer with a magnifier
+      const m = appMag(s.L, s.plx);
+      kit.box(ctx, 14, 286, 456, 156, D.soft, D.rule, 8);
+      kit.txt(ctx, S.bolo, 28, 302, { size: 13, weight: 700, align: 'left' });
+      boloScale(1, m);
+      const zx = Math.max(MX0 + 50, Math.min(MX1 - 50, MX(m)));
+      magnifier(ctx, [zx - 65, MY - 23, 130, 26], [MX0 - 4, 358, 400, 80], (k) => boloScale(k, m), '');
+      // ── the star card
+      kit.box(ctx, 14, 452, 456, 94, D.soft, D.rule, 8);
+      kit.txt(ctx, s[L], 28, 470, { size: 16, weight: 700, align: 'left' });
+      kit.txt(ctx, `${S.sp}: ${s.sp}`, 28, 492, { size: 12, align: 'left' });
+      kit.txt(ctx, `${S.plx}: p = ${c.n(s.plx / 1000, s.plx < 10 ? 5 : 4)}″`, 28, 512, { size: 12, align: 'left' });
+      kit.txt(ctx, S.consts, 28, 532, { size: 11, align: 'left', color: D.mute });
+      starDot(432, 482, s.T, 18);
+      kit.txt(ctx, S.done(done.size, LIST.length), 456, 532, { size: 11, align: 'right', color: D.mute });
+
+      // ── the HR diagram
       kit.box(ctx, PX0, PY0, PW, PH, '#fff', D.line, 0);
       for (const [k, a, b] of CLASSES) {
         const x0 = Math.max(PX0, X(a)), x1 = Math.min(PX0 + PW, X(b));
@@ -133,15 +202,14 @@ export default kit.defineLab({
         const y = Y(10 ** e); kit.line(ctx, PX0, y, PX0 + PW, y, D.rule, 1);
         kit.txt(ctx, `10${String(e).split('').map((ch) => SUP[ch]).join('')}`, PX0 - 6, y, { size: 11, color: D.mute, align: 'right' });
       }
-      for (const T of [40000, 30000, 20000, 10000, 7000, 5000, 4000, 3000]) {
+      for (const T of [30000, 20000, 10000, 7000, 5000, 3000]) {
         const x = X(T); kit.line(ctx, x, PY0 + 18, x, PY0 + PH, D.rule, 1);
-        kit.txt(ctx, c.n(T, 0), x, PY0 + PH + 12, { size: 11, color: D.mute });
+        kit.txt(ctx, c.n(T, 0), x, PY0 + PH + 12, { size: 10, color: D.mute });
       }
-      kit.txt(ctx, S.T, PX0 + PW, PY0 + PH + 30, { size: 12, align: 'right' });
-      kit.txt(ctx, S.Lum, 8, 14, { size: 12, align: 'left' });
+      kit.txt(ctx, S.T, PX0 + PW, PY0 + PH + 28, { size: 12, align: 'right' });
+      kit.txt(ctx, S.Lum, PX0 - 44, PY0 - 14, { size: 12, align: 'left' });
       ctx.save(); ctx.beginPath(); ctx.rect(PX0, PY0 + 18, PW, PH - 18); ctx.clip();
       if (regions) {
-        // the main-sequence band and lines of equal radius
         ctx.fillStyle = 'rgba(47,138,74,0.12)'; ctx.beginPath();
         for (let lt = LT1; lt <= LT0; lt += 0.02) { const T = 10 ** lt; ctx.lineTo(X(T), Y(msLum(T) * 4)); }
         for (let lt = LT0; lt >= LT1; lt -= 0.02) { const T = 10 ** lt; ctx.lineTo(X(T), Y(msLum(T) / 4)); }
@@ -149,44 +217,30 @@ export default kit.defineLab({
         for (const R of [0.01, 0.1, 1, 10, 100, 1000]) {
           const l = (T: number) => R * R * (T / T_SUN) ** 4;
           kit.line(ctx, X(10 ** LT1), Y(l(10 ** LT1)), X(10 ** LT0), Y(l(10 ** LT0)), 'rgba(98,101,111,0.45)', 1, [5, 4]);
-          const Tl = 10 ** (LT1 + 0.1), yl = Y(l(Tl));
-          if (yl > PY0 + 30 && yl < PY0 + PH - 8) kit.txt(ctx, `${c.n(R, R < 1 ? 2 : 0)} R☉`, X(Tl) - 4, yl - 8, { size: 10, color: D.mute, align: 'right' });
+          const Ll = RLAB.get(R) ?? l(10 ** LT1), Tl = T_SUN * (Ll / (R * R)) ** 0.25, edge = !RLAB.has(R);
+          kit.txt(ctx, `${c.n(R, R < 1 ? 2 : 0)} R☉`, edge ? PX0 + PW - 3 : X(Tl), Y(Ll) - (edge ? 8 : 0), { size: 10, color: D.mute, bg: 'rgba(255,255,255,0.85)', align: edge ? 'right' : 'center' });
         }
-        kit.txt(ctx, S.g.ms, X(16000), Y(msLum(16000)) + 30, { size: 12, weight: 600, color: GCOL.ms });
-        kit.txt(ctx, S.g.giant, X(4300), Y(300), { size: 12, weight: 600, color: GCOL.giant });
-        kit.txt(ctx, S.g.super, X(7000), Y(2e5) - 18, { size: 12, weight: 600, color: GCOL.super });
-        kit.txt(ctx, S.g.dwarf, X(14000), Y(0.0012), { size: 12, weight: 600, color: GCOL.dwarf });
+        kit.txt(ctx, S.g.ms, X(15000), Y(msLum(15000)) + 34, { size: 11, weight: 600, color: GCOL.ms });
+        kit.txt(ctx, S.g.giant, X(5600), Y(1500), { size: 11, weight: 600, color: GCOL.giant });
+        kit.txt(ctx, S.g.super, X(9000), Y(6e3), { size: 11, weight: 600, color: GCOL.super });
+        kit.txt(ctx, S.g.dwarf, X(14000), Y(0.0006), { size: 11, weight: 600, color: GCOL.dwarf });
       }
-      for (const s of STARS) if (placed.has(s.id)) {
-        starDot(X(s.T), Y(s.L), s.T, 5, GCOL[groupOf.get(s.id) ?? s.group]);
-        const right = X(s.T) > PX0 + PW - 120;
-        kit.txt(ctx, s[L], X(s.T) + (right ? -8 : 8), Y(s.L) - 7, { size: 9.5, align: right ? 'right' : 'left', color: D.line });
+      kit.circle(ctx, X(T_SUN), Y(1), 6, '#ffd43b', D.ink, 1.2); kit.circle(ctx, X(T_SUN), Y(1), 1.6, D.ink, null);
+      kit.txt(ctx, S.sun, X(T_SUN) + 9, Y(1) + 9, { size: 10, align: 'left', color: D.mute });
+      for (const q of LIST) {
+        const r = done.get(q.id); if (!r) continue;
+        starDot(X(r.T), Y(r.L), r.T, q.id === s.id ? 6.5 : 5, GCOL[r.g]);
+        const [side, dy] = LPOS[q.id] ?? [X(r.T) > PX0 + PW - 110 ? -1 : 1, -8], right = side < 0;
+        kit.txt(ctx, q[L], X(r.T) + (right ? -8 : 8), Y(r.L) + dy, { size: 9.5, align: right ? 'right' : 'left', color: D.line });
       }
       ctx.restore();
-
-      // ── the card
-      const s = star(), R = radius(s.L, s.T);
-      kit.box(ctx, RX, PY0, W - RX - 14, 196, D.soft, D.rule, 8);
-      kit.txt(ctx, S.card, RX + 14, PY0 + 16, { size: 12, color: D.mute, align: 'left' });
-      kit.txt(ctx, s[L], RX + 14, PY0 + 42, { size: 17, weight: 700, align: 'left' });
-      kit.txt(ctx, `${S.sp}: ${s.sp}`, RX + 14, PY0 + 70, { size: 13, align: 'left' });
-      kit.txt(ctx, `T = ${c.n(s.T, 0)} ${S.K}`, RX + 14, PY0 + 98, { size: 15, weight: 600, align: 'left' });
-      kit.txt(ctx, `L = ${lum(s.L)} L☉`, RX + 14, PY0 + 126, { size: 15, weight: 600, align: 'left' });
-      starDot(W - 58, PY0 + 60, s.T, 22);
-      kit.txt(ctx, `T☉ = ${c.n(T_SUN, 0)} ${S.K}`, RX + 14, PY0 + 152, { size: 12, color: D.mute, align: 'left' });
-      if (placed.has(s.id)) kit.txt(ctx, `${S.R}: R = ${fmtR(R)} R☉`, RX + 14, PY0 + 178, { size: 13, color: GCOL[s.group], weight: 600, align: 'left' });
-      kit.txt(ctx, spectralClass(s.T), W - 58, PY0 + 100, { size: 12, color: D.mute });
-      // the tray and the marker
-      ctx.setLineDash([4, 4]); kit.circle(ctx, TRAY[0], TRAY[1], 18, '#fff', D.mute, 1); ctx.setLineDash([]);
-      kit.txt(ctx, S.drag, TRAY[0], TRAY[1] + 34, { size: 12, color: D.mute });
-      if (inPlot(mk[0], mk[1])) { kit.line(ctx, mk[0], PY0 + PH, mk[0], mk[1], 'rgba(29,43,216,0.35)', 1, [3, 3]); kit.line(ctx, PX0, mk[1], mk[0], mk[1], 'rgba(29,43,216,0.35)', 1, [3, 3]); }
-      starDot(mk[0], mk[1], s.T, grab ? 9 : 8, D.ac);
-      // legend and progress
-      (['ms', 'giant', 'super', 'dwarf'] as Group[]).forEach((g, k) => {
-        kit.circle(ctx, RX + 20, 350 + k * 24, 6, GCOL[g], null);
-        kit.txt(ctx, S.g[g], RX + 34, 350 + k * 24, { size: 12, align: 'left' });
+      let lx = PX0 - 40;
+      (['ms', 'giant', 'super', 'dwarf'] as Group[]).forEach((g) => {
+        kit.circle(ctx, lx + 6, 538, 5.5, GCOL[g], null);
+        ctx.font = kit.FONT(11); const w = ctx.measureText(S.g[g]).width;
+        kit.txt(ctx, S.g[g], lx + 16, 538, { size: 11, align: 'left' });
+        lx += w + 34;
       });
-      kit.txt(ctx, S.done(placed.size, STARS.length), RX + 14, 466, { size: 13, weight: 600, align: 'left' });
     });
     c.msg.say(S.start);
   },

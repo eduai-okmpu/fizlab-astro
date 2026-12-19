@@ -87,3 +87,87 @@ export const HADRONS: Hadron[] = [
 export const bindingShare = (h: Hadron): number => h.mass - h.quarks.reduce((s, q) => s + (FUNDAMENTAL.find((f) => f.id === q.replace('~', ''))?.mass ?? 0), 0);
 /** Bottomness B′: −1 for every b quark, +1 for every anti-b. */
 export const bottomness = (qs: string[]): number => qs.reduce((s, q) => s + (q === 'b' ? -1 : q === '~b' ? 1 : 0), 0);
+
+// ── Part 1: V-shaped decays of neutral strange particles in a bubble chamber ──
+
+/** Masses of the particles in the V-events, MeV/c² (PDG). */
+export const M = { pi: 139.570, p: 938.272, K0: 497.611, L0: 1115.683 } as const;
+/** Magnetic field of the model bubble chamber, T (pointing into the photograph). */
+export const B_CH = 1.5;
+/** Momentum of a unit charge from the radius of its track: p = qBr, i.e. p = 2,998·B·r in MeV/c with B in T and r in cm. */
+export const pFromR = (r: number, B: number = B_CH): number => 2.99792458 * B * r;
+/** Radius of the track (cm) of a unit charge with momentum p (MeV/c): r = p/(qB). */
+export const rFromP = (p: number, B: number = B_CH): number => p / (2.99792458 * B);
+/** Sagitta (cm) of an arc of radius r over a chord of length L: s = r − √(r² − L²/4). */
+export const sagitta = (r: number, L: number): number => r - Math.sqrt(r * r - (L * L) / 4);
+/** Radius from a chord L and its sagitta s: r = L²/(8s) + s/2. */
+export const rFromSagitta = (L: number, s: number): number => (L * L) / (8 * s) + s / 2;
+/** Total energy E = √(p² + m²) (MeV, momentum in MeV/c, mass in MeV/c²). */
+export const energy = (p: number, m: number): number => Math.sqrt(p * p + m * m);
+/** Invariant mass of two particles with opening angle θ (rad): M² = m₁² + m₂² + 2(E₁E₂ − p₁p₂·cos θ). */
+export const invMass = (m1: number, p1: number, m2: number, p2: number, th: number): number =>
+  Math.sqrt(Math.max(0, m1 * m1 + m2 * m2 + 2 * (energy(p1, m1) * energy(p2, m2) - p1 * p2 * Math.cos(th))));
+/** Momentum of each daughter in the rest frame of a particle of mass m0 decaying into m1 + m2. */
+export const pStar = (m0: number, m1: number, m2: number): number =>
+  Math.sqrt((m0 * m0 - (m1 + m2) ** 2) * (m0 * m0 - (m1 - m2) ** 2)) / (2 * m0);
+
+/** The three V-decays: the parent, and the masses of the positive and the negative daughter. */
+export const DECAYS = {
+  K: { parent: 'K0', sym: 'K⁰', m0: M.K0, mPos: M.pi, mNeg: M.pi, pos: 'π⁺', neg: 'π⁻', quarks: [['d', '~s'], ['u', '~d'], ['d', '~u']] },
+  L: { parent: 'L0', sym: 'Λ⁰', m0: M.L0, mPos: M.p, mNeg: M.pi, pos: 'p', neg: 'π⁻', quarks: [['u', 'd', 's'], ['u', 'u', 'd'], ['d', '~u']] },
+  Lbar: { parent: 'Lbar', sym: 'Λ̄⁰', m0: M.L0, mPos: M.pi, mNeg: M.p, pos: 'π⁺', neg: 'p̄', quarks: [['~u', '~d', '~s'], ['u', '~d'], ['~u', '~u', '~d']] },
+} as const;
+export type DecayId = keyof typeof DECAYS;
+
+/**
+ * Decay in flight in the plane of the photograph: a parent of momentum P
+ * (MeV/c) flying along x decays with its positive daughter at angle θ* (rad)
+ * in the rest frame. Returns the momenta and the directions (rad, from the
+ * flight line, counter-clockwise) of the positive and the negative daughter.
+ */
+export function decayInFlight(d: DecayId, P: number, thStar: number) {
+  const { m0, mPos, mNeg } = DECAYS[d], ps = pStar(m0, mPos, mNeg);
+  const g = energy(P, m0) / m0, bg = P / m0;
+  const part = (m: number, cx: number, cy: number) => {
+    const px = g * cx + bg * energy(ps, m), py = cy;
+    return { p: Math.hypot(px, py), a: Math.atan2(py, px) };
+  };
+  const pos = part(mPos, ps * Math.cos(thStar), ps * Math.sin(thStar));
+  const neg = part(mNeg, -ps * Math.cos(thStar), -ps * Math.sin(thStar));
+  return { pos, neg, open: Math.abs(pos.a - neg.a) };
+}
+
+/**
+ * Events on the film (lengths in cm on the photograph, x to the right, y down):
+ * the decay, the parent momentum P (MeV/c), the rest-frame angle θ* (degrees),
+ * the flight direction of the parent (degrees, clockwise on the photo from +x),
+ * the primary vertex (x0, y0) and the flight path to the V (cm).
+ */
+export const EVENTS: { d: DecayId; P: number; ts: number; dir: number; x0: number; y0: number; gap: number }[] = [
+  { d: 'L', P: 950, ts: 115, dir: -4, x0: 18, y0: 52, gap: 9 },
+  { d: 'K', P: 620, ts: 70, dir: 6, x0: 22, y0: 44, gap: 7 },
+  { d: 'L', P: 1250, ts: 60, dir: 8, x0: 14, y0: 40, gap: 14 },
+  { d: 'K', P: 450, ts: 125, dir: -10, x0: 26, y0: 58, gap: 5 },
+  { d: 'Lbar', P: 1100, ts: 100, dir: 3, x0: 18, y0: 48, gap: 10 },
+  { d: 'K', P: 800, ts: 95, dir: 0, x0: 20, y0: 50, gap: 8 },
+];
+
+/** Size of the photograph, cm. */
+export const FILM = { w: 108, h: 98 } as const;
+/** Chord for the sagitta method: a whole number of 5 cm giving a sagitta of about 2 cm, at most 60 cm and under 1,6·r. */
+export const chordFor = (r: number): number => Math.max(10, Math.min(60, 5 * Math.round(Math.sqrt(16 * r) / 5), 5 * Math.floor((1.6 * r) / 5)));
+/** A point of a track that starts at (x, y) in direction a (screen radians, y down) and bends with sign σ (+1 to the left for a positive charge in B into the photo), after turning by ψ on a circle of radius r. */
+export function onArc(x: number, y: number, a: number, r: number, sg: number, psi: number): [number, number] {
+  const cx = x + sg * r * Math.sin(a), cy = y - sg * r * Math.cos(a), b = a - sg * psi;
+  return [cx - sg * r * Math.sin(b), cy + sg * r * Math.cos(b)];
+}
+/** Everything about event i on the film: the V point, and for each daughter its charge sign, momentum, radius, start direction, chord and sagitta; and the opening angle (degrees). */
+export function eventGeom(i: number) {
+  const e = EVENTS[i], dir = (e.dir * Math.PI) / 180, k = decayInFlight(e.d, e.P, (e.ts * Math.PI) / 180);
+  const vx = e.x0 + e.gap * Math.cos(dir), vy = e.y0 + e.gap * Math.sin(dir);
+  const track = (sg: 1 | -1, t: { p: number; a: number }) => {
+    const r = rFromP(t.p), L = chordFor(r), psi = 2 * Math.asin(L / (2 * r));
+    return { sg, p: t.p, r, a: dir - t.a, L, s: sagitta(r, L), psi, end: onArc(vx, vy, dir - t.a, r, sg, psi), mid: onArc(vx, vy, dir - t.a, r, sg, psi / 2) };
+  };
+  return { e, vx, vy, dir, pos: track(1, k.pos), neg: track(-1, k.neg), open: (k.open * 180) / Math.PI };
+}

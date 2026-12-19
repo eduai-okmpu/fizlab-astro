@@ -40,3 +40,32 @@ const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹', SUB = '₀₁₂₃₄₅₆₇₈₉
 const digits = (v: number, set: string) => String(v).split('').map((d) => set[Number(d)]).join('');
 /** A nuclide written with its mass number up and charge number down, e.g. ¹⁴₇N; a neutron is ¹₀n. */
 export const label = (q: Part): string => `${(q.n ?? 1) > 1 ? q.n : ''}${digits(q.A, SUP)}${digits(q.Z, SUB)}${q.s}`;
+
+// —— measuring Q from the ranges of the two α particles (cloud chamber) ——
+/** Rest energies, MeV, from the atomic masses. */
+const E0 = (k: string): number => MASS[k] * U_MEV;
+/** Reactions whose two products are α particles: target, beam, symbols for the screen. */
+export const MEAS = [
+  { id: 'li7p', target: 'Li7', beam: 'H1', tA: 7, bA: 1, bZ: 1, bs: 'p', kk: '⁷Li + p → 2α (Кокрофт пен Уолтон, 1932)', en: '⁷Li + p → 2α (Cockcroft and Walton, 1932)' },
+  { id: 'li6d', target: 'Li6', beam: 'H2', tA: 6, bA: 2, bZ: 1, bs: 'd', kk: '⁶Li + d → 2α (Олифант, 1933)', en: '⁶Li + d → 2α (Oliphant, 1933)' },
+] as const;
+export type Meas = (typeof MEAS)[number];
+/** Q of a measured reaction from the mass defect, MeV. */
+export const qMass = (m: Meas): number => qValue([MASS[m.target], MASS[m.beam]], [MASS.He4, MASS.He4]);
+/** Range of an α particle of energy E (MeV) in air at normal pressure, cm (Geiger's rule R = 0.31·E^1.5). */
+export const rangeOf = (E: number): number => 0.31 * E ** 1.5;
+/** Energy of an α particle from its range R (cm) in air, MeV: E = (R/0.31)^(2/3). */
+export const energyOf = (R: number): number => (R / 0.31) ** (2 / 3);
+/** Q measured from the two α energies and the beam energy T: Q = E₁ + E₂ − T, MeV. */
+export const qMeasured = (E1: number, E2: number, T: number): number => E1 + E2 - T;
+/**
+ * Non-relativistic kinematics of beam (energy T, MeV) + target at rest → α + α.
+ * phi is the emission angle in the centre-of-mass frame (rad, from the beam).
+ * Returns the lab energies (MeV) and directions (rad) of both α particles; E₁ + E₂ = T + Q.
+ */
+export function alphas(m: Meas, T: number, phi: number): { E: [number, number]; dir: [number, number] } {
+  const mb = E0(m.beam), mt = E0(m.target), M = mb + mt, ma = M / 2, Q = qMass(m);
+  const V = Math.sqrt(2 * mb * T) / M, Es = ((T * mt) / M + Q) / 2, vs = Math.sqrt((2 * Es) / ma);
+  const u = [[V + vs * Math.cos(phi), vs * Math.sin(phi)], [V - vs * Math.cos(phi), -vs * Math.sin(phi)]];
+  return { E: u.map(([x, y]) => (ma * (x * x + y * y)) / 2) as [number, number], dir: u.map(([x, y]) => Math.atan2(y, x)) as [number, number] };
+}
