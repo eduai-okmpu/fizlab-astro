@@ -36,7 +36,6 @@ const SORTS = ['curr', 'az', 'type', 'favs'] as const;
     <main>
       <div class="listbar"><p class="res" id="res">{resultLine(ctx, list.length)}</p><div class="opts">
         <label class="check"><input type="checkbox" id="c-fav"><span>{u.fav}</span></label>
-        <label class="check"><input type="checkbox" id="c-ph"><span>{u.hasSim}</span></label>
         <select id="sort" aria-label="Sort">{SORTS.map((v) => <option value={v}>{u.sort[v]}</option>)}</select>
       </div></div>
       <div id="out" set:html={renderList(ctx, s, list)} />
@@ -97,9 +96,8 @@ const SORTS = ['curr', 'az', 'type', 'favs'] as const;
       $('d-tag').textContent = typeName(u, l.t) + ' · ' + fmt(u.grade, { n: l.g });
       $('d-title').textContent = lang === 'kk' ? l.kk : l.en;
       $('d-dl').innerHTML = `<dt>${u.dModule}</dt><dd>${l.code} ${esc(lang === 'kk' ? l.mk : l.me)}</dd>` +
-        (l.n ? `<dt>${u.dNo}</dt><dd>${fmt(u.num, { n: l.n })}</dd>` : '') +
-        (l.ph ? `<dt>${u.dSim}</dt><dd>${esc(l.ph)}</dd>` : '');
-      $('d-soon').textContent = u.soon;
+        (l.n ? `<dt>${u.dNo}</dt><dd>${fmt(u.num, { n: l.n })}</dd>` : '');
+      $('d-soon').textContent = l.r ? '' : u.soon;
       $('d-act').innerHTML = `<a class="btn pri" href="${labUrl(c, l)}">${u.page}</a>` +
         (l.u ? `<a class="btn" href="${esc(l.u)}" target="_blank" rel="noopener">${u.open}</a>` : '') +
         `<button class="btn" id="d-fav">${f ? u.remFav : u.addFav}</button>`;
@@ -112,7 +110,6 @@ const SORTS = ['curr', 'az', 'type', 'favs'] as const;
     $('q').addEventListener('input', (e) => { S.q = (e.target as HTMLInputElement).value; render(); });
     $('sort').addEventListener('change', (e) => { S.sort = (e.target as HTMLSelectElement).value as CState['sort']; store.set('fl-sort', S.sort); render(); });
     $('c-fav').addEventListener('change', (e) => { S.fav = (e.target as HTMLInputElement).checked; render(); });
-    $('c-ph').addEventListener('change', (e) => { S.ph = (e.target as HTMLInputElement).checked; render(); });
     $('tiles').addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-g]'); if (!b) return; S.g = +b.dataset.g!; grades(); render(); });
     $('tchips').addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-t]'); if (!b) return; S.t = b.dataset.t as CState['t']; types(); render(); });
     $('out').addEventListener('click', (e) => {

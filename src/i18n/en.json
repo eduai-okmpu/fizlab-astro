@@ -2,15 +2,25 @@
   "title": "Physics lab",
   "kick": "Grades 7–11",
   "lead": "Every lab work, practical work, virtual experiment and research project for grades 7 to 11, arranged by curriculum module.",
-  "q": "Lab, module or simulation title",
+  "q": "Lab or module title",
   "all": "All",
   "allGrades": "All grades",
   "grade": "Grade {n}",
   "fav": "Favourites",
   "hasSim": "Has a simulation",
   "modulesTitle": "Modules",
-  "sort": { "curr": "Curriculum order", "az": "Title, A–Z", "type": "By type", "favs": "Favourites first" },
-  "facts": ["labs", "modules", "grades", "simulations"],
+  "sort": {
+    "curr": "Curriculum order",
+    "az": "Title, A–Z",
+    "type": "By type",
+    "favs": "Favourites first"
+  },
+  "facts": [
+    "labs",
+    "modules",
+    "grades",
+    "languages"
+  ],
   "resAll": "{t} labs",
   "resSome": "Showing {n} of {t} labs",
   "mods": "modules",
@@ -40,9 +50,21 @@
   "f1": "Built from the Kazakhstan standard physics curriculum for grades 7–9, the grade 9 long-term plan, the grade 10–11 natural-science and maths track calendar plans.",
   "f2": "Favourites are saved in this browser.",
   "types": {
-    "lab": ["Lab work", "Lab work"],
-    "practical": ["Practical work", "Practical"],
-    "virtual": ["Virtual experiment", "Virtual"],
-    "research": ["Research project", "Research"]
+    "lab": [
+      "Lab work",
+      "Lab work"
+    ],
+    "practical": [
+      "Practical work",
+      "Practical"
+    ],
+    "virtual": [
+      "Virtual experiment",
+      "Virtual"
+    ],
+    "research": [
+      "Research project",
+      "Research"
+    ]
   }
 }

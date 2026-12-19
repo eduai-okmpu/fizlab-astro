@@ -1,7 +1,7 @@
 /* Shared look of every interactive lab. Uses the site's light palette. */
 .stage.is-live{display:block;text-align:left;padding:0;background:var(--bg);border:0;min-height:0}
 .kit-lab{display:grid;gap:22px}
-.kit-canvas{display:block;width:100%;height:auto;background:#fbfbfc;border:1px solid var(--rule);border-radius:6px;touch-action:manipulation}
+.kit-canvas{display:block;width:100%;max-width:calc(66vh * var(--ar,2));margin-inline:auto;height:auto;background:#fbfbfc;border:1px solid var(--rule);border-radius:6px;touch-action:manipulation}
 .kit-chart{background:#fff}
 .kit-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 28px}
 .kit-group{display:grid;gap:12px;align-content:start}
@@ -63,3 +63,15 @@
 .kit-lab math mfrac{math-style:normal}
 .kit-canvas.is-drag{cursor:grab}
 @media(max-width:700px){.kit-sheet{grid-template-columns:1fr}}
+/* Full screen experiment (kit/lab.ts) */
+.kit-work-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kit-work-top .kit-work-h{margin:0}
+.kit-full{font-size:13.5px;padding:6px 12px}
+.kit-full::before{content:"⤢";margin-right:6px}
+.kit-full[aria-pressed=true]::before{content:"⤡"}
+.kit-rotate{display:none;margin:0;font-size:14px;color:var(--mute)}
+.kit-work:fullscreen,.kit-work.is-full{background:var(--bg);overflow:auto;padding:14px max(14px,2vw) 24px;align-content:start;border-top:0}
+.kit-work.is-full{position:fixed;inset:0;z-index:1000}
+.kit-work:fullscreen .kit-canvas,.kit-work.is-full .kit-canvas{max-width:calc((100dvh - 96px) * var(--ar,2))}
+html.kit-noscroll{overflow:hidden}
+@media(orientation:portrait) and (max-width:700px){.kit-work:fullscreen .kit-rotate,.kit-work.is-full .kit-rotate{display:block}}

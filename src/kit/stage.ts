@@ -24,6 +24,7 @@ export function createStage(parent: HTMLElement, w: number, h: number, label: st
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', label);
   canvas.style.aspectRatio = `${w} / ${h}`;
+  canvas.style.setProperty('--ar', String(w / h));
   parent.append(canvas);
   const ctx = canvas.getContext('2d')!;
   let scale = 1;

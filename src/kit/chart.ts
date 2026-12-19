@@ -62,13 +62,24 @@ export function lineChart(parent: HTMLElement, o: {
       c.stroke(); c.setLineDash([]);
     }
     if (o.legend) {
-      let lx = pad.l + W - 4; c.textAlign = 'right'; c.textBaseline = 'middle';
-      for (const s of [...series].reverse()) {
-        if (!s.name) continue;
-        const tw = c.measureText(s.name).width;
-        c.fillStyle = '#14110f'; c.fillText(s.name, lx, pad.t + 8);
-        lx -= tw + 8; c.fillStyle = s.color; c.fillRect(lx - 14, pad.t + 6, 14, 4); lx -= 26;
+      // Right-aligned rows that wrap, so long series names stay inside the chart.
+      const items = series.filter((s) => s.name).map((s) => ({ s, w: c.measureText(s.name!).width + 30 }));
+      const rows: (typeof items)[] = [[]];
+      let used = 0;
+      for (const it of items) {
+        if (used + it.w > W - 8 && rows[rows.length - 1].length) { rows.push([]); used = 0; }
+        rows[rows.length - 1].push(it); used += it.w;
       }
+      c.textAlign = 'right'; c.textBaseline = 'middle';
+      rows.forEach((row, r) => {
+        let lx = pad.l + W - 4; const y = pad.t + 8 + r * 16;
+        for (const { s, w } of [...row].reverse()) {
+          c.fillStyle = 'rgba(255,255,255,.85)'; c.fillRect(lx - w + 4, y - 7, w, 14);
+          c.fillStyle = '#14110f'; c.fillText(s.name!, lx, y);
+          const sw = lx - (w - 30) - 8; c.fillStyle = s.color; c.fillRect(sw - 14, y - 2, 14, 4);
+          lx -= w + 4;
+        }
+      });
     }
   };
   st.onResize = draw;

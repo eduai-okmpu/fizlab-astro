@@ -149,8 +149,15 @@ a.open:hover{color:var(--ac)}
 .lab-head{padding-block:18px 24px;border-bottom:1px solid var(--ink)}
 .lab-head .kind{font-size:14px;color:var(--mute)}
 .lab-head h1{font-size:clamp(30px,4.2vw,46px);line-height:1.08;letter-spacing:-.015em;margin-top:8px;max-width:22em}
-.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;padding-block:28px 64px}
-@media(max-width:900px){.lab-grid{grid-template-columns:1fr;gap:28px}}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr);padding-block:28px 64px}
+.lab-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:18px}
+.lab-meta dl{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0;font-size:14.5px}
+.lab-meta dl div{display:flex;gap:8px}
+.lab-meta dt{color:var(--mute)}
+.lab-meta dd{margin:0}
+.lab-meta .btn{min-height:38px;font-size:14px}
+.lab-meta .btn[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
+.note:empty{display:none}
 .stage{border:1px solid var(--rule);border-radius:6px;min-height:320px;display:grid;place-items:center;background:var(--soft);padding:24px;text-align:center}
 .stage p{margin:0;color:var(--mute);max-width:32em}
 .stage h2{font-size:22px;margin-bottom:8px}

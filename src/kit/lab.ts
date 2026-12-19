@@ -31,6 +31,7 @@ const WORDS = {
     copy: 'Excel-ге көшіру', copied: 'Көшірілді', clear: 'Тазалау', copyFail: 'Көшіру болмады: кестені белгілеп, Ctrl+C басыңыз',
     chart: 'График', concl: 'Қорытынды және сұрақтар', yours: 'Қорытындыңыз', placeholder: 'Өлшеулерден не байқадыңыз? Қорытындыңызды осында жазыңыз. Ол осы браузерде сақталады.',
     record: 'Кестеге жазу', reset: 'Қайта бастау', start: 'Бастау', stop: 'Тоқтату',
+    full: 'Толық экран', exitFull: 'Толық экраннан шығу', rotate: 'Суретті үлкейту үшін телефонды көлденеңінен ұстаңыз.',
   },
   en: {
     aim: 'Aim', equipment: 'Equipment', theory: 'Theory in brief', steps: 'Procedure',
@@ -38,6 +39,7 @@ const WORDS = {
     copy: 'Copy for Excel', copied: 'Copied', clear: 'Clear', copyFail: 'Copy failed: select the table and press Ctrl+C',
     chart: 'Graph', concl: 'Conclusion and questions', yours: 'Your conclusion', placeholder: 'What did your measurements show? Write your conclusion here. It is saved in this browser.',
     record: 'Record in the table', reset: 'Start again', start: 'Start', stop: 'Stop',
+    full: 'Full screen', exitFull: 'Exit full screen', rotate: 'Turn your phone sideways for a bigger picture.',
   },
 } as const;
 export type Words = (typeof WORDS)['en'];
@@ -102,6 +104,42 @@ function conclusionEl(s: Sheet, w: Words, key: string): HTMLElement {
   return h('section', { class: 'kit-concl' }, h('h3', { text: w.concl }), ol, h('label', { for: id, text: w.yours }), ta);
 }
 
+/** A button that shows the experiment full screen (a projector, a phone held sideways). */
+function fullscreen(el: HTMLElement, w: Words) {
+  const btn = button(w.full, () => toggle(), 'ghost kit-full');
+  btn.setAttribute('aria-pressed', 'false');
+  const hint = h('p', { class: 'kit-rotate', text: w.rotate });
+  const native = () => document.fullscreenElement === el;
+  const paint = () => {
+    const on = native() || el.classList.contains('is-full');
+    btn.textContent = on ? w.exitFull : w.full;
+    btn.setAttribute('aria-pressed', String(on));
+    document.documentElement.classList.toggle('kit-noscroll', el.classList.contains('is-full'));
+  };
+  const toggle = () => {
+    if (native()) { document.exitFullscreen?.().catch(() => {}); return; }
+    if (el.classList.contains('is-full')) { el.classList.remove('is-full'); paint(); return; }
+    const req = el.requestFullscreen?.bind(el);
+    const fallback = () => { el.classList.add('is-full'); paint(); };
+    if (!req) { fallback(); return; }
+    req().then(() => {
+      const o = (screen as unknown as { orientation?: { lock?: (m: string) => Promise<void> } }).orientation;
+      o?.lock?.('landscape').catch(() => {});
+    }).catch(fallback);
+  };
+  const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && el.classList.contains('is-full')) { el.classList.remove('is-full'); paint(); } };
+  document.addEventListener('fullscreenchange', paint);
+  document.addEventListener('keydown', key);
+  return {
+    btn, hint,
+    destroy() {
+      document.removeEventListener('fullscreenchange', paint);
+      document.removeEventListener('keydown', key);
+      document.documentElement.classList.remove('kit-noscroll');
+    },
+  };
+}
+
 export function defineLab(def: { sheet: Record<Lang, Sheet>; mount(c: Ctx): void }): LabModule {
   let cleanups: (() => void)[] = [];
   let alive = false;
@@ -115,7 +153,10 @@ export function defineLab(def: { sheet: Record<Lang, Sheet>; mount(c: Ctx): void
       const root = h('div', { class: 'kit-lab' });
       el.replaceChildren(root);
       root.append(sheetEl(sheet, w));
-      const work = h('section', { class: 'kit-work' }, h('h3', { class: 'kit-work-h', text: w.work }));
+      const work = h('section', { class: 'kit-work' });
+      const full = fullscreen(work, w);
+      work.append(h('div', { class: 'kit-work-top' }, h('h3', { class: 'kit-work-h', text: w.work }), full.btn), full.hint);
+      cleanups.push(full.destroy);
       root.append(work);
       const msg = status();
       const c: Ctx = {

@@ -37,7 +37,7 @@ export function filtered(c: Ctx, s: CState) {
 
 function row(c: Ctx, s: CState, l: CLab, i: number, flat = false) {
   const u = c.u, f = s.favs.has(l.id);
-  const sub = [l.ph ? u.sim + ': ' + esc(l.ph) : '', l.r ? `<em>${u.proto}</em>` : ''].filter(Boolean).join(' · ');
+  const sub = '';
   return `<tr class="lab" data-id="${l.id}"><td class="no">${flat ? esc(l.code) : i}</td>` +
     `<td class="ti"><a class="open" data-id="${l.id}" href="${labUrl(c, l)}">${esc(tl(c, l))}</a>` +
     (flat ? `<span class="where">${esc(fmt(u.grade, { n: l.g }))} · ${esc(ml(c, l))}</span>` : '') +
@@ -89,8 +89,7 @@ export const renderTypes = (c: Ctx, s: CState) =>
 
 export function renderFacts(c: Ctx) {
   const modules = new Set(c.labs.map((l) => l.code)).size;
-  const sims = new Set(c.labs.filter((l) => l.ph).map((l) => l.ph)).size;
-  return [c.labs.length, modules, GRADES.length, sims].map((n, i) => `<div><b>${n}</b><span>${c.u.facts[i]}</span></div>`).join('');
+    return [c.labs.length, modules, GRADES.length, 2].map((n, i) => `<div><b>${n}</b><span>${c.u.facts[i]}</span></div>`).join('');
 }
 
 export const resultLine = (c: Ctx, n: number) =>

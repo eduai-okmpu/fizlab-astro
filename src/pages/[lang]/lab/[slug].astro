@@ -38,6 +38,14 @@ const cat = catalogueHref(lang);
     <div class="lab-head">
       <div class="kind">{kind}{d.officialNo ? ` ${fmt(u.num, { n: d.officialNo })}` : ''} · {gradeName}</div>
       <h1>{title(lab, lang)}</h1>
+      <div class="lab-meta">
+        <dl>
+          <div><dt>{u.dGrade}</dt><dd>{gradeName}</dd></div>
+          <div><dt>{u.dModule}</dt><dd>{d.module} {moduleName(lab, lang)}</dd></div>
+          <div><dt>{u.dType}</dt><dd>{kind}</dd></div>
+        </dl>
+        <button class="btn" id="fav" data-id={lab.id} data-add={u.addFav} data-rem={u.remFav} aria-pressed="false">{u.addFav}</button>
+      </div>
     </div>
 
     <div class="lab-grid">
@@ -57,19 +65,6 @@ const cat = catalogueHref(lang);
         )}
       </article>
 
-      <aside class="side">
-        <dl>
-          <dt>{u.dGrade}</dt><dd>{gradeName}</dd>
-          <dt>{u.dModule}</dt><dd>{d.module} {moduleName(lab, lang)}</dd>
-          <dt>{u.dType}</dt><dd>{kind}</dd>
-          {d.officialNo && <><dt>{u.dNo}</dt><dd>{fmt(u.num, { n: d.officialNo })}</dd></>}
-          {d.simulation && <><dt>{u.dSim}</dt><dd>{d.simulation}</dd></>}
-        </dl>
-        <div class="acts">
-          {d.prototypeUrl && <a class="btn pri" href={d.prototypeUrl} target="_blank" rel="noopener">{u.open}</a>}
-          <button class="btn" id="fav" data-id={lab.id} data-add={u.addFav} data-rem={u.remFav} aria-pressed="false">{u.addFav}</button>
-        </div>
-      </aside>
     </div>
   </main>
 

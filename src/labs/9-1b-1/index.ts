@@ -184,7 +184,7 @@ export default kit.defineLab({
       kit.line(ctx, px, 330, px + 30, 330, 'rgba(217,130,43,0.8)', 1.5, [5, 4]); kit.txt(ctx, c.t('эклиптика', 'ecliptic'), px + 38, 330, { size: 11, align: 'left', color: D.mute });
       kit.line(ctx, px, 350, px + 30, 350, '#9aa7bf', 1.3); kit.txt(ctx, c.t('аспан экваторы', 'celestial equator'), px + 38, 350, { size: 11, align: 'left', color: D.mute });
       kit.line(ctx, px, 370, px + 30, 370, 'rgba(47,138,74,0.7)', 1, [3, 3]); kit.txt(ctx, c.t('биіктігі 30° және 60°', 'altitude 30° and 60°'), px + 38, 370, { size: 11, align: 'left', color: D.mute });
-      kit.txt(ctx, c.t('Шеткі шкала: айлар (жұлдыз дискісінде) және сағаттар (қабаттамада)', 'Outer scales: months (on the star disk) and hours (on the overlay)'), px, 400, { size: 11, align: 'left', color: D.mute });
+      kit.txtWrap(ctx, c.t('Шеткі шкала: айлар (жұлдыз дискісінде) және сағаттар (қабаттамада)', 'Outer scales: months (on the star disk) and hours (on the overlay)'), px, 400, 900 - px - 12, { size: 11, align: 'left', color: D.mute });
     });
     c.msg.say(S.start);
   },

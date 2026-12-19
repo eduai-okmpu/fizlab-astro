@@ -136,7 +136,7 @@ export default kit.defineLab({
       kit.box(ctx, X0 - 24, 40, 6, 80, '#d64535', D.ink, 1); kit.box(ctx, X0 + 18, 40, 6, 80, '#3b6fd8', D.ink, 1);
       kit.txt(ctx, '+', X0 - 34, 50, { size: 14, weight: 700, color: D.red }); kit.txt(ctx, '−', X0 + 34, 50, { size: 14, weight: 700, color: D.ac });
       for (let y = 52; y < 120; y += 26) { ctx.fillStyle = 'rgba(29,43,216,0.5)'; ctx.beginPath(); ctx.arc(X0, y, 2, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = 'rgba(29,43,216,0.5)'; ctx.beginPath(); ctx.arc(X0, y, 6, 0, Math.PI * 2); ctx.stroke(); }
-      kit.txt(ctx, `E, B₁ = ${c.n(B1, 1)} ${S.T}`, X0 - 40, 84, { size: 11, color: D.mute, align: 'right' });
+      kit.txt(ctx, 'E,', X0 - 40, 76, { size: 11, color: D.mute, align: 'right' }); kit.txt(ctx, `B₁ = ${c.n(B1, 1)} ${S.T}`, X0 - 40, 92, { size: 10, color: D.mute, align: 'right' });
       kit.line(ctx, X0 - 8, 34, X0 + 2, 70, 'rgba(120,120,120,0.5)', 1.5); kit.line(ctx, X0 + 6, 34, X0 + 14, 60, 'rgba(120,120,120,0.5)', 1.5);
       kit.line(ctx, X0, 30, X0, PY, 'rgba(214,69,53,0.8)', 2);
       xs().forEach((x, i) => {
