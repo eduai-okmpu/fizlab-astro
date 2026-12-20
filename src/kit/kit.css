@@ -77,3 +77,16 @@
 .kit-work:fullscreen .kit-canvas,.kit-work.is-full .kit-canvas{max-width:calc((100dvh - 96px) * var(--ar,2))}
 html.kit-noscroll{overflow:hidden}
 @media(orientation:portrait) and (max-width:700px){.kit-work:fullscreen .kit-rotate,.kit-work.is-full .kit-rotate{display:block}}
+/* Standard Model reference table (11-4a-1) */
+.sm-grid{display:grid;grid-template-columns:6.5em repeat(4,minmax(150px,1fr));gap:8px;min-width:720px}
+.sm-colh{font-size:13px;font-weight:600;color:var(--mute);text-align:center}
+.sm-rowh{font-size:14px;font-weight:600;align-self:center}
+.sm-card{display:grid;gap:2px;padding:8px 10px;border-radius:8px;border:1px solid var(--rule);font-size:12.5px;line-height:1.35;color:var(--mute)}
+.sm-card b{font:600 22px Spectral,Georgia,serif;color:var(--ink)}
+.sm-card .sm-name{color:var(--ink);font-size:13.5px}
+.sm-quark{background:#f3efff;border-color:#d9cff7}
+.sm-lepton{background:#ecf7ef;border-color:#c9e7d1}
+.sm-gauge{background:#fff3e6;border-color:#f1d6b5}
+.sm-higgs{background:#fdf0f3;border-color:#f0c9d3}
+.sm-force{color:#9a5a12}
+.sm-legend{grid-column:2/4;font-size:13px;color:var(--mute);align-self:center}

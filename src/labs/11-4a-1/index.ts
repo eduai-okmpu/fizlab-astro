@@ -3,7 +3,7 @@ import * as kit from '../../kit';
 import { mark } from '../_lib/D-mech';
 import { rng } from '../_lib/F-nuclear';
 import { loupe, bubbles, edgeRuler, protractorK } from '../_lib/QA-E';
-import { M, FILM, EVENTS, DECAYS, eventGeom, onArc, pFromR, rFromSagitta, invMass, charge, baryonNumber, strangeness, sameContent, quarkCharge, thirds, type DecayId } from './physics';
+import { FUNDAMENTAL, M, FILM, EVENTS, DECAYS, eventGeom, onArc, pFromR, rFromSagitta, invMass, charge, baryonNumber, strangeness, sameContent, quarkCharge, thirds, type DecayId } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -286,5 +286,36 @@ export default kit.defineLab({
       if (part === '1') drawPart1(); else drawPart2(time);
     });
     c.msg.say(S.start);
+    c.root.append(standardModel(c));
   },
 });
+
+/** Reference table of the Standard Model: 12 fermions in three generations and the bosons. */
+function standardModel(c: kit.Ctx): HTMLElement {
+  const T = c.t(
+    { h: 'Анықтама: Стандартты модельдің іргелі бөлшектері', gen: ['I буын', 'II буын', 'III буын'], q: 'Кварктар', l: 'Лептондар', b: 'Бозондар', m: 'масса', ch: 'заряд', sp: 'спин', note: 'Әр бөлшектің антибөлшегі бар (заряды қарама-қарсы). Кварктар бос күйде кездеспейді: олар адрондардың (протон, нейтрон, мезондар) құрамында болады. Массалар МэВ/c² және ГэВ/c² бірлігімен берілген.', mev: 'МэВ/c²', gev: 'ГэВ/c²', zero: '≈ 0', fermion: 'Фермиондар — затты құрайды', boson: 'Бозондар — әсерлесуді тасымалдайды' },
+    { h: 'Reference: the fundamental particles of the Standard Model', gen: ['Generation I', 'Generation II', 'Generation III'], q: 'Quarks', l: 'Leptons', b: 'Bosons', m: 'mass', ch: 'charge', sp: 'spin', note: 'Every particle has an antiparticle with the opposite charge. Quarks are never found alone: they are bound inside hadrons (protons, neutrons, mesons). Masses are in MeV/c² and GeV/c².', mev: 'MeV/c²', gev: 'GeV/c²', zero: '≈ 0', fermion: 'Fermions make up matter', boson: 'Bosons carry the interactions' },
+  );
+  const frac = (q: number) => { const t = Math.round(q * 3); if (t === 0) return '0'; const sg = t > 0 ? '+' : '−'; const a = Math.abs(t); return a % 3 === 0 ? `${sg}${a / 3}` : `${sg}${a}/3`; };
+  const mass = (m: number) => m === 0 ? T.zero : m >= 1000 ? `${c.n(m / 1000, m >= 100000 ? 1 : 2)} ${T.gev}` : `${c.n(m, m < 1 ? 3 : m < 10 ? 2 : 1)} ${T.mev}`;
+  const spin = (s: number) => s === 0.5 ? '1/2' : String(s);
+  const card = (f: (typeof FUNDAMENTAL)[number]) => kit.h('div', { class: `sm-card sm-${f.kind}` },
+    kit.h('b', { text: f.sym }),
+    kit.h('span', { class: 'sm-name', text: c.t(f.kk, f.en) }),
+    kit.h('span', { text: `${T.m}: ${mass(f.mass)}` }),
+    kit.h('span', { text: `${T.ch}: ${f.id === 'W' ? '±1' : frac(f.q)}   ${T.sp}: ${spin(f.spin)}` }),
+    f.forceKk ? kit.h('span', { class: 'sm-force', text: c.t(f.forceKk, f.forceEn!) }) : null);
+  const by = (kind: string, gen: number) => FUNDAMENTAL.filter((f) => f.kind === kind && f.gen === gen);
+  const grid = kit.h('div', { class: 'sm-grid' });
+  grid.append(kit.h('div', {}), ...T.gen.map((g) => kit.h('div', { class: 'sm-colh', text: g })), kit.h('div', { class: 'sm-colh', text: T.b }));
+  const bosons = FUNDAMENTAL.filter((f) => f.kind === 'gauge' || f.kind === 'higgs');
+  (['quark', 'lepton'] as const).forEach((kind, r) => {
+    for (let row = 0; row < 2; row++) {
+      grid.append(kit.h('div', { class: 'sm-rowh', text: row === 0 ? (kind === 'quark' ? T.q : T.l) : '' }));
+      for (let g = 1; g <= 3; g++) grid.append(card(by(kind, g)[row]));
+      grid.append(card(bosons[r * 2 + row]));
+    }
+  });
+  grid.append(kit.h('div', {}), kit.h('div', { class: 'sm-legend', text: T.fermion }), kit.h('div', {}), card(bosons[4]));
+  return kit.h('section', { class: 'kit-group sm' }, kit.h('h3', { text: T.h }), kit.h('div', { class: 'kit-scroll' }, grid), kit.h('p', { class: 'kit-note', text: T.note }), kit.h('p', { class: 'kit-note', text: T.boson }));
+}
