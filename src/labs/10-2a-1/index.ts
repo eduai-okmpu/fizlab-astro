@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import * as G from '../_lib/H-gas';
+import * as Q from '../_lib/QA-H';
 import { ATOMS, EV, AMU, epsJ, potential, force, equilibrium } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -55,8 +56,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Екі атом, олардың өзара әсерлесу күші және потенциалдық энергия мен күштің графиктері', atom: 'Атом', r: 'Ара қашықтық r', go: 'Босату', hold: 'Ұстау', r0: 'Тепе-теңдік қашықтық r₀', U0: 'Энергия U₀', need: 'r₀ мен U₀ мәндерін жазыңыз.', ok: 'Дұрыс!', bad: (a: string, b: string) => `Қате. r₀ = ${a} нм, U₀ = ${b} мэВ.`, rep: 'тебілу', att: 'тартылыс', eq: 'тепе-теңдік', fixed: 'бекітілген', drag: 'жылжытыңыз', col: { n: '№', a: 'Атом', s: 'σ, нм', r: 'r₀, нм', u: 'U₀, мэВ', k: 'r₀/σ', ch: 'Тексеру' }, chart: 'Тепе-теңдік қашықтықтың атом өлшеміне тәуелділігі', nm: 'нм', meV: 'мэВ', pN: 'пН' },
-      { scene: 'Two atoms, the force between them and graphs of the potential energy and the force', atom: 'Atom', r: 'Distance r', go: 'Release', hold: 'Hold', r0: 'Equilibrium distance r₀', U0: 'Energy U₀', need: 'Enter r₀ and U₀.', ok: 'Correct!', bad: (a: string, b: string) => `Wrong. r₀ = ${a} nm, U₀ = ${b} meV.`, rep: 'repulsion', att: 'attraction', eq: 'equilibrium', fixed: 'held', drag: 'drag me', col: { n: 'No.', a: 'Atom', s: 'σ, nm', r: 'r₀, nm', u: 'U₀, meV', k: 'r₀/σ', ch: 'Check' }, chart: 'Equilibrium distance against the size of the atom', nm: 'nm', meV: 'meV', pN: 'pN' },
+      { scene: 'Екі атом, олардың өзара әсерлесу күші және потенциалдық энергия мен күштің графиктері', atom: 'Атом', r: 'Ара қашықтық r', go: 'Босату', hold: 'Ұстау', r0: 'Тепе-теңдік қашықтық r₀', U0: 'Энергия U₀', need: 'r₀ мен U₀ мәндерін жазыңыз.', ok: 'Дұрыс!', bad: (a: string, b: string) => `Қате. r₀ = ${a} нм, U₀ = ${b} мэВ.`, rep: 'тебілу', att: 'тартылыс', eq: 'тепе-теңдік', weak: 'әсер өте әлсіз', fixed: 'бекітілген', drag: 'жылжытыңыз', col: { n: '№', a: 'Атом', s: 'σ, нм', r: 'r₀, нм', u: 'U₀, мэВ', k: 'r₀/σ', ch: 'Тексеру' }, chart: 'Тепе-теңдік қашықтықтың атом өлшеміне тәуелділігі', nm: 'нм', meV: 'мэВ', pN: 'пН' },
+      { scene: 'Two atoms, the force between them and graphs of the potential energy and the force', atom: 'Atom', r: 'Distance r', go: 'Release', hold: 'Hold', r0: 'Equilibrium distance r₀', U0: 'Energy U₀', need: 'Enter r₀ and U₀.', ok: 'Correct!', bad: (a: string, b: string) => `Wrong. r₀ = ${a} nm, U₀ = ${b} meV.`, rep: 'repulsion', att: 'attraction', eq: 'equilibrium', weak: 'very weak attraction', fixed: 'held', drag: 'drag me', col: { n: 'No.', a: 'Atom', s: 'σ, nm', r: 'r₀, nm', u: 'U₀, meV', k: 'r₀/σ', ch: 'Check' }, chart: 'Equilibrium distance against the size of the atom', nm: 'nm', meV: 'meV', pN: 'pN' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -123,7 +124,6 @@ export default kit.defineLab({
       }
       const f = F(r), u = U(r), R = (A().sigma / 2) * PXN;
       st.begin();
-      kit.line(ctx, X(equilibrium(A().sigma)), 22, X(equilibrium(A().sigma)), FY + 50, 'rgba(47,138,74,0.35)', 1, [4, 4]);
       for (const [x, lbl] of [[AX, S.fixed], [X(r), S.drag]] as [number, string][]) {
         const g = ctx.createRadialGradient(x - R * 0.3, AY - R * 0.3, R * 0.1, x, AY, R);
         g.addColorStop(0, '#ffffff'); g.addColorStop(1, A().color);
@@ -138,14 +138,15 @@ export default kit.defineLab({
       plot(UY, U, UPX, -16, 14, D.ac, `U, ${S.meV}`, 5);
       plot(FY, F, FPX, -20, 30, D.red, `F, ${S.pN}`, 10);
       kit.txt(ctx, `r, ${S.nm}`, X(RMAX), FY + 46, { size: 11, color: D.mute, align: 'right' });
-      for (let q = 0.2; q <= RMAX + 1e-9; q += 0.2) kit.txt(ctx, c.n(q, 1), X(q), FY + 46, { size: 10, color: D.mute });
-      E.lcd(ctx, 740, 200, 230, `r = ${c.n(r, 3)} ${S.nm}`);
-      E.lcd(ctx, 740, 245, 230, `U = ${c.n(u, 2)} ${S.meV}`);
-      E.lcd(ctx, 740, 290, 230, `F = ${c.n(f, 1)} ${S.pN}`);
-      const kind = Math.abs(f) < 0.3 ? S.eq : f > 0 ? S.rep : S.att;
-      kit.txt(ctx, kind, 740, 330, { size: 14, weight: 600, color: Math.abs(f) < 0.3 ? D.green : D.red });
-      kit.txt(ctx, `σ = ${c.n(A().sigma, 3)} ${S.nm}`, 640, 370, { size: 12, align: 'left', color: D.mute });
-      kit.txt(ctx, `ε = ${c.n((epsJ(A().epsK) / EV) * 1000, 2)} ${S.meV}`, 640, 392, { size: 12, align: 'left', color: D.mute });
+      for (let q = 0.2; q <= 1.0 + 1e-9; q += 0.2) { kit.line(ctx, X(q), FY - 2, X(q), FY + 3, D.line, 1); kit.txt(ctx, c.n(q, 1), X(q), FY + 46, { size: 10, color: D.mute }); }
+      E.lcd(ctx, 762, 150, 220, `r = ${c.n(r, 3)} ${S.nm}`, { label: c.t('Атомдар арасы', 'Distance') });
+      E.lcd(ctx, 762, 210, 220, `U = ${c.n(u, 2)} ${S.meV}`, { label: c.t('Потенциалдық энергия', 'Potential energy') });
+      E.lcd(ctx, 762, 270, 220, `F = ${c.n(f, 1)} ${S.pN}`, { label: c.t('Өзара әсер күші', 'Force between the atoms') });
+      // a near-zero force far away is a weak attraction, not the equilibrium
+      const near = r < 1.3 * equilibrium(A().sigma), zero = Math.abs(f) < 0.3;
+      const kind = zero ? (near ? S.eq : S.weak) : f > 0 ? S.rep : S.att;
+      kit.txt(ctx, kind, 762, 308, { size: 14, weight: 600, color: zero ? (near ? D.green : D.mute) : D.red });
+      Q.infoCard(ctx, 652, 336, 220, [[`${A()[c.lang]} (${A().id})`, ''], [c.t('атом өлшемі', 'atom size'), `σ = ${c.n(A().sigma, 3)} ${S.nm}`], [c.t('шұңқыр тереңдігі', 'well depth'), `ε = ${c.n((epsJ(A().epsK) / EV) * 1000, 2)} ${S.meV}`]], { gap: 21, size: 12 });
     });
     c.msg.say(c.t('Екінші атомды жылжытып, күш нөлге тең болатын қашықтықты табыңыз.', 'Drag the second atom and find the distance where the force is zero.'));
   },

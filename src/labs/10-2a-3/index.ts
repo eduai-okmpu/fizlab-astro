@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import * as G from '../_lib/H-gas';
+import * as Q from '../_lib/QA-H';
 import { Gas, GASES, K_B, molecularMass, rmsSpeed } from '../10-2a-2/physics';
 import { concentration, meanEnergy, pressureNkT, pressureFromEnergy, pressureFromHits } from './physics';
 
@@ -50,6 +51,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
+const TRACE = 20;
 const W = 900, H = 430, BX = 40, BY = 70, BH = 300, PXL = 180, KPX = 0.6, PER_SIM = 120;
 
 export default kit.defineLab({
@@ -61,7 +63,8 @@ export default kit.defineLab({
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL, kPa = c.t('кПа', 'kPa');
-    let gi = 1, N = 2.5, V = 1, T = 300, t = 0, hits = 0, flash = 0;
+    let gi = 1, N = 2.5, V = 1, T = 300, t = 0, hits = 0, flash = 0, lastLog = 0;
+    const trace: [number, number][] = [];
     const gas = new Gas(PXL * V, BH, KPX);
     const m0 = () => molecularMass(GASES[gi].M);
     const n = () => concentration(N * 1e22, V / 1000);
@@ -71,7 +74,7 @@ export default kit.defineLab({
       gas.w = PXL * V; gas.ps = []; gas.setCount(Math.round(PER_SIM * N), Math.sqrt((K_B * T) / m0()));
       // make the sample's mean square speed along each axis exactly kT/m₀
       for (const ax of ['vx', 'vy', 'vz'] as const) { const ms = gas.ps.reduce((s, q) => s + q[ax] ** 2, 0) / gas.ps.length, f = Math.sqrt((K_B * T) / m0() / ms); for (const q of gas.ps) q[ax] *= f; }
-      t = 0; hits = 0; gas.hits = 0; pE.clear(); };
+      t = 0; hits = 0; gas.hits = 0; lastLog = 0; trace.length = 0; pE.clear(); };
     const gSel = c.select<string>({ label: S.gas, options: GASES.map((q, i) => ({ value: String(i), text: q[c.lang] })), value: '1', onChange: (q) => { gi = Number(q); restart(); } });
     const nS = c.slider({ label: S.N, unit: '', min: 0.5, max: 5, step: 0.5, value: N, onInput: (q) => { N = q; restart(); } });
     const vS = c.slider({ label: S.V, unit: c.t('л', 'L'), min: 0.5, max: 2, step: 0.1, value: V, onInput: (q) => { V = q; restart(); } });
@@ -109,6 +112,7 @@ export default kit.defineLab({
       gas.step(h, false);
       t += h; hits = gas.hits;
       if (gas.hits > before) flash = 1; else flash = Math.max(0, flash - dt * 4);
+      if (t > 0.2 && t - lastLog > 0.1 && t < TRACE) { lastLog = t; trace.push([t, pMeas()]); }
       st.begin();
       const w = gas.w, right = BX + w;
       ctx.fillStyle = '#fbfcfe'; ctx.fillRect(BX, BY, w, BH);
@@ -118,11 +122,17 @@ export default kit.defineLab({
       kit.box(ctx, right + 14, BY + BH / 2 - 6, 470 - w, 12, '#c3c7cf', D.metalDark, 2);
       kit.txt(ctx, S.hits, right + 20, BY + BH / 2 - 20, { size: 11, color: D.mute, align: 'left' });
       kit.txt(ctx, `V = ${c.n(V, 1)} ${c.t('л', 'L')}`, BX + w / 2, BY + BH + 24, { size: 13, weight: 600 });
-      kit.txt(ctx, `${GASES[gi][c.lang]}: m₀ = ${c.n(m0() * 1e27, 2)}·10⁻²⁷ ${c.t('кг', 'kg')}`, 560, 60, { size: 13, align: 'left' });
-      kit.txt(ctx, `N = ${c.n(N, 1)}·10²²,  T = ${c.n(T, 0)} ${c.t('К', 'K')}`, 560, 84, { size: 13, align: 'left' });
-      kit.txt(ctx, `${c.t('Бір бөлшек', 'One dot')} = ${c.n((N * 1e22) / gas.ps.length / 1e19, 1)}·10¹⁹ ${c.t('молекула', 'molecules')}`, 560, 108, { size: 12, align: 'left', color: D.mute });
-      E.lcd(ctx, 700, 200, 260, `p = ${t > 0.2 ? c.n(pMeas(), 1) : '—'} ${kPa}`, { h: 44, size: 22, label: c.t('Манометр (модель)', 'Gauge (model)') });
-      kit.txt(ctx, S.avg(c.n(t, 0)), 700, 238, { size: 11, color: D.mute });
+      Q.infoCard(ctx, 560, 18, 320, [
+        [GASES[gi][c.lang], `m₀ = ${c.n(m0() * 1e26, 2)}·10⁻²⁶ ${c.t('кг', 'kg')}`],
+        [c.t('молекулалар саны', 'number of molecules'), `N = ${c.n(N, 1)}·10²²`],
+        [c.t('көлем, температура', 'volume, temperature'), `V = ${c.n(V, 1)} ${c.t('л', 'L')},  T = ${c.n(T, 0)} ${c.t('К', 'K')}`],
+        [c.t('бір нүкте', 'one dot'), `${c.n((N * 1e22) / gas.ps.length / 1e19, 1)}·10¹⁹ ${c.t('молекула', 'molecules')}`],
+      ], { gap: 21, size: 12 });
+      E.lcd(ctx, 720, 160, 260, `p = ${t > 0.2 ? c.n(pMeas(), 1) : '—'} ${kPa}`, { h: 44, size: 22, label: c.t('Манометр (модель)', 'Gauge (model)') });
+      kit.txt(ctx, S.avg(c.n(t, 0)), 720, 197, { size: 11, color: D.mute });
+      // how the gauge reading settles: the average over more and more hits
+      const top = Math.max(50, Math.ceil((pTrue() * 1.6) / 50) * 50);
+      Q.stripChart(ctx, 600, 236, 270, 130, trace, { t1: TRACE, y0: 0, y1: top, ystep: top / 5, color: D.ac, lang: c.lang, title: c.t('Манометр көрсетуі, кПа', 'Gauge reading, kPa'), xl: c.t(`t, с (0…${TRACE})`, `t, s (0…${TRACE})`) });
     });
     c.msg.say(c.t('Шамаларды таңдап, қысымды есептеңіз де, манометрмен салыстырыңыз.', 'Choose the quantities, work out the pressure and compare it with the gauge.'));
   },

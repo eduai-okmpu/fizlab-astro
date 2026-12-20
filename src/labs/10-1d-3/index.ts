@@ -123,14 +123,26 @@ export default kit.defineLab({
       kit.box(ctx, -1.02 * PX, -8, 2.04 * PX, 16, D.wood, D.woodDark, 3);
       for (let i = -10; i <= 10; i++) {
         kit.line(ctx, i * 0.1 * PX, -8, i * 0.1 * PX, i % 5 ? -2 : 4, D.woodDark, 1);
-        if (i && i % 2 === 0) kit.txt(ctx, c.n(Math.abs(i) / 10, 1), i * 0.1 * PX, 18, { size: 10, color: D.mute });
+        if (i && i % 2 === 0 && Math.abs(i) < 10) kit.txt(ctx, c.n(Math.abs(i) / 10, 1), i * 0.1 * PX, 18, { size: 10, color: D.mute });
       }
       brick(d1, left(), -1, mode ? '?' : `${c.n(m1, 1)} ${S.kg}`, mode ? D.violet : '#c0504d');
       brick(d2, m2, 1, `${c.n(m2, 1)} ${S.kg}`, '#4f7cc9');
       ctx.restore();
       kit.circle(ctx, CX, PY, 4, D.ink, null);
-      kit.txt(ctx, `d₁ = ${c.n(d1, 1)} ${S.m}`, 140, 40, { size: 14, align: 'left' });
-      kit.txt(ctx, `d₂ = ${c.n(d2, 1)} ${S.m}`, 760, 40, { size: 14, align: 'right' });
+      const M1 = moment(left(), d1), M2 = moment(m2, d2), MX = 30;
+      // two curved arrows round the fulcrum: the left side turns the plank anticlockwise, the right side clockwise
+      const R = 118, top = -Math.PI / 2, gap = 0.06;
+      const turn = (M: number, side: -1 | 1, col: string, label: string) => {
+        const span = 0.2 + 0.95 * Math.min(1, M / MX), a0 = top + side * gap, a1 = a0 + side * span;
+        ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(CX, PY, R, Math.min(a0, a1), Math.max(a0, a1)); ctx.stroke();
+        const ex = CX + R * Math.cos(a1), ey = PY + R * Math.sin(a1), tx = -Math.sin(a1) * side, ty = Math.cos(a1) * side;
+        kit.arrow(ctx, ex - tx * 10, ey - ty * 10, ex + tx * 4, ey + ty * 4, col, 3, 11);
+        kit.txt(ctx, label, CX + side * 150, PY - R - 14, { size: 13, weight: 600, color: col, align: side < 0 ? 'right' : 'left' });
+      };
+      turn(mode ? MX * 0.25 : M1, -1, mode ? D.violet : '#c0504d', mode ? 'M₁ = ?' : `M₁ = m₁gd₁ = ${c.n(M1, 2)} ${c.t('Н·м', 'N·m')}`);
+      turn(M2, 1, '#4f7cc9', `M₂ = m₂gd₂ = ${c.n(M2, 2)} ${c.t('Н·м', 'N·m')}`);
+      kit.txt(ctx, `d₁ = ${c.n(d1, 1)} ${S.m}`, 60, 40, { size: 14, align: 'left' });
+      kit.txt(ctx, `d₂ = ${c.n(d2, 1)} ${S.m}`, 840, 40, { size: 14, align: 'right' });
       kit.txt(ctx, `g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, CX, 40, { size: 13, color: D.mute });
       if (free) kit.txt(ctx, S.state[dir() + 1], CX, 70, { size: 14, weight: 600, color: dir() ? D.red : D.green });
     });

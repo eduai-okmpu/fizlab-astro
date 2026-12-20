@@ -49,6 +49,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
+const STROBE = 0.2;
 const W = 900, H = 480, PX = 300, TX = 30, TY = 40, TW = 570, TH = 400, CY = TY + TH / 2, X2 = 0.95, DX = 680, DY = 265;
 
 export default kit.defineLab({
@@ -61,11 +62,11 @@ export default kit.defineLab({
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL, ms = c.t('м/с', 'm/s'), kg = c.t('кг', 'kg');
     let m1 = 0.2, m2 = 0.2, v1 = 0.6, b = 0.05, e = 1, running = false;
-    let p1: V2 = [0, 0], p2: V2 = [0, 0], w1: V2 = [0, 0], w2: V2 = [0, 0], res: [V2, V2] | null = null;
-    const trail: V2[][] = [[], []];
+    let p1: V2 = [0, 0], p2: V2 = [0, 0], w1: V2 = [0, 0], w2: V2 = [0, 0], res: [V2, V2] | null = null, clock = 0;
+    const trail: V2[][] = [[], []], flash: V2[][] = [[], []];
     const place = () => {
       p1 = [0.22, b]; p2 = [X2, 0]; w1 = [v1, 0]; w2 = [0, 0]; res = null; running = false;
-      trail[0].length = trail[1].length = 0; eE.clear();
+      trail[0].length = trail[1].length = 0; flash[0].length = flash[1].length = 0; clock = 0; eE.clear();
     };
     const mOpt = MASSES.map((q) => ({ value: String(q), text: `${c.n(q, 1)} ${kg}` }));
     const m1S = c.select<string>({ label: S.m1, options: mOpt, value: '0.2', onChange: (q) => { m1 = Number(q); place(); } });
@@ -107,10 +108,11 @@ export default kit.defineLab({
     place();
 
     const sx = (x: number) => TX + x * PX, sy = (y: number) => CY - y * PX;
-    const vArrow = (from: [number, number], p: V2, k: number, col: string, label: string) => {
+    const vArrow = (from: [number, number], p: V2, k: number, col: string, label: string, side = 1) => {
       const to: [number, number] = [from[0] + p[0] * k, from[1] - p[1] * k];
       kit.arrow(ctx, from[0], from[1], to[0], to[1], col, 2.5, 9);
-      if (label) kit.txt(ctx, label, (from[0] + to[0]) / 2, (from[1] + to[1]) / 2 - 12, { size: 12, color: col, weight: 600 });
+      const L = Math.hypot(to[0] - from[0], to[1] - from[1]) || 1, nx = (to[1] - from[1]) / L, ny = -(to[0] - from[0]) / L;
+      if (label) kit.txt(ctx, label, (from[0] + to[0]) / 2 + side * nx * 13, (from[1] + to[1]) / 2 + side * ny * 13, { size: 12, color: col, weight: 600 });
       return to;
     };
     c.loop((dt) => {
@@ -120,13 +122,16 @@ export default kit.defineLab({
           p1 = [p1[0] + w1[0] * h, p1[1] + w1[1] * h]; p2 = [p2[0] + w2[0] * h, p2[1] + w2[1] * h];
           if (!res && Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) <= 2 * RADIUS) {
             p1 = [p2[0] - contactNormal(b)[0] * 2 * RADIUS, p2[1] - contactNormal(b)[1] * 2 * RADIUS];
-            res = collide(m1, m2, w1, w2, contactNormal(b), e); [w1, w2] = res;
+            // keep the speeds just after the hit; w1, w2 may later be stopped by the rim
+            res = collide(m1, m2, w1, w2, contactNormal(b), e); w1 = [...res[0]]; w2 = [...res[1]];
           }
           for (const [p, w] of [[p1, w1], [p2, w2]] as [V2, V2][]) {
             if (p[0] < RADIUS || p[0] > TW / PX - RADIUS || Math.abs(p[1]) > TH / 2 / PX - RADIUS) { w[0] = 0; w[1] = 0; }
           }
         }
         trail[0].push([...p1]); trail[1].push([...p2]);
+        clock += dt;
+        if (clock >= STROBE) { clock -= STROBE; flash[0].push([...p1]); flash[1].push([...p2]); }
         if (len(w1) + len(w2) < 1e-6) running = false;
       }
       st.begin();
@@ -134,6 +139,8 @@ export default kit.defineLab({
       kit.box(ctx, TX, TY, TW, TH, '#f4f7fb', null, 2);
       for (let x = TX + 15; x < TX + TW; x += 30) for (let y = TY + 15; y < TY + TH; y += 30) kit.circle(ctx, x, y, 1.1, '#c3c9d2', null);
       trail.forEach((t, i) => { if (t.length > 1) { ctx.strokeStyle = i ? 'rgba(43,138,62,0.5)' : 'rgba(47,111,223,0.5)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]); ctx.beginPath(); t.forEach(([x, y], j) => (j ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y)))); ctx.stroke(); ctx.setLineDash([]); } });
+      // stroboscope flashes every 0.2 s: faint copies of the pucks
+      flash.forEach((f, i) => f.forEach(([x, y]) => { kit.circle(ctx, sx(x), sy(y), RADIUS * PX, 'rgba(255,255,255,0)', i ? 'rgba(43,138,62,0.22)' : 'rgba(47,111,223,0.22)', 1); kit.circle(ctx, sx(x), sy(y), 3, i ? '#2b8a3e' : '#2f6fdf', null); }));
       kit.circle(ctx, sx(p1[0]), sy(p1[1]), RADIUS * PX, '#2f6fdf', D.line, 2);
       kit.circle(ctx, sx(p2[0]), sy(p2[1]), RADIUS * PX, '#2b8a3e', D.line, 2);
       kit.txt(ctx, `${c.n(m1, 1)}`, sx(p1[0]), sy(p1[1]), { size: 11, weight: 600, color: '#fff' });
@@ -143,6 +150,7 @@ export default kit.defineLab({
         kit.arrow(ctx, sx(p1[0]) + 26, sy(p1[1]), sx(p1[0]) + 26 + v1 * 90, sy(p1[1]), D.red, 2.5, 9);
         if (b > 0) { kit.line(ctx, sx(0.12), sy(0), sx(0.12), sy(b), D.red, 1.5); kit.txt(ctx, 'b', sx(0.12) - 10, sy(b / 2), { size: 12, color: D.red }); }
       }
+      kit.txt(ctx, c.t('Стробоскоп жыпылықтары арасы 0,2 с', 'Strobe flashes every 0.2 s'), TX, TY + TH + 24, { size: 11, color: D.mute, align: 'left' });
       const f = (u: V2 | undefined) => (u ? `${c.n(len(u), 2)} ${ms}, ${c.n(angleDeg(u), 0)}°` : '—');
       E.lcd(ctx, 760, 40, 230, `v₁ = ${c.n(v1, 2)} ${ms}`, { h: 26, size: 14 });
       E.lcd(ctx, 760, 74, 230, `u₁ = ${f(res?.[0])}`, { h: 26, size: 14 });
@@ -150,8 +158,10 @@ export default kit.defineLab({
       kit.txt(ctx, S.diag, DX - 30, 150, { size: 12, weight: 600, align: 'left' });
       const P = m1 * v1, k = 130 / P;
       const o: [number, number] = [DX, DY];
-      vArrow(o, [P, 0], k, D.ac, 'p⃗');
-      if (res) { const t = vArrow([o[0], o[1] + 1], momentum(m1, res[0]), k, '#2f6fdf', 'p⃗₁′'); vArrow(t, momentum(m2, res[1]), k, '#2b8a3e', 'p⃗₂′'); }
+      // in a head-on hit all three vectors lie on one line, so the sum p₁′ + p₂′ is drawn just above p
+      const flat = !!res && Math.abs(res[0][1]) + Math.abs(res[1][1]) < 1e-3;
+      vArrow(o, [P, 0], k, D.ac, 'p', flat ? -1 : 1);
+      if (res) { const t = vArrow([o[0], o[1] - (flat ? 22 : 0)], momentum(m1, res[0]), k, '#2f6fdf', 'p₁′'); vArrow(t, momentum(m2, res[1]), k, '#2b8a3e', 'p₂′'); }
       kit.txt(ctx, S.en, DX - 30, 405, { size: 12, weight: 600, align: 'left' });
       const Ek0 = kinetic(m1, [v1, 0]), bw = 150 / Ek0;
       kit.box(ctx, DX + 40, 422, Ek0 * bw, 14, D.ac, null, 2); kit.txt(ctx, S.before, DX + 34, 429, { size: 11, align: 'right' });

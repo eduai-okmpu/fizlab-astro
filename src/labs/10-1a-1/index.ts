@@ -120,25 +120,27 @@ export default kit.defineLab({
       kit.circle(ctx, PIV[0], PIV[1], 4, D.ink, null);
       kit.circle(ctx, bx, by, 12, '#b8bec8', D.metalDark, 1.5);
       kit.line(ctx, PIV[0], PIV[1], PIV[0], PIV[1] + L + 20, D.mute, 0.8, [3, 4]);
-      kit.txt(ctx, `l = ${c.n(l, 1)} ${c.t('м', 'm')}`, PIV[0] + 26, PIV[1] + L / 2, { size: 13, align: 'left', bg: 'rgba(255,255,255,0.8)' });
+      kit.txt(ctx, `l = ${c.n(l, 1)} ${c.t('м', 'm')}`, PIV[0] - 14, PIV[1] + L / 2, { size: 13, align: 'right', bg: 'rgba(255,255,255,0.8)' });
       const sw = Math.min(N, Math.floor(Math.min(tm, truth()) / period(l) + 1e-6));
       stopwatch(ctx, 470, 110, c.n(run || done ? tm : 0, 2), c.t('секундомер, с', 'stopwatch, s'), run);
       kit.txt(ctx, `${S.swings}: ${sw} / ${N}`, 470, 200, { size: 13 });
-      // number line of the readings
-      const v = vals(), T = truth(), x0 = 360, x1 = 860, y = 340;
+      // number line of the readings, in a card
+      const v = vals(), T = truth(), x0 = 360, x1 = 850, y = 372;
+      kit.box(ctx, x0 - 26, 250, x1 - x0 + 52, 172, '#fbfcfd', D.rule, 6);
+      kit.txt(ctx, `${S.line} (l = ${c.n(l, 1)} ${c.t('м', 'm')}, n = ${v.length})`, x0 - 14, 266, { size: 12, color: D.mute, align: 'left' });
       const lo = Math.floor((T - 0.5) * 10) / 10, X = (t: number) => x0 + ((t - lo) / 1.0) * (x1 - x0);
-      kit.txt(ctx, S.line, x0, 268, { size: 12, color: D.mute, align: 'left' });
       if (v.length >= 2) {
         const m = mean(v), d = randomError(v) + STOPWATCH;
-        ctx.fillStyle = 'rgba(214,69,53,0.12)'; ctx.fillRect(X(m - d), y - 34, X(m + d) - X(m - d), 34);
-        kit.line(ctx, X(m), y - 40, X(m), y, D.red, 1.5);
-        kit.txt(ctx, `t̄ ± Δt`, X(m), y - 50, { size: 11, color: D.red });
+        ctx.fillStyle = 'rgba(214,69,53,0.12)'; ctx.fillRect(X(m - d), y - 74, X(m + d) - X(m - d), 74);
+        kit.line(ctx, X(m), y - 80, X(m), y, D.red, 1.5);
+        kit.txt(ctx, 't̄', X(m), y - 88, { size: 13, color: D.red, weight: 700 });
+        kit.txt(ctx, 'Δt', X(m + d) + 4, y - 66, { size: 11, color: D.red, align: 'left' });
       }
       kit.scale(ctx, { x: x0, y, from: 0, to: 1, px: x1 - x0, minor: 0.05, major: 0.1, side: -1, tick: 8, size: 10, fmt: (u) => c.n(lo + u, 1) });
       kit.line(ctx, x0, y, x1, y, D.ink, 1.2);
       const seen = new Map<number, number>();
-      for (const t of v) { const k = Math.round(t * 100), n = seen.get(k) ?? 0; seen.set(k, n + 1); kit.circle(ctx, kit.clamp(X(t), x0, x1), y - 8 - n * 9, 4, '#2f6fdf', null); }
-      kit.txt(ctx, c.t('t, с', 't, s'), x1 + 14, y + 18, { size: 11, color: D.mute });
+      for (const t of v) { const k = Math.round(t * 100), n = seen.get(k) ?? 0; seen.set(k, n + 1); kit.circle(ctx, kit.clamp(X(t), x0, x1), y - 9 - n * 10, 4.5, '#2f6fdf', null); }
+      kit.txt(ctx, c.t('t, с', 't, s'), x1, y + 34, { size: 11, color: D.mute, align: 'right' });
     });
     c.msg.say(S.start);
   },

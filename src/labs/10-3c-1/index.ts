@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
 import * as J from '../_lib/J-circuit';
+import * as Q from '../_lib/QA-J';
 import { E, RX, divider, current, fromSlope } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -109,7 +110,8 @@ export default kit.defineLab({
       kit.box(ctx, 14, 14, 424, 422, '#fff', D.rule, 8);
       const wy = 187 - 44 * k;
       if (closed) B.flow(ctx, [[170, wy], [200, wy], [200, 100], [330, 100], [330, 270], [130, 270]], phase);
-      B.cell(ctx, 50, 270, 50, 60, { plusFirst: false, label: `${E} ${S.V}`, side: -1 });
+      B.cell(ctx, 50, 270, 50, 60, { plusFirst: false });
+      kit.txt(ctx, `${E} ${S.V}`, 62, 196, { size: 13, align: 'left' });
       B.key(ctx, 50, 60, 130, 60, closed, 'K');
       B.resistor(ctx, 130, 60, 130, 270);
       kit.arrow(ctx, 172, wy, 142, wy, D.ink, 1.8, 8);
@@ -119,7 +121,9 @@ export default kit.defineLab({
       B.node(ctx, 330, 130); B.node(ctx, 330, 240);
       B.wire(ctx, [[330, 270], [50, 270]]); B.node(ctx, 130, 270);
       B.rheostatPic(ctx, 80, 350, 280, k, S.pot);
-      B.meterPair(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
+      Q.meterPairZ(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
+      const pts = series.get(ri)?.points ?? [], fl = fits.get(ri)?.points;
+      Q.miniPlot(ctx, { x: 520, y: 318, w: 340, h: 92, xr: [0, 6], yr: [0, 0.6], xStep: 1, yStep: 0.2, dy: 1, xLabel: c.t('U, В', 'U, V'), yLabel: c.t('I, А', 'I, A'), lang: c.lang, title: `${name(ri)}: I(U)`, sets: [{ pts, color: COLORS[ri], line: fl }] });
     });
     c.msg.say(c.t('Резисторды таңдап, кілтті тұйықтаңыз және жүгірткіні жылжытыңыз.', 'Choose a resistor, close the switch and move the slider.'));
   },

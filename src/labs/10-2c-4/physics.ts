@@ -37,3 +37,14 @@ export function areaNumeric(o: Path, n = 400): number {
 
 /** Highest pressure on the path, kPa. */
 export const maxPressure = (o: Path): number => Math.max(o.p1, endPressure(o));
+
+/** Work as the sum of trapezium strips under measured points (V in L, p in kPa, in the order taken), J. */
+export function trapezoid(pts: [number, number][]): number {
+  let s = 0;
+  for (let i = 1; i < pts.length; i++) s += ((pts[i][1] + pts[i - 1][1]) / 2) * (pts[i][0] - pts[i - 1][0]);
+  return s;
+}
+
+/** Scales of the manometer (kPa) and of the volume scale on the cylinder (L). */
+export const GAUGE = { max: 400, minor: 5, major: 50 };
+export const VSCALE = { max: 8, minor: 0.1, major: 1 };

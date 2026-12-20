@@ -1,8 +1,10 @@
 /** 10.4A-5 The Lorentz force: an electron beam bent into a circle by the field of Helmholtz coils; the specific charge e/m is found. */
 import * as kit from '../../kit';
-import { helmholtz, speed, radius, lorentz, period, specificCharge, E, ME, TUBE_R } from './physics';
+import { helmholtz, radius, specificCharge, COIL, TUBE_R } from './physics';
 import { meter } from '../_lib/B-circuit';
-import { endOn, tag } from '../_lib/K-mag';
+import { endOn } from '../_lib/K-mag';
+import { zoom } from '../_lib/QA-A';
+import { panel } from '../_lib/QA-K';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -55,8 +57,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Гельмгольц катушкалары ішіндегі жіңішке шоқты электрондық түтік, вольтметр және амперметр', U: 'Үдеткіш кернеу U', I: 'Катушкалардағы ток I', dir: 'Өріс бағыты', dirs: { o: 'бізге қарай (⊙)', i: 'бізден әрі (⊗)' }, d: 'Шеңбер диаметрі d', need: 'Диаметрді жазыңыз.', down: 'Шоқ төмен бұрылып, шыныға тиіп тұр. Өріс бағытын ауыстырыңыз.', glass: 'Шеңбер тым үлкен, шоқ шыныға тиеді. B-ны арттырыңыз немесе U-ны азайтыңыз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. d = ${v} см.`, zoom: 'Ұлғайтқыш', coils: 'Гельмгольц катушкасы', col: { n: '№', U: 'U, В', I: 'I, А', B: 'B, мТл', d: 'd, см', em: 'e/m, 10¹¹ Кл/кг', ch: 'Тексеру' }, chart: 'r²-тың U/B²-қа тәуелділігі', V: 'В', A: 'А', cm: 'см' },
-      { scene: 'A fine-beam tube inside Helmholtz coils, a voltmeter and an ammeter', U: 'Accelerating voltage U', I: 'Current in the coils I', dir: 'Field direction', dirs: { o: 'towards us (⊙)', i: 'away from us (⊗)' }, d: 'Diameter of the circle d', need: 'Enter the diameter.', down: 'The beam bends down and hits the glass. Reverse the field.', glass: 'The circle is too large and the beam hits the glass. Increase B or lower U.', ok: 'Correct!', bad: (v: string) => `Wrong. d = ${v} cm.`, zoom: 'Magnifier', coils: 'Helmholtz coil', col: { n: 'No.', U: 'U, V', I: 'I, A', B: 'B, mT', d: 'd, cm', em: 'e/m, 10¹¹ C/kg', ch: 'Check' }, chart: 'r² against U/B²', V: 'V', A: 'A', cm: 'cm' },
+      { scene: 'Гельмгольц катушкалары ішіндегі жіңішке шоқты электрондық түтік, вольтметр және амперметр', U: 'Үдеткіш кернеу U', I: 'Катушкалардағы ток I', dir: 'Өріс бағыты', dirs: { o: 'бізге қарай (⊙)', i: 'бізден әрі (⊗)' }, d: 'Шеңбер диаметрі d', need: 'Диаметрді жазыңыз.', down: 'Шоқ төмен бұрылып, шыныға тиіп тұр. Өріс бағытын ауыстырыңыз.', glass: 'Шеңбер тым үлкен, шоқ шыныға тиеді. B-ны арттырыңыз немесе U-ны азайтыңыз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. d = ${v} см.`, zoom: 'Ұлғайтқыш', coils: 'Гельмгольц катушкасы', info: 'Гельмгольц катушкаларының өрісі', hint: 'Индукция ток күші бойынша есептеледі. Шеңбердің диаметрін шкаладан оқыңыз.', col: { n: '№', U: 'U, В', I: 'I, А', B: 'B, мТл', d: 'd, см', em: 'e/m, 10¹¹ Кл/кг', ch: 'Тексеру' }, chart: 'r²-тың U/B²-қа тәуелділігі', V: 'В', A: 'А', cm: 'см' },
+      { scene: 'A fine-beam tube inside Helmholtz coils, a voltmeter and an ammeter', U: 'Accelerating voltage U', I: 'Current in the coils I', dir: 'Field direction', dirs: { o: 'towards us (⊙)', i: 'away from us (⊗)' }, d: 'Diameter of the circle d', need: 'Enter the diameter.', down: 'The beam bends down and hits the glass. Reverse the field.', glass: 'The circle is too large and the beam hits the glass. Increase B or lower U.', ok: 'Correct!', bad: (v: string) => `Wrong. d = ${v} cm.`, zoom: 'Magnifier', coils: 'Helmholtz coil', info: 'Field of the Helmholtz coils', hint: 'The induction is worked out from the current. Read the diameter of the circle on the scale.', col: { n: 'No.', U: 'U, V', I: 'I, A', B: 'B, mT', d: 'd, cm', em: 'e/m, 10¹¹ C/kg', ch: 'Check' }, chart: 'r² against U/B²', V: 'V', A: 'A', cm: 'cm' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -125,8 +127,7 @@ export default kit.defineLab({
       kit.box(ctx, TX - 44, GY - 7, 40, 14, '#6f7580', D.ink, 2);
       kit.txt(ctx, 'e⁻', TX - 24, GY + 22, { size: 12, color: D.mute });
       for (const [ex, ey] of [[-120, -120], [130, 60], [-130, 90], [120, -110]]) endOn(ctx, TX + ex, TY + ey, 8, dir, '#eef1ff', 'rgba(29,43,216,0.7)');
-      tag(ctx, `B = ${c.n(B() * 1e3, 2)} ${c.t('мТл', 'mT')}`, 30, 30, D.ac);
-      scalePic();
+            scalePic();
       const p = beam();
       beamPic(p);
       // an electron moving along the beam, with its velocity and the Lorentz force
@@ -137,21 +138,22 @@ export default kit.defineLab({
         kit.arrow(ctx, x, y, x - Math.sin(t) * 34, y - Math.cos(t) * 34, D.red, 2.2);
         kit.txt(ctx, 'v', x + Math.cos(t) * 50, y - Math.sin(t) * 50, { size: 13, weight: 700, color: D.green });
         kit.txt(ctx, 'F', x - Math.sin(t) * 44, y - Math.cos(t) * 44, { size: 13, weight: 700, color: D.red });
-        kit.inset(ctx, [TX - 30, GY - 2 * R - 14, 60, 28], [560, 172, 320, 120], () => { scalePic(); beamPic(p); }, S.zoom);
+        zoom(ctx, [TX - 30, GY - 2 * R - 14, 60, 28], [560, 178, 320, 116], () => { scalePic(); beamPic(p); }, S.zoom);
       } else {
-        kit.box(ctx, 560, 172, 320, 120, '#fbfbfc', D.rule, 4);
+        kit.box(ctx, 560, 178, 320, 116, '#fbfbfc', D.rule, 4);
         kit.txtWrap(ctx, dir < 0 ? S.down : S.glass, 720, 210, 290, { size: 13, color: D.red });
       }
       meter(ctx, { x: 560, y: 14, w: 155, h: 132 }, U, { max: 300, minor: 10, major: 50, digits: 0 }, { letter: 'V', unit: S.V, lang: c.lang });
       meter(ctx, { x: 725, y: 14, w: 155, h: 132 }, I, { max: 3, minor: 0.1, major: 0.5, digits: 1 }, { letter: 'A', unit: S.A, lang: c.lang });
-      const v = speed(U), F = lorentz(E, v, B());
-      const lines = [
-        `v = ${c.n(v / 1e6, 2)} · 10⁶ ${c.t('м/с', 'm/s')}`,
-        `F = evB = ${c.n(F * 1e15, 2)} · 10⁻¹⁵ ${c.t('Н', 'N')}`,
-        `r = mv/(eB), T = 2πm/(eB) = ${c.n(period(B()) * 1e9, 1)} ${c.t('нс', 'ns')}`,
-        `e/m = ${c.n(E / ME / 1e11, 3)} · 10¹¹ ${c.t('Кл/кг', 'C/kg')}`,
+      // what the student knows without measuring: the coils and the field they make, the reference value hidden
+      panel(ctx, 560, 312, 320, 150, S.info);
+      const rows: [string, string][] = [
+        [`N = ${COIL.N}, R = ${c.n(COIL.R * 100, 0)} ${S.cm}`, ''],
+        [`U = ${c.n(U, 0)} ${S.V}`, `I = ${c.n(I, 1)} ${S.A}`],
+        [`B = ${c.n(B() * 1e3, 3)} ${c.t('мТл', 'mT')}`, dir > 0 ? '⊙' : '⊗'],
       ];
-      lines.forEach((s, i) => kit.txt(ctx, s, 570, 330 + i * 26, { size: 13, align: 'left', color: i === 3 ? D.mute : D.ink }));
+      rows.forEach(([a, b], i) => { kit.txt(ctx, a, 574, 346 + i * 26, { size: 13, align: 'left' }); if (b) kit.txt(ctx, b, 866, 346 + i * 26, { size: 13, align: 'right' }); });
+      kit.txtWrap(ctx, S.hint, 574, 426, 296, { size: 11, color: D.mute, align: 'left' });
     });
     c.msg.say(c.t('Кернеу мен токты орнатып, шоқ шеңберінің диаметрін шкаладан оқыңыз.', 'Set the voltage and the current and read the diameter of the beam circle on the scale.'));
   },

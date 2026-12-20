@@ -115,7 +115,8 @@ export default kit.defineLab({
       G.histogram(ctx, HX, HB, HW, HH, acc.map((v) => v / total), peak);
       kit.line(ctx, HX, HB, HX + HW, HB, D.line, 1.4); kit.line(ctx, HX, HB, HX, HB - HH, D.line, 1.4);
       const vm = vMax(), maj = vm / 5;
-      kit.scale(ctx, { x: HX, y: HB, from: 0, to: vm, px: HW / vm, minor: maj / 5, major: maj, side: -1, tick: 7, size: 10, fmt: (v) => c.n(v, 0) });
+      // one small tick per histogram bar, so a bar can be read off the axis
+      kit.scale(ctx, { x: HX, y: HB, from: 0, to: vm, px: HW / vm, minor: fw, major: maj, side: -1, tick: 7, size: 10, fmt: (v) => c.n(v, 0) });
       kit.txt(ctx, c.t('v, м/с', 'v, m/s'), HX + HW, HB + 36, { size: 11, color: D.mute, align: 'right' });
       kit.txt(ctx, S.share, HX + 6, HB - HH - 8, { size: 11, color: D.mute, align: 'left' });
       if (showCurve) {

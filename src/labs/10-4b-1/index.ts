@@ -3,6 +3,8 @@ import * as kit from '../../kit';
 import { N1, I_MAX, flux, emf, fieldIn } from './physics';
 import { dial, dialSpot, meter, wire } from '../_lib/B-circuit';
 import { coilSide, tag } from '../_lib/K-mag';
+import { zoom } from '../_lib/QA-A';
+import { panel, axes, plotPts, type Win } from '../_lib/QA-K';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -51,14 +53,15 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 
 const W = 900, H = 480, NS = [100, 200, 400], COLS = ['#2f6fdf', '#2b8a3e', '#d9822b'];
 const MV = { x: 640, y: 16, w: 240, h: 180 }, RNG = { min: -10, max: 10, minor: 0.2, major: 2, digits: 0 };
-const PLOT = { x: 440, y: 320, w: 440, h: 140 }, SPAN = 8;
+const SPAN = 8, AM = { x: 200, y: 236, w: 170, h: 140 };
+const WI: Win = { x: 504, y: 338, w: 360, h: 36, x0: -SPAN, x1: 0, y0: 0, y1: 3 }, WE: Win = { ...WI, y: 410, h: 34, y0: -10, y1: 10 };
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Ішінде екінші реттік катушкасы бар ұзын катушка, ток көзі, амперметр және милливольтметр', N: 'Орам саны N₂', r: 'Токтың өзгеру жылдамдығы ΔI/Δt', up: 'Токты арттыру', down: 'Токты азайту', e: 'ЭҚК ε (модулі)', need: 'Алдымен токты арттырыңыз немесе азайтыңыз, сосын ε мәнін жазыңыз.', busy: 'Ток әлі өзгеріп жатыр. Ол тоқтағанша күтіңіз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. |ε| = ${v} мВ.`, src: 'Ток көзі', zoom: 'Ұлғайтқыш', prim: 'Бірінші реттік катушка', sec: 'Екінші реттік', plot: 'I(t) — қызыл, ε(t) — жасыл', col: { n: '№', N: 'N₂', r: 'ΔI/Δt, А/с', f: 'ΔΦ/Δt, мкВб/с', d: 'Ток', e: '|ε|, мВ', k: '|ε|/(N₂·ΔΦ/Δt)', ch: 'Тексеру' }, rise: 'өседі', fall: 'кемиді', chart: 'ЭҚК-тің токтың өзгеру жылдамдығына тәуелділігі', As: 'А/с', mV: 'мВ', A: 'А' },
-      { scene: 'A long coil with a secondary coil inside, a power supply, an ammeter and a millivoltmeter', N: 'Number of turns N₂', r: 'Rate of change of current ΔI/Δt', up: 'Increase I', down: 'Decrease I', e: 'EMF ε (size)', need: 'First increase or decrease the current, then enter ε.', busy: 'The current is still changing. Wait until it stops.', ok: 'Correct!', bad: (v: string) => `Wrong. |ε| = ${v} mV.`, src: 'Power supply', zoom: 'Magnifier', prim: 'Primary coil', sec: 'Secondary', plot: 'I(t) red, ε(t) green', col: { n: 'No.', N: 'N₂', r: 'ΔI/Δt, A/s', f: 'ΔΦ/Δt, μWb/s', d: 'Current', e: '|ε|, mV', k: '|ε|/(N₂·ΔΦ/Δt)', ch: 'Check' }, rise: 'rises', fall: 'falls', chart: 'EMF against the rate of change of the current', As: 'A/s', mV: 'mV', A: 'A' },
+      { scene: 'Ішінде екінші реттік катушкасы бар ұзын катушка, ток көзі, амперметр және милливольтметр', N: 'Орам саны N₂', r: 'Токтың өзгеру жылдамдығы ΔI/Δt', up: 'Токты арттыру', down: 'Токты азайту', e: 'ЭҚК ε (модулі)', need: 'Алдымен токты арттырыңыз немесе азайтыңыз, сосын ε мәнін жазыңыз.', busy: 'Ток әлі өзгеріп жатыр. Ол тоқтағанша күтіңіз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. |ε| = ${v} мВ.`, src: 'Ток көзі', zoom: 'Ұлғайтқыш', prim: 'Бірінші реттік катушка', sec: 'Екінші реттік', plot: 'Ток I(t) және ЭҚК ε(t)', now: 'қазір', col: { n: '№', N: 'N₂', r: 'ΔI/Δt, А/с', f: 'ΔΦ/Δt, мкВб/с', d: 'Ток', e: '|ε|, мВ', k: '|ε|/(N₂·ΔΦ/Δt)', ch: 'Тексеру' }, rise: 'өседі', fall: 'кемиді', chart: 'ЭҚК-тің токтың өзгеру жылдамдығына тәуелділігі', As: 'А/с', mV: 'мВ', A: 'А' },
+      { scene: 'A long coil with a secondary coil inside, a power supply, an ammeter and a millivoltmeter', N: 'Number of turns N₂', r: 'Rate of change of current ΔI/Δt', up: 'Increase I', down: 'Decrease I', e: 'EMF ε (size)', need: 'First increase or decrease the current, then enter ε.', busy: 'The current is still changing. Wait until it stops.', ok: 'Correct!', bad: (v: string) => `Wrong. |ε| = ${v} mV.`, src: 'Power supply', zoom: 'Magnifier', prim: 'Primary coil', sec: 'Secondary', plot: 'Current I(t) and EMF ε(t)', now: 'now', col: { n: 'No.', N: 'N₂', r: 'ΔI/Δt, A/s', f: 'ΔΦ/Δt, μWb/s', d: 'Current', e: '|ε|, mV', k: '|ε|/(N₂·ΔΦ/Δt)', ch: 'Check' }, rise: 'rises', fall: 'falls', chart: 'EMF against the rate of change of the current', As: 'A/s', mV: 'mV', A: 'A' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -78,7 +81,9 @@ export default kit.defineLab({
       if (!run || a === null) { c.msg.say(S.need); return; }
       const tru = Math.abs(emf(run.N, run.rate)) * 1e3, ok = Math.abs(Math.abs(a) - tru) <= RNG.minor / 2 + 1e-6;
       table.add({ N: run.N, rate: run.rate, dir: run.dir, e: Math.abs(a), ok });
-      const s = series[NS.indexOf(run.N)]; s.points.push([run.rate, Math.abs(a)]); s.points.sort((p, q) => p[0] - q[0]); chart.draw();
+      const si = NS.indexOf(run.N), s = series[si]; s.points.push([run.rate, Math.abs(a)]); s.points.sort((p, q) => p[0] - q[0]);
+      if (!theo[si].points.length) theo[si].points.push([0, 0], [3, Math.abs(emf(run.N, 3)) * 1e3]);
+      chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(tru, 2)));
       c.result({ N2: run.N, rate_A_s: run.rate, emf_mV: Math.abs(a) });
     }, 'pri');
@@ -94,9 +99,10 @@ export default kit.defineLab({
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('ΔI/Δt, А/с', 'ΔI/Δt, A/s'), yLabel: c.t('|ε|, мВ', '|ε|, mV'), x: [0, 3], y: [0, 8], autoY: true, legend: true });
+    const theo = NS.map((_, i) => chart.add({ name: '', color: COLS[i], points: [], dash: [5, 4] }));
     const series = NS.map((n, i) => chart.add({ name: `N₂ = ${n}`, color: COLS[i], points: [], dots: true }));
 
-    const mvPic = () => dial(ctx, MV, eNow * 1e3, RNG, { letter: 'mV', unit: S.mV, lang: c.lang });
+    const mvPic = () => dial(ctx, MV, eNow * 1e3, RNG, { letter: S.mV, unit: S.mV, lang: c.lang });
     c.loop((dt) => {
       let dIdt = 0;
       if (target !== null && dt > 0) {
@@ -110,40 +116,41 @@ export default kit.defineLab({
       acc += dt;
       while (acc >= 0.05) { acc -= 0.05; hist.push([I, eNow]); if (hist.length > SPAN / 0.05) hist.shift(); }
       st.begin();
-      // primary solenoid with the secondary coil inside (cut-away)
+      // primary solenoid (cut-away) with the secondary coil inside; arrows show its field
       const k = I / I_MAX;
-      for (const dy of [-22, 0, 22]) kit.arrow(ctx, 70, 160 + dy, 70 + 60 + 300 * k, 160 + dy, `rgba(29,43,216,${0.15 + 0.6 * k})`, 1.6, 8);
-      coilSide(ctx, 60, 120, 360, 80, 40, '#b5651d', 'rgba(240,226,200,0.55)');
-      coilSide(ctx, 170, 140, 140, 40, 14, '#2f6fdf', 'rgba(225,233,252,0.95)');
-      kit.txt(ctx, `${S.prim}, N₁ = ${N1}`, 240, 104, { size: 12, weight: 600 });
-      kit.txt(ctx, `${S.sec}: N₂ = ${NS[ni]}`, 240, 222, { size: 12, color: '#2f6fdf', bg: 'rgba(255,255,255,0.85)' });
-      tag(ctx, `B = ${c.n(fieldIn(I) * 1e3, 1)} ${c.t('мТл', 'mT')}`, 440, 150, D.ac, 12);
-      wire(ctx, [[200, 140], [200, 60], [640, 60]], '#2f6fdf', 2);
-      wire(ctx, [[280, 140], [280, 76], [640, 76]], '#2f6fdf', 2);
-      // supply and ammeter
-      kit.box(ctx, 30, 300, 160, 64, '#e9eaee', D.line, 6);
-      kit.txt(ctx, S.src, 110, 318, { size: 11, color: D.mute });
-      kit.txt(ctx, target === null ? '—' : run && run.dir > 0 ? '↗' : '↘', 110, 344, { size: 18, weight: 700, color: D.red });
-      meter(ctx, { x: 220, y: 290, w: 180, h: 150 }, I, { max: 3, minor: 0.1, major: 0.5, digits: 1 }, { letter: 'A', unit: S.A, lang: c.lang });
-      wire(ctx, [[60, 200], [60, 300]]); wire(ctx, [[420, 200], [420, 455], [376, 455], [376, 433]]);
-      wire(ctx, [[110, 364], [110, 470], [244, 470], [244, 433]]);
+      coilSide(ctx, 40, 70, 400, 100, 44, '#b5651d', 'rgba(240,226,200,0.5)');
+      for (const dy of [-34, 34]) kit.arrow(ctx, 60, 120 + dy, 90 + 320 * k, 120 + dy, `rgba(29,43,216,${0.12 + 0.7 * k})`, 1.8, 9);
+      coilSide(ctx, 170, 96, 140, 48, 14, '#2f6fdf', 'rgba(225,233,252,0.95)');
+      kit.txt(ctx, `${S.prim}, N₁ = ${N1}`, 240, 52, { size: 12, weight: 600 });
+      kit.txt(ctx, `${S.sec}: N₂ = ${NS[ni]}`, 240, 192, { size: 12, color: '#2f6fdf', weight: 600 });
+      tag(ctx, `B = ${c.n(fieldIn(I) * 1e3, 1)} ${c.t('мТл', 'mT')}`, 458, 120, D.ac, 12);
+      // secondary leads to the millivoltmeter terminals
+      wire(ctx, [[214, 96], [214, 30], [626, 30], [626, MV.y + MV.h - 13], [MV.x + 24, MV.y + MV.h - 13]], '#2f6fdf', 2);
+      wire(ctx, [[266, 96], [266, 40], [616, 40], [616, MV.y + MV.h + 6], [MV.x + MV.w - 24, MV.y + MV.h + 6], [MV.x + MV.w - 24, MV.y + MV.h - 13]], '#2f6fdf', 2);
+      // supply and ammeter in series with the primary
+      kit.box(ctx, 24, 236, 150, 70, '#e9eaee', D.line, 6);
+      kit.txt(ctx, S.src, 99, 252, { size: 11, color: D.mute });
+      kit.txt(ctx, target === null ? '—' : run && run.dir > 0 ? '↗' : '↘', 99, 276, { size: 18, weight: 700, color: D.red });
+      kit.txt(ctx, `ΔI/Δt = ${c.n(rate, 1)} ${S.As}`, 99, 296, { size: 11, color: D.ink });
+      meter(ctx, AM, I, { max: 3, minor: 0.1, major: 0.5, digits: 1 }, { letter: 'A', unit: S.A, lang: c.lang });
+      wire(ctx, [[44, 170], [44, 236]]);
+      wire(ctx, [[99, 306], [99, 400], [AM.x + 24, 400], [AM.x + 24, AM.y + AM.h - 13]]);
+      wire(ctx, [[AM.x + AM.w - 24, AM.y + AM.h - 13], [AM.x + AM.w - 24, 400], [436, 400], [436, 170]]);
       // millivoltmeter with the memory mark and the magnifier
       mvPic();
+      for (const X of [MV.x + 24, MV.x + MV.w - 24]) kit.circle(ctx, X, MV.y + MV.h - 13, 5, '#c9ccd3', D.ink, 1.2);
       if (mark !== null) {
         const sp = dialSpot(MV, mark * 1e3, RNG);
         kit.circle(ctx, sp[0] + 34, sp[1] + 16, 4, D.ac, null);
       }
-      kit.inset(ctx, dialSpot(MV, eNow * 1e3, RNG), [640, 214, 240, 86], mvPic, S.zoom);
-      // live plot of I(t) and ε(t)
-      kit.box(ctx, PLOT.x, PLOT.y, PLOT.w, PLOT.h, '#fbfbfc', D.rule, 4);
-      kit.line(ctx, PLOT.x, PLOT.y + PLOT.h / 2, PLOT.x + PLOT.w, PLOT.y + PLOT.h / 2, D.rule, 1);
-      kit.txt(ctx, S.plot, PLOT.x + 8, PLOT.y + 12, { size: 11, color: D.mute, align: 'left' });
-      const curves: [string, (h: [number, number]) => number][] = [[D.red, (h) => (h[0] / I_MAX) * 0.45], [D.green, (h) => ((h[1] * 1e3) / 10) * 0.45]];
-      if (hist.length > 1) for (const [col, f] of curves) {
-        ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath();
-        hist.forEach((h, i) => { const X = PLOT.x + (i / (SPAN / 0.05)) * PLOT.w, Y = PLOT.y + PLOT.h / 2 - f(h) * PLOT.h; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
-        ctx.stroke();
-      }
+      zoom(ctx, dialSpot(MV, eNow * 1e3, RNG), [640, 232, 240, 70], mvPic, S.zoom);
+      // data logger: I(t) and ε(t) over the last 8 s
+      panel(ctx, 460, 304, 420, 170, S.plot);
+      axes(ctx, { ...WI }, { xl: '', yl: `I, ${S.A}`, lang: c.lang, dx: 2, dy: 1.5 });
+      axes(ctx, { ...WE }, { xl: `t, ${c.t('с', 's')}`, yl: `ε, ${S.mV}`, lang: c.lang, dx: 2, dy: 10 });
+      const n = hist.length, at = (i: number) => -((n - 1 - i) * 0.05);
+      plotPts(ctx, WI, hist.map((h, i) => [at(i), h[0]] as [number, number]), D.red, 2);
+      plotPts(ctx, WE, hist.map((h, i) => [at(i), h[1] * 1e3] as [number, number]), D.green, 2);
     });
     c.msg.say(c.t('Орам санын және жылдамдықты таңдап, «Токты арттыру» батырмасын басыңыз.', 'Choose the number of turns and the rate, then press "Increase I".'));
   },

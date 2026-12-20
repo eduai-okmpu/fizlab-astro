@@ -1,7 +1,7 @@
 /** 10.1B-1 A cart rolls from rest down an inclined plane; a photogate stops the timer after a distance s, and a = 2s/t². */
 import * as kit from '../../kit';
 import { G, accel, ideal, timeTo, accelFrom, rad } from './physics';
-import { stopwatch, trolley, mark } from '../_lib/D-mech';
+import { plot, stopwatch, trolley, mark } from '../_lib/D-mech';
 import { incline, tilted } from '../_lib/G-mech';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -61,7 +61,8 @@ export default kit.defineLab({
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
     let ang = 15, s = 0.8, x = 0, v = 0, tg = 0, tm = 0, state: 'ready' | 'run' | 'done' = 'ready';
-    const back = () => { state = 'ready'; x = 0; v = 0; tg = 0; tm = 0; tE.clear(); goB.textContent = S.go; };
+    const back = () => { state = 'ready'; x = 0; v = 0; tg = 0; tm = 0; trace.length = 0; tE.clear(); goB.textContent = S.go; };
+    const trace: [number, number][] = [];
     const aS = c.slider({ label: S.ang, unit: '°', min: 5, max: 30, step: 1, value: ang, onInput: (q) => { ang = q; back(); } });
     const sS = c.slider({ label: S.s, unit: S.m, min: 0.3, max: 1.0, step: 0.1, value: s, digits: 1, onInput: (q) => { s = q; back(); } });
     const goB = c.button(S.go, () => { if (state === 'ready') { state = 'run'; goB.textContent = S.back; } else back(); }, 'pri');
@@ -98,15 +99,15 @@ export default kit.defineLab({
         tm += dt; v += a * dt; x += v * dt;
         if (!tg && x >= s) tg = timeTo(s, a);
         if (x >= end) { x = end; state = 'done'; }
+        trace.push([tm, x]);
       }
       st.begin();
       kit.box(ctx, 20, FLOOR, W - 40, 10, D.table, null, 0);
       const al = rad(ang), inc = incline(ctx, XB, FLOOR, L, al);
-      // tape along the track: marks every 10 cm from the start line
+      // tape along the track: marks every 10 cm from the start line, numbers every 20 cm under it
       for (let k = 0; k <= 10; k++) {
-        const p = inc.at(S0 + k * 0.1 * PX);
-        kit.line(ctx, ...p, ...inc.at(S0 + k * 0.1 * PX, k % 5 ? 5 : 9), D.woodDark, 1);
-        if (k % 2 === 0) kit.txt(ctx, c.n(k / 10, 1), ...inc.at(S0 + k * 0.1 * PX, 24), { size: 9, color: D.mute });
+        kit.line(ctx, ...inc.at(S0 + k * 0.1 * PX), ...inc.at(S0 + k * 0.1 * PX, k % 5 ? 5 : 9), D.woodDark, 1);
+        if (k % 2 === 0) kit.txt(ctx, c.n(k / 10, 1), ...inc.at(S0 + k * 0.1 * PX, -24), { size: 10, color: D.woodDark });
       }
       // end stop
       tilted(ctx, ...inc.at(L - 14), al, () => kit.box(ctx, 0, -18, 8, 18, '#495057', null, 1));
@@ -125,6 +126,12 @@ export default kit.defineLab({
       kit.txt(ctx, `α = ${ang}°,  s = ${c.n(s, 1)} ${S.m}`, 210, 46, { size: 14, align: 'left' });
       kit.txt(ctx, `sin α = ${c.n(Math.sin(al), 3)}`, 210, 68, { size: 13, align: 'left', color: D.mute });
       kit.txt(ctx, `g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, 210, 90, { size: 13, align: 'left', color: D.mute });
+      // the distance travelled against time during the run: a parabola s = at²/2
+      const tmax = Math.max(1, Math.ceil(timeTo(end, a) * 2) / 2);
+      const g = plot(ctx, { x: 560, y: 34, w: 300, h: 150, xr: [0, tmax], yr: [0, 1.2], xStep: tmax > 2 ? 0.5 : 0.25, yStep: 0.4, xLabel: c.t('t, с', 't, s'), yLabel: c.t('x, м', 'x, m'), fmt: (q) => c.n(q, Math.abs(q * 4 - Math.round(q * 4)) < 1e-6 && q % 0.5 ? 2 : 1), lines: [{ pts: trace, color: '#4f7cc9', width: 2.2 }] });
+      kit.line(ctx, g.X(0), g.Y(s), g.X(tmax), g.Y(s), D.red, 1, [4, 3]);
+      kit.txt(ctx, S.gate, g.X(tmax) - 4, g.Y(s) - 8, { size: 10, color: D.red, align: 'right' });
+      if (tg) kit.circle(ctx, g.X(tg), g.Y(s), 4, D.red, null);
     });
     c.msg.say(S.start);
   },

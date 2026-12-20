@@ -17,7 +17,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     steps: [
       'Режимді (жылу сорғысы немесе тоңазытқыш) және ыстық пен суық жақтардың температураларын таңдаңыз.',
       '«1 сағат жұмыс» батырмасын басыңыз. Машина тоқтаған соң электр есептегішінен $A$ және жылу есептегішінен $Q$ мәндерін оқыңыз.',
-      'Тиімділік коэффициентін $ε = Q/A$ есептеп, енгізіңіз және кестеге жазыңыз.',
+      'Екі есептегіштің көрсетуін енгізіп, «Кестеге жазу» батырмасын басыңыз. Кесте тиімділік коэффициентін $ε = Q/A$ есептеп, идеал мәнмен салыстырады.',
       'Суық жақтың температурасын өзгертіп, өлшеуді қайталаңыз. $ε$-ның температуралар айырмасына тәуелділік графигін қараңыз.',
     ],
     questions: [
@@ -38,7 +38,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     steps: [
       'Choose the mode (heat pump or refrigerator) and the temperatures of the hot and cold sides.',
       'Press "Run for 1 hour". When the machine stops, read $A$ on the electricity meter and $Q$ on the heat meter.',
-      'Work out the coefficient of performance $ε = Q/A$, type it in and record it.',
+      'Type in the two meter readings and press "Record in the table". The table works out the coefficient of performance $ε = Q/A$ and compares it with the ideal value.',
       'Change the cold-side temperature and repeat. Look at the graph of $ε$ against the temperature difference.',
     ],
     questions: [
@@ -57,34 +57,34 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Тоңазытқыш машинаның сұлбасы: компрессор, конденсатор, дроссель, буландырғыш, электр және жылу есептегіштері', mode: 'Режим', modes: ['Жылу сорғысы (үйді жылыту)', 'Тоңазытқыш (камераны суыту)'], hot: 'Ыстық жақ t₁', cold: 'Суық жақ t₂', run: '1 сағат жұмыс', eC: 'Тиімділік коэффициенті ε', need: 'ε мәнін енгізіңіз.', first: 'Алдымен машинаны 1 сағат жұмыс істетіңіз.', ok: (e: string) => `Дұрыс! ε = ${e}.`, bad: (e: string) => `Тексеріңіз: ε = ${e}.`, room: 'Үй ішіндегі ауа', out: 'Сыртқы ауа', kitchen: 'Бөлме ауасы', box: 'Мұздатқыш камера', comp: 'компрессор', valve: 'дроссель', cond: 'конденсатор', evap: 'буландырғыш', elec: 'Электр есептегіші A', heatQ1: 'Жылу есептегіші Q₁', heatQ2: 'Жылу есептегіші Q₂', clock: 'Уақыт', h: 'сағ', col: { n: '№', m: 'Режим', t1: 't₁, °C', t2: 't₂, °C', A: 'A, кВт·сағ', Q: 'Q, кВт·сағ', e: 'ε (өлшеу)', em: 'ε идеал', ch: 'Тексеру' }, short: ['сорғы', 'тоңазытқыш'], chart: 'Тиімділік коэффициентінің температуралар айырмасына тәуелділігі' },
-      { scene: 'Diagram of a refrigerating machine: compressor, condenser, expansion valve, evaporator, electricity meter and heat meter', mode: 'Mode', modes: ['Heat pump (heating a house)', 'Refrigerator (cooling a chamber)'], hot: 'Hot side t₁', cold: 'Cold side t₂', run: 'Run for 1 hour', eC: 'Coefficient of performance ε', need: 'Type in ε.', first: 'First run the machine for 1 hour.', ok: (e: string) => `Correct! ε = ${e}.`, bad: (e: string) => `Check: ε = ${e}.`, room: 'Air in the house', out: 'Outside air', kitchen: 'Room air', box: 'Freezer chamber', comp: 'compressor', valve: 'expansion valve', cond: 'condenser', evap: 'evaporator', elec: 'Electricity meter A', heatQ1: 'Heat meter Q₁', heatQ2: 'Heat meter Q₂', clock: 'Time', h: 'h', col: { n: 'No.', m: 'Mode', t1: 't₁, °C', t2: 't₂, °C', A: 'A, kW·h', Q: 'Q, kW·h', e: 'ε (measured)', em: 'ε ideal', ch: 'Check' }, short: ['pump', 'refrigerator'], chart: 'Coefficient of performance against the temperature difference' },
+      { scene: 'Тоңазытқыш машинаның сұлбасы: компрессор, конденсатор, дроссель, буландырғыш, электр және жылу есептегіштері', mode: 'Режим', modes: ['Жылу сорғысы (үйді жылыту)', 'Тоңазытқыш (камераны суыту)'], hot: 'Ыстық жақ t₁', cold: 'Суық жақ t₂', run: '1 сағат жұмыс', eA: 'Электр есептегіші A', eQ: 'Жылу есептегіші Q', need: 'Екі есептегіштің көрсетуін енгізіңіз.', first: 'Алдымен машинаны 1 сағат жұмыс істетіңіз.', ok: (e: string) => `Дұрыс оқылды! ε = ${e}.`, bad: (a: string, q: string) => `Қайта оқыңыз: A = ${a} кВт·сағ, Q = ${q} кВт·сағ.`, room: 'Үй ішіндегі ауа', out: 'Сыртқы ауа', kitchen: 'Бөлме ауасы', box: 'Мұздатқыш камера', comp: 'компрессор', valve: 'дроссель', cond: 'конденсатор', evap: 'буландырғыш', elec: 'Электр есептегіші A', heatQ1: 'Жылу есептегіші Q₁', heatQ2: 'Жылу есептегіші Q₂', clock: 'Уақыт', h: 'сағ', col: { n: '№', m: 'Режим', t1: 't₁, °C', t2: 't₂, °C', A: 'A, кВт·сағ', Q: 'Q, кВт·сағ', e: 'ε (өлшеу)', em: 'ε идеал', ch: 'Тексеру' }, short: ['сорғы', 'тоңазытқыш'], chart: 'Тиімділік коэффициентінің температуралар айырмасына тәуелділігі' },
+      { scene: 'Diagram of a refrigerating machine: compressor, condenser, expansion valve, evaporator, electricity meter and heat meter', mode: 'Mode', modes: ['Heat pump (heating a house)', 'Refrigerator (cooling a chamber)'], hot: 'Hot side t₁', cold: 'Cold side t₂', run: 'Run for 1 hour', eA: 'Electricity meter A', eQ: 'Heat meter Q', need: 'Type in both meter readings.', first: 'First run the machine for 1 hour.', ok: (e: string) => `Read correctly! ε = ${e}.`, bad: (a: string, q: string) => `Read again: A = ${a} kW·h, Q = ${q} kW·h.`, room: 'Air in the house', out: 'Outside air', kitchen: 'Room air', box: 'Freezer chamber', comp: 'compressor', valve: 'expansion valve', cond: 'condenser', evap: 'evaporator', elec: 'Electricity meter A', heatQ1: 'Heat meter Q₁', heatQ2: 'Heat meter Q₂', clock: 'Time', h: 'h', col: { n: 'No.', m: 'Mode', t1: 't₁, °C', t2: 't₂, °C', A: 'A, kW·h', Q: 'Q, kW·h', e: 'ε (measured)', em: 'ε ideal', ch: 'Check' }, short: ['pump', 'refrigerator'], chart: 'Coefficient of performance against the temperature difference' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
     let mode: Mode = 'pump', t1 = 22, t2 = -5, time = 0, runId = 0, running = false;
     const E = () => energies(mode, t1, t2, POWER[mode], time), Qread = () => (mode === 'pump' ? E().Q1 : E().Q2);
-    const truth = () => (mode === 'pump' ? E().Q1 : E().Q2) / E().A;
-    const changed = () => { runId++; time = 0; running = false; eC.clear(); };
+    const changed = () => { runId++; time = 0; running = false; eA.clear(); eQ.clear(); };
     const mS = c.select<Mode>({ label: S.mode, options: [{ value: 'pump', text: S.modes[0] }, { value: 'fridge', text: S.modes[1] }], value: 'pump', onChange: (v) => {
       mode = v; t1S.set(v === 'pump' ? 22 : 24, true); t2S.set(v === 'pump' ? -5 : -18, true); t1 = t1S.value; t2 = t2S.value; changed();
     } });
     const t1S = c.slider({ label: S.hot, unit: '°C', min: 16, max: 32, step: 1, value: t1, onInput: (v) => { t1 = v; changed(); } });
     const t2S = c.slider({ label: S.cold, unit: '°C', min: -25, max: 10, step: 1, value: t2, onInput: (v) => { t2 = v; changed(); } });
     const runB = c.button(S.run, () => { changed(); running = true; const id = runId; kit.tween(5000, (k) => { if (id === runId) { time = k; if (k >= 1) running = false; } }, kit.linear); });
-    const eC = c.entry({ label: S.eC, unit: '' });
+    const kWh = c.t('кВт·сағ', 'kW·h');
+    const eA = c.entry({ label: S.eA, unit: kWh }), eQ = c.entry({ label: S.eQ, unit: kWh });
     type Row = { m: Mode; t1: number; t2: number; A: number; Q: number; e: number; ok: boolean };
     const recB = c.button(c.w.record, () => {
       if (time < 1) { c.msg.say(S.first); return; }
-      const e = eC.read();
-      if (e === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(e - truth()) <= 0.03 * truth() + 0.02;
-      table.add({ m: mode, t1, t2, A: E().A, Q: Qread(), e, ok });
+      const a = eA.read(), q = eQ.read();
+      if (a === null || q === null || a <= 0) { c.msg.say(S.need); return; }
+      const ok = Math.abs(a - E().A) <= 0.0005 + 1e-9 && Math.abs(q - Qread()) <= 0.0005 + 1e-9, e = q / a;
+      table.add({ m: mode, t1, t2, A: a, Q: q, e, ok });
       (mode === 'pump' ? sP : sF).points.push([t1 - t2, e]); chart.draw();
-      c.msg.say(ok ? S.ok(c.n(truth(), 2)) : S.bad(c.n(truth(), 2)));
-      c.result({ mode, t1_C: t1, t2_C: t2, A_kWh: E().A, Q_kWh: Qread(), cop: e });
+      c.msg.say(ok ? S.ok(c.n(e, 2)) : S.bad(c.n(E().A, 3), c.n(Qread(), 3)));
+      c.result({ mode, t1_C: t1, t2_C: t2, A_kWh: a, Q_kWh: q, cop: e });
     }, 'pri');
-    c.panel(c.group('', mS.el, t1S.el, t2S.el, c.acts(runB)), c.group('', eC.el, c.acts(recB)));
+    c.panel(c.group('', mS.el, t1S.el, t2S.el, c.acts(runB)), c.group('', eA.el, eQ.el, c.acts(recB)));
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
       { head: S.col.m, cell: (r) => S.short[r.m === 'pump' ? 0 : 1] },
@@ -128,7 +128,7 @@ export default kit.defineLab({
       kit.txt(ctx, S.comp, LOOP.x2 + 34, (LOOP.y1 + LOOP.y2) / 2 + 36, { size: 11, color: D.mute, align: 'left' });
       ctx.fillStyle = '#e9ebf0'; ctx.strokeStyle = D.ink; ctx.lineWidth = 1.5; const vy = (LOOP.y1 + LOOP.y2) / 2;
       ctx.beginPath(); ctx.moveTo(LOOP.x1 - 14, vy - 14); ctx.lineTo(LOOP.x1 + 14, vy + 14); ctx.lineTo(LOOP.x1 + 14, vy - 14); ctx.lineTo(LOOP.x1 - 14, vy + 14); ctx.closePath(); ctx.fill(); ctx.stroke();
-      kit.txt(ctx, S.valve, LOOP.x1 - 20, vy + 32, { size: 11, color: D.mute, align: 'left' });
+      kit.txt(ctx, S.valve, LOOP.x1 - 22, vy, { size: 11, color: D.mute, align: 'right' });
       // heat and work arrows
       if (running) {
         I.heatArrow(ctx, 380, LOOP.y1 - 12, 380, 96, D.red, 'Q₁');

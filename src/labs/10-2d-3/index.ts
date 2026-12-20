@@ -124,9 +124,22 @@ export default kit.defineLab({
       kit.line(ctx, x + 10, top, RX, top, D.red, 1, [3, 3]);
       kit.txt(ctx, `r = ${c.n(RADII[ti], 2)} ${S.mm}`, x, TTOP - 14, { size: 12, weight: 600, color: D.ac });
       kit.inset(ctx, [RX - 40, top - 15, 90, 30], [540, 30, 340, 120], () => { scene(); ruler(); kit.line(ctx, x + 10, top, RX, top, D.red, 0.6, [2, 2]); }, S.zoom);
-      kit.txt(ctx, `ρ = ${c.n(L().rho, 0)} ${c.t('кг/м³', 'kg/m³')}`, 560, 236, { size: 13, align: 'left' });
-      kit.txt(ctx, `θ = ${c.n(L().theta, 0)}°`, 560, 262, { size: 13, align: 'left' });
+      kit.txt(ctx, `ρ = ${c.n(L().rho, 0)} ${c.t('кг/м³', 'kg/m³')},  σ = ${c.n(L().sigma * 1000, 1)} ${c.t('мН/м', 'mN/m')}`, 560, 236, { size: 13, align: 'left' });
       kit.txt(ctx, S.click, 250, 465, { size: 12, color: D.mute });
+      // close-up of the meniscus with the surface tension force at the wall
+      const bx = 560, by = 288, bw = 320, bh = 176, wl = 670, wr = 790, yl = by + 92, th = L().theta, wet = th < 90;
+      kit.box(ctx, bx, by, bw, bh, '#fff', D.line, 4);
+      kit.txt(ctx, c.t('Мениск (қима)', 'The meniscus (section)'), bx + 10, by + 14, { size: 12, weight: 600, align: 'left' });
+      const sag = 26 * Math.cos((th * Math.PI) / 180), edge = yl - sag;
+      ctx.fillStyle = L().color; ctx.beginPath(); ctx.moveTo(wl, edge); ctx.quadraticCurveTo((wl + wr) / 2, yl + sag, wr, edge); ctx.lineTo(wr, by + bh - 6); ctx.lineTo(wl, by + bh - 6); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = D.waterLine; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(wl, edge); ctx.quadraticCurveTo((wl + wr) / 2, yl + sag, wr, edge); ctx.stroke();
+      kit.line(ctx, wl, by + 24, wl, by + bh - 6, D.glass, 3); kit.line(ctx, wr, by + 24, wr, by + bh - 6, D.glass, 3);
+      const sn = Math.sin((th * Math.PI) / 180), cs = Math.cos((th * Math.PI) / 180), Lf = 44;
+      kit.arrow(ctx, wl + 3, edge, wl + 3 + sn * Lf, edge - cs * Lf, D.red, 2.2, 8);
+      kit.arrow(ctx, wr - 3, edge, wr - 3 - sn * Lf, edge - cs * Lf, D.red, 2.2, 8);
+      kit.txt(ctx, 'F = σ·2πr', wr + 12, edge - (cs >= 0 ? 30 : -30), { size: 12, color: D.red, align: 'left', weight: 600 });
+      kit.txt(ctx, `θ = ${c.n(th, 0)}°`, wl - 10, edge, { size: 12, align: 'right' });
+      kit.txt(ctx, wet ? c.t('сұйық шыныны жуады: бағана көтеріледі', 'the liquid wets the glass: the column rises') : c.t('сұйық шыныны жумайды: бағана түседі', 'the liquid does not wet the glass: the column sinks'), bx + bw / 2, by + bh - 14, { size: 11, color: D.mute, bg: 'rgba(255,255,255,0.85)' });
     });
     c.msg.say(c.t('Капиллярды таңдап, сұйық бағанының биіктігін сызғыштан оқыңыз.', 'Choose a capillary and read the height of the column on the ruler.'));
   },

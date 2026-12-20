@@ -2,6 +2,8 @@
 import * as kit from '../../kit';
 import { G, FLASH, HEIGHT, drop, across, fallTime, flashCount } from './physics';
 import { mark } from '../_lib/D-mech';
+import { vRuler, hTape } from '../_lib/QA-G';
+import { magnifier } from '../_lib/QA-E';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -98,14 +100,8 @@ export default kit.defineLab({
     };
     theory();
 
-    const vRuler = () => {
-      kit.box(ctx, 104, TOP - 6, 40, FLOOR - TOP + 12, '#f3e3b9', D.woodDark, 2);
-      kit.scale(ctx, { x: 144, y: TOP, from: 0, to: 180, px: 2, minor: 1, major: 10, vertical: true, down: true, side: -1, tick: 11, size: 9 });
-    };
-    const fRuler = () => {
-      kit.box(ctx, BX - 8, FLOOR, 2 * PX + 16, 30, '#f3e3b9', D.woodDark, 2);
-      kit.scale(ctx, { x: BX, y: FLOOR, from: 0, to: 200, px: 2, minor: 1, major: 10, side: -1, tick: 11, size: 9 });
-    };
+    const vR = (k = 1) => vRuler(ctx, 144, TOP, 0, 180, 2, { minor: 1, major: 10, every: 10, fmt: (v) => String(v), size: k > 1 ? 14 : 9, k, w: 40 });
+    const fR = (k = 1) => hTape(ctx, BX, FLOOR, 0, 200, 2, { minor: 1, major: 10, every: k > 1 ? 10 : 20, fmt: (v) => String(v), size: k > 1 ? 14 : 9, k, h: 30, fill: '#f3e3b9', edge: D.woodDark });
     const ball = (x: number, y: number, col: string, alpha = 1, ring = false) => {
       ctx.globalAlpha = alpha; kit.circle(ctx, x, y, R, col, D.ink, 1); ctx.globalAlpha = 1;
       kit.circle(ctx, x, y, 1.6, D.ink, null);
@@ -130,7 +126,7 @@ export default kit.defineLab({
       if (run) { tm += dt * SLOW; if (tm >= TF) { tm = TF; run = false; done = true; c.msg.say(S.fall(c.n(TF, 2))); } }
       st.begin();
       ctx.fillStyle = D.table; ctx.fillRect(0, FLOOR, W, H - FLOOR);
-      vRuler(); fRuler();
+      vR(); fR();
       // release device
       kit.box(ctx, AX - 20, TOP - 36, BX - AX + 40, 20, '#868e96', D.ink, 3);
       kit.line(ctx, BX - 14, TOP - 16, BX - 14, TOP + 4, D.ink, 3);
@@ -144,9 +140,9 @@ export default kit.defineLab({
       kit.txt(ctx, 'B', BX + 18, TOP - 6, { size: 12, weight: 700, color: '#e8590c' });
       // magnifiers
       const t = k * FLASH, yk = TOP + drop(t) * PX, xk = BX + across(v0, t) * PX;
-      const scene = () => { ctx.fillStyle = D.table; ctx.fillRect(0, FLOOR, W, 60); vRuler(); fRuler(); images(done ? TF : -1); guides(); };
-      kit.inset(ctx, [112, yk - 18, 64, 36], [640, 30, 240, 135], scene, S.zA);
-      kit.inset(ctx, [xk - 22, FLOOR - 12, 44, 30], [640, 200, 240, 165], scene, S.zB);
+      const scene = (k: number) => { ctx.fillStyle = D.table; ctx.fillRect(0, FLOOR, W, 60); vR(k); fR(k); images(done ? TF : -1); guides(); };
+      magnifier(ctx, [112, yk - 18, 64, 36], [640, 34, 240, 135], scene, S.zA);
+      magnifier(ctx, [xk - 22, FLOOR - 12, 44, 30], [640, 206, 240, 160], scene, S.zB);
       kit.txt(ctx, `v₀ = ${c.n(v0, 1)} ${c.t('м/с', 'm/s')},  h = ${c.n(HEIGHT, 1)} ${c.t('м', 'm')}`, 640, 395, { size: 13, align: 'left' });
       kit.txt(ctx, `Δt = ${c.n(FLASH, 1)} ${c.t('с', 's')},  g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, 640, 418, { size: 13, align: 'left', color: D.mute });
     });

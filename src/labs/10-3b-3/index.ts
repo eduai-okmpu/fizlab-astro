@@ -2,13 +2,14 @@
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
 import * as J from '../_lib/J-circuit';
+import * as Q from '../_lib/QA-J';
 import * as M from '../_lib/D-mech';
 import { E, RS, CS, tau, uAt, current, tauFromPoint, ONE_TAU } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
     aim: 'Конденсатордың резистор арқылы зарядталуы мен разрядталуы кезінде оның кернеуінің уақытқа тәуелділігін зерттеу және уақыт тұрақтысын $τ = RC$ тексеру.',
-    equipment: ['Ток көзі ($ℰ = 6$ В)', 'Резисторлар ($4,7$; $10$; $22$ кОм)', 'Электролиттік конденсаторлар ($100$; $220$; $470$ мкФ)', 'Екі позициялы ауыстырып-қосқыш', 'Вольтметр ($0$–$6$ В)', 'Секундомер'],
+    equipment: ['Ток көзі ($ℰ = 6$ В)', 'Резисторлар ($4,7$; $10$; $22$ кОм)', 'Электролиттік конденсаторлар ($100$; $220$; $470$ мкФ)', 'Екі позициялы ауыстырып-қосқыш', 'Вольтметр ($0$–$6$ В)', 'Нөлі ортада орналасқан миллиамперметр', 'Секундомер'],
     theory: [
       'Конденсатор резистор арқылы зарядталғанда ток бірден тоқтамайды: кернеу $U$ артқан сайын резистордағы кернеу $ℰ - U$ мен ток азаяды. Сондықтан кернеу көрсеткіштік заңмен өседі: $$U = ℰ (1 - e^{-t/τ})$$',
       'Разрядталғанда кернеу көрсеткіштік заңмен кемиді: $$U = U_0 e^{-t/τ}$$',
@@ -18,7 +19,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     steps: [
       '$R$ мен $C$ таңдаңыз. «Зарядтау» батырмасын басыңыз: ауыстырып-қосқыш ток көзіне қосылады, секундомер іске қосылады.',
       'Кез келген сәтте «Тоқтата тұру» батырмасын басып, вольтметр көрсетуін енгізіңіз де, нүктені кестеге жазыңыз. Әр процесте $4$–$5$ нүкте алыңыз.',
-      'Конденсатор зарядталған соң «Разрядтау» батырмасын басып, разрядталу қисығы үшін де өлшеңіз.',
+      'Конденсатор зарядталған соң «Разрядтау» батырмасын басып, разрядталу қисығы үшін де өлшеңіз. Миллиамперметрді бақылаңыз: зарядталу мен разрядталу кезінде ток қай бағытта жүреді және уақыт өте қалай өзгереді?',
       'Басқа $R$ мен $C$ үшін қайталаңыз. Кестедегі $τ = RC$ мен нүктеден табылған $τ$-ді салыстырыңыз.',
     ],
     questions: [
@@ -30,7 +31,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
   en: {
     aim: 'To study how the voltage on a capacitor changes with time while it charges and discharges through a resistor, and to check the time constant $τ = RC$.',
-    equipment: ['A power supply ($ℰ = 6$ V)', 'Resistors ($4.7$, $10$ and $22$ kΩ)', 'Electrolytic capacitors ($100$, $220$ and $470$ µF)', 'A two-way switch', 'A voltmeter ($0$–$6$ V)', 'A stopwatch'],
+    equipment: ['A power supply ($ℰ = 6$ V)', 'Resistors ($4.7$, $10$ and $22$ kΩ)', 'Electrolytic capacitors ($100$, $220$ and $470$ µF)', 'A two-way switch', 'A voltmeter ($0$–$6$ V)', 'A centre-zero milliammeter', 'A stopwatch'],
     theory: [
       'When a capacitor charges through a resistor, the current does not stop at once: as the voltage $U$ rises, the voltage across the resistor $ℰ - U$ and the current fall. So the voltage rises exponentially: $$U = ℰ (1 - e^{-t/τ})$$',
       'When it discharges, the voltage falls exponentially: $$U = U_0 e^{-t/τ}$$',
@@ -40,7 +41,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     steps: [
       'Choose $R$ and $C$. Press “Charge”: the switch connects the supply and the stopwatch starts.',
       'At any moment press “Pause”, enter the voltmeter reading and record the point. Take $4$–$5$ points in each process.',
-      'When the capacitor is charged, press “Discharge” and measure the discharge curve too.',
+      'When the capacitor is charged, press “Discharge” and measure the discharge curve too. Watch the milliammeter: which way does the current flow while charging and while discharging, and how does it change with time?',
       'Repeat for other values of $R$ and $C$. Compare $τ = RC$ in the table with $τ$ found from each point.',
     ],
     questions: [
@@ -62,8 +63,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Ток көзі, ауыстырып-қосқыш, резистор, конденсатор, вольтметр, секундомер және кернеудің уақытқа тәуелділік графигі', R: 'Резистор R', C: 'Конденсатор C', kOhm: 'кОм', uF: 'мкФ', ch: 'Зарядтау', dis: 'Разрядтау', pause: 'Тоқтата тұру', go: 'Жалғастыру', U: 'Вольтметр көрсетуі U', V: 'В', s: 'с', zoom: 'Ұлғайтқыш', needPause: 'Алдымен «Тоқтата тұру» батырмасын басыңыз.', need: 'Вольтметр көрсетуін енгізіңіз.', idle: 'Алдымен зарядтауды немесе разрядтауды бастаңыз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. Вольтметр ${v} В көрсетіп тұр.`, names: { charge: 'Зарядталу', discharge: 'Разрядталу', idle: '' } as Record<Mode, string>, col: { n: '№', p: 'Процесс', R: 'R, кОм', C: 'C, мкФ', t: 't, с', U: 'U, В', RC: 'τ = RC, с', tp: 'τ (нүктеден), с', ch: 'Тексеру' }, chart: 'Конденсатор кернеуінің уақытқа тәуелділігі', I: 'I', mA: 'мА' },
-      { scene: 'A supply, a two-way switch, a resistor, a capacitor, a voltmeter, a stopwatch and a graph of voltage against time', R: 'Resistor R', C: 'Capacitor C', kOhm: 'kΩ', uF: 'µF', ch: 'Charge', dis: 'Discharge', pause: 'Pause', go: 'Continue', U: 'Voltmeter reading U', V: 'V', s: 's', zoom: 'Magnifier', needPause: 'Press “Pause” first.', need: 'Enter the voltmeter reading.', idle: 'Start charging or discharging first.', ok: 'Correct!', bad: (v: string) => `Wrong. The voltmeter shows ${v} V.`, names: { charge: 'Charging', discharge: 'Discharging', idle: '' } as Record<Mode, string>, col: { n: 'No.', p: 'Process', R: 'R, kΩ', C: 'C, µF', t: 't, s', U: 'U, V', RC: 'τ = RC, s', tp: 'τ (from point), s', ch: 'Check' }, chart: 'Capacitor voltage against time', I: 'I', mA: 'mA' },
+      { scene: 'Ток көзі, ауыстырып-қосқыш, резистор, конденсатор, вольтметр, секундомер және кернеудің уақытқа тәуелділік графигі', R: 'Резистор R', C: 'Конденсатор C', kOhm: 'кОм', uF: 'мкФ', ch: 'Зарядтау', dis: 'Разрядтау', pause: 'Тоқтата тұру', go: 'Жалғастыру', U: 'Вольтметр көрсетуі U', V: 'В', s: 'с', zoom: 'Ұлғайтқыш', needPause: 'Алдымен «Тоқтата тұру» батырмасын басыңыз.', need: 'Вольтметр көрсетуін енгізіңіз.', idle: 'Алдымен зарядтауды немесе разрядтауды бастаңыз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. Вольтметр ${v} В көрсетіп тұр.`, amm: 'Миллиамперметрдің нөлі ортада: зарядталу тогы — оңға, разрядталу тогы — солға', names: { charge: 'Зарядталу', discharge: 'Разрядталу', idle: '' } as Record<Mode, string>, col: { n: '№', p: 'Процесс', R: 'R, кОм', C: 'C, мкФ', t: 't, с', U: 'U, В', RC: 'τ = RC, с', tp: 'τ (нүктеден), с', ch: 'Тексеру' }, chart: 'Конденсатор кернеуінің уақытқа тәуелділігі', I: 'I', mA: 'мА' },
+      { scene: 'A supply, a two-way switch, a resistor, a capacitor, a voltmeter, a stopwatch and a graph of voltage against time', R: 'Resistor R', C: 'Capacitor C', kOhm: 'kΩ', uF: 'µF', ch: 'Charge', dis: 'Discharge', pause: 'Pause', go: 'Continue', U: 'Voltmeter reading U', V: 'V', s: 's', zoom: 'Magnifier', needPause: 'Press “Pause” first.', need: 'Enter the voltmeter reading.', idle: 'Start charging or discharging first.', ok: 'Correct!', bad: (v: string) => `Wrong. The voltmeter shows ${v} V.`, amm: 'The milliammeter has its zero in the middle: charging current to the right, discharging current to the left', names: { charge: 'Charging', discharge: 'Discharging', idle: '' } as Record<Mode, string>, col: { n: 'No.', p: 'Process', R: 'R, kΩ', C: 'C, µF', t: 't, s', U: 'U, V', RC: 'τ = RC, s', tp: 'τ (from point), s', ch: 'Check' }, chart: 'Capacitor voltage against time', I: 'I', mA: 'mA' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -120,19 +121,19 @@ export default kit.defineLab({
       kit.box(ctx, 14, 14, 450, 432, '#fff', D.rule, 8);
       if (mode === 'charge') B.flow(ctx, loopPath, phase);
       if (mode === 'discharge') B.flow(ctx, disPath, -phase);
-      B.cell(ctx, 60, 230, 60, 60, { plusFirst: false, label: `ℰ = 6 ${S.V}`, side: -1 });
+      B.cell(ctx, 60, 230, 60, 60, { plusFirst: false });
+      kit.txt(ctx, `ℰ = ${E} ${S.V}`, 68, 176, { size: 12, align: 'left' });
       B.wire(ctx, [[60, 60], [150, 60]]);
       B.wire(ctx, [[150, 140], [120, 140], [120, 230]]); B.node(ctx, 120, 230);
       kit.circle(ctx, 150, 60, 3.5, '#fff', D.ink, 1.5); kit.circle(ctx, 150, 140, 3.5, '#fff', D.ink, 1.5);
       const ly = mode === 'discharge' ? 140 : mode === 'charge' ? 60 : 92;
       kit.line(ctx, 200, 100, mode === 'idle' ? 160 : 150, ly, D.ink, 2.5); kit.circle(ctx, 200, 100, 3.5, D.ink, null);
       B.resistor(ctx, 200, 100, 350, 100, `R = ${c.n(R, R < 10 ? 1 : 0)} ${S.kOhm}`, '#fff', -1);
-      J.capSym(ctx, 350, 100, 350, 230, `C = ${C} ${S.uF}`, -1);
-      B.wire(ctx, [[350, 230], [60, 230]]);
+      J.capSym(ctx, 350, 100, 350, 230, `C = ${C} ${S.uF}`, 1);
+      B.wire(ctx, [[350, 230], [270, 230]]); B.meterSym(ctx, 270, 230, 210, 230, 'mA'); B.wire(ctx, [[210, 230], [60, 230]]);
       B.wire(ctx, [[350, 100], [420, 100], [420, 130]]); B.meterSym(ctx, 420, 130, 420, 200, 'V'); B.wire(ctx, [[420, 200], [420, 230], [350, 230]]);
       B.node(ctx, 350, 100); B.node(ctx, 350, 230);
-      kit.txt(ctx, `${S.I} = ${c.n(Math.abs(I), 2)} ${S.mA}`, 255, 160, { size: 12, color: D.mute });
-      // live graph
+            // live graph
       const [span, step] = SPANS.find(([sp]) => sp >= 5 * T()) ?? SPANS[SPANS.length - 1];
       const g = M.plot(ctx, { x: 70, y: 290, w: 370, h: 120, xr: [0, span], yr: [0, 6], xStep: step, yStep: 1, xLabel: c.t('t, с', 't, s'), yLabel: c.t('U, В', 'U, V'), fmt: (v) => B.tidy(v, 1, c.lang), lines: [{ pts: trace, color: D.red, width: 2.2 }] });
       if (mode !== 'idle') {
@@ -141,7 +142,9 @@ export default kit.defineLab({
         kit.line(ctx, g.X(Math.min(T(), span)), 290, g.X(Math.min(T(), span)), 410, D.ac, 1, [4, 4]);
         kit.txt(ctx, 'τ', g.X(Math.min(T(), span)) + 8, 298, { size: 12, color: D.ac });
       }
-      B.meterWithZoom(ctx, { x: 480, y: 14, w: 200, h: 160 }, U, SV, { letter: 'V', unit: S.V, lang: c.lang }, [480, 186, 200, 88], S.zoom);
+      Q.meterZ(ctx, { x: 480, y: 14, w: 200, h: 160 }, U, SV, { letter: 'V', unit: S.V, lang: c.lang }, [480, 200, 200, 76], S.zoom);
+      B.dial(ctx, { x: 480, y: 292, w: 200, h: 146 }, I, { min: -1.5, max: 1.5, minor: 0.1, major: 0.5, digits: 1 }, { letter: 'mA', unit: S.mA, lang: c.lang });
+      kit.txtWrap(ctx, S.amm, 790, 330, 170, { size: 12, color: D.mute, align: 'center' });
       B.stopwatch(ctx, 790, 100, t, c.lang, mode !== 'idle' && !paused);
       kit.txt(ctx, `τ = RC = ${c.n(T(), 2)} ${S.s}`, 790, 170, { size: 13, weight: 600 });
       if (mode !== 'idle') kit.txt(ctx, S.names[mode], 790, 196, { size: 13, color: mode === 'charge' ? D.red : D.ac });

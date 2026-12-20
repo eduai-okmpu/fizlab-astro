@@ -1,6 +1,7 @@
 /** 10.2C-2 Molar heat capacities of metals: method of mixtures, then C = cM compared with 3R (Dulong–Petit). */
 import * as kit from '../../kit';
 import * as A from '../_lib/A-heat';
+import * as QI from '../_lib/QA-I';
 import { METALS, R, M_SAMPLE, M_WATER, M_CUP, T_HOT, specific, molar, finalTemp, specificFrom } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -122,7 +123,7 @@ export default kit.defineLab({
       kit.txt(ctx, S.cal, CX, CB + 18, { size: 12, color: D.mute });
       const th = { x: CX + 34, top: 90, bottom: 380, t: Tw, ...TH };
       A.thermometer(ctx, th);
-      A.thermoZoom(ctx, th, [690, 20, 190, 260], S.zoom);
+      QI.thermoZoomN(ctx, th, [690, 20, 190, 260], S.zoom, 1, 0, c.lang);
       kit.txt(ctx, `m = ${c.n(M_SAMPLE * 1000, 0)} ${c.t('г', 'g')}`, 700, 320, { size: 13, align: 'left' });
       kit.txt(ctx, `${c.t('су', 'water')}: ${c.n(M_WATER * 1000, 0)} ${c.t('г', 'g')}`, 700, 344, { size: 13, align: 'left' });
       kit.txt(ctx, `${c.t('ыдыс (Al)', 'cup (Al)')}: ${c.n(M_CUP * 1000, 0)} ${c.t('г', 'g')}`, 700, 368, { size: 13, align: 'left' });

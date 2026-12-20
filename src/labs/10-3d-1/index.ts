@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
 import * as J from '../_lib/J-circuit';
+import * as Q from '../_lib/QA-J';
 import { type Elem, current, staticR, uMax, R_RES, LAMP } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -60,8 +61,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Потенциометр, зерттелетін элемент, миллиамперметр және вольтметр', el: 'Элемент', names: { resistor: 'Резистор', lamp: 'Шам', diode: 'Диод' } as Record<Elem, string>, pol: 'Полярлық', fwd: 'Тура', rev: 'Кері', k: 'Жүгірткінің орны', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', U: 'Вольтметр көрсетуі U', I: 'Миллиамперметр көрсетуі I', V: 'В', mA: 'мА', zoom: 'Ұлғайтқыш', need: 'Кілтті тұйықтап, екі көрсетуді енгізіңіз.', ok: 'Дұрыс!', bad: (u: string, i: string) => `Қате. U = ${u} В, I = ${i} мА.`, col: { n: '№', e: 'Элемент', U: 'U, В', I: 'I, мА', R: 'R = U/I, Ом', ch: 'Тексеру' }, chart: 'Вольт-амперлік сипаттамалар', ohm: 'Ом' },
-      { scene: 'A potentiometer, the element under test, a milliammeter and a voltmeter', el: 'Element', names: { resistor: 'Resistor', lamp: 'Lamp', diode: 'Diode' } as Record<Elem, string>, pol: 'Polarity', fwd: 'Forward', rev: 'Reverse', k: 'Slider position', on: 'Close the switch', off: 'Open the switch', U: 'Voltmeter reading U', I: 'Milliammeter reading I', V: 'V', mA: 'mA', zoom: 'Magnifier', need: 'Close the switch and enter both readings.', ok: 'Correct!', bad: (u: string, i: string) => `Wrong. U = ${u} V, I = ${i} mA.`, col: { n: 'No.', e: 'Element', U: 'U, V', I: 'I, mA', R: 'R = U/I, Ω', ch: 'Check' }, chart: 'Current–voltage characteristics', ohm: 'Ω' },
+      { scene: 'Потенциометр, зерттелетін элемент, миллиамперметр және вольтметр', el: 'Элемент', names: { resistor: 'Резистор', lamp: 'Шам', diode: 'Диод' } as Record<Elem, string>, pol: 'Полярлық', fwd: 'Тура', rev: 'Кері', k: 'Жүгірткінің орны', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', U: 'Вольтметр көрсетуі U', I: 'Миллиамперметр көрсетуі I', V: 'В', mA: 'мА', zoom: 'Ұлғайтқыш', need: 'Кілтті тұйықтап, екі көрсетуді енгізіңіз.', ok: 'Дұрыс!', bad: (u: string, i: string) => `Қате. U = ${u} В, I = ${i} мА.`, col: { n: '№', e: 'Элемент', U: 'U, В', I: 'I, мА', R: 'R = U/I, Ом', ch: 'Тексеру' }, chart: 'Вольт-амперлік сипаттамалар', ohm: 'Ом', pot: 'Потенциометр' },
+      { scene: 'A potentiometer, the element under test, a milliammeter and a voltmeter', el: 'Element', names: { resistor: 'Resistor', lamp: 'Lamp', diode: 'Diode' } as Record<Elem, string>, pol: 'Polarity', fwd: 'Forward', rev: 'Reverse', k: 'Slider position', on: 'Close the switch', off: 'Open the switch', U: 'Voltmeter reading U', I: 'Milliammeter reading I', V: 'V', mA: 'mA', zoom: 'Magnifier', need: 'Close the switch and enter both readings.', ok: 'Correct!', bad: (u: string, i: string) => `Wrong. U = ${u} V, I = ${i} mA.`, col: { n: 'No.', e: 'Element', U: 'U, V', I: 'I, mA', R: 'R = U/I, Ω', ch: 'Check' }, chart: 'Current–voltage characteristics', ohm: 'Ω', pot: 'Potentiometer' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -109,20 +110,24 @@ export default kit.defineLab({
       kit.box(ctx, 14, 14, 424, 422, '#fff', D.rule, 8);
       const wy = 187 - 44 * k;
       if (closed && Ia > 0.5) B.flow(ctx, [[170, wy], [200, wy], [200, 100], [330, 100], [330, 270], [130, 270]], phase);
-      B.cell(ctx, 50, 270, 50, 60, { plusFirst: false, label: `6 ${S.V}`, side: -1 });
+      B.cell(ctx, 50, 270, 50, 60, { plusFirst: false });
+      kit.txt(ctx, `6 ${S.V}`, 62, 196, { size: 13, align: 'left' });
       B.key(ctx, 50, 60, 130, 60, closed, 'K');
       B.resistor(ctx, 130, 60, 130, 270);
       kit.arrow(ctx, 172, wy, 142, wy, D.ink, 1.8, 8);
       B.wire(ctx, [[170, wy], [200, wy], [200, 100], [222, 100]]); B.meterSym(ctx, 222, 100, 282, 100, 'mA'); B.wire(ctx, [[282, 100], [330, 100]]);
       if (el === 'resistor') B.resistor(ctx, 330, 100, 330, 270, `${R_RES} ${S.ohm}`, '#fff', 1);
       else if (el === 'lamp') B.lamp(ctx, 330, 100, 330, 270, Math.abs(current('lamp', Us()) * Us()) / (LAMP.U * LAMP.I), `${LAMP.U} ${S.V}`, 1);
-      else J.diodeSym(ctx, 330, fwd ? 100 : 270, 330, fwd ? 270 : 100, fwd ? S.fwd : S.rev, fwd ? 1 : -1);
+      else J.diodeSym(ctx, 330, fwd ? 100 : 270, 330, fwd ? 270 : 100, 'VD', fwd ? 1 : -1);
       B.wire(ctx, [[330, 130], [390, 130], [390, 155]]); B.meterSym(ctx, 390, 155, 390, 215, 'V'); B.wire(ctx, [[390, 215], [390, 240], [330, 240]]);
       B.node(ctx, 330, 130); B.node(ctx, 330, 240);
       B.wire(ctx, [[330, 270], [50, 270]]); B.node(ctx, 130, 270);
-      kit.txt(ctx, `${S.names[el]}: ${fwd ? S.fwd : S.rev}`, 226, 320, { size: 14, weight: 600, color: COLORS[el] });
-      kit.txt(ctx, `U = 0…${c.n(uMax(el, fwd), 1)} ${S.V}`, 226, 346, { size: 12, color: D.mute });
-      B.meterPair(ctx, c.lang, Math.min(shownI, sa.max * 1.04), sa, shownU, sv, { aLetter: 'mA', aUnit: S.mA, zoom: S.zoom });
+      kit.txt(ctx, `${S.names[el]} · ${S.pol}: ${(fwd ? S.fwd : S.rev).toLowerCase()}`, 226, 306, { size: 14, weight: 600, color: COLORS[el] });
+      kit.txt(ctx, `U = 0…${c.n(uMax(el, fwd), 1)} ${S.V}`, 226, 328, { size: 12, color: D.mute });
+      B.rheostatPic(ctx, 90, 384, 270, k, S.pot);
+      Q.meterPairZ(ctx, c.lang, shownI, sa, shownU, sv, { aLetter: 'mA', aUnit: S.mA, zoom: S.zoom });
+      const ym = el === 'diode' ? 100 : 400;
+      Q.miniPlot(ctx, { x: 520, y: 318, w: 340, h: 92, xr: el === 'diode' ? [-6, 1] : [-6, 6], yr: [-ym, ym], xStep: el === 'diode' ? 1 : 2, yStep: ym / 2, xLabel: c.t('U, В', 'U, V'), yLabel: c.t('I, мА', 'I, mA'), lang: c.lang, title: `${S.names[el]}: I(U)`, sets: [{ pts: (series.get(el)?.points ?? []).slice(1), color: COLORS[el] }] });
     });
     c.msg.say(c.t('Элементті таңдап, кілтті тұйықтаңыз және кернеуді біртіндеп арттырыңыз.', 'Choose an element, close the switch and raise the voltage step by step.'));
   },

@@ -14,8 +14,8 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Сұйықты, құбыр диаметрін және ағыс жылдамдығын таңдаңыз.',
-      'Бояу ағынын бақылап, ағыс түрін анықтаңыз.',
-      'Рейнольдс санын $Re = {ρ v d}/η$ есептеп, ағыс түрімен бірге жазыңыз.',
+      'Бояу ағынын бақылаңыз да, «Байқалған ағыс» тізімінен ағыс түрін таңдаңыз: бояу жіңішке түзу сызық болса — ламинарлық, толқынданып, жекелеген құйындар пайда болса — өтпелі, бүкіл құбырға жайылса — турбуленттік.',
+      'Рейнольдс санын $Re = {ρ v d}/η$ есептеп, «Рейнольдс саны Re» өрісіне енгізіңіз де, «Кестеге жазу» батырмасын басыңыз. Кесте ағыс түрін де, $Re$-ді де тексереді.',
       'Жылдамдықты біртіндеп арттырып, ағыс турбуленттік бола бастайтын жылдамдықты табыңыз. Басқа сұйықтармен қайталаңыз.',
     ],
     questions: [
@@ -35,8 +35,8 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Choose the liquid, the pipe diameter and the flow speed.',
-      'Watch the dye and decide what kind of flow it is.',
-      'Work out the Reynolds number $Re = {ρ v d}/η$ and record it with the kind of flow.',
+      'Watch the dye and choose the kind of flow in the "Flow you see" list: a thin straight line is laminar; a wavy line with separate puffs is transitional; dye spread over the whole pipe is turbulent.',
+      'Work out the Reynolds number $Re = {ρ v d}/η$, enter it in the "Reynolds number Re" box and press "Record in the table". The table checks both the kind of flow and $Re$.',
       'Increase the speed step by step and find the speed at which the flow turns turbulent. Repeat with the other liquids.',
     ],
     questions: [
@@ -48,7 +48,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 360, X0 = 70, X1 = 830, CY = 160, R = 52, NX = 104, PFX = 700;
+const W = 900, H = 310, X0 = 70, X1 = 830, CY = 160, R = 52, NX = 104, PFX = 700;
 
 export default kit.defineLab({
   sheet,
@@ -113,7 +113,9 @@ export default kit.defineLab({
         } else if (k === 'transitional') p.y = 0.25 * mix * run * Math.sin(10 * run - 5 * T);
         if (Math.abs(p.y) > 0.95) { p.y = Math.sign(p.y) * 0.95; p.vy = -p.vy; }
       }
-      while (dye.length && (dye[0].x > X1 || dye.length > 1100)) dye.shift();
+      // dye leaves through the open end of the pipe
+      for (let i = dye.length - 1; i >= 0; i--) if (dye[i].x > X1 - 2) dye.splice(i, 1);
+      while (dye.length > 1100) dye.shift();
       st.begin();
       ctx.fillStyle = L().color; ctx.fillRect(X0, CY - R, X1 - X0, 2 * R);
       kit.line(ctx, X0, CY - R, X1, CY - R, D.glass, 3); kit.line(ctx, X0, CY + R, X1, CY + R, D.glass, 3);
@@ -128,18 +130,16 @@ export default kit.defineLab({
       for (const p of dye) { ctx.beginPath(); ctx.arc(p.x, CY + p.y * R, 2.2, 0, Math.PI * 2); ctx.fill(); }
       // speed profile
       kit.line(ctx, PFX, CY - R, PFX, CY + R, D.ink, 1.2);
+      const prof = (r: number) => (turb ? turbulentProfile(1, r, 1) : laminarProfile(1, r, 1));
+      // arrows first: kit.arrow starts its own paths, so the curve is drawn after them
+      for (let i = -15; i <= 15; i += 5) { const Y = CY + (i / 20) * R; kit.arrow(ctx, PFX, Y, PFX + prof(i / 20) * 50, Y, 'rgba(214,69,53,0.6)', 1.5, 6); }
       ctx.strokeStyle = D.red; ctx.lineWidth = 2; ctx.beginPath();
-      for (let i = -20; i <= 20; i++) {
-        const r = i / 20, u = turb ? turbulentProfile(1, r, 1) : laminarProfile(1, r, 1);
-        const X = PFX + u * 50, Y = CY + r * R;
-        i === -20 ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y);
-        if (i % 5 === 0 && Math.abs(i) < 20) kit.arrow(ctx, PFX, Y, X, Y, 'rgba(214,69,53,0.6)', 1.5, 6);
-      }
+      for (let i = -20; i <= 20; i++) { const X = PFX + prof(i / 20) * 50, Y = CY + (i / 20) * R; i === -20 ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y); }
       ctx.stroke();
       kit.txt(ctx, S.prof, PFX + 50, CY - R - 14, { size: 11, color: D.red });
-      kit.txt(ctx, `${L()[c.lang]}:  ρ = ${c.n(L().rho, 0)} ${c.t('кг/м³', 'kg/m³')},  η = ${c.n(L().eta, L().eta < 0.01 ? 4 : 2)} ${c.t('Па·с', 'Pa·s')}`, X0, 260, { size: 13, align: 'left' });
-      kit.txt(ctx, `d = ${c.n(d * 100, 1)} ${c.t('см', 'cm')},  v = ${c.n(v, 2)} ${c.t('м/с', 'm/s')}`, X0, 286, { size: 13, align: 'left' });
-      kit.txt(ctx, S.scaleNote, X1, 336, { size: 11, color: D.mute, align: 'right' });
+      kit.txt(ctx, `${L()[c.lang]}:  ρ = ${c.n(L().rho, 0)} ${c.t('кг/м³', 'kg/m³')},  η = ${c.n(L().eta, L().eta < 0.01 ? 4 : 2)} ${c.t('Па·с', 'Pa·s')}`, X0, 252, { size: 13, align: 'left' });
+      kit.txt(ctx, `d = ${c.n(d * 100, 1)} ${c.t('см', 'cm')},  v = ${c.n(v, 2)} ${c.t('м/с', 'm/s')}`, X0, 278, { size: 13, align: 'left' });
+      kit.txt(ctx, S.scaleNote, X1, 290, { size: 11, color: D.mute, align: 'right' });
     });
     c.msg.say(c.t('Жылдамдықты өзгертіп, бояу ағынын бақылаңыз.', 'Change the speed and watch the dye.'));
   },

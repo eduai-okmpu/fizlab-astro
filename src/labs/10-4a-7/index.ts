@@ -54,12 +54,13 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Гуи таразысы: таразыға ілінген үлгі электромагнит полюстерінің арасында', s: 'Үлгі', B: 'Магнит индукциясы B', tare: 'Таразыны нөлдеу', dm: 'Көрсетудің өзгерісі Δm', need: 'Таразы көрсетуін жазыңыз.', zero: 'Алдымен B = 0 кезінде таразыны нөлдеңіз.', noB: 'Электромагнитті қосыңыз (B > 0).', ok: 'Дұрыс!', bad: (v: string) => `Қате. Таразы ${v} мг көрсетіп тұр.`, ol: 'Таразы асқын жүктелді: темір полюске қатты тартылады. Бұл — ферромагнетик.', kinds: { dia: 'диамагнетик', para: 'парамагнетик', ferro: 'ферромагнетик' }, pull: 'өріске тартылады', push: 'өрістен ығыстырылады', bal: 'Аналитикалық таразы', mag: 'Электромагнит', lines: 'Үлгідегі өріс сызықтары', col: { n: '№', s: 'Үлгі', B: 'B, Тл', dm: 'Δm, мг', F: 'F, мН', chi: 'χ', k: 'Түрі', ch: 'Тексеру' }, chart: 'Таразы көрсетуі өзгерісінің B²-қа тәуелділігі', mg: 'мг', T: 'Тл' },
-      { scene: 'A Gouy balance: a sample hanging from a balance between the poles of an electromagnet', s: 'Sample', B: 'Magnetic induction B', tare: 'Tare the balance', dm: 'Change of reading Δm', need: 'Enter the balance reading.', zero: 'First tare the balance at B = 0.', noB: 'Switch on the electromagnet (B > 0).', ok: 'Correct!', bad: (v: string) => `Wrong. The balance shows ${v} mg.`, ol: 'The balance is overloaded: the iron is pulled hard to the poles. It is a ferromagnet.', kinds: { dia: 'diamagnet', para: 'paramagnet', ferro: 'ferromagnet' }, pull: 'pulled into the field', push: 'pushed out of the field', bal: 'Analytical balance', mag: 'Electromagnet', lines: 'Field lines in the sample', col: { n: 'No.', s: 'Sample', B: 'B, T', dm: 'Δm, mg', F: 'F, mN', chi: 'χ', k: 'Kind', ch: 'Check' }, chart: 'Change of the balance reading against B²', mg: 'mg', T: 'T' },
+      { scene: 'Гуи таразысы: таразыға ілінген үлгі электромагнит полюстерінің арасында', s: 'Үлгі', B: 'Магнит индукциясы B', tare: 'Таразыны нөлдеу', dm: 'Көрсетудің өзгерісі Δm', need: 'Таразы көрсетуін жазыңыз.', zero: 'Алдымен B = 0 кезінде таразыны нөлдеңіз.', noB: 'Электромагнитті қосыңыз (B > 0).', ok: 'Дұрыс!', bad: (v: string) => `Қате. Таразы ${v} мг көрсетіп тұр.`, ol: 'Таразы асқын жүктелді: темір полюске қатты тартылады. Бұл — ферромагнетик.', kinds: { dia: 'диамагнетик', para: 'парамагнетик', ferro: 'ферромагнетик' }, unknown: 'Үлгіні өлшеңіз: кесте оның диа-, пара- немесе ферромагнетик екенін көрсетеді.', pull: 'өріске тартылады', push: 'өрістен ығыстырылады', bal: 'Аналитикалық таразы', mag: 'Электромагнит', lines: 'Үлгідегі өріс сызықтары', col: { n: '№', s: 'Үлгі', B: 'B, Тл', dm: 'Δm, мг', F: 'F, мН', chi: 'χ', k: 'Түрі', ch: 'Тексеру' }, chart: 'Таразы көрсетуі өзгерісінің B²-қа тәуелділігі', mg: 'мг', T: 'Тл' },
+      { scene: 'A Gouy balance: a sample hanging from a balance between the poles of an electromagnet', s: 'Sample', B: 'Magnetic induction B', tare: 'Tare the balance', dm: 'Change of reading Δm', need: 'Enter the balance reading.', zero: 'First tare the balance at B = 0.', noB: 'Switch on the electromagnet (B > 0).', ok: 'Correct!', bad: (v: string) => `Wrong. The balance shows ${v} mg.`, ol: 'The balance is overloaded: the iron is pulled hard to the poles. It is a ferromagnet.', kinds: { dia: 'diamagnet', para: 'paramagnet', ferro: 'ferromagnet' }, unknown: 'Measure the sample: the table will show whether it is a dia-, para- or ferromagnet.', pull: 'pulled into the field', push: 'pushed out of the field', bal: 'Analytical balance', mag: 'Electromagnet', lines: 'Field lines in the sample', col: { n: 'No.', s: 'Sample', B: 'B, T', dm: 'Δm, mg', F: 'F, mN', chi: 'χ', k: 'Kind', ch: 'Check' }, chart: 'Change of the balance reading against B²', mg: 'mg', T: 'T' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
     let si = 0, B = 0, tared = false, drop = 0;
+    const found: (Kind | null)[] = SAMPLES.map(() => null);
     const smp = () => SAMPLES[si], K = (): Kind => kind(smp().chi);
     const dmNow = () => balanceShift(smp().chi, B);
     const over = () => Math.abs(dmNow()) > CAPACITY;
@@ -71,11 +72,12 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       if (!tared) { c.msg.say(S.zero); return; }
       if (B === 0) { c.msg.say(S.noB); return; }
-      if (over()) { table.add({ s: si, B, dm: null, ok: true }); c.msg.say(S.ol); c.result({ sample: smp().id, B_T: B, dm_mg: 'OL' }); return; }
+      if (over()) { found[si] = 'ferro'; table.add({ s: si, B, dm: null, ok: true }); c.msg.say(S.ol); c.result({ sample: smp().id, B_T: B, dm_mg: 'OL' }); return; }
       const a = dE.read();
       if (a === null) { c.msg.say(S.need); return; }
       const ok = Math.abs(a - dmNow()) <= 0.051;
       table.add({ s: si, B, dm: a, ok });
+      if (ok && a !== 0) found[si] = kind(chiFrom(a, B));
       series[si].points.push([B * B, a]); series[si].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? `${S.ok} ${smp()[c.lang]}: ${S.kinds[kind(chiFrom(a, B))]}.` : S.bad(c.n(dmNow(), 1)));
       c.result({ sample: smp().id, B_T: B, dm_mg: a, chi: Number(chiFrom(a, B).toExponential(2)) });
@@ -116,7 +118,7 @@ export default kit.defineLab({
       kit.line(ctx, SX, 112, SX, 150 + drop, '#555', 1.2);
       const top = 150 + drop, bottom = GAPY + drop;
       kit.box(ctx, SX - 11, top, 22, bottom - top, smp().color, D.ink, 3);
-      kit.txt(ctx, smp()[c.lang], SX + 20, top + 20, { size: 12, align: 'left', bg: 'rgba(255,255,255,0.85)' });
+      kit.txt(ctx, smp()[c.lang], SX - 20, top + 20, { size: 12, align: 'right', bg: 'rgba(255,255,255,0.85)' });
       // electromagnet: yoke, coils, pole pieces
       kit.box(ctx, 130, 410, 400, 26, '#6f7580', D.ink, 3);
       kit.box(ctx, 130, 300, 36, 136, '#6f7580', D.ink, 3); kit.box(ctx, 494, 300, 36, 136, '#6f7580', D.ink, 3);
@@ -132,16 +134,22 @@ export default kit.defineLab({
         kit.arrow(ctx, SX + 36, 220, SX + 36, 220 + (down ? len : -len), down ? D.green : D.orange, 3);
         tag(ctx, `F: ${down ? S.pull : S.push}`, SX + 46, 220 + (down ? len / 2 : -len / 2), down ? D.green : D.orange, 12);
       }
-      tag(ctx, `B = ${c.n(B, 1)} ${S.T}`, 40, 290, D.ac);
-      // right panel: kind of material and field lines in it
+      kit.txt(ctx, `B = ${c.n(B, 1)} ${S.T}`, 330, 386, { size: 13, color: D.ac, weight: 600 });
+      // right panel: what the measurement has shown about the sample (empty until it has been measured)
       kit.box(ctx, 600, 16, 284, 440, '#fbfbfc', D.rule, 6);
       kit.txt(ctx, smp()[c.lang], 742, 44, { size: 16, weight: 600 });
-      kit.txt(ctx, S.kinds[k], 742, 72, { size: 14, color: k === 'dia' ? D.orange : k === 'para' ? D.green : D.red, weight: 600 });
-      kit.txt(ctx, `μ ${k === 'dia' ? '< 1' : k === 'para' ? '> 1' : '≫ 1'}`, 742, 98, { size: 14 });
-      kit.txt(ctx, S.lines, 742, 150, { size: 12, color: D.mute });
-      linesPic(742, 260, 80, k === 'dia' ? -1.6 : k === 'para' ? 1.2 : 2.5);
-      const muTxt = k === 'ferro' ? `μ ≈ ${c.n(permeability(smp().chi), 0)}` : '';
-      if (muTxt) kit.txt(ctx, muTxt, 742, 380, { size: 13, color: D.mute });
+      const f = found[si];
+      if (f === null) {
+        kit.txt(ctx, '?', 742, 200, { size: 64, weight: 700, color: D.rule });
+        kit.txtWrap(ctx, S.unknown, 742, 290, 240, { size: 12, color: D.mute, align: 'center' });
+      } else {
+        kit.txt(ctx, S.kinds[f], 742, 72, { size: 14, color: f === 'dia' ? D.orange : f === 'para' ? D.green : D.red, weight: 600 });
+        kit.txt(ctx, `μ ${f === 'dia' ? '< 1' : f === 'para' ? '> 1' : '≫ 1'}`, 742, 98, { size: 14 });
+        kit.txt(ctx, S.lines, 742, 150, { size: 12, color: D.mute });
+        kit.box(ctx, 612, 205, 16, 110, '#d64535', D.ink, 2); kit.box(ctx, 856, 205, 16, 110, '#3b6fd8', D.ink, 2);
+        linesPic(742, 260, 80, f === 'dia' ? -1.6 : f === 'para' ? 1.2 : 2.5);
+        if (f === 'ferro') kit.txt(ctx, `μ ≈ ${c.n(permeability(smp().chi), 0)}`, 742, 380, { size: 13, color: D.mute });
+      }
     });
     c.msg.say(c.t('Үлгіні таңдап, B = 0 кезінде таразыны нөлдеңіз, сосын өрісті қосыңыз.', 'Choose a sample, tare the balance at B = 0, then switch on the field.'));
   },

@@ -2,7 +2,9 @@
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
 import * as A from '../_lib/A-heat';
-import { RS, MASSES, T0, jouleHeat, tempAt, heatTaken } from './physics';
+import * as Q from '../_lib/QA-J';
+import { zoom } from '../_lib/QA-A';
+import { tempLoss, RS, MASSES, T0, jouleHeat, heatTaken } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -11,18 +13,18 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     theory: [
       'Джоуль–Ленц заңы: ток жүрген өткізгіште бөлінетін жылу мөлшері ток күшінің квадратына, өткізгіштің кедергісіне және ток жүрген уақытқа тура пропорционал: $$Q = I^2 R t$$',
       'Бұл жылуды калориметрдегі су мен ыдыс алады: $$Q = (c_"с" m + C_"к") ΔT$$ мұндағы $c_"с" = 4200$ Дж/(кг·К), калориметр ыдысының жылусыйымдылығы $C_"к" = 46$ Дж/К.',
-      'Жылу шығыны болмаса, екі шама тең болуы керек. Ток күші $2$ есе артса, бірдей уақытта бөлінетін жылу $4$ есе артады.',
+      'Жылу шығыны болмаса, екі шама тең болуы керек. Бірақ калориметр бөлме ауасына жылудың бір бөлігін береді, сондықтан қондырғының ПӘК-і $$η = {Q_"су"}/Q$$ $1$-ден аз болады. Ток күші $2$ есе артса, бірдей уақытта бөлінетін жылу $4$ есе артады.',
     ],
     steps: [
-      'Спиральды, судың массасын және ток көзінің кернеуін таңдаңыз. «Қыздыру» батырмасын басыңыз. Секундомер уақыты $10$ есе жылдам өтеді.',
+      'Спиральды, судың массасын және ток көзінің кернеуін таңдаңыз. «Қыздыру» батырмасын басыңыз. Секундомер уақыты $30$ есе жылдам өтеді.',
       'Кез келген сәтте қыздыруды тоқтатып, амперметр мен термометр көрсетулерін (ұлғайтқыш арқылы) енгізіңіз. Уақыт секундомерден автоматты жазылады.',
-      'Кестеде $Q = I^2 R t$ және судың алған жылуы есептеледі. Графикте екі шама салыстырылады.',
+      'Кестеде $Q = I^2 R t$, судың алған жылуы және $η$ есептеледі. Графикте екі шама салыстырылады.',
       '«Жаңа су» батырмасымен тәжірибені басқа ток күшімен немесе басқа спиральмен қайталаңыз.',
     ],
     questions: [
       'Графиктегі нүктелер $Q_"су" = Q$ түзуіне жақын жатыр ма? Не туралы айтады?',
       'Ток күші $2$ есе артқанда су бірдей уақытта неше есе көп қызды?',
-      'Нақты тәжірибеде су алған жылу неге $I^2 R t$-дан аз болады?',
+      'Сіздің өлшеулеріңізде $η$ неге тең болды? Ұзақ қыздырғанда ол неге азаяды?',
       'Неге электр желісіндегі сымдарды қыздырғыш спиральдан әлдеқайда жуан етіп жасайды?',
     ],
   },
@@ -32,24 +34,24 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     theory: [
       'The Joule–Lenz law: the heat given out by a conductor carrying current is proportional to the square of the current, to the resistance and to the time: $$Q = I^2 R t$$',
       'This heat is taken by the water and the cup of the calorimeter: $$Q = (c_"w" m + C_"cup") ΔT$$ where $c_"w" = 4200$ J/(kg·K) and the heat capacity of the cup is $C_"cup" = 46$ J/K.',
-      'Without heat losses the two must be equal. Doubling the current gives $4$ times as much heat in the same time.',
+      'Without heat losses the two would be equal. But the calorimeter gives part of the heat to the air in the room, so the efficiency of the set-up $$η = {Q_"water"}/Q$$ is less than $1$. Doubling the current gives $4$ times as much heat in the same time.',
     ],
     steps: [
-      'Choose the coil, the mass of water and the supply voltage. Press “Heat”. The stopwatch runs $10$ times faster than real time.',
+      'Choose the coil, the mass of water and the supply voltage. Press “Heat”. The stopwatch runs $30$ times faster than real time.',
       'At any moment stop the heating and enter the ammeter and thermometer readings (use the magnifiers). The time is taken from the stopwatch.',
-      'The table works out $Q = I^2 R t$ and the heat taken by the water. The graph compares the two.',
+      'The table works out $Q = I^2 R t$, the heat taken by the water and $η$. The graph compares the two.',
       'Press “New water” and repeat with another current or another coil.',
     ],
     questions: [
       'Do the points on the graph lie close to the line $Q_"water" = Q$? What does this tell you?',
       'When the current was doubled, how many times more did the water warm up in the same time?',
-      'Why is the heat taken by the water in a real experiment less than $I^2 R t$?',
+      'What efficiency $η$ did you get? Why does it fall when the heating lasts longer?',
       'Why are mains cables made much thicker than the wire of a heater coil?',
     ],
   },
 };
 
-const W = 900, H = 460, SPEED = 10;
+const W = 900, H = 460, SPEED = 30;
 const SA: B.Scale = { max: 3, minor: 0.1, major: 0.5 };
 const TH = { x: 110, top: 110, bottom: 380, min: 10, max: 50, minor: 0.5, major: 5 };
 
@@ -57,14 +59,15 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Қыздырғышы бар калориметр, термометр, амперметр және секундомер', R: 'Спираль кедергісі R', m: 'Судың массасы m', U: 'Ток көзінің кернеуі U', ohm: 'Ом', g: 'г', V: 'В', A: 'А', heat: 'Қыздыру', stop: 'Тоқтату', fresh: 'Жаңа су', eI: 'Амперметр көрсетуі I', eT: 'Термометр көрсетуі T', zoom: 'Ұлғайтқыш', over: 'Ток амперметр шегінен асады! Кернеуді азайтыңыз.', hot: 'Су 48 °C-қа жетті. «Жаңа су» батырмасын басыңыз.', need: 'Қыздыруды тоқтатып, екі көрсетуді енгізіңіз.', ok: 'Дұрыс!', bad: (i: string, t: string) => `Қате. I = ${i} А, T = ${t} °C.`, col: { n: '№', R: 'R, Ом', m: 'm, г', I: 'I, А', tt: 't, с', T: 'T, °C', Q: 'Q = I²Rt, Дж', Qw: 'Q(су), Дж', ch: 'Тексеру' }, chart: 'Судың алған жылуы мен Джоуль–Ленц жылуы', x10: 'Уақыт 10 есе жылдам' },
-      { scene: 'A calorimeter with a heater, a thermometer, an ammeter and a stopwatch', R: 'Coil resistance R', m: 'Mass of water m', U: 'Supply voltage U', ohm: 'Ω', g: 'g', V: 'V', A: 'A', heat: 'Heat', stop: 'Stop', fresh: 'New water', eI: 'Ammeter reading I', eT: 'Thermometer reading T', zoom: 'Magnifier', over: 'The current is beyond the ammeter range! Lower the voltage.', hot: 'The water has reached 48 °C. Press “New water”.', need: 'Stop the heating and enter both readings.', ok: 'Correct!', bad: (i: string, t: string) => `Wrong. I = ${i} A, T = ${t} °C.`, col: { n: 'No.', R: 'R, Ω', m: 'm, g', I: 'I, A', tt: 't, s', T: 'T, °C', Q: 'Q = I²Rt, J', Qw: 'Q(water), J', ch: 'Check' }, chart: 'Heat taken by the water and Joule–Lenz heat', x10: 'Time runs 10 times faster' },
+      { scene: 'Қыздырғышы бар калориметр, термометр, амперметр және секундомер', R: 'Спираль кедергісі R', m: 'Судың массасы m', U: 'Ток көзінің кернеуі U', ohm: 'Ом', g: 'г', V: 'В', A: 'А', heat: 'Қыздыру', stop: 'Тоқтату', fresh: 'Жаңа су', eI: 'Амперметр көрсетуі I', eT: 'Термометр көрсетуі T', zoom: 'Ұлғайтқыш', over: 'Ток амперметр шегінен асады! Кернеуді азайтыңыз.', hot: 'Су 48 °C-қа жетті. «Жаңа су» батырмасын басыңыз.', need: 'Қыздыруды тоқтатып, екі көрсетуді енгізіңіз.', ok: 'Дұрыс!', bad: (i: string, t: string) => `Қате. I = ${i} А, T = ${t} °C.`, col: { n: '№', R: 'R, Ом', m: 'm, г', I: 'I, А', tt: 't, с', T: 'T, °C', Q: 'Q = I²Rt, Дж', Qw: 'Q(су), Дж', eta: 'η, %', ch: 'Тексеру' }, chart: 'Судың алған жылуы мен Джоуль–Ленц жылуы', x10: 'Уақыт 30 есе жылдам', trace: 'Су температурасы T(t)' },
+      { scene: 'A calorimeter with a heater, a thermometer, an ammeter and a stopwatch', R: 'Coil resistance R', m: 'Mass of water m', U: 'Supply voltage U', ohm: 'Ω', g: 'g', V: 'V', A: 'A', heat: 'Heat', stop: 'Stop', fresh: 'New water', eI: 'Ammeter reading I', eT: 'Thermometer reading T', zoom: 'Magnifier', over: 'The current is beyond the ammeter range! Lower the voltage.', hot: 'The water has reached 48 °C. Press “New water”.', need: 'Stop the heating and enter both readings.', ok: 'Correct!', bad: (i: string, t: string) => `Wrong. I = ${i} A, T = ${t} °C.`, col: { n: 'No.', R: 'R, Ω', m: 'm, g', I: 'I, A', tt: 't, s', T: 'T, °C', Q: 'Q = I²Rt, J', Qw: 'Q(water), J', eta: 'η, %', ch: 'Check' }, chart: 'Heat taken by the water and Joule–Lenz heat', x10: 'Time runs 30 times faster', trace: 'Water temperature T(t)' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
     let R = 4, m = 150, U = 8, on = false, t = 0, T = T0, shownI = 0, phase = 0;
     const I = () => U / R, Ion = () => (on ? I() : 0);
-    const fresh = () => { on = false; t = 0; T = T0; hB.textContent = S.heat; iE.clear(); tE.clear(); };
+    let trace: [number, number][] = [[0, T0]];
+    const fresh = () => { on = false; t = 0; T = T0; trace = [[0, T0]]; hB.textContent = S.heat; iE.clear(); tE.clear(); };
     const rS = c.select<string>({ label: S.R, options: RS.map((v) => ({ value: String(v), text: `${v} ${S.ohm}` })), value: String(R), onChange: (v) => { R = Number(v); fresh(); } });
     const mS = c.select<string>({ label: S.m, options: MASSES.map((v) => ({ value: String(v), text: `${v} ${S.g}` })), value: String(m), onChange: (v) => { m = Number(v); fresh(); } });
     const uS = c.slider({ label: S.U, unit: S.V, min: 2, max: 12, step: 0.5, value: U, digits: 1, onInput: (v) => { U = v; if (I() > SA.max) c.msg.say(S.over); if (t > 0) fresh(); } });
@@ -98,6 +101,7 @@ export default kit.defineLab({
       { head: S.col.T, cell: (r) => c.n(r.T, 1) },
       { head: S.col.Q, cell: (r) => c.n(jouleHeat(r.I, r.R, r.t), 0) },
       { head: S.col.Qw, cell: (r) => c.n(heatTaken(r.m / 1000, r.T - T0), 0) },
+      { head: S.col.eta, cell: (r) => c.n((100 * heatTaken(r.m / 1000, r.T - T0)) / jouleHeat(r.I, r.R, r.t), 0) },
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('Q = I²Rt, Дж', 'Q = I²Rt, J'), yLabel: c.t('Q(су), Дж', 'Q(water), J'), x: [0, 1000], y: [0, 1000], autoX: true, autoY: true });
@@ -106,7 +110,8 @@ export default kit.defineLab({
 
     c.loop((dt) => {
       if (on) {
-        t += dt * SPEED; T = tempAt(I(), R, t, m / 1000);
+        t += dt * SPEED; T = tempLoss(I(), R, t, m / 1000);
+        if (t - trace[trace.length - 1][0] > 5) trace.push([t, T]);
         if (T > 48) { on = false; hB.textContent = S.heat; c.msg.say(S.hot); }
       }
       shownI += (Ion() - shownI) * Math.min(1, dt * 6); phase += Ion() * 60 * dt;
@@ -114,7 +119,8 @@ export default kit.defineLab({
       kit.box(ctx, 14, 14, 872, 432, '#fff', D.rule, 8);
       // circuit
       if (on) B.flow(ctx, [[40, 40], [40, 80], [160, 80], [160, 380], [200, 380], [200, 90], [300, 90], [300, 40], [100, 40]], phase);
-      B.cell(ctx, 40, 40, 100, 40, { label: `${c.n(U, 1)} ${S.V}`, side: 1 });
+      B.cell(ctx, 40, 40, 100, 40);
+      kit.txt(ctx, `${c.n(U, 1)} ${S.V}`, 70, 22, { size: 12 });
       B.key(ctx, 100, 40, 160, 40, on);
       B.meterSym(ctx, 170, 40, 230, 40, 'A'); B.wire(ctx, [[160, 40], [170, 40]]);
       B.wire(ctx, [[230, 40], [300, 40], [300, 90], [200, 90], [200, 250]]);
@@ -131,10 +137,13 @@ export default kit.defineLab({
       const th = { ...TH, t: T, label: '' };
       A.thermometer(ctx, th);
       // instruments
-      B.meterWithZoom(ctx, { x: 480, y: 14, w: 200, h: 160 }, Math.min(shownI, SA.max * 1.04), SA, { letter: 'A', unit: S.A, lang: c.lang }, [480, 186, 200, 88], S.zoom);
+      Q.meterZ(ctx, { x: 480, y: 14, w: 200, h: 160 }, shownI, SA, { letter: 'A', unit: S.A, lang: c.lang }, [480, 204, 200, 80], S.zoom);
       B.stopwatch(ctx, 790, 70, t, c.lang, on);
-      A.thermoZoom(ctx, th, [720, 140, 150, 150], S.zoom);
-      kit.txt(ctx, S.x10, 795, 312, { size: 11, color: D.mute });
+      const ty = A.thermoY(th, T);
+      zoom(ctx, [TH.x - 16, ty - 22, 50, 44], [740, 150, 130, 114], () => A.thermometer(ctx, th), S.zoom);
+      kit.txt(ctx, S.x10, 790, 120, { size: 11, color: D.mute });
+      const tm = Math.max(300, Math.ceil(t / 300) * 300);
+      Q.miniPlot(ctx, { x: 520, y: 330, w: 340, h: 80, xr: [0, tm], yr: [10, 50], xStep: tm / 6, yStep: 10, xLabel: c.t('t, с', 't, s'), yLabel: 'T, °C', lang: c.lang, title: S.trace, sets: [{ pts: [], color: D.red, line: trace.concat([[t, T]]), solid: true }] });
     });
     c.msg.say(c.t('Спиральды таңдап, «Қыздыру» батырмасын басыңыз.', 'Choose a coil and press “Heat”.'));
   },

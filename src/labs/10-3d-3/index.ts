@@ -3,6 +3,8 @@ import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
 import * as A from '../_lib/A-heat';
 import * as J from '../_lib/J-circuit';
+import * as Q from '../_lib/QA-J';
+import { zoom } from '../_lib/QA-A';
 import { type Sensor, rNtc, rCopper, bFrom, alphaFrom, approach } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -122,8 +124,8 @@ export default kit.defineLab({
       if (sen === 'ntc') kit.circle(ctx, sx, 310, 9, '#3a3f4a', D.ink, 1.2);
       else { kit.box(ctx, sx - 16, 300, 32, 60, '#e9ebef', D.line, 3); ctx.strokeStyle = '#c87533'; ctx.lineWidth = 2; for (let y = 304; y < 356; y += 4) { ctx.beginPath(); ctx.moveTo(sx - 15, y); ctx.lineTo(sx + 15, y + 2); ctx.stroke(); } }
       kit.txt(ctx, S.names[sen], sx + 24, 330, { size: 12, weight: 600, align: 'left', bg: 'rgba(255,255,255,0.8)' });
-      J.multimeter(ctx, 590, 40, c.n(shown(), dig()), unit(), 'Ω');
-      A.thermoZoom(ctx, { ...TH, t: T }, [740, 40, 140, 170], S.zoom);
+      Q.dmm(ctx, 590, 40, c.n(shown(), dig()), unit(), 'Ω');
+      zoom(ctx, [TH.x - 18, A.thermoY({ ...TH, t: T }, T) - 30, 56, 60], [752, 52, 124, 134], () => A.thermometer(ctx, { ...TH, t: T }), S.zoom);
       // thermostat
       kit.box(ctx, 560, 280, 200, 90, '#eceef2', D.line, 6);
       kit.txt(ctx, S.stat, 660, 298, { size: 11, color: D.mute });

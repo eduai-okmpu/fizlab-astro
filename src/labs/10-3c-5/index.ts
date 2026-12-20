@@ -1,6 +1,7 @@
 /** 10.3C-5 Kirchhoff's laws: a two-loop circuit with two sources; three centre-zero ammeters; node and loop sums. */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
+import * as Q from '../_lib/QA-J';
 import { RES, currents, nodeSum, loopDrop } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -50,14 +51,14 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 
 const W = 900, H = 450;
 const SA: B.Range = { min: -1, max: 1, minor: 0.05, major: 0.5, digits: 1 };
-const MET: B.MeterGeo[] = [0, 1, 2].map((i) => ({ x: 452 + i * 146, y: 14, w: 140, h: 132 }));
+const MET: B.MeterGeo[] = [0, 1, 2].map((i) => ({ x: 452 + i * 146, y: 14, w: 140, h: 124 }));
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Екі ток көзі, үш резистор және нөлі ортада тұрған үш амперметрі бар тізбек', E: (i: string) => `ЭҚК ℰ${i}`, R: (i: string) => `Резистор R${i}`, V: 'В', A: 'А', ohm: 'Ом', zoom: 'Ұлғайтқыш', need: 'Үш амперметрдің көрсетулерін таңбасымен енгізіңіз.', ok: 'Дұрыс!', bad: (s: string) => `Қате көрсетулер бар. Дұрыс мәндер: ${s}.`, col: { n: '№', E: 'ℰ₁; ℰ₂, В', R: 'R₁; R₂; R₃, Ом', I1: 'I₁, А', I2: 'I₂, А', I3: 'I₃, А', s: 'I₁ + I₂ − I₃, А', l1: 'I₁R₁ + I₃R₃, В', l2: 'I₂R₂ + I₃R₃, В', ch: 'Тексеру' }, dir: 'Көрсеткілер — токтың оң бағыты' },
-      { scene: 'A circuit with two sources, three resistors and three centre-zero ammeters', E: (i: string) => `EMF ℰ${i}`, R: (i: string) => `Resistor R${i}`, V: 'V', A: 'A', ohm: 'Ω', zoom: 'Magnifier', need: 'Enter the readings of all three ammeters with their signs.', ok: 'Correct!', bad: (s: string) => `Some readings are wrong. The right values are ${s}.`, col: { n: 'No.', E: 'ℰ₁; ℰ₂, V', R: 'R₁; R₂; R₃, Ω', I1: 'I₁, A', I2: 'I₂, A', I3: 'I₃, A', s: 'I₁ + I₂ − I₃, A', l1: 'I₁R₁ + I₃R₃, V', l2: 'I₂R₂ + I₃R₃, V', ch: 'Check' }, dir: 'Arrows show the positive direction of each current' },
+      { scene: 'Екі ток көзі, үш резистор және нөлі ортада тұрған үш амперметрі бар тізбек', laws: 'Осы тізбек үшін Кирхгоф заңдары', junction: 'Жоғарғы түйін:', loop: (i: number) => `${i}-контур (ℰ${i === 1 ? '₁' : '₂'}, R${i === 1 ? '₁' : '₂'}, R₃):`, sign: 'Тілше солға ауытқыса, ток көк бағыттамаға қарсы жүреді: оны минус таңбасымен жазыңыз.', E: (i: string) => `ЭҚК ℰ${i}`, R: (i: string) => `Резистор R${i}`, V: 'В', A: 'А', ohm: 'Ом', zoom: 'Ұлғайтқыш', need: 'Үш амперметрдің көрсетулерін таңбасымен енгізіңіз.', ok: 'Дұрыс!', bad: (s: string) => `Қате көрсетулер бар. Дұрыс мәндер: ${s}.`, col: { n: '№', E: 'ℰ₁; ℰ₂, В', R: 'R₁; R₂; R₃, Ом', I1: 'I₁, А', I2: 'I₂, А', I3: 'I₃, А', s: 'I₁ + I₂ − I₃, А', l1: 'I₁R₁ + I₃R₃, В', l2: 'I₂R₂ + I₃R₃, В', ch: 'Тексеру' }, dir: 'Көрсеткілер — токтың оң бағыты' },
+      { scene: 'A circuit with two sources, three resistors and three centre-zero ammeters', laws: 'Kirchhoff’s laws for this circuit', junction: 'Top junction:', loop: (i: number) => `Loop ${i} (ℰ${i === 1 ? '₁' : '₂'}, R${i === 1 ? '₁' : '₂'}, R₃):`, sign: 'If a needle swings to the left, the current flows against the blue arrow: write it with a minus sign.', E: (i: string) => `EMF ℰ${i}`, R: (i: string) => `Resistor R${i}`, V: 'V', A: 'A', ohm: 'Ω', zoom: 'Magnifier', need: 'Enter the readings of all three ammeters with their signs.', ok: 'Correct!', bad: (s: string) => `Some readings are wrong. The right values are ${s}.`, col: { n: 'No.', E: 'ℰ₁; ℰ₂, V', R: 'R₁; R₂; R₃, Ω', I1: 'I₁, A', I2: 'I₂, A', I3: 'I₃, A', s: 'I₁ + I₂ − I₃, A', l1: 'I₁R₁ + I₃R₃, V', l2: 'I₂R₂ + I₃R₃, V', ch: 'Check' }, dir: 'Arrows show the positive direction of each current' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -101,7 +102,8 @@ export default kit.defineLab({
       kit.box(ctx, 14, 14, 430, 422, '#fff', D.rule, 8);
       I.forEach((v, i) => { ph[i] += v * 120 * dt; shown[i] += (v - shown[i]) * Math.min(1, dt * 6); if (Math.abs(v) > 1e-4) B.flow(ctx, paths[i], ph[i]); });
       // branch 1
-      B.cell(ctx, 70, 330, 70, 230, { plusFirst: false, label: `ℰ₁ = ${E1} ${S.V}`, side: -1 });
+      B.cell(ctx, 70, 330, 70, 230, { plusFirst: false });
+      kit.txt(ctx, `ℰ₁ = ${E1} ${S.V}`, 86, 306, { size: 13, align: 'left' });
       B.resistor(ctx, 70, 230, 70, 100, `R₁ = ${R1} ${S.ohm}`, '#fff', 1);
       B.wire(ctx, [[70, 100], [70, 70], [110, 70]]); B.meterSym(ctx, 110, 70, 170, 70, 'A₁'); B.wire(ctx, [[170, 70], [240, 70]]);
       // branch 2
@@ -119,9 +121,17 @@ export default kit.defineLab({
       kit.txt(ctx, S.dir, 229, 380, { size: 12, color: D.mute });
       // ammeters
       MET.forEach((m, i) => {
-        B.dial(ctx, m, shown[i], SA, { letter: `A${['₁', '₂', '₃'][i]}`, unit: S.A, lang: c.lang });
-        kit.inset(ctx, B.dialSpot(m, shown[i], SA), [m.x, m.y + 142, m.w, 74], () => B.dial(ctx, m, shown[i], SA, { letter: '', unit: S.A, lang: c.lang }), S.zoom);
+        Q.dialCZ(ctx, m, shown[i], SA, { letter: `A${['₁', '₂', '₃'][i]}`, unit: S.A, lang: c.lang }, [m.x, m.y + 146, m.w, 70], S.zoom);
       });
+      // the laws for this circuit
+      Q.panel(ctx, 452, 250, 430, 186, S.laws);
+      kit.txt(ctx, S.junction, 468, 288, { size: 12, align: 'left', color: D.mute });
+      kit.txt(ctx, 'I₁ + I₂ = I₃', 666, 288, { size: 14, weight: 600, align: 'left' });
+      kit.txt(ctx, S.loop(1), 468, 324, { size: 12, align: 'left', color: D.mute });
+      kit.txt(ctx, 'ℰ₁ = I₁R₁ + I₃R₃', 666, 324, { size: 14, weight: 600, align: 'left' });
+      kit.txt(ctx, S.loop(2), 468, 360, { size: 12, align: 'left', color: D.mute });
+      kit.txt(ctx, 'ℰ₂ = I₂R₂ + I₃R₃', 666, 360, { size: 14, weight: 600, align: 'left' });
+      kit.txtWrap(ctx, S.sign, 468, 396, 400, { size: 11, color: D.mute, align: 'left' });
     });
     c.msg.say(c.t('Ток көздері мен резисторларды таңдап, үш амперметрдің көрсетулерін енгізіңіз.', 'Choose the sources and resistors and enter the readings of the three ammeters.'));
   },

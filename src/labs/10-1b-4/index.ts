@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import { RPM, RADII, period, freq, omega, speed, centripetal, periodFromRpm } from './physics';
 import { stopwatch, mark } from '../_lib/D-mech';
+import { infoCard } from '../_lib/QA-G';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -118,10 +119,10 @@ export default kit.defineLab({
       });
       // velocity and acceleration of the chosen point
       const r = RADII[ri], w = omega(T), px = CX + r * PXM * ux, py = CY + r * PXM * uy;
-      kit.arrow(ctx, px, py, px - uy * speed(w, r) * 90, py + ux * speed(w, r) * 90, '#51cf66', 2.5, 9);
-      kit.arrow(ctx, px, py, px - ux * Math.min(160, centripetal(w, r) * 9), py - uy * Math.min(160, centripetal(w, r) * 9), '#ffa94d', 2.5, 9);
-      kit.txt(ctx, 'v', px - uy * (speed(w, r) * 90 + 12), py + ux * (speed(w, r) * 90 + 12), { size: 13, weight: 700, color: '#51cf66' });
-      kit.txt(ctx, 'a', px - ux * 14 + uy * 12, py - uy * 14 - ux * 12, { size: 13, weight: 700, color: '#ffa94d' });
+      kit.arrow(ctx, px, py, px - uy * speed(w, r) * 90, py + ux * speed(w, r) * 90, '#2f9e44', 2.5, 9);
+      kit.arrow(ctx, px, py, px - ux * Math.min(160, centripetal(w, r) * 9), py - uy * Math.min(160, centripetal(w, r) * 9), '#e8590c', 2.5, 9);
+      kit.txt(ctx, 'v', px - uy * (speed(w, r) * 90 + 12), py + ux * (speed(w, r) * 90 + 12), { size: 13, weight: 700, color: '#2f9e44' });
+      kit.txt(ctx, 'a', px - ux * 14 + uy * 12, py - uy * 14 - ux * 12, { size: 13, weight: 700, color: '#e8590c' });
       // light sensor at angle 0
       kit.box(ctx, CX + 192, CY - 14, 30, 28, '#343a40', null, 4);
       kit.circle(ctx, CX + 196, CY, 3, crossedFlash(a) ? D.red : '#868e96', null);
@@ -129,10 +130,23 @@ export default kit.defineLab({
       // timer and counter
       stopwatch(ctx, 600, 105, c.n(state === 'idle' || state === 'arm' ? 0 : tm, 2), c.t('секундомер, с', 'timer, s'), state === 'run');
       kit.txt(ctx, `${S.turns}: ${state === 'run' || state === 'done' ? turns : 0} / ${N}`, 600, 196, { size: 13 });
-      kit.txt(ctx, `${S.rpm}: ${si ? c.n(RPM[si], 0) : '33⅓'} ${S.u}`, 500, 250, { size: 13, align: 'left' });
-      kit.txt(ctx, `r = ${c.n(r * 100, 0)} ${S.cm}`, 500, 274, { size: 13, align: 'left', color: D.red });
-      kit.arrow(ctx, 500, 306, 540, 306, '#51cf66', 2.5, 8); kit.txt(ctx, c.t('жылдамдық v', 'velocity v'), 550, 306, { size: 12, align: 'left' });
-      kit.arrow(ctx, 500, 330, 540, 330, '#ffa94d', 2.5, 8); kit.txt(ctx, c.t('центрге тартқыш үдеу a', 'centripetal acceleration a'), 550, 330, { size: 12, align: 'left' });
+      infoCard(ctx, 480, 236, 390, [
+        [`${S.rpm}: ${si ? c.n(RPM[si], 0) : '33⅓'} ${S.u}`, D.ink, true],
+        [`r = ${c.n(r * 100, 0)} ${S.cm}`, D.red, true],
+        '', '',
+      ], { size: 13, gap: 24 });
+      kit.arrow(ctx, 494, 307, 530, 307, '#2f9e44', 2.5, 8); kit.txt(ctx, c.t('жылдамдық v', 'velocity v'), 540, 307, { size: 13, align: 'left' });
+      kit.arrow(ctx, 494, 331, 530, 331, '#e8590c', 2.5, 8); kit.txt(ctx, c.t('центрге тартқыш үдеу a', 'centripetal acceleration a'), 540, 331, { size: 13, align: 'left' });
+      // a transparent ruler over the record, from the centre to the left edge (cm)
+      ctx.save(); ctx.globalAlpha = 0.88;
+      kit.box(ctx, CX - 0.16 * PXM - 6, CY + 6, 0.16 * PXM + 12, 26, '#fff8e1', D.woodDark, 2);
+      ctx.restore();
+      for (let mm = 0; mm <= 160; mm += 5) {
+        const xx = CX - mm * PXM / 1000, Lk = mm % 50 === 0 ? 11 : mm % 10 === 0 ? 7 : 4;
+        kit.line(ctx, xx, CY + 6, xx, CY + 6 + Lk, D.ink, mm % 10 ? 0.6 : 1);
+        if (mm % 50 === 0) kit.txt(ctx, String(mm / 10), xx, CY + 24, { size: 10 });
+      }
+      kit.txt(ctx, S.cm, CX - 0.16 * PXM - 2, CY + 42, { size: 10, color: D.mute, align: 'left' });
     });
     c.msg.say(S.start);
   },

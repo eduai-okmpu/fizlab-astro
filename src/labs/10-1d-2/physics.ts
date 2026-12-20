@@ -38,3 +38,18 @@ export const step = (kind: 'ball' | 'rod', p: number, q: number, v: number, dt: 
   const nv = v + a * dt;
   return [q + nv * dt, nv];
 };
+
+/** Blocks for the tipping test: base b and height h, m. */
+export const BLOCKS = [
+  { id: 'cube', b: 0.10, h: 0.10, kk: 'Куб, 10 × 10 см', en: 'Cube, 10 × 10 cm' },
+  { id: 'tall', b: 0.06, h: 0.18, kk: 'Биік брусок, 6 × 18 см', en: 'Tall block, 6 × 18 cm' },
+  { id: 'flat', b: 0.18, h: 0.08, kk: 'Жалпақ брусок, 18 × 8 см', en: 'Flat block, 18 × 8 cm' },
+];
+/** Height of the centre of mass of a b × h block tilted by θ (rad) about its lower edge, m: y = (b/2) sin θ + (h/2) cos θ. */
+export const comHeight = (b: number, h: number, th: number): number => (b / 2) * Math.sin(th) + (h / 2) * Math.cos(th);
+/** Horizontal distance from the edge to the centre of mass (positive while it is still over the base), m. */
+export const comLever = (b: number, h: number, th: number): number => (b / 2) * Math.cos(th) - (h / 2) * Math.sin(th);
+/** Tipping angle in degrees: the block falls over once tg θ > b/h, θ = arctg(b/h). */
+export const tipAngle = (b: number, h: number): number => (Math.atan(b / h) * 180) / Math.PI;
+/** Angular acceleration of a block turning about its lower edge: θ'' = −(3g/(b² + h²))·lever (I = m(b² + h²)/3). */
+export const tipAccel = (b: number, h: number, th: number): number => (-3 * G * comLever(b, h, th)) / (b * b + h * h);

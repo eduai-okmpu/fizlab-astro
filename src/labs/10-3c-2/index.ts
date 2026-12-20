@@ -1,6 +1,7 @@
 /** 10.3C-2 Mixed connection of conductors: R1 in series with R2∥R3; one ammeter and one voltmeter are moved around the circuit. */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
+import * as Q from '../_lib/QA-J';
 import { E, RES, solve } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -57,8 +58,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Аралас жалғанған үш резистор, жылжымалы амперметр мен вольтметр', R: (i: string) => `Резистор R${i}`, ohm: 'Ом', V: 'В', A: 'А', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', ap: 'Амперметрдің орны', vp: 'Вольтметр жалғанған', v1: 'R₁ резисторына', v23: 'Параллель топқа', zoom: 'Ұлғайтқыш', need: 'Кілтті тұйықтап, бес көрсетудің бәрін енгізіңіз.', ok: 'Дұрыс!', bad: (s: string) => `Қате көрсетулер бар. Дұрыс мәндер: ${s}.`, col: { n: '№', R: 'R₁; R₂; R₃, Ом', I: 'I, А', I2: 'I₂, А', I3: 'I₃, А', s: 'I₂ + I₃, А', U1: 'U₁, В', U23: 'U₂₃, В', su: 'U₁ + U₂₃, В', RR: 'R = ℰ/I, Ом', ch: 'Тексеру' } },
-      { scene: 'Three resistors in a mixed connection with a movable ammeter and voltmeter', R: (i: string) => `Resistor R${i}`, ohm: 'Ω', V: 'V', A: 'A', on: 'Close the switch', off: 'Open the switch', ap: 'Ammeter position', vp: 'Voltmeter across', v1: 'Resistor R₁', v23: 'The parallel pair', zoom: 'Magnifier', need: 'Close the switch and enter all five readings.', ok: 'Correct!', bad: (s: string) => `Some readings are wrong. The right values are ${s}.`, col: { n: 'No.', R: 'R₁; R₂; R₃, Ω', I: 'I, A', I2: 'I₂, A', I3: 'I₃, A', s: 'I₂ + I₃, A', U1: 'U₁, V', U23: 'U₂₃, V', su: 'U₁ + U₂₃, V', RR: 'R = ℰ/I, Ω', ch: 'Check' } },
+      { scene: 'Аралас жалғанған үш резистор, жылжымалы амперметр мен вольтметр', R: (i: string) => `Резистор R${i}`, ohm: 'Ом', V: 'В', A: 'А', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', ap: 'Амперметрдің орны', vp: 'Вольтметр', v1: 'R₁ резисторында', v23: 'параллель топта', data: 'Аспаптардың орны', todo: 'Бір жазба үшін бес көрсету керек: I, I₂, I₃, U₁, U₂₃.', aNow: 'Амперметр', vNow: 'Вольтметр', aWhat: { A: 'жалпы ток', A2: 'R₂ тармағындағы ток', A3: 'R₃ тармағындағы ток' } as Record<APos, string>, zoom: 'Ұлғайтқыш', need: 'Кілтті тұйықтап, бес көрсетудің бәрін енгізіңіз.', ok: 'Дұрыс!', bad: (s: string) => `Қате көрсетулер бар. Дұрыс мәндер: ${s}.`, col: { n: '№', R: 'R₁; R₂; R₃, Ом', I: 'I, А', I2: 'I₂, А', I3: 'I₃, А', s: 'I₂ + I₃, А', U1: 'U₁, В', U23: 'U₂₃, В', su: 'U₁ + U₂₃, В', RR: 'R = ℰ/I, Ом', ch: 'Тексеру' } },
+      { scene: 'Three resistors in a mixed connection with a movable ammeter and voltmeter', R: (i: string) => `Resistor R${i}`, ohm: 'Ω', V: 'V', A: 'A', on: 'Close the switch', off: 'Open the switch', ap: 'Ammeter position', vp: 'Voltmeter across', v1: 'Resistor R₁', v23: 'The parallel pair', data: 'Where the meters are', todo: 'One record needs five readings: I, I₂, I₃, U₁, U₂₃.', aNow: 'Ammeter', vNow: 'Voltmeter', aWhat: { A: 'total current', A2: 'current in R₂', A3: 'current in R₃' } as Record<APos, string>, zoom: 'Magnifier', need: 'Close the switch and enter all five readings.', ok: 'Correct!', bad: (s: string) => `Some readings are wrong. The right values are ${s}.`, col: { n: 'No.', R: 'R₁; R₂; R₃, Ω', I: 'I, A', I2: 'I₂, A', I3: 'I₃, A', s: 'I₂ + I₃, A', U1: 'U₁, V', U23: 'U₂₃, V', su: 'U₁ + U₂₃, V', RR: 'R = ℰ/I, Ω', ch: 'Check' } },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -110,7 +111,8 @@ export default kit.defineLab({
         B.flow(ctx, [[50, 80], [300, 80], [300, 300], [50, 300], [50, 80]], phase);
         B.flow(ctx, [[300, 80], [370, 80], [370, 300], [300, 300]], phase * s.I3 / s.I);
       }
-      B.cell(ctx, 50, 300, 50, 80, { plusFirst: false, label: `${E} ${S.V}`, side: -1 });
+      B.cell(ctx, 50, 300, 50, 80, { plusFirst: false });
+      kit.txt(ctx, `${E} ${S.V}`, 62, 224, { size: 13, align: 'left' });
       B.key(ctx, 50, 80, 110, 80, closed, 'K');
       seg(ap === 'A', 110, 80, 170, 80, 'A');
       B.resistor(ctx, 170, 80, 290, 80, 'R₁', '#fff', 1);
@@ -127,10 +129,13 @@ export default kit.defineLab({
         B.wire(ctx, [[370, 80], [425, 80], [425, 155]]); B.meterSym(ctx, 425, 155, 425, 225, 'V'); B.wire(ctx, [[425, 225], [425, 300], [370, 300]]);
         B.node(ctx, 370, 80); B.node(ctx, 370, 300);
       }
-      kit.txt(ctx, `R₁ = ${R1} ${S.ohm},  R₂ = ${R2} ${S.ohm},  R₃ = ${R3} ${S.ohm}`, 232, 350, { size: 13 });
-      B.meterPair(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
-      kit.txt(ctx, ap === 'A' ? 'A' : ap === 'A2' ? 'A₂' : 'A₃', 552, 300, { size: 15, weight: 700, color: D.ac });
-      kit.txt(ctx, vp === 'V1' ? 'U₁' : 'U₂₃', 782, 300, { size: 15, weight: 700, color: D.ac });
+      kit.txt(ctx, `R₁ = ${R1} ${S.ohm},   R₂ = ${R2} ${S.ohm},   R₃ = ${R3} ${S.ohm}`, 232, 360, { size: 14 });
+      kit.txt(ctx, `ℰ = ${E} ${S.V}`, 232, 388, { size: 13, color: D.mute });
+      Q.panel(ctx, 452, 300, 430, 124, S.data);
+      kit.txt(ctx, `${S.aNow}: ${ap === 'A' ? 'A' : ap === 'A2' ? 'A₂' : 'A₃'} — ${S.aWhat[ap]}`, 468, 340, { size: 13, align: 'left', color: D.ac });
+      kit.txt(ctx, `${S.vNow}: ${vp === 'V1' ? 'U₁' : 'U₂₃'} — ${vp === 'V1' ? S.v1 : S.v23}`, 468, 366, { size: 13, align: 'left', color: D.ac });
+      kit.txt(ctx, S.todo, 468, 400, { size: 11, align: 'left', color: D.mute });
+      Q.meterPairZ(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom, aLetter: ap === 'A' ? 'A' : ap === 'A2' ? 'A₂' : 'A₃' });
     });
     c.msg.say(c.t('Кілтті тұйықтап, амперметр мен вольтметрді кезекпен жылжытыңыз.', 'Close the switch and move the ammeter and the voltmeter in turn.'));
   },

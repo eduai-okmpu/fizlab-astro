@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import * as G from '../_lib/H-gas';
+import * as Q from '../_lib/QA-H';
 import { DRY, RATE, G as g0, tsiolkovsky, burnTime, thrust, speedAt, heightAt } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -103,7 +104,7 @@ export default kit.defineLab({
     const sE = chart.add({ name: c.t('Жер', 'Earth'), color: D.red, points: [], dots: true });
     chart.draw();
 
-    const PX0 = 430, PY0 = 430, PW = 430, PH = 170;
+    const PX0 = 450, PY0 = 430, PW = 410, PH = 190;
     c.loop((dt, T) => {
       if (running) {
         t += dt * TS;
@@ -134,17 +135,17 @@ export default kit.defineLab({
       ctx.beginPath(); ctx.moveTo(RX, RY - 90); ctx.quadraticCurveTo(RX + 22, RY - 60, RX + 20, RY - 40); ctx.lineTo(RX + 20, RY + 60); ctx.lineTo(RX - 20, RY + 60); ctx.lineTo(RX - 20, RY - 40); ctx.quadraticCurveTo(RX - 22, RY - 60, RX, RY - 90); ctx.fill(); ctx.stroke();
       kit.box(ctx, RX - 14, RY - 30, 28, 84, '#fff', D.line, 2);
       ctx.fillStyle = 'rgba(217,130,43,0.75)'; ctx.fillRect(RX - 12, RY + 52 - 80 * fuelLeft * (mf / 9000), 24, 80 * fuelLeft * (mf / 9000));
-      kit.txt(ctx, S.fuelL, RX + 36, RY + 10, { size: 11, color: D.mute, align: 'left' });
+      kit.txt(ctx, S.fuelL, RX - 26, RY + 10, { size: 11, color: D.mute, align: 'right' });
       for (const s of [-1, 1]) { ctx.fillStyle = D.red; ctx.beginPath(); ctx.moveTo(RX + s * 20, RY + 30); ctx.lineTo(RX + s * 36, RY + 70); ctx.lineTo(RX + s * 20, RY + 60); ctx.closePath(); ctx.fill(); }
       kit.box(ctx, RX - 12, RY + 60, 24, 10, D.metalDark, null, 2);
       kit.txt(ctx, S.time, 48, 32, { size: 11, color: D.mute, align: 'left' });
       // sensors
       const tShow = Math.min(t, tb() + 20);
-      E.lcd(ctx, 470, 50, 130, `${S.t} = ${c.n(tShow, 1)} ${c.t('с', 's')}`, { h: 28, size: 14 });
-      E.lcd(ctx, 620, 50, 140, `${S.m} = ${c.n((DRY + mf * fuelLeft) / 1000, 2)} ${c.t('т', 't')}`, { h: 28, size: 14 });
-      E.lcd(ctx, 785, 50, 170, `${S.h} = ${c.n(h / 1000, 1)} ${c.t('км', 'km')}`, { h: 28, size: 14 });
-      E.lcd(ctx, 620, 110, 300, `v = ${c.n(vNow() / 1000, 2)} ${kms}`, { h: 40, size: 20 });
-      kit.txt(ctx, `m₀ = ${c.n(m0() / 1000, 1)} ${c.t('т', 't')};  m = ${c.n(DRY / 1000, 1)} ${c.t('т', 't')};  μ = ${RATE} ${c.t('кг/с', 'kg/s')};  F = ${c.n(thrust(u) / 1000, 0)} ${c.t('кН', 'kN')}`, 430, 158, { size: 12, align: 'left', color: D.mute });
+      E.lcd(ctx, 495, 46, 130, `${S.t} = ${c.n(tShow, 1)} ${c.t('с', 's')}`, { h: 28, size: 14, label: c.t('Уақыт', 'Time') });
+      E.lcd(ctx, 495, 104, 130, `${S.h} = ${c.n(h / 1000, 1)} ${c.t('км', 'km')}`, { h: 28, size: 14, label: c.t('Биіктік', 'Height') });
+      E.lcd(ctx, 495, 162, 130, `${S.m} = ${c.n((DRY + mf * fuelLeft) / 1000, 2)} ${c.t('т', 't')}`, { h: 28, size: 14, label: c.t('Ракета массасы', 'Rocket mass') });
+      E.lcd(ctx, 690, 46, 210, `v = ${c.n(vNow() / 1000, 2)} ${kms}`, { h: 40, size: 20, label: c.t('Жылдамдық датчигі', 'Speed sensor') });
+      Q.infoCard(ctx, 590, 82, 290, [[c.t('бастапқы масса', 'starting mass'), `m₀ = ${c.n(m0() / 1000, 1)} ${c.t('т', 't')}`], [c.t('отынсыз масса', 'mass without fuel'), `m = ${c.n(DRY / 1000, 1)} ${c.t('т', 't')}`], [c.t('отын шығыны', 'fuel burnt per second'), `μ = ${RATE} ${c.t('кг/с', 'kg/s')}`], [c.t('тарту күші', 'thrust'), `F = μu = ${c.n(thrust(u) / 1000, 0)} ${c.t('кН', 'kN')}`]], { gap: 21, size: 12 });
       // live graph of v(t)
       const tMax = 110, vMax = 12000;
       kit.line(ctx, PX0, PY0, PX0 + PW, PY0, D.line, 1.2); kit.line(ctx, PX0, PY0, PX0, PY0 - PH, D.line, 1.2);

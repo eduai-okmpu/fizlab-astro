@@ -105,9 +105,24 @@ export default kit.defineLab({
       kit.txt(ctx, S.bath, BXC, 462, { size: 12, color: D.mute });
       const tx = BXC - 30, ttop = 150, tbot = 400;
       ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fillRect(tx - 16, ttop, 32, tbot - ttop);
-      const lvl = 70, liquidCol = s.crystal ? 'rgba(240,236,220,0.85)' : s.color;
-      ctx.fillStyle = s.color; ctx.globalAlpha = 1 - 0.55 * f * (s.crystal ? 1 : 0.3); ctx.fillRect(tx - 16, tbot - lvl, 32, lvl); ctx.globalAlpha = 1;
-      if (s.crystal && f > 0) { ctx.fillStyle = liquidCol; ctx.fillRect(tx - 16, tbot - lvl, 32, lvl * f * 0.9); }
+      const lvl = 70;
+      ctx.save(); ctx.beginPath(); ctx.moveTo(tx - 15, ttop); ctx.lineTo(tx - 15, tbot); ctx.arc(tx, tbot, 15, Math.PI, 0, true); ctx.lineTo(tx + 15, ttop); ctx.closePath(); ctx.clip();
+      if (s.crystal) {
+        // solid grains at the bottom, clear melt above them
+        const hs = lvl * (1 - f);
+        ctx.fillStyle = 'rgba(250,240,200,0.75)'; ctx.fillRect(tx - 16, tbot - lvl, 32, lvl * f);
+        ctx.fillStyle = s.color; ctx.fillRect(tx - 16, tbot - hs, 32, hs + 14);
+        ctx.strokeStyle = '#a49c86'; ctx.lineWidth = 1;
+        for (let gy = tbot + 8; gy > tbot - hs + 3; gy -= 7) for (let gx = tx - 13 + ((gy / 7) % 2) * 3; gx < tx + 13; gx += 7) {
+          if (Math.hypot(gx - tx, Math.max(0, gy - tbot)) > 13) continue;
+          ctx.strokeRect(gx - 2.5, gy - 2.5, 5, 5);
+        }
+      } else {
+        ctx.fillStyle = s.color; ctx.globalAlpha = 1 - 0.25 * f; ctx.fillRect(tx - 16, tbot - lvl, 32, lvl + 14); ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+      kit.arrow(ctx, tx + 58, tbot - 34, tx + 20, tbot - 34, D.mute, 1.2, 6);
+      kit.txt(ctx, c.t('үлгі', 'sample'), tx + 62, tbot - 34, { size: 11, align: 'left', color: D.ink, bg: 'rgba(255,255,255,0.8)' });
       ctx.strokeStyle = D.glass; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(tx - 16, ttop); ctx.lineTo(tx - 16, tbot); ctx.arc(tx, tbot, 16, Math.PI, 0, true); ctx.lineTo(tx + 16, ttop); ctx.stroke();
       const th = { x: tx, top: 40, bottom: tbot - 40, t: T, ...TH };
       A.thermometer(ctx, th);

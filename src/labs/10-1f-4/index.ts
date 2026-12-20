@@ -2,6 +2,8 @@
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import * as G from '../_lib/H-gas';
+import * as Q from '../_lib/QA-H';
+import { zoom } from '../_lib/QA-A';
 import { WING, RHO_AIR, STALL, liftCoeff, lift, coeffFrom, pressureDiff, dynamicPressure } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -148,15 +150,17 @@ export default kit.defineLab({
       ctx.restore();
       kit.circle(ctx, WX, WY, 4, D.metalDark, null);
       kit.box(ctx, WX - 60, TY1 + 40, 120, 34, '#e9ebf0', D.line, 6);
+      kit.txt(ctx, c.t('аэродинамикалық таразы', 'wind-tunnel balance'), WX, TY1 + 88, { size: 11, color: D.mute });
       ctx.strokeStyle = D.metalDark; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(WX + 60, TY1 + 57); ctx.lineTo(640, TY1 + 57); ctx.lineTo(640, GY); ctx.lineTo(GX - GR - 7, GY); ctx.stroke();
       if (k > 0.02) { kit.txt(ctx, S.low, WX + 120, WY - 80, { size: 11, color: '#2f6fdf' }); kit.txt(ctx, S.high, WX + 120, WY + 80, { size: 11, color: D.red }); }
-      kit.arrow(ctx, WX - 120, WY, WX - 120, WY - Math.min(90, shown * 2.2), D.green, 3, 10);
-      kit.txt(ctx, 'F', WX - 132, WY - Math.min(90, shown * 2.2) / 2, { size: 13, weight: 600, color: D.green });
-      if (stalled) kit.txt(ctx, S.stall, WX + 90, WY - 50, { size: 12, weight: 600, color: D.orange, bg: 'rgba(255,255,255,0.8)' });
+      // the lift acts on the wing, straight up (across the oncoming air)
+      const fl = Math.min(110, shown * 2.4);
+      if (fl > 8) { kit.arrow(ctx, WX + 10, WY - 6, WX + 10, WY - 6 - fl, D.green, 3.2, 11); kit.txt(ctx, 'F', WX + 22, WY - 6 - fl / 2, { size: 14, weight: 700, color: D.green, align: 'left', bg: 'rgba(247,249,252,0.85)' }); }
+      if (stalled) kit.txt(ctx, S.stall, WX + 170, TY0 + 14, { size: 12, weight: 600, color: D.orange, bg: 'rgba(255,255,255,0.8)' });
       kit.txt(ctx, `α = ${c.n(alpha, 0)}°`, WX - 40, TY1 - 14, { size: 13, weight: 600 });
       E.lcd(ctx, 500, TY1 + 105, 160, `v = ${c.n(v, 0)} ${c.t('м/с', 'm/s')}`, { label: c.t('Анемометр', 'Anemometer') });
       G.gauge(ctx, GX, GY, GR, shown, { max: 50, minor: 1, major: 10, unit: c.t('Н', 'N'), lang: c.lang, title: S.gauge });
-      kit.inset(ctx, G.gaugeSpot(GX, GY, GR, shown, 0, 50), [660, 330, 200, 100], () => G.gauge(ctx, GX, GY, GR, shown, { max: 50, minor: 1, major: 10, unit: '', lang: c.lang }), S.zoom);
+      zoom(ctx, Q.gaugeSpotWide(GX, GY, GR, shown, 0, 50), [660, 330, 200, 100], () => G.gauge(ctx, GX, GY, GR, shown, { max: 50, minor: 1, major: 10, unit: '', lang: c.lang }), S.zoom);
       kit.txt(ctx, `S = ${c.n(WING, 2)} ${c.t('м²', 'm²')},  ρ = ${c.n(RHO_AIR, 1)} ${c.t('кг/м³', 'kg/m³')}`, TX0, TY1 + 110, { size: 12, align: 'left', color: D.mute });
     });
     c.msg.say(c.t('Жылдамдық пен шабуыл бұрышын орнатып, көтеру күшін оқыңыз.', 'Set the speed and the angle of attack, then read the lift.'));

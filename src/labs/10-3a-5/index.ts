@@ -52,7 +52,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 
 const W = 900, H = 450, PL = 110, PR = 410, TOP = 60, BOT = 380, PXC = (PR - PL) / (GAP * 100);
 const SX1 = PL + ((GAP - SLAB) / 2) * 100 * PXC, SX2 = SX1 + SLAB * 100 * PXC;
-const M: B.MeterGeo = { x: 570, y: 24, w: 300, h: 200 };
+const M: B.MeterGeo = { x: 570, y: 28, w: 300, h: 196 };
 const RANGES: Record<string, B.Range> = { r60: { min: 0, max: 60, minor: 1, major: 10 }, r12: { min: 0, max: 12, minor: 0.2, major: 2 } };
 
 export default kit.defineLab({
@@ -170,9 +170,11 @@ export default kit.defineLab({
       kit.txt(ctx, S.drag, (PL + PR) / 2, BOT + 52, { size: 12, color: D.mute });
       // instruments
       const v = reading(), R = RANGES[rng];
-      const o = { letter: 'E', unit: S.u, lang: c.lang, title: S.sensor };
+      const o = { letter: 'E', unit: S.u, lang: c.lang };
+      kit.txt(ctx, c.t('Өріс кернеулігінің датчигі', 'Field strength sensor'), M.x + M.w / 2, M.y - 12, { size: 12, weight: 600, color: D.mute });
       B.dial(ctx, M, v, R, o);
-      kit.inset(ctx, B.dialSpot(M, v, R), [M.x, 238, M.w, 100], () => B.dial(ctx, M, v, R, o), S.zoom);
+      const ds = B.dialSpot(M, v, R);
+      kit.inset(ctx, [ds[0] - 8, ds[1] - 10, ds[2] + 16, ds[3] + 12], [M.x, 238, M.w, 100], () => B.dial(ctx, M, v, R, o), S.zoom);
       Dm.readout(ctx, M.x, 354, M.w, S.U, `${c.n(U(), 2)} ${S.kV}`);
     });
     c.msg.say(c.t('Материалды таңдап, пластинаны енгізіңіз.', 'Choose a material and insert the slab.'));

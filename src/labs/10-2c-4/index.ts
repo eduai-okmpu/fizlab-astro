@@ -1,138 +1,162 @@
-/** 10.2C-4 Work of a gas: count the grid cells under the path on a p–V diagram and compare with the exact area. */
+/** 10.2C-4 Work of a gas: expand the gas step by step, read the manometer and the volume scale, plot p(V) and find the work as the area under the measured curve. */
 import * as kit from '../../kit';
 import * as I from '../_lib/I-field';
-import { pAt, endPressure, work, maxPressure, type Path, type Proc } from './physics';
+import * as Hg from '../_lib/H-gas';
+import { pAt, work, trapezoid, GAUGE, VSCALE, type Path, type Proc } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
-    aim: 'Газдың жұмысын $p–V$ диаграммасындағы процесс қисығының астындағы аудан бойынша анықтау.',
-    equipment: ['Поршеньді цилиндрдегі ауа', 'Тор сызылған $p–V$ диаграмма (бір шаршы: $1$ л × $50$ кПа)', 'Калькулятор'],
+    aim: 'Газды баяу кеңейте отырып, оның қысымын әртүрлі көлемдерде өлшеу, $p–V$ диаграммасын салу және газдың жұмысын қисық астындағы аудан ретінде анықтау.',
+    equipment: ['Поршеньді цилиндрдегі ауа', 'Манометр ($0…400$ кПа, бөлік құны $5$ кПа)', 'Цилиндрдегі көлем шкаласы ($0…8$ л, бөлік құны $0,1$ л)', 'Тор сызылған $p–V$ диаграмма (бір шаршы: $1$ л × $50$ кПа $= 50$ Дж)'],
     theory: [
-      'Газ кеңейгенде поршеньді итереді. Көлем $ΔV$-ға аз өзгергенде газдың жұмысы $A = p ΔV$. Сондықтан толық жұмыс $p–V$ диаграммасындағы қисық астындағы ауданға тең.',
-      'Изобаралық процесте $A = p(V_2 − V_1)$ — тіктөртбұрыштың ауданы. Сызықтық процесте аудан трапеция: $$A = {p_1 + p_2}/2 (V_2 − V_1)$$',
-      'Изотермиялық және адиабаталық процестерде қисық астындағы ауданды торды санау арқылы бағалауға болады. Кеңейгенде $A > 0$, сығылғанда $A < 0$ (газдың өзіне жұмыс жасалады).',
-      'Бірліктер: $1$ кПа · $1$ л $= 10^3$ Па · $10^{-3}$ м³ $= 1$ Дж. Тордың бір шаршысы $50$ Дж-ға сәйкес.',
+      'Газ кеңейгенде поршеньді итереді. Көлем $ΔV$-ға аз өзгергенде газдың жұмысы $ΔA = p ΔV$. Сондықтан толық жұмыс $p–V$ диаграммасындағы қисық астындағы ауданға тең.',
+      'Өлшенген нүктелер арасындағы әр жолақты трапеция деп алуға болады: $$ΔA_i = {p_{i−1} + p_i}/2 (V_i − V_{i−1})$$ Барлық жолақтарды қосып, $A = ΣΔA_i$ табамыз. Нүктелер жиі болған сайын нәтиже дәлірек.',
+      'Дәл мәндер: изобаралық процесте $A = p(V_2 − V_1)$, изотермиялық процесте $A = p_1 V_1 "ln" {V_2}/{V_1}$, адиабаталық процесте $$A = {p_1 V_1 − p_2 V_2}/{γ − 1}$$ мұндағы ауа үшін $γ = 1,4$.',
+      'Бірліктер: $1$ кПа · $1$ л $= 10^3$ Па · $10^{−3}$ м³ $= 1$ Дж.',
     ],
     steps: [
-      'Процесті таңдап, бастапқы күйді ($V_1$, $p_1$) және соңғы көлемді $V_2$ орнатыңыз. «Процесті көрсету» батырмасын басыңыз.',
-      'Боялған аудандағы толық шаршыларды, сосын жартылай шаршыларды санаңыз (жартысынан үлкенін бір деп, кішісін есептемей).',
-      'Жұмысты есептеңіз: $A = N · 50$ Дж. Сығылғанда минус таңбасын қойыңыз. Мәнді енгізіп, кестеге жазыңыз.',
-      'Төрт процесті де зерттеп, бір $V_1$ мен $V_2$ үшін жұмыстарды салыстырыңыз.',
+      'Процесті және бастапқы қысымды $p_1$ таңдаңыз. Поршень $V_1 = 2$ л күйінде тұр. Манометр мен көлем шкаласын оқып, енгізіңіз де, «Кестеге жазу» батырмасын басыңыз.',
+      '«Газдың көлемі» жүгірткісімен көлемді $0,5…1$ л-ге арттырып, қайтадан $V$ пен $p$ оқып, жазыңыз. $8$ л-ге дейін кемінде алты нүкте жазыңыз.',
+      'Кестеде әр жолақтың жұмысы $ΔA$ мен жиынтық жұмыс $A$ есептеледі; диаграммада сіздің трапецияларыңыз боялады. Оны дәл мәнмен салыстырыңыз.',
+      'Басқа процестермен қайталап, бірдей $V_1$, $V_2$ және $p_1$ кезіндегі жұмыстарды салыстырыңыз.',
     ],
     questions: [
-      'Бірдей $V_1$, $V_2$ және $p_1$ кезінде қай процесте газ ең көп жұмыс жасайды? Неге?',
-      'Изохоралық процесте газдың жұмысы неге нөлге тең?',
-      'Шаршыларды санау әдісінің қателігі неден туады? Оны қалай азайтуға болады?',
+      'Бірдей $V_1$, $V_2$ және $p_1$ кезінде қай процесте газ ең көп жұмыс жасады? Мұны диаграммамен түсіндіріңіз.',
+      'Трапециялар әдісімен табылған жұмыс дәл мәннен қаншаға ерекшеленді? Изотермиялық процесте ол неге сәл үлкен шығады?',
+      'Өлшеу нүктелерін екі есе жиілетсе, қателік қалай өзгереді?',
       'Газ кеңейіп, сосын басқа жолмен бастапқы күйіне қайтса, толық жұмыс неге тең болады?',
     ],
   },
   en: {
-    aim: 'To find the work done by a gas from the area under the process curve on a $p–V$ diagram.',
-    equipment: ['Air in a cylinder with a piston', 'A $p–V$ diagram with a grid (one square: $1$ L × $50$ kPa)', 'A calculator'],
+    aim: 'To expand a gas slowly, measure its pressure at several volumes, draw the $p–V$ diagram and find the work of the gas as the area under the measured curve.',
+    equipment: ['Air in a cylinder with a piston', 'A pressure gauge ($0…400$ kPa, one division $5$ kPa)', 'A volume scale on the cylinder ($0…8$ L, one division $0.1$ L)', 'A $p–V$ diagram with a grid (one square: $1$ L × $50$ kPa $= 50$ J)'],
     theory: [
-      'When a gas expands it pushes the piston. For a small change of volume $ΔV$ the work of the gas is $A = p ΔV$, so the whole work equals the area under the curve on the $p–V$ diagram.',
-      'At constant pressure $A = p(V_2 − V_1)$, the area of a rectangle. For a straight-line process the area is a trapezium: $$A = {p_1 + p_2}/2 (V_2 − V_1)$$',
-      'For isothermal and adiabatic processes the area under the curve can be estimated by counting squares. On expansion $A > 0$, on compression $A < 0$ (work is done on the gas).',
-      'Units: $1$ kPa · $1$ L $= 10^3$ Pa · $10^{-3}$ m³ $= 1$ J. One square of the grid stands for $50$ J.',
+      'When a gas expands it pushes the piston. For a small change of volume $ΔV$ the work of the gas is $ΔA = p ΔV$, so the whole work equals the area under the curve on the $p–V$ diagram.',
+      'Each strip between two measured points can be taken as a trapezium: $$ΔA_i = {p_{i−1} + p_i}/2 (V_i − V_{i−1})$$ Adding all the strips gives $A = ΣΔA_i$. The closer the points, the better the result.',
+      'Exact values: at constant pressure $A = p(V_2 − V_1)$, at constant temperature $A = p_1 V_1 "ln" {V_2}/{V_1}$, in an adiabatic process $$A = {p_1 V_1 − p_2 V_2}/{γ − 1}$$ where $γ = 1.4$ for air.',
+      'Units: $1$ kPa · $1$ L $= 10^3$ Pa · $10^{−3}$ m³ $= 1$ J.',
     ],
     steps: [
-      'Choose a process, set the starting state ($V_1$, $p_1$) and the final volume $V_2$. Press "Show the process".',
-      'Count the whole squares in the shaded area, then the part squares (count one if more than half is shaded, none if less).',
-      'Work out $A = N · 50$ J. Put a minus sign for a compression. Type the value in and record it.',
-      'Study all four processes and compare the work for the same $V_1$ and $V_2$.',
+      'Choose the process and the starting pressure $p_1$. The piston is at $V_1 = 2$ L. Read the gauge and the volume scale, type them in and press "Record in the table".',
+      'With the slider "Volume of the gas" raise the volume by $0.5…1$ L, read $V$ and $p$ again and record them. Record at least six points up to $8$ L.',
+      'The table works out the work of each strip $ΔA$ and the total work $A$; your trapezia are shaded on the diagram. Compare the total with the exact value.',
+      'Repeat with the other processes and compare the work for the same $V_1$, $V_2$ and $p_1$.',
     ],
     questions: [
-      'For the same $V_1$, $V_2$ and $p_1$, in which process does the gas do the most work? Why?',
-      'Why is the work of a gas zero at constant volume?',
-      'Where does the error of counting squares come from? How can it be made smaller?',
+      'For the same $V_1$, $V_2$ and $p_1$, in which process did the gas do the most work? Explain with the diagram.',
+      'By how much did the work found from trapezia differ from the exact value? Why is it a little too large for the isothermal process?',
+      'If you took twice as many points, how would the error change?',
       'If a gas expands and then returns to its starting state by another path, what is the total work?',
     ],
   },
 };
 
-const W = 900, H = 480, GX = 70, GY = 30, PXV = 40, PXP = 0.8, VMAX = 10, PMAX = 500, CELL = 50;
-const PROCS: Proc[] = ['p', 'T', 'S', 'L'];
+const W = 900, H = 480, GX = 66, GY = 34, PXV = 52, PXP = 0.9, VMAX = 8, PMAX = 400;
+const CXc = 600, CW = 90, CB = 420, PXL = 38, GXc = 800, GYc = 100, GR = 60;
+const PROCS: Proc[] = ['p', 'T', 'S'];
+const COLS = ['#d64535', '#1d2bd8', '#7a4fc2'];
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Тор сызылған p–V диаграмма және поршеньді цилиндр', proc: 'Процесс', names: ['Изобаралық', 'Изотермиялық', 'Адиабаталық', 'Сызықтық'], V1: 'Бастапқы көлем V₁', V2: 'Соңғы көлем V₂', p1: 'Бастапқы қысым p₁', p2: 'Соңғы қысым p₂ (сызықтық)', show: 'Процесті көрсету', eA: 'Газдың жұмысы A', need: 'Жұмыстың мәнін енгізіңіз.', out: 'Қисық диаграммадан шығып кетеді. p₁ немесе көлемдердің қатынасын азайтыңыз.', ok: (a: string) => `Дұрыс! Дәл мәні A = ${a} Дж.`, bad: (a: string) => `Тексеріңіз. Дәл мәні A = ${a} Дж.`, exp: 'кеңею: A > 0', comp: 'сығылу: A < 0', cell: '1 шаршы = 50 Дж', col: { n: '№', p: 'Процесс', V: 'V₁ → V₂, л', P: 'p₁ → p₂, кПа', A: 'A (санау), Дж', Ae: 'A (дәл), Дж', ch: 'Тексеру' } },
-      { scene: 'A p–V diagram with a grid and a cylinder with a piston', proc: 'Process', names: ['Isobaric', 'Isothermal', 'Adiabatic', 'Straight line'], V1: 'Starting volume V₁', V2: 'Final volume V₂', p1: 'Starting pressure p₁', p2: 'Final pressure p₂ (straight line)', show: 'Show the process', eA: 'Work of the gas A', need: 'Type in the work.', out: 'The curve leaves the diagram. Make p₁ or the volume ratio smaller.', ok: (a: string) => `Correct! The exact value is A = ${a} J.`, bad: (a: string) => `Check. The exact value is A = ${a} J.`, exp: 'expansion: A > 0', comp: 'compression: A < 0', cell: '1 square = 50 J', col: { n: 'No.', p: 'Process', V: 'V₁ → V₂, L', P: 'p₁ → p₂, kPa', A: 'A (counted), J', Ae: 'A (exact), J', ch: 'Check' } },
+      { scene: 'Тор сызылған p–V диаграмма, поршеньді цилиндр, көлем шкаласы және манометр', proc: 'Процесс', names: ['Изобаралық', 'Изотермиялық', 'Адиабаталық'], p1: 'Бастапқы қысым p₁', V: 'Газдың көлемі', eV: 'Көлем V', eP: 'Қысым p', need: 'V мен p мәндерін енгізіңіз.', back: 'Көлемді тек арттырыңыз: газ кеңейеді.', same: 'Бұл көлемде өлшеу жазылған. Көлемді өзгертіңіз.', ok: 'Дұрыс оқылды!', bad: (v: string, p: string) => `Қайта оқыңыз: V = ${v} л, p = ${p} кПа.`, res: (a: string, e: string, d: string) => `Трапециялар бойынша A = ${a} Дж, дәл мәні ${e} Дж, айырмасы ${d} %.`, cell: '1 шаршы = 50 Дж', gauge: 'Манометр', zP: 'Манометр', zV: 'Көлем', fresh: 'Жаңа процесс', col: { n: '№', p: 'Процесс', V: 'V, л', P: 'p, кПа', d: 'ΔA, Дж', A: 'A, Дж', ch: 'Тексеру' }, chart: 'Өлшенген қысымның көлемге тәуелділігі', theo: 'теория' },
+      { scene: 'A p–V diagram with a grid, a cylinder with a piston, a volume scale and a pressure gauge', proc: 'Process', names: ['Isobaric', 'Isothermal', 'Adiabatic'], p1: 'Starting pressure p₁', V: 'Volume of the gas', eV: 'Volume V', eP: 'Pressure p', need: 'Type in V and p.', back: 'Only raise the volume: the gas expands.', same: 'This volume is already recorded. Change the volume.', ok: 'Read correctly!', bad: (v: string, p: string) => `Read again: V = ${v} L, p = ${p} kPa.`, res: (a: string, e: string, d: string) => `From the trapezia A = ${a} J, exact value ${e} J, difference ${d} %.`, cell: '1 square = 50 J', gauge: 'Pressure gauge', zP: 'Gauge', zV: 'Volume', fresh: 'New process', col: { n: 'No.', p: 'Process', V: 'V, L', P: 'p, kPa', d: 'ΔA, J', A: 'A, J', ch: 'Check' }, chart: 'Measured pressure against volume', theo: 'theory' },
     );
+    const Lu = c.t('л', 'L'), kPa = c.t('кПа', 'kPa');
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
-    const o: Path = { proc: 'p', V1: 2, V2: 7, p1: 300, p2: 150 };
-    let f = 1, runId = 0;
-    const X = (V: number) => GX + V * PXV, Y = (p: number) => GY + (PMAX - p) * PXP;
-    const fits = () => maxPressure(o) <= PMAX + 1e-9;
-    const changed = () => { runId++; f = 1; eA.clear(); if (!fits()) c.msg.say(S.out); };
-    const pS = c.select<string>({ label: S.proc, options: PROCS.map((_, i) => ({ value: String(i), text: S.names[i] })), value: '0', onChange: (v) => { o.proc = PROCS[Number(v)]; p2S.setDisabled(o.proc !== 'L'); changed(); } });
-    const v1S = c.slider({ label: S.V1, unit: c.t('л', 'L'), min: 1, max: 9, step: 0.5, value: o.V1, digits: 1, onInput: (v) => { o.V1 = v; changed(); } });
-    const v2S = c.slider({ label: S.V2, unit: c.t('л', 'L'), min: 1, max: 9.5, step: 0.5, value: o.V2, digits: 1, onInput: (v) => { o.V2 = v; changed(); } });
-    const p1S = c.slider({ label: S.p1, unit: c.t('кПа', 'kPa'), min: 50, max: 450, step: 25, value: o.p1, onInput: (v) => { o.p1 = v; changed(); } });
-    const p2S = c.slider({ label: S.p2, unit: c.t('кПа', 'kPa'), min: 50, max: 450, step: 25, value: o.p2, onInput: (v) => { o.p2 = v; changed(); } });
-    p2S.setDisabled(true);
-    const showB = c.button(S.show, () => { const id = ++runId; f = 0; kit.tween(2200, (k) => { if (id === runId) f = k; }); });
-    const eA = c.entry({ label: S.eA, unit: c.t('Дж', 'J') });
-    type Row = Path & { A: number; Ae: number; ok: boolean };
+    const o: Path = { proc: 'p', V1: 2, V2: 8, p1: 250, p2: 0 };
+    let pi = 0, V = 2, run = 0, Vs = 2;
+    const X = (v: number) => GX + v * PXV, Y = (p: number) => GY + (PMAX - p) * PXP;
+    const p = () => pAt(o, V);
+    type Row = { run: number; pi: number; p1: number; V: number; P: number; ok: boolean };
+    const mine = () => table.rows.filter((r) => r.run === run).map((r) => [r.V, r.P] as [number, number]);
+    const fresh = () => { run++; V = o.V1; vS.set(V, true); eV.clear(); eP.clear(); res.set(''); };
+    const pS = c.select<string>({ label: S.proc, options: PROCS.map((_, i) => ({ value: String(i), text: S.names[i] })), value: '0', onChange: (v) => { pi = Number(v); o.proc = PROCS[pi]; fresh(); } });
+    const p1S = c.slider({ label: S.p1, unit: kPa, min: 100, max: 300, step: 25, value: o.p1, onInput: (v) => { o.p1 = v; fresh(); } });
+    const vS = c.slider({ label: S.V, unit: Lu, min: 2, max: 8, step: 0.5, value: V, digits: 1, onInput: (v) => { V = v; } });
+    const newB = c.button(S.fresh, () => fresh(), 'ghost');
+    const eV = c.entry({ label: S.eV, unit: Lu }), eP = c.entry({ label: S.eP, unit: kPa });
+    const res = c.note('');
     const recB = c.button(c.w.record, () => {
-      if (!fits()) { c.msg.say(S.out); return; }
-      const a = eA.read();
-      if (a === null) { c.msg.say(S.need); return; }
-      const Ae = work(o), ok = Math.abs(a - Ae) <= Math.max(CELL / 2, 0.05 * Math.abs(Ae));
-      table.add({ ...o, p2: endPressure(o), A: a, Ae, ok });
-      c.msg.say(ok ? S.ok(c.n(Ae, 0)) : S.bad(c.n(Ae, 0)));
-      c.result({ process: o.proc, V1_L: o.V1, V2_L: o.V2, p1_kPa: o.p1, A_J: a, A_exact_J: Ae });
+      const v = eV.read(), pr = eP.read();
+      if (v === null || pr === null) { c.msg.say(S.need); return; }
+      const prev = table.rows.filter((r) => r.run === run);
+      if (prev.length && V < prev[prev.length - 1].V - 1e-9) { c.msg.say(S.back); return; }
+      if (prev.some((r) => Math.abs(r.V - V) < 0.05 && Math.abs(r.V - v) < 0.05)) { c.msg.say(S.same); return; }
+      const ok = Math.abs(v - V) <= VSCALE.minor / 2 + 1e-9 && Math.abs(pr - p()) <= GAUGE.minor / 2 + 1e-9;
+      table.add({ run, pi, p1: o.p1, V: v, P: pr, ok });
+      series[pi].points.push([v, pr]); chart.draw();
+      const pts = mine();
+      if (pts.length >= 2) {
+        const A = trapezoid(pts), Ae = work({ ...o, V1: pts[0][0], V2: pts[pts.length - 1][0], p1: pAt(o, pts[0][0]) });
+        res.set(S.res(c.n(A, 0), c.n(Ae, 0), c.n((Math.abs(A - Ae) / Math.max(Math.abs(Ae), 1e-9)) * 100, 1)));
+      }
+      c.msg.say(ok ? S.ok : S.bad(c.n(V, 1), c.n(p(), 0)));
+      c.result({ process: o.proc, p1_kPa: o.p1, V_L: v, p_kPa: pr });
     }, 'pri');
-    c.panel(c.group('', pS.el, v1S.el, v2S.el), c.group('', p1S.el, p2S.el, c.acts(showB)), c.group('', eA.el, c.acts(recB)));
+    c.panel(c.group('', pS.el, p1S.el, c.acts(newB)), c.group('', vS.el, eV.el, eP.el, c.acts(recB), res.el));
+    const strip = (r: Row, i: number) => { const q = table.rows[i - 1]; return q && q.run === r.run ? ((q.P + r.P) / 2) * (r.V - q.V) : null; };
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
-      { head: S.col.p, cell: (r) => S.names[PROCS.indexOf(r.proc)] },
-      { head: S.col.V, cell: (r) => `${c.n(r.V1, 1)} → ${c.n(r.V2, 1)}` },
-      { head: S.col.P, cell: (r) => `${c.n(r.p1, 0)} → ${c.n(r.p2, 0)}` },
-      { head: S.col.A, cell: (r) => c.n(r.A, 0) },
-      { head: S.col.Ae, cell: (r) => c.n(r.Ae, 0) },
+      { head: S.col.p, cell: (r) => S.names[r.pi] },
+      { head: S.col.V, cell: (r) => c.n(r.V, 1) },
+      { head: S.col.P, cell: (r) => c.n(r.P, 0) },
+      { head: S.col.d, cell: (r, i) => { const d = strip(r, i); return d === null ? '—' : c.n(d, 0); } },
+      { head: S.col.A, cell: (r, i) => { let s = 0, k = i; while (k > 0 && table.rows[k - 1].run === r.run) { s += strip(table.rows[k], k) ?? 0; k--; } return k === i ? '0' : c.n(s, 0); } },
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
     ]);
+    const chart = c.chart({ title: S.chart, xLabel: `V, ${Lu}`, yLabel: `p, ${kPa}`, x: [0, 8], y: [0, 300], autoY: true, legend: true });
+    const series = PROCS.map((_, i) => chart.add({ name: S.names[i], color: COLS[i], points: [], dots: true }));
 
     c.loop((_dt, T) => {
       st.begin();
-      I.grid(ctx, GX, GY, VMAX * PXV, PMAX * PXP, PXV, { major: 1 });
+      Vs += (V - Vs) * 0.15;
+      // p–V diagram with its grid of 50 J squares
+      ctx.fillStyle = '#fbfcfe'; ctx.fillRect(GX, GY, VMAX * PXV, PMAX * PXP);
+      for (let v = 1; v < VMAX; v++) kit.line(ctx, X(v), GY, X(v), Y(0), '#dde0e7', 1);
       for (let v = 0; v <= VMAX; v++) kit.txt(ctx, String(v), X(v), Y(0) + 12, { size: 11, color: D.mute });
-      for (let p = 0; p <= PMAX; p += 100) kit.txt(ctx, String(p), GX - 6, Y(p), { size: 11, color: D.mute, align: 'right' });
-      kit.txt(ctx, c.t('V, л', 'V, L'), X(VMAX), Y(0) + 30, { size: 12, align: 'right', weight: 600 });
-      kit.txt(ctx, c.t('p, кПа', 'p, kPa'), GX + 4, GY - 14, { size: 12, align: 'left', weight: 600 });
-      const ok = fits(), Vf = o.V1 + (o.V2 - o.V1) * f, n = 120, clip = (p: number) => Math.min(p, PMAX + 20);
-      ctx.save(); ctx.beginPath(); ctx.rect(GX, GY - 10, VMAX * PXV, PMAX * PXP + 10); ctx.clip();
-      if (Math.abs(Vf - o.V1) > 1e-6) {
-        ctx.fillStyle = o.V2 >= o.V1 ? 'rgba(47,138,74,0.22)' : 'rgba(214,69,53,0.22)';
-        ctx.beginPath(); ctx.moveTo(X(o.V1), Y(0));
-        for (let i = 0; i <= n; i++) { const V = o.V1 + ((Vf - o.V1) * i) / n; ctx.lineTo(X(V), Y(clip(pAt(o, V)))); }
-        ctx.lineTo(X(Vf), Y(0)); ctx.closePath(); ctx.fill();
+      for (let q = 0; q <= PMAX; q += 100) kit.txt(ctx, String(q), GX - 6, Y(q), { size: 11, color: D.mute, align: 'right' });
+      for (let q = 50; q < PMAX; q += 50) kit.line(ctx, GX, Y(q), GX + VMAX * PXV, Y(q), '#dde0e7', 1);
+      ctx.strokeStyle = D.line; ctx.lineWidth = 1; ctx.strokeRect(GX, GY, VMAX * PXV, PMAX * PXP);
+      kit.txt(ctx, `V, ${Lu}`, X(VMAX), Y(0) + 30, { size: 12, align: 'right', weight: 600 });
+      kit.txt(ctx, `p, ${kPa}`, GX + 4, GY - 16, { size: 12, align: 'left', weight: 600 });
+      // the path gone so far and the student's trapezia
+      ctx.strokeStyle = 'rgba(214,69,53,0.75)'; ctx.lineWidth = 2; ctx.beginPath();
+      for (let i = 0; i <= 120; i++) { const v = o.V1 + ((Vs - o.V1) * i) / 120; i ? ctx.lineTo(X(v), Y(pAt(o, v))) : ctx.moveTo(X(v), Y(pAt(o, v))); }
+      ctx.stroke();
+      const pts = mine();
+      for (let i = 1; i < pts.length; i++) {
+        const [a, b] = [pts[i - 1], pts[i]];
+        ctx.fillStyle = i % 2 ? 'rgba(47,138,74,0.22)' : 'rgba(47,138,74,0.34)';
+        ctx.beginPath(); ctx.moveTo(X(a[0]), Y(0)); ctx.lineTo(X(a[0]), Y(Math.min(a[1], PMAX))); ctx.lineTo(X(b[0]), Y(Math.min(b[1], PMAX))); ctx.lineTo(X(b[0]), Y(0)); ctx.closePath(); ctx.fill();
+        kit.line(ctx, X(a[0]), Y(a[1]), X(b[0]), Y(b[1]), D.green, 2);
       }
-      ctx.strokeStyle = ok ? D.red : D.orange; ctx.lineWidth = 2.5; ctx.beginPath();
-      for (let i = 0; i <= n; i++) { const V = o.V1 + ((o.V2 - o.V1) * i) / n; const yy = Y(clip(pAt(o, V))); i ? ctx.lineTo(X(V), yy) : ctx.moveTo(X(V), yy); }
-      ctx.stroke(); ctx.restore();
-      const pE = endPressure(o);
-      kit.circle(ctx, X(o.V1), Y(o.p1), 5, D.ink, null); kit.txt(ctx, '1', X(o.V1) - 10, Y(o.p1) - 12, { size: 13, weight: 700 });
-      if (pE <= PMAX) { kit.circle(ctx, X(o.V2), Y(pE), 5, D.ink, null); kit.txt(ctx, '2', X(o.V2) + 10, Y(pE) - 12, { size: 13, weight: 700 }); }
-      if (f < 1) kit.circle(ctx, X(Vf), Y(clip(pAt(o, Vf))), 6, D.red, null);
-      if (Math.abs(o.V2 - o.V1) > 0.1) {
-        const yA = Y(0) - 16;
-        kit.arrow(ctx, X(o.V1), yA, X(o.V2), yA, o.V2 > o.V1 ? D.green : D.red, 2, 9);
-      }
-      // cylinder on the right
-      const cx = 700, top = 70, bottom = 380, pxL = (bottom - top - 30) / VMAX;
-      const pressNow = pAt(o, Vf), Tk = 300 * (pressNow * Vf) / (o.p1 * o.V1);
-      I.gasCylinder(ctx, { x: cx, w: 110, top, bottom, pistonY: bottom - Vf * pxL, T: Tk, t: T });
-      kit.scale(ctx, { x: cx + 61, y: bottom, from: 0, to: VMAX, px: pxL, minor: 0.5, major: 2, vertical: true, side: 1, size: 10 });
-      kit.txt(ctx, `V = ${c.n(Vf, 2)} ${c.t('л', 'L')}`, cx, 410, { size: 13, weight: 600 });
-      kit.txt(ctx, `p = ${c.n(Math.min(pressNow, 9999), 0)} ${c.t('кПа', 'kPa')}`, cx, 432, { size: 13, weight: 600 });
-      kit.txt(ctx, o.V2 >= o.V1 ? S.exp : S.comp, cx, 456, { size: 12, color: o.V2 >= o.V1 ? D.green : D.red });
-      kit.txt(ctx, S.cell, 820, 40, { size: 11, color: D.mute });
-      kit.box(ctx, 800, 52, 40, 40, 'rgba(47,138,74,0.18)', D.line, 0);
+      for (const [v, q] of pts) kit.circle(ctx, X(v), Y(q), 4, D.green, null);
+      kit.circle(ctx, X(Vs), Y(pAt(o, Vs)), 6, D.red, '#fff', 1.5);
+      kit.box(ctx, X(VMAX) - 130, GY + 8, 122, 26, 'rgba(255,255,255,0.92)', D.rule, 4);
+      kit.box(ctx, X(VMAX) - 124, GY + 14, 14, 14, 'rgba(47,138,74,0.3)', D.line, 0);
+      kit.txt(ctx, S.cell, X(VMAX) - 104, GY + 21, { size: 11, align: 'left', color: D.mute });
+      // cylinder with the volume scale, and the manometer on a hose
+      const top = CB - (VMAX + 0.6) * PXL, py = CB - Vs * PXL, l = CXc - CW / 2;
+      I.gasCylinder(ctx, { x: CXc, w: CW, top, bottom: CB, pistonY: py, T: 300 * (pAt(o, Vs) * Vs) / (o.p1 * o.V1), t: T, n: 22 });
+      kit.scale(ctx, { x: l - 6, y: CB, from: 0, to: VMAX, px: PXL, minor: VSCALE.minor, major: VSCALE.major, vertical: true, side: -1, size: 10 });
+      kit.txt(ctx, `V, ${Lu}`, l - 26, top - 4, { size: 11, color: D.mute });
+      kit.line(ctx, l - 16, py, l + 6, py, D.red, 1.5);
+      ctx.strokeStyle = D.metalDark; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(l + CW + 2, CB - 8); ctx.lineTo(700, CB - 8); ctx.lineTo(700, GYc); ctx.lineTo(GXc - GR - 7, GYc); ctx.stroke();
+      const gv = pAt(o, Vs), go = { max: GAUGE.max, minor: GAUGE.minor, major: GAUGE.major, unit: kPa, lang: c.lang };
+      kit.txt(ctx, S.gauge, GXc, GYc - GR - 20, { size: 12, weight: 600 });
+      Hg.gauge(ctx, GXc, GYc, GR, gv, go);
+      const gs = Hg.gaugeSpot(GXc, GYc, GR, gv, 0, GAUGE.max);
+      kit.inset(ctx, [gs[0] + gs[2] / 2 - 30, gs[1] + gs[3] / 2 - 18, 60, 36], [720, 190, 160, 96], () => Hg.gauge(ctx, GXc, GYc, GR, gv, { ...go, unit: '' }), S.zP);
+      kit.inset(ctx, [l - 40, py - 15, 50, 30], [720, 300, 160, 96], () => {
+        kit.scale(ctx, { x: l - 6, y: CB, from: 0, to: VMAX, px: PXL, minor: VSCALE.minor, major: VSCALE.major, vertical: true, side: -1, size: 10 });
+        for (let k = 1; k < VMAX * 10; k++) if (k % 10 && k % 5 === 0) kit.txt(ctx, c.n(k / 10, 1), l - 18, CB - (k / 10) * PXL, { size: 5, color: D.mute, align: 'right' });
+        kit.line(ctx, l - 16, py, l + 6, py, D.red, 0.8); kit.line(ctx, l - 2, top, l - 2, CB, D.ink, 3);
+      }, S.zV);
+      kit.txt(ctx, `${S.names[pi]}, p₁ = ${c.n(o.p1, 0)} ${kPa}`, 800, 420, { size: 13, weight: 600, color: COLS[pi] });
     });
-    c.msg.say(c.t('Процесті және күйлерді таңдап, шаршыларды санаңыз.', 'Choose the process and the states, then count the squares.'));
+    c.msg.say(c.t('Алдымен V₁ = 2 л кезіндегі қысымды өлшеп, кестеге жазыңыз.', 'First measure the pressure at V₁ = 2 L and record it.'));
   },
 });

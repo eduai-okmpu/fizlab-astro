@@ -3,6 +3,7 @@ import * as kit from '../../kit';
 import { BLOCKS, RULER, BALANCE, volume, massOf, density, densityRelError, densityAbsError } from './physics';
 import { mark } from '../_lib/D-mech';
 import { balance } from '../_lib/A-heat';
+import { magnifier } from '../_lib/QA-E';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -95,14 +96,14 @@ export default kit.defineLab({
       { head: S.col.ch, cell: (r) => mark(r.ok) },
     ]);
 
-    const rulerDraw = () => {
+    const rulerDraw = (k = 1) => {
       kit.box(ctx, RX - 12, RY, 140 * PXMM + 24, 34, '#f3e3b9', D.woodDark, 2);
       for (let i = 0; i <= 140; i++) {
         const x = RX + i * PXMM, L = i % 10 === 0 ? 13 : i % 5 === 0 ? 9 : 5;
-        kit.line(ctx, x, RY, x, RY + L, D.ink, 0.8);
-        if (i % 10 === 0) kit.txt(ctx, String(i / 10), x, RY + 23, { size: 10 });
+        kit.line(ctx, x, RY, x, RY + L, D.ink, (i % 10 ? 0.7 : 1) / Math.max(1, k * 0.5));
+        if (i % 10 === 0) kit.txt(ctx, String(i / 10), x, RY + (k > 1 ? 16 + 8 / k : 23), { size: k > 1 ? 16 / k : 10 });
       }
-      kit.txt(ctx, c.t('см', 'cm'), RX + 140 * PXMM + 4, RY + 23, { size: 9, color: D.mute, align: 'right' });
+      kit.txt(ctx, c.t('см', 'cm'), RX + 140 * PXMM + 20, RY + 44, { size: 10, color: D.mute, align: 'right' });
     };
     const piece = () => {
       const len = edges()[ei], other = edges()[(ei + 2) % 3], x0 = RX + off * PXMM, hgt = Math.min(70, Math.max(14, other * 1.4));
@@ -125,9 +126,10 @@ export default kit.defineLab({
       // the ruler with the chosen edge, and two magnifiers
       rulerDraw();
       const x0 = piece(), x1 = x0 + edges()[ei] * PXMM;
-      kit.inset(ctx, [x0 - 14, RY - 12, 28, 40], [300, 70, 230, 170], () => { rulerDraw(); piece(); }, S.left);
-      kit.inset(ctx, [x1 - 14, RY - 12, 28, 40], [620, 70, 230, 170], () => { rulerDraw(); piece(); }, S.right);
-      kit.txt(ctx, `${NAMES[ei]} = ?`, (x0 + x1) / 2, RY - 84, { size: 14, weight: 600, color: D.red });
+      magnifier(ctx, [x0 - 14, RY - 12, 28, 40], [300, 70, 230, 170], (k) => { rulerDraw(k); piece(); }, S.left);
+      magnifier(ctx, [x1 - 14, RY - 12, 28, 40], [620, 70, 230, 170], (k) => { rulerDraw(k); piece(); }, S.right);
+      const hg = Math.min(70, Math.max(14, edges()[(ei + 2) % 3] * 1.4));
+      kit.txt(ctx, `${NAMES[ei]} = ?`, (x0 + x1) / 2, RY - hg - 14, { size: 14, weight: 600, color: D.red });
       // balance with the block
       const pan = balance(ctx, 150, 380, c.n(mass(), 1), S.g, 170);
       kit.box(ctx, 150 - Math.min(60, a * 0.9) / 2, pan - Math.min(40, cc * 1.4), Math.min(60, a * 0.9), Math.min(40, cc * 1.4), blk().color, D.line, 2);

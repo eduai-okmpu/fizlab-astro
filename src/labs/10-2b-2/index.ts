@@ -57,7 +57,7 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Ыстық және суық суы бар ыдыстар, бір ұшы дәнекерленген түтік', t1: 'Ыстық су t₁', t2: 'Суық су t₂', d: 'Түтіктің батыру тереңдігі', move: 'Жауып, суық суға батыру', again: 'Қайта бастау', l2: 'Ауа бағанасы l₂', need: 'l₂ ұзындығын жазыңыз.', heat: 'Ауа әлі ыстық судың температурасына дейін қызған жоқ — күтіңіз.', first: 'Алдымен түтікті суық суға батырыңыз.', cool: 'Ауа әлі суыған жоқ — күтіңіз.', level: 'Алдымен ішкі және сыртқы су деңгейлерін теңестіріңіз.', ok: 'Дұрыс өлшендің!', bad: (v: string) => `Қате. l₂ = ${v} мм.`, mag: 'Ұлғайтқыш: түтіктегі су деңгейі', inner: 'ішкі деңгей', outer: 'сыртқы деңгей', cooling: 'ауа суып жатыр…', warming: 'ауа қызып жатыр…', col: { n: '№', t1: 't₁, °C', t2: 't₂, °C', l1: 'l₁, мм', l2: 'l₂, мм', rl: 'l₁/l₂', rT: 'T₁/T₂', ch: 'Тексеру' }, chart: 'l₁/l₂ қатынасының T₁/T₂ қатынасына тәуелділігі', law: 'l₁/l₂ = T₁/T₂' },
+      { scene: 'Ыстық және суық суы бар ыдыстар, бір ұшы дәнекерленген түтік', t1: 'Ыстық су t₁', t2: 'Суық су t₂', d: 'Түтіктің батыру тереңдігі', move: 'Жауып, суық суға батыру', again: 'Қайта бастау', l2: 'Ауа бағанасы l₂', need: 'l₂ ұзындығын жазыңыз.', heat: 'Ауа әлі ыстық судың температурасына дейін қызған жоқ — күтіңіз.', first: 'Алдымен түтікті суық суға батырыңыз.', cool: 'Ауа әлі суыған жоқ — күтіңіз.', level: 'Алдымен ішкі және сыртқы су деңгейлерін теңестіріңіз.', ok: 'Дұрыс өлшедіңіз!', bad: (v: string) => `Қате. l₂ = ${v} мм.`, mag: 'Ұлғайтқыш: түтіктегі су деңгейі', inner: 'ішкі деңгей', outer: 'сыртқы деңгей', cooling: 'ауа суып жатыр…', warming: 'ауа қызып жатыр…', col: { n: '№', t1: 't₁, °C', t2: 't₂, °C', l1: 'l₁, мм', l2: 'l₂, мм', rl: 'l₁/l₂', rT: 'T₁/T₂', ch: 'Тексеру' }, chart: 'l₁/l₂ қатынасының T₁/T₂ қатынасына тәуелділігі', law: 'l₁/l₂ = T₁/T₂' },
       { scene: 'Vessels of hot and cold water and a tube sealed at one end', t1: 'Hot water t₁', t2: 'Cold water t₂', d: 'Depth of the tube', move: 'Close, put into cold water', again: 'Start again', l2: 'Air column l₂', need: 'Enter the length l₂.', heat: 'The air has not warmed to the hot water temperature yet: wait.', first: 'First put the tube into the cold water.', cool: 'The air has not cooled yet: wait.', level: 'First make the water levels inside and outside equal.', ok: 'Measured correctly!', bad: (v: string) => `Wrong. l₂ = ${v} mm.`, mag: 'Magnifier: water level in the tube', inner: 'inside', outer: 'outside', cooling: 'the air is cooling…', warming: 'the air is warming…', col: { n: 'No.', t1: 't₁, °C', t2: 't₂, °C', l1: 'l₁, mm', l2: 'l₂, mm', rl: 'l₁/l₂', rT: 'T₁/T₂', ch: 'Check' }, chart: 'l₁/l₂ against T₁/T₂', law: 'l₁/l₂ = T₁/T₂' },
     );
     const st = c.stage(W, H, S.scene);
@@ -124,8 +124,8 @@ export default kit.defineLab({
       const Y = (r: number) => y + h / 2 + (r - rc) * k;
       ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
       ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h);
-      ctx.fillStyle = D.water; ctx.fillRect(x, Y(rOut), w, h); ctx.fillStyle = 'rgba(250,252,255,1)'; ctx.fillRect(cx - 20, y, 40, h);
-      ctx.fillStyle = D.water; ctx.fillRect(cx - 20, Y(lv), 40, h);
+      ctx.fillStyle = D.water; ctx.fillRect(x, Y(rOut), w, Math.max(0, y + h - Y(rOut))); ctx.fillStyle = 'rgba(250,252,255,1)'; ctx.fillRect(cx - 20, y, 40, h);
+      ctx.fillStyle = D.water; ctx.fillRect(cx - 20, Y(lv), 40, Math.max(0, y + h - Y(lv)));
       ctx.fillStyle = D.glass; ctx.fillRect(cx - 26, y, 6, h); ctx.fillRect(cx + 20, y, 6, h);
       for (let r = Math.ceil(rc - h / 2 / k); r <= rc + h / 2 / k; r++) {
         const yy = Y(r), maj = r % 10 === 0, mid = r % 5 === 0;
@@ -133,9 +133,17 @@ export default kit.defineLab({
         if (maj) kit.txt(ctx, String(r), cx + 50, yy, { size: 12, align: 'left' });
       }
       kit.line(ctx, x, Y(rOut), cx - 26, Y(rOut), D.waterLine, 2); kit.line(ctx, cx - 20, Y(lv), cx + 20, Y(lv), D.waterLine, 2);
-      kit.txt(ctx, S.outer, x + 50, Y(rOut) - 10, { size: 11, color: D.mute });
-      kit.txt(ctx, S.inner, cx, Y(lv) + 14, { size: 11, color: D.mute });
+      kit.line(ctx, cx + 20, Y(lv), cx + 26, Y(lv), D.waterLine, 2);
       ctx.restore();
+      // labels: the outer level on the left, the inner one on the right of the rule; an arrow when a level is out of view
+      const yo = Y(rOut), yi = Y(lv), inView = (q: number) => q > y + 8 && q < y + h - 8;
+      if (inView(yo)) kit.txt(ctx, S.outer, x + 50, yo - 10, { size: 11, color: D.ink, bg: 'rgba(255,255,255,0.8)' });
+      else {
+        const up = yo < y, ay = up ? y + 18 : y + h - 18;
+        kit.arrow(ctx, x + 22, up ? ay + 12 : ay - 12, x + 22, up ? ay - 10 : ay + 10, D.waterLine, 2.2, 8);
+        kit.txt(ctx, S.outer, x + 34, ay, { size: 11, color: D.ink, align: 'left', bg: 'rgba(255,255,255,0.8)' });
+      }
+      kit.txt(ctx, S.inner, x + w - 8, yi - 10, { size: 11, color: D.ink, align: 'right', bg: 'rgba(255,255,255,0.8)' });
       ctx.strokeStyle = D.line; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, w, h);
       kit.txt(ctx, S.mag, x + w / 2, y - 12, { size: 12, color: D.mute });
       kit.txt(ctx, mm, x + w - 22, y + 14, { size: 11, color: D.mute });
@@ -149,21 +157,32 @@ export default kit.defineLab({
       // hot water vessel
       A.beaker(ctx, HX, BOT, 110, 340, 318, A.waterColor(t1));
       if (!stage) tube(HX, 58, null, false);
-      E.lcd(ctx, HX, 26, 130, `t₁ = ${c.n(t1, 0)} °C`);
+      E.lcd(ctx, 270, 190, 112, `t₁ = ${c.n(t1, 0)} °C`, { label: c.t('Ыстық су', 'Hot water') });
       // cold water vessel
       A.beaker(ctx, CXV, BOT, 130, 125, BOT - SURF, A.waterColor(t2));
       const len = l(), yTop = SURF + d * PX - TUBE * PX;
+      // a stand whose clamp holds the tube near its sealed end; the clamp slides with the tube
+      kit.box(ctx, CXV + 92, BOT - 8, 70, 8, D.metalDark, null, 2);
+      kit.line(ctx, CXV + 110, BOT - 8, CXV + 110, 30, D.metal, 6);
       if (stage) {
         tube(CXV, yTop, yTop + len * PX, false);
-        kit.line(ctx, CXV + 22, yTop - 4, CXV + 60, yTop - 4, D.metalDark, 4);
-        kit.box(ctx, CXV + 60, yTop - 14, 10, 20, D.metalDark, null, 2);
+        const yc = yTop + 24;
+        kit.line(ctx, CXV + 10, yc, CXV + 110, yc, D.metalDark, 4);
+        kit.box(ctx, CXV + 102, yc - 9, 16, 18, D.metalDark, null, 3);
+        kit.box(ctx, CXV - 12, yc - 6, 24, 12, 'rgba(111,117,128,0.85)', null, 3);
         magnifier(len);
-        const gap = levelGap(len, d);
-        kit.txt(ctx, `Δh = ${c.n(Math.abs(gap), 0)} ${mm}`, MAG.x + MAG.w / 2, MAG.y + MAG.h + 18, { size: 13, color: Math.abs(gap) <= 2 ? D.green : D.mute });
+        const gap = levelGap(len, d), eq = Math.abs(gap) <= 2;
+        kit.txt(ctx, eq ? c.t('Деңгейлер теңескен', 'The levels are equal') : c.t('Деңгейлер әлі тең емес: түтікті жылжытыңыз', 'The levels are not equal yet: move the tube'), MAG.x + MAG.w / 2, MAG.y + MAG.h + 20, { size: 13, color: eq ? D.green : D.orange, weight: 600 });
+      } else {
+        const ready = Math.abs(Ta - kelvin(t1)) <= 0.5;
+        kit.box(ctx, MAG.x, MAG.y + 20, MAG.w, 150, D.soft, D.rule, 6);
+        kit.txt(ctx, c.t('1-кезең: ауаны ыстық суда қыздыру', 'Stage 1: warming the air in hot water'), MAG.x + 14, MAG.y + 42, { size: 13, weight: 600, align: 'left' });
+        kit.txt(ctx, `${c.t('Ауа бағанасы', 'Air column')}: l₁ = ${c.n(TUBE, 0)} ${mm}`, MAG.x + 14, MAG.y + 72, { size: 13, align: 'left' });
+        kit.txt(ctx, `${c.t('Ауаның температурасы', 'Air temperature')}: ${c.n(Ta - 273.15, 1)} °C`, MAG.x + 14, MAG.y + 98, { size: 13, align: 'left' });
+        kit.txt(ctx, ready ? c.t('Дайын: түтікті суық суға ауыстырыңыз', 'Ready: move the tube into the cold water') : S.warming, MAG.x + 14, MAG.y + 132, { size: 13, align: 'left', weight: 600, color: ready ? D.green : D.orange });
       }
-      E.lcd(ctx, CXV + 160, 330, 130, `t₂ = ${c.n(t2, 0)} °C`);
-      const busy = Math.abs(Ta - target) > (stage ? 0.2 : 0.5);
-      if (busy) kit.txt(ctx, stage ? S.cooling : S.warming, stage ? CXV + 160 : HX, stage ? 365 : 405, { size: 12, color: D.orange });
+      E.lcd(ctx, 270, 250, 112, `t₂ = ${c.n(t2, 0)} °C`, { label: c.t('Суық су', 'Cold water') });
+      if (stage && Math.abs(Ta - target) > 0.2) kit.txt(ctx, S.cooling, MAG.x + MAG.w / 2, MAG.y + MAG.h + 44, { size: 12, color: D.orange });
     });
     c.msg.say(c.t('Ауа ыстық суда қызғанша күтіп, түтікті суық суға ауыстырыңыз.', 'Wait for the air to warm in the hot water, then move the tube into the cold water.'));
   },

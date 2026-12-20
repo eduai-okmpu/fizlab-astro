@@ -3,6 +3,7 @@ import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import * as A from '../_lib/A-heat';
 import * as G from '../_lib/H-gas';
+import * as Q from '../_lib/QA-H';
 import { GASES } from '../10-2a-2/physics';
 import { R, ZERO_C, moles, pressure, gasConstant } from './physics';
 
@@ -57,7 +58,7 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Таразыдағы газы бар болат ыдыс, сандық манометр және термометр', gas: 'Газ', V: 'Ыдыс көлемі V', m: 'Газ массасы m', t: 'Термостат', R: 'Есептелген R', need: 'Есептеген R мәнін жазыңыз.', wait: 'Көрсетулер әлі тұрақталған жоқ — күтіңіз.', ok: 'Дұрыс есептедің!', bad: (v: string) => `Қате. R = pV/(νT) = ${v} Дж/(моль·К).`, man: 'Сандық манометр', therm: 'Сандық термометр', bal: 'Таразы (бос ыдыспен нөлге келтірілген)', vessel: 'болат ыдыс', col: { n: '№', g: 'Газ', m: 'm, г', V: 'V, л', t: 't, °C', p: 'p, кПа', nu: 'ν, моль', R: 'R, Дж/(моль·К)', ch: 'Тексеру' }, chart: 'Қысымның νT/V шамасына тәуелділігі', line: 'R = 8,31 Дж/(моль·К)' },
+      { scene: 'Таразыдағы газы бар болат ыдыс, сандық манометр және термометр', gas: 'Газ', V: 'Ыдыс көлемі V', m: 'Газ массасы m', t: 'Термостат', R: 'Есептелген R', need: 'Есептеген R мәнін жазыңыз.', wait: 'Көрсетулер әлі тұрақталған жоқ — күтіңіз.', ok: 'Дұрыс есептедіңіз!', bad: (v: string) => `Қате. R = pV/(νT) = ${v} Дж/(моль·К).`, man: 'Сандық манометр', therm: 'Сандық термометр', bal: 'Таразы (бос ыдыспен нөлге келтірілген)', vessel: 'болат ыдыс', col: { n: '№', g: 'Газ', m: 'm, г', V: 'V, л', t: 't, °C', p: 'p, кПа', nu: 'ν, моль', R: 'R, Дж/(моль·К)', ch: 'Тексеру' }, chart: 'Қысымның νT/V шамасына тәуелділігі', line: 'R = 8,31 Дж/(моль·К)' },
       { scene: 'A steel vessel of gas on a balance, a digital pressure gauge and a thermometer', gas: 'Gas', V: 'Vessel volume V', m: 'Mass of gas m', t: 'Thermostat', R: 'Calculated R', need: 'Enter the value of R you worked out.', wait: 'The readings have not settled yet: wait.', ok: 'Correct!', bad: (v: string) => `Wrong. R = pV/(νT) = ${v} J/(mol·K).`, man: 'Digital pressure gauge', therm: 'Digital thermometer', bal: 'Balance (zeroed with the empty vessel)', vessel: 'steel vessel', col: { n: 'No.', g: 'Gas', m: 'm, g', V: 'V, L', t: 't, °C', p: 'p, kPa', nu: 'ν, mol', R: 'R, J/(mol·K)', ch: 'Check' }, chart: 'Pressure against νT/V', line: 'R = 8.31 J/(mol·K)' },
     );
     const st = c.stage(W, H, S.scene);
@@ -134,7 +135,7 @@ export default kit.defineLab({
       E.lcd(ctx, 590, 50, 220, `p = ${c.n(p(), 1)} ${kPa}`, { h: 40, size: 20, label: S.man });
       E.lcd(ctx, 590, VY + 150, 220, `t = ${c.n(tNow, 1)} °C`, { h: 40, size: 20, label: S.therm });
       kit.txt(ctx, `${GASES[gi][c.lang]}: M = ${c.n(M(), 2)} ${c.t('г/моль', 'g/mol')}`, 590, 140, { size: 14, weight: 600 });
-      kit.txt(ctx, `R = ? ${c.t('Дж/(моль·К)', 'J/(mol·K)')}`, 590, 320, { size: 13, color: D.mute });
+      Q.infoCard(ctx, 470, 286, 240, [[c.t('зат мөлшері', 'amount'), 'ν = m/M'], [c.t('абсолют температура', 'absolute temperature'), 'T = t + 273'], [c.t('газ тұрақтысы', 'gas constant'), 'R = pV/(νT) = ?']], { gap: 22, size: 12, title: c.t('Есептеу', 'Work out') });
     });
     c.msg.say(c.t('Газды, көлемді, массаны және температураны таңдап, R есептеңіз.', 'Choose the gas, the volume, the mass and the temperature, and work out R.'));
   },

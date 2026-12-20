@@ -35,3 +35,29 @@ export function path(proc: Process, E: number, n = 40): [number, number][] {
   for (let i = 0; i <= n; i++) { const s = after(proc, (E * i) / n); pts.push([s.V * 1000, s.p / 1000]); }
   return pts;
 }
+
+/** Instrument scales: thermometer (K), manometer (kPa) and the volume scale on the cylinder (L). */
+export const SCALES = {
+  T: { min: 260, max: 480, minor: 2, major: 20 },
+  p: { max: 400, minor: 5, major: 50 },
+  V: { max: 2.5, minor: 0.05, major: 0.5 },
+};
+
+/**
+ * Work of the gas, J, worked out from the readings after the process (V₂ in L,
+ * p₂ in kPa) and the known starting state: 0, p₁ΔV, νRT₁·ln(V₂/V₁) or
+ * 3/2·(p₁V₁ − p₂V₂) for the adiabatic process.
+ */
+export function workFrom(proc: Process, V2L: number, p2kPa: number, nu = NU, T = T0, V = V0): number {
+  const p1 = pressure(T, V, nu), V2 = V2L / 1000;
+  if (proc === 'V') return 0;
+  if (proc === 'p') return p1 * (V2 - V);
+  if (proc === 'T') return p1 * V * Math.log(V2 / V);
+  return 1.5 * (p1 * V - p2kPa * 1000 * V2);
+}
+
+/** Change of internal energy, J, from the thermometer reading T₂ (K). */
+export const deltaUFrom = (T2: number, nu = NU, T = T0): number => deltaU(T2 - T, nu);
+
+/** Share of the heat that goes into internal energy, ΔU/Q: 1, 3/5 and 0 for the isochoric, isobaric and isothermal processes. */
+export const shareU = (proc: Process): number => (proc === 'V' ? 1 : proc === 'p' ? 0.6 : proc === 'T' ? 0 : NaN);

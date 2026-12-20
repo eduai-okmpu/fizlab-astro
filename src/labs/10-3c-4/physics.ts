@@ -5,7 +5,7 @@ export const MATERIALS = [
   { id: 'steel', rho: 0.12 },
 ] as const; // Ω·mm²/m
 export type MatId = (typeof MATERIALS)[number]['id'];
-export const DIAMS = [0.3, 0.5]; // mm
+export const DIAMS = [0.32, 0.56]; // mm, thin and thick wire
 export const R0 = 2; // Ω, protective resistor
 export const WIRE = 1; // m, whole length of the wire
 

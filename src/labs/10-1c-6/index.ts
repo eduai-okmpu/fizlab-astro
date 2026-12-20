@@ -3,6 +3,7 @@ import * as kit from '../../kit';
 import { I0, MD, R_OUT, inertia, momentum, omegaAfter, energy, period, omegaFrom } from './physics';
 import { stopwatch, mark } from '../_lib/D-mech';
 import { discSide } from '../_lib/G-mech';
+import { infoCard } from '../_lib/QA-G';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -51,7 +52,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 460, CX = 260, FY = 400, PXM = 210, HY = 190;
+const W = 900, H = 460, CX = 240, FY = 410, PXM = 140, HY = 170, TX = 770, TY = 150, PXT = 110;
 
 export default kit.defineLab({
   sheet,
@@ -110,38 +111,66 @@ export default kit.defineLab({
         }
       }
       st.begin();
-      // platform
-      kit.box(ctx, CX - 12, FY - 40, 24, 40, D.metalDark, null, 2);
+      kit.box(ctx, 20, FY + 10, 440, 10, D.table, null, 0);
+      // the stool: a base, an axle and a turning disc with a red mark
       kit.box(ctx, CX - 90, FY, 180, 10, '#868e96', null, 3);
-      discSide(ctx, CX, FY - 46, 120, 24, '#dee2e6', 10);
+      kit.box(ctx, CX - 10, FY - 38, 20, 38, D.metalDark, null, 2);
+      discSide(ctx, CX, FY - 46, 112, 22, '#dee2e6', 10);
       const ux = Math.cos(phi), uz = Math.sin(phi);
-      kit.circle(ctx, CX + 116 * ux, FY - 46 + 22 * uz, 5, uz > -0.2 ? D.red : '#f1a9a0', null);
-      // the person: legs, body, head, arms and dumbbells (depth makes the far one look smaller)
-      ctx.strokeStyle = '#3d4048'; ctx.lineWidth = 10; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(CX - 14, FY - 52); ctx.lineTo(CX - 8, HY + 90); ctx.moveTo(CX + 14, FY - 52); ctx.lineTo(CX + 8, HY + 90); ctx.stroke();
-      ctx.strokeStyle = '#4a6fa5'; ctx.lineWidth = 34; ctx.beginPath(); ctx.moveTo(CX, HY + 84); ctx.lineTo(CX, HY + 14); ctx.stroke();
+      kit.circle(ctx, CX + 108 * ux, FY - 46 + 20 * uz, 5, uz > -0.2 ? D.red : '#f1a9a0', null);
+      // the person, seen from the side: the arms swing round with the stool
+      const shoulder = HY + 22, arms = [1, -1].map((sg) => ({ x: CX + sg * rr * PXM * ux, z: sg * uz }));
+      arms.sort((p, q) => p.z - q.z);
+      const arm = (a: { x: number; z: number }) => {
+        ctx.strokeStyle = '#3f6aa8'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(CX + Math.sign(a.x - CX) * 14, shoulder); ctx.lineTo(a.x, shoulder + 5 * a.z); ctx.stroke(); ctx.lineCap = 'butt';
+        const k = 1 + 0.18 * a.z, y = shoulder + 5 * a.z;
+        kit.box(ctx, a.x - 4 * k, y - 15 * k, 8 * k, 30 * k, '#495057', D.ink, 2);
+        kit.box(ctx, a.x - 9 * k, y - 15 * k, 18 * k, 8 * k, '#343a40', null, 2);
+        kit.box(ctx, a.x - 9 * k, y + 7 * k, 18 * k, 8 * k, '#343a40', null, 2);
+      };
+      arm(arms[0]);
+      // legs and shoes
+      ctx.strokeStyle = '#2f3440'; ctx.lineWidth = 13; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(CX - 11, FY - 56); ctx.lineTo(CX - 9, HY + 112); ctx.moveTo(CX + 11, FY - 56); ctx.lineTo(CX + 9, HY + 112); ctx.stroke();
       ctx.lineCap = 'butt';
-      kit.circle(ctx, CX, HY - 28, 22, '#f0c8a8', '#c49a7a', 1);
-      const arms = [1, -1].map((s) => ({ x: CX + s * rr * PXM * ux, z: s * uz }));
-      arms.sort((a, b) => a.z - b.z);
-      for (const a of arms) {
-        ctx.strokeStyle = '#4a6fa5'; ctx.lineWidth = 9; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(CX, HY + 14); ctx.lineTo(a.x, HY + 14 + 6 * a.z); ctx.stroke(); ctx.lineCap = 'butt';
-        const k = 1 + 0.15 * a.z;
-        kit.box(ctx, a.x - 7 * k, HY + 2 + 6 * a.z, 14 * k, 24 * k, '#495057', D.ink, 2);
-      }
-      // sensor and timer
-      kit.box(ctx, CX + 132, FY - 60, 22, 26, '#343a40', null, 3);
-      kit.txt(ctx, S.sensor, CX + 143, FY - 22, { size: 10, color: D.mute });
-      stopwatch(ctx, 620, 100, lap ? c.n(lap, 2) : '—', S.lap, !!L && !lap);
+      kit.box(ctx, CX - 26, FY - 60, 22, 9, '#1d2027', null, 4); kit.box(ctx, CX + 4, FY - 60, 22, 9, '#1d2027', null, 4);
+      // torso, neck and head
+      kit.box(ctx, CX - 24, HY + 8, 48, 108, '#4a77b8', '#33598f', 14);
+      kit.box(ctx, CX - 6, HY - 6, 12, 16, '#e7b893', null, 3);
+      kit.circle(ctx, CX, HY - 24, 21, '#f0c8a8', '#c49a7a', 1);
+      ctx.fillStyle = '#5b4636'; ctx.beginPath(); ctx.arc(CX, HY - 28, 21, Math.PI * 1.05, Math.PI * 1.95); ctx.fill();
+      arm(arms[1]);
+      // sensor beside the disc
+      kit.box(ctx, CX + 124, FY - 62, 22, 26, '#343a40', null, 3);
+      kit.circle(ctx, CX + 126, FY - 49, 3, Math.abs(Math.atan2(uz, ux)) < 0.25 && L ? D.red : '#868e96', null);
+      kit.txt(ctx, S.sensor, CX + 135, FY - 24, { size: 10, color: D.mute });
+      // top view: the platform, the arms and the dumbbells turning at ω
+      kit.box(ctx, TX - 115, TY - 128, 232, 252, '#fbfcfd', D.rule, 6);
+      kit.txt(ctx, c.t('Жоғарыдан қарағанда', 'Seen from above'), TX - 105, TY - 114, { size: 11, color: D.mute, align: 'left' });
+      kit.circle(ctx, TX, TY, 0.8 * PXT + 16, 'rgba(0,0,0,0)', D.rule, 1);
+      ctx.setLineDash([3, 4]); kit.circle(ctx, TX, TY, rr * PXT, 'rgba(0,0,0,0)', D.ac, 1); ctx.setLineDash([]);
+      kit.circle(ctx, TX, TY, 52, '#e9ecef', D.line, 1.5);
+      const dx = Math.cos(-phi), dy = Math.sin(-phi), ex = TX + rr * PXT * dx, ey = TY + rr * PXT * dy, fx = TX - rr * PXT * dx, fy = TY - rr * PXT * dy;
+      ctx.strokeStyle = '#3f6aa8'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(fx, fy); ctx.stroke(); ctx.lineCap = 'butt';
+      ctx.fillStyle = '#4a77b8'; ctx.beginPath(); ctx.ellipse(TX, TY, 27, 13, -phi, 0, Math.PI * 2); ctx.fill();
+      kit.circle(ctx, TX, TY, 12, '#f0c8a8', '#c49a7a', 1);
+      for (const [px, py] of [[ex, ey], [fx, fy]]) kit.circle(ctx, px, py, 9, '#495057', D.ink, 1.5);
+      kit.circle(ctx, TX + 52 * Math.cos(-phi + 0.9), TY + 52 * Math.sin(-phi + 0.9), 4, D.red, null);
+      kit.line(ctx, TX, TY, ex, ey, D.ac, 1);
+      kit.txt(ctx, 'r', (TX + ex) / 2 - 8 * dy, (TY + ey) / 2 + 8 * dx, { size: 13, weight: 700, color: D.ac });
+      // turning arrow (the stool turns anticlockwise seen from above)
+      const RA = 0.8 * PXT + 22;
+      ctx.strokeStyle = D.violet; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(TX, TY, RA, 0.55, -0.25, true); ctx.stroke();
+      kit.arrow(ctx, TX + RA * Math.cos(-0.15), TY + RA * Math.sin(-0.15), TX + RA * Math.cos(-0.4), TY + RA * Math.sin(-0.4), D.violet, 2, 9);
+      kit.txt(ctx, 'ω', TX + 92, TY + 84, { size: 15, weight: 700, color: D.violet });
+      // sensor display and values
+      stopwatch(ctx, 540, 96, lap ? c.n(lap, 2) : '—', S.lap, !!L && !lap);
       const I = inertia(rr);
-      kit.txt(ctx, `r = ${c.n(rr, 2)} ${S.m},  I = I₀ + 2mr² = ${c.n(I, 2)} ${c.t('кг·м²', 'kg·m²')}`, 480, 210, { size: 13, align: 'left' });
-      kit.txt(ctx, `I₀ = ${c.n(I0, 1)} ${c.t('кг·м²', 'kg·m²')},  m = ${c.n(MD, 0)} ${c.t('кг', 'kg')}`, 480, 234, { size: 12, align: 'left', color: D.mute });
-      kit.txt(ctx, 'ω', 490, 258, { size: 12, align: 'left', color: D.mute });
-      // bar: how fast it turns now
-      const wn = w();
-      kit.box(ctx, 510, 250, 300, 14, '#f1f3f5', D.rule, 3);
-      kit.box(ctx, 510, 250, Math.min(300, wn * 30), 14, '#74c0fc', null, 3);
+      infoCard(ctx, 470, 296, 410, [
+        [`r = ${c.n(rr, 2)} ${S.m},  I = I₀ + 2mr² = ${c.n(I, 2)} ${c.t('кг·м²', 'kg·m²')}`, D.ink, true],
+        [`I₀ = ${c.n(I0, 1)} ${c.t('кг·м²', 'kg·m²')},  m = ${c.n(MD, 0)} ${c.t('кг', 'kg')} ${c.t('(бір гантель)', '(each dumbbell)')}`, D.mute],
+      ], { size: 13 });
     });
     c.msg.say(S.start);
   },

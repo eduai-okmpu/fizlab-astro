@@ -2,6 +2,8 @@
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import * as G from '../_lib/H-gas';
+import * as Q from '../_lib/QA-H';
+import { zoom } from '../_lib/QA-A';
 import { V0, P0, T0, boyle, quickT, relax, pressure } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -110,10 +112,10 @@ export default kit.defineLab({
       // tube from the nozzle to the gauge
       ctx.strokeStyle = '#6f7580'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(SX - 26, SY); ctx.lineTo(96, SY); ctx.lineTo(96, GY); ctx.lineTo(GX - GR - 7, GY); ctx.stroke();
       const warm = kit.clamp((T - T0) / 20, -1, 1);
-      G.syringe(ctx, SX, SY, SL, SMAX, V, { minor: 1, major: 10, unit: mL, gas: warm > 0 ? `rgba(240,170,120,${0.3 + 0.4 * warm})` : `rgba(160,200,245,${0.45 - 0.3 * warm})` });
+      Q.syringeTop(ctx, SX, SY, SL, SMAX, V, { minor: 1, major: 10, unit: mL, lang: c.lang, gas: warm > 0 ? `rgba(240,170,120,${0.3 + 0.4 * warm})` : `rgba(160,200,245,${0.45 - 0.3 * warm})` });
       kit.txt(ctx, S.drag, SX + V * px + SL + 15, SY + 44, { size: 11, color: D.mute });
       G.gauge(ctx, GX, GY, GR, shown, { max: PMAX, minor: 5, major: 50, unit: c.t('кПа', 'kPa'), lang: c.lang, title: S.gauge });
-      kit.inset(ctx, G.gaugeSpot(GX, GY, GR, shown, 0, PMAX), [470, 40, 220, 140], () => G.gauge(ctx, GX, GY, GR, shown, { max: PMAX, minor: 5, major: 50, unit: '', lang: c.lang }), S.zoom);
+      zoom(ctx, Q.gaugeSpotWide(GX, GY, GR, shown, 0, PMAX), [470, 40, 220, 140], () => G.gauge(ctx, GX, GY, GR, shown, { max: PMAX, minor: 5, major: 50, unit: '', lang: c.lang }), S.zoom);
       E.lcd(ctx, 790, 110, 150, `t = ${c.n(T - 273.15, 1)} °C`, { label: c.t('Термометр', 'Thermometer'), size: 16 });
       kit.txt(ctx, `V = ${c.n(V, 0)} ${mL}`, 790, 160, { size: 15, weight: 600 });
     });

@@ -20,3 +20,10 @@ export const dropVolume = (sigma: number, rho: number, d = D_TIP): number => (si
 export const sigmaFrom = (V: number, N: number, rho: number, d = D_TIP): number => (rho * G * V) / (N * Math.PI * d);
 /** Mass of one drop, kg. */
 export const dropMass = (sigma: number, d = D_TIP): number => (sigma * Math.PI * d) / G;
+
+/** Least-squares slope of a line through the origin, y = kx (for V against N: the volume of one drop). */
+export function slope0(pts: [number, number][]): number {
+  let sxy = 0, sxx = 0;
+  for (const [x, y] of pts) { sxy += x * y; sxx += x * x; }
+  return sxx > 0 ? sxy / sxx : 0;
+}

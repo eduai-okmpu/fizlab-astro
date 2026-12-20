@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import * as I from '../_lib/I-field';
 import * as B from '../_lib/B-circuit';
+import * as QI from '../_lib/QA-I';
 import { potential, field, equipotential, K, type Q } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -84,7 +85,7 @@ export default kit.defineLab({
       table.add({ c: cfg, x: P.x, y: P.y, r, v, t, ok });
       if (r !== null) { meas.points.push([100 / r, v]); chart.draw(); }
       c.msg.say(ok ? S.ok : S.bad(c.n(t, 0)));
-      c.result({ config: cfg, x_cm: P.x, y_cm: P.y, ...(r === null ? {} : { r_cm: r }), phi_read_V: v, phi_true_V: t });
+      c.result({ config: cfg, x_cm: P.x, y_cm: NY - P.y, ...(r === null ? {} : { r_cm: r }), phi_read_V: v, phi_true_V: t });
     }, 'pri');
     const trB = c.button(S.trace, () => {
       const pts = equipotential(qs(), P.x / 100, P.y / 100, [0, 0, NX / 100, NY / 100]);
@@ -96,7 +97,7 @@ export default kit.defineLab({
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
       { head: S.col.c, cell: (r) => S[r.c] },
-      { head: S.col.p, cell: (r) => `${r.x}; ${r.y}` },
+      { head: S.col.p, cell: (r) => `${r.x}; ${NY - r.y}` },
       { head: S.col.r, cell: (r) => (r.r === null ? '—' : c.n(r.r, 1)) },
       { head: S.col.v, cell: (r) => c.n(r.v, 0) },
       { head: S.col.t, cell: (r) => c.n(r.t, 1) },
@@ -116,6 +117,7 @@ export default kit.defineLab({
       st.begin();
       I.grid(ctx, GX, GY, NX * PX, NY * PX, PX, { major: 5, label: (i) => String(i) });
       kit.txt(ctx, c.t('x, см', 'x, cm'), GX + NX * PX, GY + NY * PX + 26, { size: 11, align: 'right', color: D.mute });
+      kit.txt(ctx, c.t('y, см', 'y, cm'), GX + 4, GY - 12, { size: 11, align: 'left', color: D.mute });
       ctx.save(); ctx.beginPath(); ctx.rect(GX, GY, NX * PX, NY * PX); ctx.clip();
       for (let i = 1; i < NX; i += 2) for (let j = 1; j < NY; j += 2) {
         if (CHARGES[cfg].some(([qx, qy]) => Math.hypot(qx - i, qy - j) < 0.8)) continue;
@@ -128,14 +130,16 @@ export default kit.defineLab({
         ctx.stroke(); ctx.setLineDash([]);
       }
       ctx.restore();
+      if (cfg === 'one') kit.line(ctx, GX + 10 * PX, GY + 7 * PX, GX + P.x * PX, GY + P.y * PX, D.mute, 1, [3, 3]);
       for (const [qx, qy, q] of CHARGES[cfg]) I.charge(ctx, GX + qx * PX, GY + qy * PX, q, 12, `${q > 0 ? '+' : '−'}${QN} ${c.t('нКл', 'nC')}`);
       const px = GX + P.x * PX, py = GY + P.y * PX;
-      if (cfg === 'one') kit.line(ctx, GX + 10 * PX, GY + 7 * PX, px, py, D.mute, 1, [3, 3]);
       kit.circle(ctx, px, py, 6, '#fff', D.ink, 2); kit.txt(ctx, 'P', px + 12, py - 12, { size: 13, weight: 700, bg: 'rgba(255,255,255,0.8)' });
       kit.txt(ctx, S.drag, GX + NX * PX / 2, 430, { size: 12, color: D.mute });
       const v = phi(), R = RANGES[cfg];
-      B.dial(ctx, M, v, R, { letter: 'V', unit: S.u, lang: c.lang, title: 'φ' });
-      kit.inset(ctx, B.dialSpot(M, v, R), [M.x, 250, M.w, 110], () => B.dial(ctx, M, v, R, { letter: 'V', unit: S.u, lang: c.lang, title: 'φ' }), S.zoom);
+      QI.caption(ctx, c.t('Вольтметр: зонд потенциалы φ', 'Voltmeter: potential φ of the probe'), M.x + M.w / 2, M.y - 14);
+      B.dial(ctx, M, v, R, { letter: 'V', unit: S.u, lang: c.lang });
+      const ds = B.dialSpot(M, v, R);
+      kit.inset(ctx, [ds[0] - 8, ds[1] - 10, ds[2] + 16, ds[3] + 12], [M.x, 250, M.w, 110], () => B.dial(ctx, M, v, R, { letter: 'V', unit: S.u, lang: c.lang }), S.zoom);
       kit.txtWrap(ctx, c.t('Жасыл сызық — эквипотенциал; сұр нұсқамалар — кернеулік бағыты.', 'Green line: equipotential; grey arrows: field direction.'), 730, 392, 290, { size: 12, color: D.mute, align: 'center' });
     });
     c.msg.say(c.t('Зондты орналастырып, вольтметрден потенциалды оқыңыз.', 'Place the probe and read the potential on the voltmeter.'));

@@ -1,149 +1,228 @@
-/** 10.4B-2 Lenz's rule: predict the induced current and the motion of an aluminium ring, then check on a Lenz rocker. */
+/** 10.4B-2 Lenz's rule: a magnet falls through tubes of different metals; time the fall between two light gates, see the coil current change sign, and find the braking coefficient k = mg/v. */
 import * as kit from '../../kit';
-import { SITUATIONS, current, force, facePole, type Pole, type Motion, type Ring, type Turn, type Force } from './physics';
-import { drawBar } from '../_lib/C-magnet';
-import { tag } from '../_lib/K-mag';
+import { TUBES, H_TUBE, M_MAG, G, R_LOOP, SIGMA_CU, braking, terminal, speedAt, fallen, fallTime, coilEmf, brakingFrom } from './physics';
+import { dial, wire } from '../_lib/B-circuit';
+import { panel, ringCurrent, timerBox, axes, plotPts, cylMagnet, type Win } from '../_lib/QA-K';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
-    aim: 'Ленц ережесін тексеру: индукциялық токтың бағытын және оның магнитпен әсерлесуін алдын ала болжап, тәжірибеде тексеру.',
-    equipment: ['Ленц құралы: тірек инеде еркін айналатын білікше, оның ұштарында тұйық және кесілген алюминий сақиналар', 'Жолақ магнит'],
+    aim: 'Ленц ережесін тексеру: металл құбырдың ішімен құлаған магниттің тежелуін өлшеу және катушкадағы индукциялық токтың бағытын анықтау.',
+    equipment: ['Ұзындығы $1$ м-ден асатын мыс, алюминий, жез, тот баспайтын болат, тілігі бар мыс және пластик құбырлар', 'Неодим магнит (цилиндр, $m = 10,2$ г)', 'Арақашықтығы $h = 1,00$ м екі фотодатчик және электрондық секундомер', 'Құбырдың ортасына кигізілген катушка ($200$ орам) және центрі нөлдік гальванометр'],
     theory: [
-      'Ленц ережесі: тұйық контурда пайда болатын индукциялық токтың магнит өрісі осы токты тудырған магнит ағынының өзгерісіне қарсы әрекет етеді. Фарадей заңындағы минус таңбасы осыны білдіреді: $$ε_i = -{ΔΦ}/{Δt}$$',
-      'Магнит жақындағанда ағын артады, сондықтан сақинаның магнитке қараған беті магниттің полюсімен аттас полюске айналады да, сақина тебіледі. Магнит алыстағанда ағын кемиді, беті әр аттас полюске айналады да, сақина тартылады.',
-      'Магнитке қараған бетінде ток сағат тіліне қарсы ағатын болса, ол бет — солтүстік ($N$) полюс, сағат тілімен ағатын болса — оңтүстік ($S$) полюс. Кесілген сақинада ЭҚК пайда болады, бірақ тізбек тұйық емес, ток жоқ.',
+      'Ленц ережесі: индукциялық токтың магнит өрісі осы токты тудырған магнит ағынының өзгерісіне қарсы әрекет етеді: $$ε_i = -{ΔΦ}/{Δt}$$',
+      'Магнит металл құбырдың ішімен құлағанда құбыр қабырғасында сақина тәрізді құйынды токтар пайда болады. Магниттің астындағы сақиналар оны тебеді, үстіндегілері тартады: екеуі де қозғалысқа қарсы әрекет етеді. Тежеу күші жылдамдыққа пропорционал: $F = kv$, ал $k$ коэффициенті құбыр материалының меншікті электр өткізгіштігіне $σ$ және қабырғаның қалыңдығына $d$ пропорционал.',
+      'Жылдамдық тез тұрақталады: $kv = mg$. Сонда магнит бірқалыпты құлайды, және $$v = h/t, k = {mg}/v = {mgt}/h$$',
+      'Магнит катушкаға жақындағанда катушка арқылы өтетін ағын артады, алыстағанда кемиді, сондықтан гальванометр тілі алдымен бір жаққа, сосын екінші жаққа ауытқиды. Магнит жақындағанда катушканың жоғарғы беті магниттің төменгі полюсімен аттас полюске айналады.',
     ],
     steps: [
-      '«Жаңа жағдай» батырмасын басыңыз: сақина, магниттің полюсі және қозғалыс бағыты беріледі.',
-      'Ленц ережесі бойынша сақинадағы токтың бағытын (магнит жақтан қарағанда) және сақина не істейтінін болжаңыз.',
-      '«Тексеру» батырмасын басыңыз. Тәжірибе көрсетіледі, болжам кестеге жазылып, тексеріледі.',
-      'Барлық сегіз жағдайды тексеріп, қорытынды жасаңыз.',
+      '«Мыс» құбырын, $d = 1,5$ мм қалыңдықты және «N полюсі төменде» күйін таңдаңыз. «Жіберу» батырмасын басып, магниттің құлауын, құйынды токтарды және гальванометрді бақылаңыз.',
+      'Магнит төменгі фотодатчиктен өткенде секундомерден уақытты $t$ оқып, енгізіңіз. $i(t)$ графигінен гальванометрдің алғашқы ауытқу таңбасын ($+$ немесе $−$) таңдап, «Кестеге жазу» батырмасын басыңыз.',
+      'Магнитті аударып («S полюсі төменде»), тәжірибені қайталаңыз. Уақыт пен ауытқу таңбасы өзгерді ме?',
+      'Басқа құбырлар мен қалыңдықтар үшін кемінде $6$ өлшеу жасаңыз. $k(σd)$ графигіндегі нүктелерді теориялық түзумен салыстырыңыз.',
     ],
     questions: [
-      'Неге магнит жақындағанда тұйық сақина тебіледі, ал алыстағанда тартылады?',
-      'Неге кесілген сақина магнитке әсер етпейді?',
-      'Ленц ережесі энергияның сақталу заңымен қалай байланысты?',
-      'Магнит жақындағанда сақинадағы токтың магнит өрісі магнит өрісімен бағыттас па, әлде қарама-қарсы ма?',
+      'Неге магнит мыс құбырда баяу, ал пластик құбырда еркін құлайды? Өз өлшеген уақыттарыңызды келтіріңіз.',
+      'Гальванометрдің алғашқы ауытқу таңбасы магниттің қай полюсі төменде екеніне қалай тәуелді? Ленц ережесімен түсіндіріңіз: магнит жақындағанда катушканың жоғарғы бетінде қай полюс пайда болды?',
+      'Құлау уақыты магниттің қай полюсі төменде екеніне тәуелді ме? Неге?',
+      'Неге тілігі бар мыс құбырдың нүктесі түзуден алыс жатыр? Мыс құбырда магниттің потенциалдық энергиясы неге айналады?',
     ],
   },
   en: {
-    aim: 'To test Lenz’s rule: to predict the direction of the induced current and how it interacts with the magnet, and then to check it in an experiment.',
-    equipment: ['A Lenz rocker: a light beam turning freely on a needle, with a closed and a cut aluminium ring at its ends', 'A bar magnet'],
+    aim: 'To test Lenz’s rule: to measure how a metal tube brakes a magnet falling through it, and to find the direction of the current induced in a coil.',
+    equipment: ['Tubes more than $1$ m long: copper, aluminium, brass, stainless steel, copper with a lengthwise slit, and plastic', 'A neodymium magnet (a cylinder, $m = 10.2$ g)', 'Two light gates $h = 1.00$ m apart and an electronic stopwatch', 'A coil ($200$ turns) round the middle of the tube and a centre-zero galvanometer'],
     theory: [
-      'Lenz’s rule: the magnetic field of the induced current in a closed circuit opposes the change of magnetic flux that causes the current. This is what the minus sign in Faraday’s law means: $$ε_i = -{ΔΦ}/{Δt}$$',
-      'When the magnet approaches, the flux grows, so the face of the ring turned to the magnet becomes a like pole and the ring is repelled. When the magnet moves away, the flux falls, the face becomes an unlike pole and the ring is attracted.',
-      'If the current on the face turned to the magnet flows anticlockwise, that face is a north ($N$) pole; if clockwise, a south ($S$) pole. In the cut ring an EMF is induced, but the circuit is not closed, so no current flows.',
+      'Lenz’s rule: the magnetic field of the induced current opposes the change of magnetic flux that causes it: $$ε_i = -{ΔΦ}/{Δt}$$',
+      'When a magnet falls through a metal tube, ring-shaped eddy currents are induced in the wall. The rings below the magnet repel it and the rings above attract it: both act against the motion. The braking force is proportional to the speed, $F = kv$, and the coefficient $k$ is proportional to the electrical conductivity $σ$ of the metal and to the wall thickness $d$.',
+      'The speed soon becomes steady, when $kv = mg$. Then the magnet falls uniformly, and $$v = h/t, k = {mg}/v = {mgt}/h$$',
+      'As the magnet approaches the coil the flux through it grows, and as it leaves the flux falls, so the galvanometer needle swings first one way and then the other. While the magnet approaches, the upper face of the coil becomes a pole like the lower pole of the magnet.',
     ],
     steps: [
-      'Press "New situation": the ring, the pole of the magnet and the direction of motion are given.',
-      'Use Lenz’s rule to predict the direction of the current in the ring (as seen from the magnet) and what the ring will do.',
-      'Press "Check". The experiment is shown, and your prediction goes into the table and is checked.',
-      'Check all eight situations and write your conclusion.',
+      'Choose the copper tube, $d = 1.5$ mm and "N pole down". Press "Start the drop" and watch the magnet fall, the eddy currents and the galvanometer.',
+      'When the magnet passes the lower light gate, read the time $t$ on the stopwatch and enter it. From the $i(t)$ graph choose the sign ($+$ or $−$) of the first swing of the galvanometer and press "Record in the table".',
+      'Turn the magnet over ("S pole down") and repeat. Did the time change? Did the sign of the swing change?',
+      'Make at least $6$ runs with other tubes and thicknesses. Compare the points on the $k(σd)$ graph with the theoretical line.',
     ],
     questions: [
-      'Why is the closed ring repelled by an approaching magnet and attracted by a receding one?',
-      'Why does the cut ring not react to the magnet?',
-      'How is Lenz’s rule connected with the law of conservation of energy?',
-      'When the magnet approaches, is the field of the ring’s current in the same direction as the magnet’s field or opposite?',
+      'Why does the magnet fall slowly in the copper tube and freely in the plastic one? Quote the times you measured.',
+      'How does the sign of the first swing depend on which pole of the magnet is down? Explain with Lenz’s rule which pole appeared on the upper face of the coil as the magnet approached.',
+      'Does the fall time depend on which pole is down? Why?',
+      'Why does the point for the slit copper tube lie far from the line? In the copper tube, what does the magnet’s potential energy turn into?',
     ],
   },
 };
 
-const W = 900, H = 460, PX = 290, PY = 200, L = 130, NEAR = 212, FAR = 330, VX = 740, VY = 175;
+const W = 900, H = 470, TX = 150, TW = 46, GT = 56, GB = 436, PXM = (GB - GT) / H_TUBE, YC = GT + PXM * 0.5, STOP = 1.03;
+const GAL = { x: 250, y: 16, w: 200, h: 168 };
+const LOG: Win = { x: 298, y: 252, w: 340, h: 168, x0: 0, x1: 1, y0: -1, y1: 1 };
+const RANGES = [0.2, 0.5, 1, 2, 5, 10];
+const SLOPE = ((M_MAG * G) / 0.12) / (SIGMA_CU * 1.5e-3); // N·s/m per siemens of σd
+type Row = { tube: number; d: number; nd: boolean; t: number; sign: string; ok: boolean };
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Ленц құралы жоғарыдан: айналатын білікше, тұйық және кесілген сақиналар, жолақ магнит', I: 'Сақинадағы ток (магнит жақтан)', F: 'Сақина не істейді?', turns: { cw: 'сағат тілімен', ccw: 'сағат тіліне қарсы', none: 'ток жоқ' }, forces: { repel: 'тебіледі', attract: 'тартылады', none: 'қозғалмайды' }, rings: { closed: 'тұйық', cut: 'кесілген' }, moves: { in: 'жақындайды', out: 'алыстайды' }, fresh: 'Жаңа жағдай', check: 'Тексеру', task: (r: string, p: string, m: string) => `Сақина: ${r}. Магнит ${p} полюсімен ${m}.`, ok: 'Дұрыс болжам!', bad: (a: string, b: string) => `Болжам қате. Ток: ${a}, сақина ${b}.`, again: 'Жаңа жағдай алыңыз.', score: (a: number, b: number) => `Дұрыс: ${a} / ${b}`, view: 'Магнит жақтан қарағанда', face: 'Сақинаның беті', Bm: 'B магниттің', Bi: 'B индукциялық', hidden: 'Болжаңыз да, «Тексеру» басыңыз', up: 'жоғары — магниттен әрі қарай', pivot: 'тірек', col: { n: '№', r: 'Сақина', p: 'Полюс', m: 'Магнит', I: 'Болжам: ток', F: 'Болжам: сақина', a: 'Жауап', ch: 'Тексеру' } },
-      { scene: 'A Lenz rocker from above: a turning beam, a closed ring and a cut ring, and a bar magnet', I: 'Current in the ring (seen from the magnet)', F: 'What does the ring do?', turns: { cw: 'clockwise', ccw: 'anticlockwise', none: 'no current' }, forces: { repel: 'repelled', attract: 'attracted', none: 'stays still' }, rings: { closed: 'closed', cut: 'cut' }, moves: { in: 'approaches', out: 'moves away' }, fresh: 'New situation', check: 'Check', task: (r: string, p: string, m: string) => `Ring: ${r}. The magnet, ${p} pole first, ${m}.`, ok: 'Your prediction is right!', bad: (a: string, b: string) => `Wrong prediction. Current: ${a}, the ring is ${b}.`, again: 'Get a new situation.', score: (a: number, b: number) => `Correct: ${a} of ${b}`, view: 'Seen from the magnet', face: 'Face of the ring', Bm: 'B of the magnet', Bi: 'B induced', hidden: 'Predict, then press "Check"', up: 'up = away from the magnet', pivot: 'pivot', col: { n: 'No.', r: 'Ring', p: 'Pole', m: 'Magnet', I: 'Predicted current', F: 'Predicted ring', a: 'Answer', ch: 'Check' } },
+      { scene: 'Тік құбыр, ішімен құлайтын магнит, екі фотодатчик, секундомер, құбырдың ортасындағы катушка, гальванометр, ток графигі және құйынды токтардың үлкейтілген суреті', tube: 'Құбыр', d: 'Қабырғаның қалыңдығы d', pole: 'Магниттің орналасуы', poles: ['N полюсі төменде', 'S полюсі төменде'], go: 'Жіберу', t: 'Құлау уақыты t', sw: 'Гальванометрдің алғашқы ауытқуы', sws: ['таңдаңыз', '+', '−'], need: 'Уақытты енгізіп, ауытқу таңбасын таңдаңыз.', notyet: 'Алдымен магнитті жіберіп, оның төменгі фотодатчиктен өтуін күтіңіз.', ok: 'Дұрыс!', bad: (t: string, s: string) => `Қате. t = ${t} с, алғашқы ауытқу: ${s}.`, done: 'Магнит төменгі фотодатчиктен өтті. Секундомерден уақытты оқыңыз.', timer: 'Секундомер (фотодатчиктер)', gal: 'Гальванометр', log: 'Катушкадағы ток i(t)', zoomT: 'Құйынды токтар (үлкейтілген)', coil: 'катушка', rep: 'тебеді', att: 'тартады', none: 'Құбыр ток өткізбейді: құйынды ток жоқ', slit: 'Тілік сақина токтарын үзеді', ready: 'Магнит жіберуге дайын', col: { n: '№', tube: 'Құбыр', d: 'd, мм', p: 'Төменгі полюс', t: 't, с', v: 'v = h/t, м/с', k: 'k = mgt/h, Н·с/м', s: 'Ауытқу', ch: 'Тексеру' }, chart: 'Тежеу коэффициентінің σd көбейтіндісіне тәуелділігі', theo: 'теория', s: 'с', mm: 'мм', ms: 'м/с', mA: 'мА', g: 'г', m: 'м', kSx: 'σd, кСм', ky: 'k, Н·с/м' },
+      { scene: 'An upright tube with a magnet falling through it, two light gates, a stopwatch, a coil round the middle of the tube, a galvanometer, a current graph and a magnified view of the eddy currents', tube: 'Tube', d: 'Wall thickness d', pole: 'Magnet position', poles: ['N pole down', 'S pole down'], go: 'Start the drop', t: 'Fall time t', sw: 'First swing of the galvanometer', sws: ['choose', '+', '−'], need: 'Enter the time and choose the sign of the swing.', notyet: 'First drop the magnet and wait until it passes the lower light gate.', ok: 'Correct!', bad: (t: string, s: string) => `Wrong. t = ${t} s, first swing: ${s}.`, done: 'The magnet has passed the lower light gate. Read the time on the stopwatch.', timer: 'Stopwatch (light gates)', gal: 'Galvanometer', log: 'Current in the coil i(t)', zoomT: 'Eddy currents (magnified)', coil: 'coil', rep: 'repel', att: 'attract', none: 'The tube does not conduct: no eddy currents', slit: 'The slit breaks the current rings', ready: 'The magnet is ready to drop', col: { n: 'No.', tube: 'Tube', d: 'd, mm', p: 'Lower pole', t: 't, s', v: 'v = h/t, m/s', k: 'k = mgt/h, N·s/m', s: 'Swing', ch: 'Check' }, chart: 'Braking coefficient against the product σd', theo: 'theory', s: 's', mm: 'mm', ms: 'm/s', mA: 'mA', g: 'g', m: 'm', kSx: 'σd, kS', ky: 'k, N·s/m' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
-    let sit = SITUATIONS[0], used = false, shown = false, t = 1, phi = 0, hold = 0, pred: { I: Turn; F: Force } = { I: 'cw', F: 'repel' };
-    const fresh = () => { let n; do { n = SITUATIONS[Math.floor(Math.random() * SITUATIONS.length)]; } while (n === sit && SITUATIONS.length > 1); sit = n; used = false; shown = false; t = 0; phi = 0; say(); };
-    const say = () => c.msg.say(S.task(S.rings[sit.r], sit.p, S.moves[sit.m]));
-    const iS = c.select<Turn>({ label: S.I, options: (['cw', 'ccw', 'none'] as Turn[]).map((v) => ({ value: v, text: S.turns[v] })), value: 'cw', onChange: (v) => { pred.I = v; } });
-    const fS = c.select<Force>({ label: S.F, options: (['repel', 'attract', 'none'] as Force[]).map((v) => ({ value: v, text: S.forces[v] })), value: 'repel', onChange: (v) => { pred.F = v; } });
-    const newB = c.button(S.fresh, fresh);
-    type Row = { p: Pole; m: Motion; r: Ring; I: Turn; F: Force; ok: boolean };
-    const chkB = c.button(S.check, () => {
-      if (used) { c.msg.say(S.again); return; }
-      used = true; shown = true; t = 0; hold = 0;
-      const tI = current(sit.p, sit.m, sit.r), tF = force(sit.p, sit.m, sit.r), ok = tI === pred.I && tF === pred.F;
-      table.add({ ...sit, I: pred.I, F: pred.F, ok });
-      c.msg.say(ok ? S.ok : S.bad(S.turns[tI], S.forces[tF]));
-      c.result({ ring: sit.r, pole: sit.p, motion: sit.m, ok: ok ? 1 : 0 });
+    let ti = 0, d = 1.5, nd = true, state: 'idle' | 'run' | 'done' = 'idle', t = 0, gi = 0, scroll = 0;
+    const tube = () => TUBES[ti];
+    const k = () => braking(tube(), d * 1e-3), vt = () => terminal(k());
+    let T = fallTime(vt());
+    const iAt = (q: number) => (coilEmf(fallen(q, vt()) - 0.5, speedAt(q, vt()), nd) / R_LOOP) * 1000; // mA
+    const pickRange = () => { const p = Math.abs(iAt(fallTime(vt(), 0.5 - 0.0045))); return RANGES.find((r) => r >= p * 1.15) ?? 10; };
+    let range = pickRange();
+    const reset = () => { state = 'idle'; t = 0; gi = 0; T = fallTime(vt()); range = pickRange(); tE.clear(); };
+    const tS = c.select<string>({ label: S.tube, options: TUBES.map((q, i) => ({ value: String(i), text: q[c.lang] })), value: '0', onChange: (v) => { ti = Number(v); reset(); } });
+    const dS = c.slider({ label: S.d, unit: S.mm, min: 1, max: 3, step: 0.5, value: 1.5, digits: 1, onInput: (v) => { d = v; reset(); } });
+    const pS = c.select<string>({ label: S.pole, options: S.poles.map((p, i) => ({ value: String(i), text: p })), value: '0', onChange: (v) => { nd = v === '0'; reset(); } });
+    const goB = c.button(S.go, () => { reset(); state = 'run'; }, 'pri');
+    const backB = c.button(c.w.reset, reset, 'ghost');
+    const tE = c.entry({ label: S.t, unit: S.s });
+    const sS = c.select<string>({ label: S.sw, options: S.sws.map((s, i) => ({ value: String(i), text: s })), value: '0', onChange: () => {} });
+    const recB = c.button(c.w.record, () => {
+      if (state !== 'done') { c.msg.say(S.notyet); return; }
+      const a = tE.read(), sg = Number(sS.value);
+      if (a === null || a <= 0 || sg === 0) { c.msg.say(S.need); return; }
+      const shown = Math.round(T * 100) / 100, sign = nd ? '+' : '−';
+      const ok = Math.abs(a - shown) <= 0.006 && S.sws[sg] === sign;
+      table.add({ tube: ti, d, nd, t: a, sign: S.sws[sg], ok });
+      dots[ti].points.push([(tube().sigma * d * 1e-3) / 1000, brakingFrom(a)]); dots[ti].points.sort((p, q) => p[0] - q[0]);
+      if (!theo.points.length) theo.points.push([0, 0], [180, SLOPE * 180e3]);
+      chart.draw();
+      c.msg.say(ok ? S.ok : S.bad(c.n(shown, 2), sign));
+      c.result({ tube: tube().id, d_mm: d, lower_pole: nd ? 'N' : 'S', t_s: a, v_m_s: H_TUBE / a, k_Ns_m: brakingFrom(a) });
     }, 'pri');
-    c.panel(c.group('', c.acts(newB)), c.group('', iS.el, fS.el, c.acts(chkB)));
+    c.panel(c.group('', tS.el, dS.el, pS.el, c.acts(goB, backB)), c.group('', tE.el, sS.el, c.acts(recB)));
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
-      { head: S.col.r, cell: (r) => S.rings[r.r] },
-      { head: S.col.p, cell: (r) => r.p },
-      { head: S.col.m, cell: (r) => S.moves[r.m] },
-      { head: S.col.I, cell: (r) => S.turns[r.I] },
-      { head: S.col.F, cell: (r) => S.forces[r.F] },
-      { head: S.col.a, cell: (r) => `${S.turns[current(r.p, r.m, r.r)]}; ${S.forces[force(r.p, r.m, r.r)]}` },
+      { head: S.col.tube, cell: (r) => TUBES[r.tube][c.lang] },
+      { head: S.col.d, cell: (r) => c.n(r.d, 1) },
+      { head: S.col.p, cell: (r) => (r.nd ? 'N' : 'S') },
+      { head: S.col.t, cell: (r) => c.n(r.t, 2) },
+      { head: S.col.v, cell: (r) => c.n(H_TUBE / r.t, 3) },
+      { head: S.col.k, cell: (r) => c.n(brakingFrom(r.t), 3) },
+      { head: S.col.s, cell: (r) => r.sign },
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
     ]);
+    const chart = c.chart({ title: S.chart, xLabel: S.kSx, yLabel: S.ky, x: [0, 180], y: [0, 1.8], legend: true });
+    const theo = chart.add({ name: S.theo, color: D.mute, points: [], dash: [5, 4] });
+    const dots = TUBES.map((q) => chart.add({ name: q[c.lang], color: q.id === 'pvc' ? '#7a8ca3' : q.id === 'slit' ? D.violet : q.color, points: [], dots: true }));
 
-    const ringEnd = (side: 1 | -1): [number, number] => [PX + side * L * Math.cos(phi), PY - side * L * Math.sin(phi)];
-    c.loop((dt) => {
-      const side: 1 | -1 = sit.r === 'closed' ? 1 : -1;
-      const moving = shown && t < 1;
-      if (shown && t < 1) t = Math.min(1, t + dt / 1.4);
-      const f = force(sit.p, sit.m, sit.r), sgn = f === 'repel' ? 1 : f === 'attract' ? -1 : 0;
-      const target = moving ? sgn * side * 0.22 : 0;
-      if (!moving && shown) hold += dt;
-      phi += (target - phi) * Math.min(1, dt * (moving ? 3 : hold > 1 ? 0.8 : 0));
-      st.begin();
-      kit.box(ctx, 14, 14, 556, 432, '#fbfbfc', D.rule, 6);
-      // rocker: beam, pivot and the two rings seen edge-on from above
-      const [rx, ry] = ringEnd(1), [lx, ly] = ringEnd(-1);
-      kit.line(ctx, lx, ly, rx, ry, D.metalDark, 4);
-      kit.circle(ctx, PX, PY, 7, '#5c6370', D.ink);
-      kit.txt(ctx, S.pivot, PX, PY - 18, { size: 11, color: D.mute });
-      for (const s of [1, -1] as const) {
-        const [x, y] = s > 0 ? [rx, ry] : [lx, ly], a = -phi;
-        ctx.save(); ctx.translate(x, y); ctx.rotate(a);
-        kit.box(ctx, -32, -5, 64, 10, '#d5d9df', D.ink, 3);
-        if (s < 0) { ctx.clearRect(-3, -6, 6, 12); ctx.fillStyle = '#fbfbfc'; ctx.fillRect(-3, -6, 6, 12); }
-        ctx.restore();
-        kit.txt(ctx, S.rings[s > 0 ? 'closed' : 'cut'], x, y - 24, { size: 12, color: D.mute });
+    // ---------- drawing ----------
+    const tubeWall = (x0: number, w: number, y0: number, y1: number, inner: number) => {
+      const q = tube();
+      kit.box(ctx, x0, y0, w, y1 - y0, q.id === 'pvc' ? 'rgba(214,224,236,0.7)' : q.color, D.line, 3);
+      ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fillRect(x0 + inner, y0 + 1, w - 2 * inner, y1 - y0 - 2); // cut-away: the inside
+      if (q.id === 'slit') kit.line(ctx, x0 + w / 2, y0, x0 + w / 2, y1, D.ink, 1.3, [6, 3]);
+    };
+    const gate = (y: number, n: number, on: boolean) => {
+      kit.box(ctx, TX - TW / 2 - 20, y - 9, 14, 18, '#2f3440', D.ink, 3);
+      kit.box(ctx, TX + TW / 2 + 6, y - 9, 14, 18, '#2f3440', D.ink, 3);
+      kit.line(ctx, TX - TW / 2 - 6, y, TX + TW / 2 + 6, y, on ? 'rgba(214,69,53,0.95)' : 'rgba(214,69,53,0.5)', on ? 2.2 : 1.2, [4, 3]);
+      kit.txt(ctx, String(n), TX - TW / 2 - 30, y, { size: 11, weight: 700, color: D.mute });
+    };
+    const coilPic = (back: boolean) => {
+      ctx.strokeStyle = back ? '#8a4a16' : '#b5651d'; ctx.lineWidth = 2.6;
+      for (let j = 0; j < 7; j++) {
+        ctx.beginPath(); ctx.ellipse(TX, YC - 15 + j * 5, TW / 2 + 9, 5, 0, back ? Math.PI : 0, back ? 2 * Math.PI : Math.PI); ctx.stroke();
       }
-      // the magnet below the chosen ring, moving along the ring's axis
-      const p = sit.m === 'in' ? kit.lerp(FAR, NEAR, shown ? t : 0) : kit.lerp(NEAR, FAR, shown ? t : 0);
-      const mx = PX + side * L;
-      drawBar(ctx, mx, p + 50, 100, 26, sit.p === 'N' ? -Math.PI / 2 : Math.PI / 2);
-      kit.arrow(ctx, mx + 30, p + 30, mx + 30, p + (sit.m === 'in' ? -10 : 70), D.mute, 2);
-      tag(ctx, S.task(S.rings[sit.r], sit.p, S.moves[sit.m]), 26, 34, D.ink, 12);
-      const right = table.rows.filter((r) => r.ok).length;
-      kit.txt(ctx, S.score(right, table.rows.length), 556, 34, { size: 13, weight: 600, align: 'right' });
-      // view of the ring from the magnet: current, face pole and fields
-      kit.box(ctx, 590, 14, 296, 432, '#fbfbfc', D.rule, 6);
-      kit.txt(ctx, S.view, VX, 36, { size: 12, color: D.mute });
-      ctx.lineWidth = 12; ctx.strokeStyle = '#d5d9df'; ctx.beginPath(); ctx.arc(VX, VY, 82, 0, Math.PI * 2); ctx.stroke();
-      if (sit.r === 'cut') { ctx.strokeStyle = '#fbfbfc'; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(VX, VY, 82, -0.06 - Math.PI / 2, 0.06 - Math.PI / 2); ctx.stroke(); }
-      if (!shown) {
-        kit.txt(ctx, '?', VX, VY, { size: 40, weight: 700, color: D.mute });
-        kit.txtWrap(ctx, S.hidden, VX, 300, 260, { size: 13, color: D.mute });
-      } else {
-        const tI = current(sit.p, sit.m, sit.r), face = facePole(sit.p, sit.m, sit.r);
-        if (tI !== 'none') for (let k = 0; k < 4; k++) {
-          const a = k * Math.PI / 2 + 0.4, d = tI === 'cw' ? 0.5 : -0.5;
-          kit.arrow(ctx, VX + 82 * Math.cos(a), VY + 82 * Math.sin(a), VX + 82 * Math.cos(a + d), VY + 82 * Math.sin(a + d), D.red, 3, 11);
+    };
+    /** Eddy-current rings round the magnet at (x, y): below it they repel (upper face like its lower pole), above it they attract. */
+    const eddy = (x: number, y: number, amp: number, r: number, gap: number, lw: number) => {
+      if (tube().id === 'pvc' || amp < 0.02) return;
+      const below: 1 | -1 = nd ? 1 : -1, slit = tube().id === 'slit';
+      for (const [dy, dir] of [[1, below], [1.75, below], [-1, -below], [-1.75, -below]] as [number, 1 | -1][]) {
+        if (slit) { ctx.save(); ctx.setLineDash([lw * 3, lw * 3]); }
+        ringCurrent(ctx, x, y + dy * gap, r, r * 0.26, dir, amp * (Math.abs(dy) > 1.5 ? 0.45 : 1), D.red, lw);
+        if (slit) ctx.restore();
+      }
+    };
+
+    let said = false;
+    c.loop((dt) => {
+      if (state === 'run') { t += dt; if (fallen(t, vt()) >= STOP) state = 'done'; }
+      if (state === 'done' && !said) { said = true; c.msg.say(S.done); }
+      if (state !== 'done') said = false;
+      const x = state === 'idle' ? 0 : Math.min(STOP, fallen(t, vt()));
+      const moving = state === 'run', v = moving ? speedAt(t, vt()) : 0;
+      const amp = moving ? Math.min(1, (k() * v) / (M_MAG * G)) : 0;
+      // galvanometer: mean current over the last frame (a quick pass gives only a short kick)
+      let mean = 0;
+      if (moving) { for (let j = 0; j < 12; j++) mean += iAt(Math.max(0, t - (dt * j) / 12)); mean /= 12; }
+      gi += (mean - gi) * Math.min(1, dt * 25);
+      scroll = (scroll + Math.min(v, 3) * dt * 160) % 40;
+      st.begin();
+      // tube, gates, coil, magnet
+      kit.box(ctx, TX - 50, 452, 100, 10, D.table, D.line, 2);
+      coilPic(true);
+      tubeWall(TX - TW / 2, TW, 22, 452, 6);
+      const my = GT + x * PXM;
+      eddy(TX, my, amp, TW / 2 + 1, 26, 2);
+      cylMagnet(ctx, TX, my, 30, 24, nd, 10);
+      coilPic(false);
+      gate(GT, 1, x < 0.03);
+      gate(GB, 2, Math.abs(x - 1) < 0.03);
+      kit.txt(ctx, S.coil, TX - TW / 2 - 14, YC, { size: 11, color: '#9b5a1f', align: 'right' });
+      // height between the gates
+      kit.arrow(ctx, 40, (GT + GB) / 2, 40, GT, D.mute, 1.4, 7); kit.arrow(ctx, 40, (GT + GB) / 2, 40, GB, D.mute, 1.4, 7);
+      kit.line(ctx, 32, GT, TX - TW / 2 - 22, GT, D.mute, 1, [3, 3]); kit.line(ctx, 32, GB, TX - TW / 2 - 22, GB, D.mute, 1, [3, 3]);
+      kit.txt(ctx, `h = ${c.n(H_TUBE, 2)} ${S.m}`, 44, YC + 70, { size: 12, bg: '#fff' });
+      // cables: light gates → stopwatch, coil → galvanometer
+      wire(ctx, [[TX + TW / 2 + 20, GT], [232, GT], [232, 8], [668, 8], [668, 60], [658, 60]], '#6f7580', 1.6);
+      wire(ctx, [[TX + TW / 2 + 20, GB], [232, GB], [232, 462], [668, 462], [668, 90], [658, 90]], '#6f7580', 1.6);
+      wire(ctx, [[TX + TW / 2 + 9, YC - 13], [212, YC - 13], [212, 196], [274, 196], [274, GAL.y + GAL.h - 13]]);
+      wire(ctx, [[TX + TW / 2 + 9, YC + 15], [220, YC + 15], [220, 204], [426, 204], [426, GAL.y + GAL.h - 13]]);
+      // galvanometer
+      dial(ctx, GAL, Math.max(-range * 1.05, Math.min(range * 1.05, gi)), { min: -range, max: range, minor: range / 10, major: range / 2, digits: 2 }, { letter: c.t('Г', 'G'), unit: S.mA, lang: c.lang, title: S.gal });
+      for (const X of [274, 426]) kit.circle(ctx, X, GAL.y + GAL.h - 13, 5, '#c9ccd3', D.ink, 1.2);
+      // stopwatch
+      const shownT = state === 'idle' ? 0 : t >= T ? Math.round(T * 100) / 100 : t;
+      timerBox(ctx, 478, 24, 180, S.timer, c.n(shownT, 2), S.s, moving && t < T);
+      kit.txt(ctx, `${tube()[c.lang]}, d = ${c.n(d, 1)} ${S.mm}`, 568, 138, { size: 12 });
+      kit.txt(ctx, `m = ${c.n(M_MAG * 1000, 1)} ${S.g}`, 568, 158, { size: 12, color: D.mute });
+      kit.txt(ctx, state === 'idle' ? S.ready : `v = ${c.n(v, 2)} ${S.ms}`, 568, 178, { size: 12, color: state === 'idle' ? D.mute : D.ac });
+      // data logger: the coil current against time, drawn as far as the run has got
+      panel(ctx, 250, 214, 408, 240, S.log);
+      const win: Win = { ...LOG, x1: Math.max(0.5, T * 1.06), y0: -range, y1: range };
+      axes(ctx, win, { xl: `t, ${S.s}`, yl: `i, ${S.mA}`, lang: c.lang, dy: range / 2 });
+      if (state !== 'idle') {
+        const tc = fallTime(vt(), 0.5), w = 0.072 / Math.max(0.05, speedAt(tc, vt())), end = Math.min(t, T);
+        const pts: [number, number][] = [];
+        const add = (a: number, b: number, n: number) => { for (let j = 0; j <= n; j++) { const q = a + ((b - a) * j) / n; if (q <= end) pts.push([q, iAt(q)]); } };
+        add(0, Math.max(0, tc - w), 80); add(Math.max(0, tc - w), tc + w, 400); add(tc + w, T, 80);
+        plotPts(ctx, win, pts, D.green, 2);
+      }
+      // magnified view of the eddy currents round the magnet (the tube slides up past it)
+      panel(ctx, 680, 16, 204, 438, S.zoomT);
+      const ZX = 782, ZY = 230, ZW = 92;
+      ctx.save(); ctx.beginPath(); ctx.rect(684, 40, 196, 344); ctx.clip();
+      tubeWall(ZX - ZW / 2, ZW, 20, 400, 11);
+      ctx.strokeStyle = 'rgba(60,64,72,0.35)'; ctx.lineWidth = 1;
+      for (let y = 20 - scroll; y < 420; y += 40) { ctx.beginPath(); ctx.moveTo(ZX - ZW / 2, y); ctx.lineTo(ZX - ZW / 2 + 11, y); ctx.moveTo(ZX + ZW / 2 - 11, y); ctx.lineTo(ZX + ZW / 2, y); ctx.stroke(); }
+      eddy(ZX, ZY, amp, ZW / 2 + 2, 52, 3);
+      cylMagnet(ctx, ZX, ZY, 60, 48, nd, 16);
+      ctx.restore();
+      const q = tube();
+      if (q.id === 'pvc') kit.txtWrap(ctx, S.none, ZX, 404, 184, { size: 11, color: D.mute, align: 'center' });
+      else if (q.id === 'slit') kit.txtWrap(ctx, S.slit, ZX, 404, 184, { size: 11, color: D.mute, align: 'center' });
+      if (amp > 0.05 && q.id !== 'pvc') {
+        kit.txt(ctx, S.rep, 832, ZY + 72, { size: 11, color: D.red, align: 'left' });
+        kit.txt(ctx, S.att, 832, ZY - 72, { size: 11, color: D.red, align: 'left' });
+      }
+      // forces on the magnet: its weight and the braking force
+      if (moving) {
+        kit.arrow(ctx, ZX - 14, ZY + 6, ZX - 14, ZY + 76, D.ink, 2.6, 10);
+        kit.txt(ctx, 'mg', ZX - 20, ZY + 36, { size: 12, weight: 700, align: 'right', bg: 'rgba(255,255,255,0.9)' });
+        if (amp > 0.02) {
+          kit.arrow(ctx, ZX + 14, ZY - 6, ZX + 14, ZY - 6 - 70 * amp, D.ac, 2.6, 10);
+          kit.txt(ctx, 'F = kv', ZX + 20, ZY - 34, { size: 12, weight: 700, color: D.ac, align: 'left', bg: 'rgba(255,255,255,0.9)' });
         }
-        kit.txt(ctx, face ?? 'I = 0', VX, VY, { size: face ? 40 : 18, weight: 700, color: face === 'N' ? '#d64535' : face === 'S' ? '#3b6fd8' : D.mute });
-        kit.txt(ctx, `${S.face}: ${face ?? '—'}`, VX, VY + 112, { size: 12, color: D.mute });
-        // field arrows: up on the screen = away from the magnet
-        kit.txt(ctx, S.up, VX, VY + 136, { size: 11, color: D.mute });
-        const bm = sit.p === 'N' ? -1 : 1, bi = face === null ? 0 : sit.m === 'in' ? -bm : bm;
-        kit.arrow(ctx, 680, 380, 680, 380 + bm * 40, D.ac, 3);
-        kit.txt(ctx, S.Bm, 680, 434, { size: 11, color: D.ac });
-        if (bi) kit.arrow(ctx, 800, 380, 800, 380 + bi * 40, D.orange, 3);
-        kit.txt(ctx, bi ? S.Bi : `${S.Bi} = 0`, 800, 434, { size: 11, color: D.orange });
+        kit.txt(ctx, `v = ${c.n(v, 2)} ${S.ms}`, ZX, 432, { size: 12, color: D.ac });
       }
     });
-    fresh();
+    c.msg.say(c.t('Құбырды таңдап, «Жіберу» батырмасын басыңыз. Магнит төменгі фотодатчиктен өткенде уақытты оқыңыз.', 'Choose a tube and press "Start the drop". Read the time when the magnet passes the lower light gate.'));
   },
 });

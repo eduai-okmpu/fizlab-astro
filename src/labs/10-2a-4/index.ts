@@ -55,7 +55,7 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Штерн қондырғысы: айналатын екі цилиндр, қызған сым және сыртқы цилиндрдегі күміс жолағы', T: 'Сым температурасы T', n: 'Айналу жиілігі n', rev: 'айн/с', heat: 'Сымды қыздыру', off: 'Қыздыруды тоқтату', s: 'Ығысу s', need: 'Алдымен жолақты алып, оның ығысуын жазыңыз.', ok: 'Дұрыс өлшендіңіз!', bad: (v: string) => `Қате. Жолақ ортасы ${v} мм-ге ығысқан.`, still: 'Цилиндрлер айналмай тұр: ығысу нөлге тең, жылдамдықты анықтау мүмкін емес.', strip: 'Сыртқы цилиндрдің ішкі беті (ұлғайтылған)', zero: 'n = 0', top: 'Жоғарыдан көрінісі', wire: 'сым', slit: 'саңылау', col: { n: '№', T: 'T, К', f: 'n, айн/с', s: 's, мм', v: 'v, м/с', vt: '‹v› теория, м/с', ch: 'Тексеру' }, chart: 'Жолақ ығысуының айналу жиілігіне тәуелділігі', theory: 'теория' },
+      { scene: 'Штерн қондырғысы: айналатын екі цилиндр, қызған сым және сыртқы цилиндрдегі күміс жолағы', T: 'Сым температурасы T', n: 'Айналу жиілігі n', rev: 'айн/с', heat: 'Сымды қыздыру', off: 'Қыздыруды тоқтату', s: 'Ығысу s', need: 'Алдымен жолақты алып, оның ығысуын жазыңыз.', ok: 'Дұрыс өлшедіңіз!', bad: (v: string) => `Қате. Жолақ ортасы ${v} мм-ге ығысқан.`, still: 'Цилиндрлер айналмай тұр: ығысу нөлге тең, жылдамдықты анықтау мүмкін емес.', strip: 'Сыртқы цилиндрдің ішкі беті (ұлғайтылған)', zero: 'n = 0', top: 'Жоғарыдан көрінісі', wire: 'сым', slit: 'саңылау', col: { n: '№', T: 'T, К', f: 'n, айн/с', s: 's, мм', v: 'v, м/с', vt: '‹v› теория, м/с', ch: 'Тексеру' }, chart: 'Жолақ ығысуының айналу жиілігіне тәуелділігі', theory: 'теория' },
       { scene: 'Stern’s apparatus: two rotating cylinders, a hot wire and the silver strip on the outer cylinder', T: 'Wire temperature T', n: 'Rotation frequency n', rev: 'rev/s', heat: 'Heat the wire', off: 'Stop heating', s: 'Shift s', need: 'Grow a strip first, then enter its shift.', ok: 'Measured correctly!', bad: (v: string) => `Wrong. The middle of the strip moved by ${v} mm.`, still: 'The cylinders are not turning: the shift is zero, so no speed can be found.', strip: 'Inside of the outer cylinder (magnified)', zero: 'n = 0', top: 'View from above', wire: 'wire', slit: 'slit', col: { n: 'No.', T: 'T, K', f: 'n, rev/s', s: 's, mm', v: 'v, m/s', vt: '‹v› theory, m/s', ch: 'Check' }, chart: 'Shift of the strip against rotation frequency', theory: 'theory' },
     );
     const st = c.stage(W, H, S.scene);
@@ -98,7 +98,7 @@ export default kit.defineLab({
       for (let x = SX0; x < SX0 + SW; x += 2) {
         const s = S0 + (x - SX0) / MMPX, g = Math.exp(-0.5 * ((s - mid * 1000) / (sd * 1000)) ** 2) * amount;
         if (g < 0.02) continue;
-        ctx.fillStyle = `rgba(${color[0]},${color[1]},${color[2]},${Math.min(0.9, g)})`; ctx.fillRect(x, SY + 10, 2, SH - 20);
+        ctx.fillStyle = `rgba(${color[0]},${color[1]},${color[2]},${Math.min(0.92, g)})`; ctx.fillRect(x, SY + 10, 2, SH - 20);
       }
     };
     c.loop((dt) => {
@@ -106,7 +106,8 @@ export default kit.defineLab({
       ang += 2 * Math.PI * (n / 25) * dt;
       if (hot && Math.random() < 0.6) atoms.push({ r: R_IN, a: -Math.PI / 2 + (Math.random() - 0.5) * 0.03, v: meanSpeed(T) * (0.6 + Math.random() * 0.8) });
       for (const p of atoms) p.r += p.v * dt * 0.00015;
-      while (atoms.length && atoms[0].r > R_OUT) atoms.shift();
+      // atoms stick to the outer cylinder; faster ones overtake slower ones, so check each
+      for (let i = atoms.length - 1; i >= 0; i--) if (atoms[i].r > R_OUT - 0.002) atoms.splice(i, 1);
       st.begin();
       // top view: the outer and inner cylinders turn together (picture slowed down)
       kit.txt(ctx, S.top, CX, 30, { size: 12, weight: 600 });
@@ -119,14 +120,14 @@ export default kit.defineLab({
       for (let i = 0; i < 12; i++) { const a = ang + (i * Math.PI) / 6; kit.line(ctx, CX + Math.cos(a) * (R_OUT * PXR + 6), CY + Math.sin(a) * (R_OUT * PXR + 6), CX + Math.cos(a) * (R_OUT * PXR + 14), CY + Math.sin(a) * (R_OUT * PXR + 14), D.metalDark, 2); }
       ctx.fillStyle = '#fff'; ctx.fillRect(CX - 3, CY - R_IN * PXR - 3, 6, 6);
       kit.circle(ctx, CX, CY, 5, hot ? D.orange : D.metalDark, null);
-      kit.txt(ctx, S.wire, CX + 10, CY + 4, { size: 10, color: D.mute, align: 'left' });
+      kit.txt(ctx, S.wire, CX, CY + R_IN * PXR + 12, { size: 10, color: D.mute });
       kit.txt(ctx, S.slit, CX + 22, CY - R_IN * PXR - 10, { size: 10, color: D.mute, align: 'left' });
       if (n > 0) { ctx.strokeStyle = D.ac; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(CX, CY, R_OUT * PXR + 26, -0.6, 0.6); ctx.stroke(); kit.arrow(ctx, CX + Math.cos(0.5) * (R_OUT * PXR + 26), CY + Math.sin(0.5) * (R_OUT * PXR + 26), CX + Math.cos(0.62) * (R_OUT * PXR + 26), CY + Math.sin(0.62) * (R_OUT * PXR + 26), D.ac, 2, 9); kit.txt(ctx, 'ω', CX + R_OUT * PXR + 40, CY, { size: 14, color: D.ac }); }
       // the strip, unrolled and magnified, with a millimetre scale
       kit.txt(ctx, S.strip, SX0, SY - 40, { size: 12, weight: 600, align: 'left' });
       kit.box(ctx, SX0, SY, SW, SH, '#f2f0ea', D.line, 2);
       band(0, SLIT, ref * 0.6, [150, 160, 180]);
-      band(shape()[0], shape()[1], dose * 1.4, [70, 74, 84]);
+      band(shape()[0], shape()[1], dose * 0.9, [60, 64, 74]); // darkest in the middle, fading to the edges
       if (ref > 0.05) kit.txt(ctx, S.zero, SX0 + (0 - S0) * MMPX, SY + SH + 46, { size: 11, color: D.mute });
       kit.scale(ctx, { x: SX0, y: SY + SH, from: S0, to: S1, px: MMPX, minor: 0.5, major: 2, side: -1, tick: 10, size: 10, fmt: (v) => c.n(v, 0) });
       kit.txt(ctx, c.t('мм', 'mm'), SX0 + SW, SY + SH + 34, { size: 11, color: D.mute, align: 'right' });

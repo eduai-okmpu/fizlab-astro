@@ -2,6 +2,8 @@
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import * as G from '../_lib/H-gas';
+import * as Q from '../_lib/QA-H';
+import { zoom } from '../_lib/QA-A';
 import { SPRINGS, MASSES, FLAG, springForce, workFromForce, launchSpeed, gateTime, kinetic } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -14,8 +16,8 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'Кинетикалық энергия туралы теорема бойынша денеге әсер ететін күштің жұмысы оның кинетикалық энергиясының өзгерісіне тең: $A = ΔE_k$.',
     ],
     steps: [
-      'Серіппе мен арбаның массасын таңдаңыз. Серіппені $x$ шамаға сығыңыз.',
-      'Сығылған серіппенің серпімділік күшін $F$ динамометрден оқып, жазыңыз.',
+      'Серіппе мен арбаның массасын таңдаңыз. «Сығылу x» жүгірткісімен серіппені сығыңыз да, $x$ шамасын арбаның астындағы шкаладан тексеріңіз.',
+      'Сығылған серіппенің серпімділік күшін $F$ динамометрден (ұлғайтқыштан) оқып, «Серпімділік күші F» өрісіне жазыңыз.',
       '«Босату» батырмасын басыңыз. Секундомер жалаушаның фотодатчикті жабу уақытын $Δt$ көрсетеді.',
       '$v = d/{Δt}$ және $ΔE_k = {mv^2}/2$ есептеп, жазыңыз. Кестеде $A = {Fx}/2$ шығады. Тәжірибені әр түрлі $x$ үшін қайталаңыз.',
     ],
@@ -35,8 +37,8 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'By the work–energy theorem, the work of the force on a body equals the change in its kinetic energy: $A = ΔE_k$.',
     ],
     steps: [
-      'Choose the spring and the mass of the cart. Compress the spring by $x$.',
-      'Read the elastic force $F$ of the compressed spring on the spring balance and enter it.',
+      'Choose the spring and the mass of the cart. Compress the spring with the "Compression x" slider and check $x$ on the scale under the cart.',
+      'Read the elastic force $F$ of the compressed spring on the spring balance (in the magnifier) and enter it in the "Elastic force F" box.',
       'Press "Release". The timer shows the time $Δt$ the flag blocks the light gate.',
       'Work out $v = d/{Δt}$ and $ΔE_k = {mv^2}/2$ and enter it. The table gives $A = {Fx}/2$. Repeat for other values of $x$.',
     ],
@@ -112,15 +114,17 @@ export default kit.defineLab({
       E.track(ctx, 40, 870, TY);
       kit.box(ctx, 50, TY - 70, WALL - 50, 70, D.metal, D.metalDark, 2);
       const cx = WALL + L0 + s * PXM, comp = Math.max(0, -s);
-      kit.spring(ctx, WALL, TY - 26, cx, TY - 26, 9, 22 - 6 * comp / 0.06, ['#2f6fdf', '#2b8a3e', D.red][ki]);
+      kit.spring(ctx, WALL, TY - 26, Math.min(cx, WALL + L0), TY - 26, 9, 22 - 6 * comp / 0.06, ['#2f6fdf', '#2b8a3e', D.red][ki]);
+      kit.box(ctx, Math.min(cx, WALL + L0) - 4, TY - 40, 6, 28, D.metalDark, null, 2);
       E.cart(ctx, cx + CW / 2, TY, CW, 44, '#4f7cc9', `${c.n(m, 1)} ${c.t('кг', 'kg')}`);
       kit.box(ctx, cx + CW / 2 - FLAG * PXM / 2, TY - 74, FLAG * PXM, 16, '#22303a', null, 1);
       kit.txt(ctx, S.flag, cx + CW / 2, TY - 86, { size: 11, color: D.mute });
       E.gate(ctx, GATE, TY, dt0 === null && Math.abs(cx + CW / 2 - GATE) < FLAG * PXM / 2);
       kit.txt(ctx, S.gate, GATE, TY - 106, { size: 11, color: D.mute });
-      kit.ruler(ctx, WALL, TY + 46, 30, 10);
-      kit.line(ctx, cx, TY - 2, cx, TY + 46, D.red, 1.2, [3, 3]);
-      kit.txt(ctx, `x = ${c.n(comp * 100, 1)} ${c.t('см', 'cm')}`, cx + 6, TY + 34, { size: 11, align: 'left', color: D.red });
+      // compression scale: its zero is where the cart's back face stands when the spring is free
+      Q.leftScale(ctx, WALL + L0, TY + 40, 8, PXM / 100, { unit: c.t('см', 'cm') });
+      if (state === 'held') kit.line(ctx, cx, TY - 2, cx, TY + 40, D.red, 1.4, [3, 3]);
+      kit.txt(ctx, c.t('сығылу x', 'compression x'), WALL + L0 - 40, TY + 80, { size: 11, color: D.mute });
       if (dynOff < 1) {
         ctx.save(); ctx.globalAlpha = 1 - dynOff; ctx.translate(0, -dynOff * 120);
         const F = springForce(k(), comp);
@@ -128,11 +132,11 @@ export default kit.defineLab({
         kit.box(ctx, cx + CW + 8 + 268, TY - 40, 30, 28, '#f0c8a8', '#c49a7a', 10);
         ctx.restore();
         const xp = cx + CW + 8 + 15 + Math.min(F, 10.2) * 22;
-        if (dynOff === 0) kit.inset(ctx, [xp - 30, TY - 46, 60, 38], [560, 16, 300, 150], () => E.hDyn(ctx, cx + CW + 8, TY - 26, F, 10, { minor: 0.2, major: 1, len: 220, unit: '' }), S.zoom);
+        if (dynOff === 0) zoom(ctx, [xp - 30, TY - 46, 60, 38], [40, 34, 300, 150], () => E.hDyn(ctx, cx + CW + 8, TY - 26, F, 10, { minor: 0.2, major: 1, len: 220, unit: '' }), S.zoom);
       }
-      E.lcd(ctx, 300, 60, 200, dt0 === null ? 'Δt = —' : `Δt = ${c.n(dt0 * 1000, 1)} ${c.t('мс', 'ms')}`, { label: c.t('Секундомер', 'Timer') });
-      kit.txt(ctx, `m = ${c.n(m, 1)} ${c.t('кг', 'kg')}`, 210, 110, { size: 13, align: 'left' });
-      kit.txt(ctx, `d = ${c.n(FLAG * 100, 1)} ${c.t('см', 'cm')}`, 330, 110, { size: 13, align: 'left' });
+      E.lcd(ctx, 680, 62, 220, dt0 === null ? 'Δt = —' : `Δt = ${c.n(dt0 * 1000, 1)} ${c.t('мс', 'ms')}`, { label: c.t('Фотодатчиктің секундомері', 'Light-gate timer'), h: 36, size: 18 });
+      kit.line(ctx, GATE, 80, GATE, TY - 120, D.mute, 1, [2, 3]);
+      Q.infoCard(ctx, 400, 34, 170, [[c.t('арба', 'cart'), `m = ${c.n(m, 1)} ${c.t('кг', 'kg')}`], [c.t('жалауша', 'flag'), `d = ${c.n(FLAG * 100, 1)} ${c.t('см', 'cm')}`]]);
     });
     c.msg.say(c.t('Серіппені сығып, динамометрден F оқыңыз, сосын арбаны босатыңыз.', 'Compress the spring, read F on the spring balance, then release the cart.'));
   },

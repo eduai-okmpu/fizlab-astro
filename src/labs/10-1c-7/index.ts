@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import { G, BODIES, steiner, period, inertiaFrom, fitLine } from './physics';
 import { stopwatch, mark } from '../_lib/D-mech';
+import { infoCard } from '../_lib/QA-G';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -118,6 +119,11 @@ export default kit.defineLab({
         for (const h of b().holes) kit.circle(ctx, 0, (d() - h) * px, 4, '#fff', D.metalDark, 1);
         kit.circle(ctx, 0, d() * px, 5, D.red, null);
       }
+      // dimension line: the distance d from the axis to the centre of mass
+      const px = b().id === 'rod' ? 280 : 800, ox = b().id === 'rod' ? -30 : -(b().size * 800 + 16), dd = d() * px;
+      kit.line(ctx, ox - 6, 0, 6, 0, D.ac, 1, [2, 2]); kit.line(ctx, ox - 6, dd, 0, dd, D.ac, 1, [2, 2]);
+      kit.arrow(ctx, ox, dd / 2, ox, 1, D.ac, 1.4, 7); kit.arrow(ctx, ox, dd / 2, ox, dd - 1, D.ac, 1.4, 7);
+      ctx.translate(ox - 12, dd / 2); ctx.rotate(-ang); kit.txt(ctx, 'd', 0, 0, { size: 14, weight: 700, color: D.ac, bg: 'rgba(255,255,255,0.85)' });
       ctx.restore();
     };
     c.loop((dt) => {
@@ -132,11 +138,14 @@ export default kit.defineLab({
       const px = b().id === 'rod' ? 280 : 800, cmx = PV[0] - Math.sin(ang) * d() * px, cmy = PV[1] + Math.cos(ang) * d() * px;
       kit.line(ctx, PV[0], PV[1], PV[0], PV[1] + 300, D.mute, 0.8, [3, 4]);
       kit.txt(ctx, S.cm2, cmx + 14, cmy, { size: 11, color: D.red, align: 'left', bg: 'rgba(255,255,255,0.8)' });
-      kit.txt(ctx, `d = ${c.n(d() * 100, 0)} ${S.cm}`, PV[0] - 30, PV[1] - 24, { size: 13, align: 'right' });
       stopwatch(ctx, 620, 110, c.n(state === 'idle' ? 0 : Math.min(tm, tRead()), 2), c.t('секундомер, с', 'stopwatch, s'), state === 'run');
       kit.txt(ctx, `${S.sw}: ${state === 'idle' ? 0 : Math.min(N, Math.floor(tm / T() + 1e-6))} / ${N}`, 620, 198, { size: 13 });
-      kit.txt(ctx, `${b()[c.lang]}`, 520, 250, { size: 13, align: 'left', weight: 600 });
-      kit.txt(ctx, `m = ${c.n(b().m, 2)} ${c.t('кг', 'kg')},  g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, 520, 274, { size: 13, align: 'left', color: D.mute });
+      infoCard(ctx, 500, 236, 370, [
+        [b()[c.lang], D.ink, true],
+        `m = ${c.n(b().m, 2)} ${c.t('кг', 'kg')},  d = ${c.n(d() * 100, 0)} ${S.cm} = ${c.n(d(), 2)} ${c.t('м', 'm')}`,
+        [`g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, D.mute],
+        [c.t('Ауытқу бұрышы кіші (≈ 7°)', 'Small swing (≈ 7°)'), D.mute],
+      ]);
     });
     c.msg.say(S.start);
   },

@@ -2,7 +2,8 @@
 import * as kit from '../../kit';
 import { rad, deg, resultant, angleToF1, vec } from './physics';
 import { mark } from '../_lib/D-mech';
-import { flatDyn } from '../_lib/G-mech';
+import { springBalance, angleArc, force } from '../_lib/QA-G';
+import { magnifier } from '../_lib/QA-E';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -17,7 +18,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'Бірінші және екінші динамометрдің күштерін $F_1$, $F_2$ және олардың арасындағы бұрышты $α$ орнатыңыз.',
       'Сақина тепе-теңдікте тұр. Үшінші динамометрдің көрсетуін $F_3$ ұлғайтқыштан оқып, енгізіңіз де, кестеге жазыңыз.',
       'Кестеде косинустар теоремасымен есептелген $R$ шығады. $F_3$ пен $R$-ді салыстырыңыз. «Векторларды көрсету» арқылы параллелограмды қараңыз.',
-      'Бұрышты $30°$-тан $150°$-қа дейін өзгертіп, тәжірибені қайталаңыз.',
+      'Бұрышты $30°$-тан $120°$-қа дейін өзгертіп, тәжірибені қайталаңыз.',
     ],
     questions: [
       'Екі күштің арасындағы бұрыш артқанда тең әсерлі күш қалай өзгереді?',
@@ -38,7 +39,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'Set the forces of the first and second balances $F_1$, $F_2$ and the angle $α$ between them.',
       'The ring is in equilibrium. Read the third balance $F_3$ in the magnifier, enter it and record it.',
       'The table gives $R$ from the cosine rule. Compare $F_3$ with $R$. Use “Show vectors” to see the parallelogram.',
-      'Change the angle from $30°$ to $150°$ and repeat.',
+      'Change the angle from $30°$ to $120°$ and repeat.',
     ],
     questions: [
       'How does the resultant change when the angle between the two forces grows?',
@@ -49,7 +50,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 480, RC: [number, number] = [520, 250], K = 26;
+const W = 900, H = 480, RC: [number, number] = [480, 250], K = 24;
 
 export default kit.defineLab({
   sheet,
@@ -64,7 +65,7 @@ export default kit.defineLab({
     const R = () => resultant(F1, F2, al);
     const f1S = c.slider({ label: S.F1, unit: S.N, min: 0.5, max: 3, step: 0.1, value: F1, digits: 1, onInput: (q) => { F1 = q; f3E.clear(); } });
     const f2S = c.slider({ label: S.F2, unit: S.N, min: 0.5, max: 3, step: 0.1, value: F2, digits: 1, onInput: (q) => { F2 = q; f3E.clear(); } });
-    const aS = c.slider({ label: S.a, unit: '°', min: 30, max: 150, step: 10, value: al, onInput: (q) => { al = q; f3E.clear(); } });
+    const aS = c.slider({ label: S.a, unit: '°', min: 30, max: 120, step: 10, value: al, onInput: (q) => { al = q; f3E.clear(); } });
     const vS = c.select<string>({ label: S.vec, options: [{ value: '0', text: S.no }, { value: '1', text: S.yes }], value: '0', onChange: (q) => { show = q === '1'; } });
     const f3E = c.entry({ label: S.F3, unit: S.N });
     type Row = { F1: number; F2: number; a: number; F3: number; ok: boolean };
@@ -92,41 +93,45 @@ export default kit.defineLab({
     const pts = chart.add({ name: S.pts, color: '#2f6fdf', points: [], dots: true });
     chart.draw();
 
-    const small = { max: 4, minor: 0.1, major: 1, len: 120, fmt: (v: number) => c.n(v, 0), unit: S.N };
+    const small = { max: 4, minor: 0.1, major: 1, len: 96, fmt: (v: number) => c.n(v, 0), unit: S.N };
     const big = { max: 6, minor: 0.1, major: 1, len: 180, fmt: (v: number) => c.n(v, 0), unit: S.N };
-    const d3 = () => flatDyn(ctx, RC[0] - 7, RC[1], Math.PI, resultant(sh[0], sh[1], sh[2]), big);
+    const d3 = (k = 1) => springBalance(ctx, RC[0] - 34, RC[1], Math.PI, resultant(sh[0], sh[1], sh[2]), { ...big, k });
+    const thread = (p: [number, number], q: [number, number]) => kit.line(ctx, ...p, ...q, D.ink, 1.3);
     c.loop((dt) => {
       const k = Math.min(1, dt * 5);
       sh = [sh[0] + (F1 - sh[0]) * k, sh[1] + (F2 - sh[1]) * k, sh[2] + (al - sh[2]) * k];
       const [g1, g2, ga] = sh, b1 = rad(angleToF1(g1, g2, ga)), t1 = -b1, t2 = rad(ga) - b1;
       st.begin();
       kit.box(ctx, 10, 10, W - 20, H - 20, '#f8f1e3', D.woodDark, 6);
-      // three balances, their far ends pinned to the board
-      const pin = (p: [number, number]) => { kit.circle(ctx, p[0], p[1], 6, '#868e96', D.ink, 1); };
-      const a = flatDyn(ctx, RC[0] + 7 * Math.cos(t1), RC[1] + 7 * Math.sin(t1), t1, g1, small);
-      const b = flatDyn(ctx, RC[0] + 7 * Math.cos(t2), RC[1] + 7 * Math.sin(t2), t2, g2, small);
+      // three balances on threads tied to the ring; their rings are pinned to the board
+      const pin = (p: [number, number]) => { kit.circle(ctx, p[0], p[1], 6, '#868e96', D.ink, 1); kit.circle(ctx, p[0], p[1], 2, D.ink, null); };
+      const o1: [number, number] = [RC[0] + 40 * Math.cos(t1), RC[1] + 40 * Math.sin(t1)], o2: [number, number] = [RC[0] + 40 * Math.cos(t2), RC[1] + 40 * Math.sin(t2)];
+      thread([RC[0] + 9 * Math.cos(t1), RC[1] + 9 * Math.sin(t1)], o1); thread([RC[0] + 9 * Math.cos(t2), RC[1] + 9 * Math.sin(t2)], o2);
+      const a = springBalance(ctx, ...o1, t1, g1, small);
+      const b = springBalance(ctx, ...o2, t2, g2, small);
       const d = d3();
+      thread([RC[0] - 9, RC[1]], [RC[0] - 34, RC[1]]);
       pin(a.far); pin(b.far); pin(d.far);
-      kit.circle(ctx, RC[0], RC[1], 8, 'rgba(0,0,0,0)', D.ink, 3);
-      kit.txt(ctx, `F₁ = ${c.n(F1, 1)} ${S.N}`, a.far[0] + 12, a.far[1] - 14, { size: 13, weight: 600, color: D.ac, align: 'left' });
-      kit.txt(ctx, `F₂ = ${c.n(F2, 1)} ${S.N}`, b.far[0] + 12, b.far[1] + 16, { size: 13, weight: 600, color: D.green, align: 'left' });
-      kit.txt(ctx, 'F₃ = ?', d.far[0] + 4, d.far[1] + 26, { size: 13, weight: 600, color: D.red });
-      // angle arc between F1 and F2
-      ctx.strokeStyle = D.violet; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(RC[0], RC[1], 30, t1, t2); ctx.stroke();
-      kit.txt(ctx, `${Math.round(ga)}°`, RC[0] + 46 * Math.cos((t1 + t2) / 2), RC[1] + 46 * Math.sin((t1 + t2) / 2), { size: 12, color: D.violet, bg: 'rgba(248,241,227,0.9)' });
-      kit.inset(ctx, [d.pointer[0] - 40, RC[1] - 20, 80, 40], [24, 24, 300, 150], () => d3(), S.zoom);
+      kit.circle(ctx, RC[0], RC[1], 9, 'rgba(0,0,0,0)', D.ink, 3);
+      const lab = (p: [number, number], u: [number, number], s: string, col: string) => kit.txt(ctx, s, p[0] + 14, p[1] + (u[1] < -0.9 ? 10 : u[1] > 0.9 ? -10 : 0), { size: 13, weight: 700, color: col, align: 'left', bg: 'rgba(248,241,227,0.9)' });
+      lab(a.far, [Math.cos(t1), Math.sin(t1)], `F₁ = ${c.n(F1, 1)} ${S.N}`, D.ac);
+      lab(b.far, [Math.cos(t2), Math.sin(t2)], `F₂ = ${c.n(F2, 1)} ${S.N}`, D.green);
+      kit.txt(ctx, 'F₃ = ?', d.far[0], d.far[1] - 22, { size: 13, weight: 700, color: D.red });
+      // angle between the threads of F₁ and F₂
+      angleArc(ctx, RC[0], RC[1], 26, t1, t2, `${Math.round(ga)}°`);
+      magnifier(ctx, [d.pointer[0] - 34, RC[1] - 20, 68, 34], [26, 40, 300, 150], (kk) => d3(kk), S.zoom);
       if (show) {
-        // vector diagram: F1, F2, their parallelogram and the resultant
-        const O: [number, number] = [50, 385];
-        kit.box(ctx, 24, 300, 300, 168, 'rgba(255,255,255,0.85)', D.rule, 4);
+        // vector diagram to scale: F₁, F₂, their parallelogram and the resultant R (opposite to F₃)
+        kit.box(ctx, 26, 292, 300, 166, 'rgba(255,255,255,0.92)', D.rule, 6);
+        kit.txt(ctx, c.t('Масштаб: 1 Н — 24 пиксель', 'Scale: 1 N = 24 px'), 36, 445, { size: 11, color: D.mute, align: 'left' });
+        const O: [number, number] = [56, 368];
         const v1 = vec(g1 * K, deg(t1)), v2 = vec(g2 * K, deg(t2));
         const P1: [number, number] = [O[0] + v1[0], O[1] + v1[1]], P2: [number, number] = [O[0] + v2[0], O[1] + v2[1]], P: [number, number] = [P1[0] + v2[0], P1[1] + v2[1]];
         kit.line(ctx, ...P1, ...P, D.mute, 1, [4, 3]); kit.line(ctx, ...P2, ...P, D.mute, 1, [4, 3]);
-        kit.arrow(ctx, ...O, ...P1, D.ac, 2.5, 9); kit.arrow(ctx, ...O, ...P2, D.green, 2.5, 9);
-        kit.arrow(ctx, ...O, ...P, D.red, 2.5, 9);
-        kit.txt(ctx, 'F₁', P1[0] + 4, P1[1] - 8, { size: 12, color: D.ac, align: 'left' });
-        kit.txt(ctx, 'F₂', P2[0] + 4, P2[1] + 10, { size: 12, color: D.green, align: 'left' });
-        kit.txt(ctx, 'R', P[0] + 8, P[1], { size: 12, weight: 700, color: D.red, align: 'left' });
+        force(ctx, ...O, v1[0], v1[1], D.ac, 'F₁', { size: 12 });
+        force(ctx, ...O, v2[0], v2[1], D.green, 'F₂', { size: 12 });
+        force(ctx, ...O, P[0] - O[0], P[1] - O[1], D.red, 'R', { size: 12 });
+        kit.txt(ctx, `R = ${c.n(resultant(g1, g2, ga), 2)} ${S.N}`, 316, 445, { size: 12, align: 'right', weight: 600, color: D.red });
       }
     });
     c.msg.say(S.start);

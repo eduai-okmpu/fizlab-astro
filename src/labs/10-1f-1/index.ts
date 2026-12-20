@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import * as G from '../_lib/H-gas';
+import * as Q from '../_lib/QA-H';
 import { LIQUIDS, RADII, STEEL, MARKS, terminalSpeed, viscosityFrom, relaxTime } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -127,16 +128,27 @@ export default kit.defineLab({
         kit.circle(ctx, CX, Y, R, '#9aa0aa', D.metalDark, 1.2);
         kit.circle(ctx, CX - R * 0.35, Y - R * 0.35, R * 0.3, 'rgba(255,255,255,0.8)', null);
       } else kit.circle(ctx, CX, SURF - 40, Math.max(3, RADII[ri] * 3), '#9aa0aa', D.metalDark, 1.2);
-      E.stopwatch(ctx, 520, 120, watch.reading, c.lang, watch.on);
-      kit.txt(ctx, `${L()[c.lang]}: ρ = ${c.n(L().rho, 0)} ${c.t('кг/м³', 'kg/m³')}`, 440, 230, { size: 13, align: 'left' });
-      kit.txt(ctx, `${c.t('болат', 'steel')}: ρ = ${c.n(STEEL, 0)} ${c.t('кг/м³', 'kg/m³')}`, 440, 254, { size: 13, align: 'left' });
-      kit.txt(ctx, `r = ${c.n(RADII[ri], 1)} ${S.mm},  l = ${c.n(MARKS * 100, 0)} ${c.t('см', 'cm')}`, 440, 278, { size: 13, align: 'left' });
-      // forces on the ball, drawn beside it when it moves steadily
-      if (y > 0.05) {
-        const Y = SURF + y * 100 * PXCM;
-        kit.arrow(ctx, CX + 120, Y, CX + 120, Y + 44, D.red, 2.2, 8); kit.txt(ctx, 'mg', CX + 130, Y + 40, { size: 12, color: D.red, align: 'left' });
-        kit.arrow(ctx, CX + 120, Y, CX + 120, Y - 30, D.ac, 2.2, 8); kit.txt(ctx, c.t('FА + FС', 'FA + FS'), CX + 130, Y - 28, { size: 12, color: D.ac, align: 'left' });
-      }
+      E.stopwatch(ctx, 470, 110, watch.reading, c.lang, watch.on);
+      Q.infoCard(ctx, 580, 40, 300, [
+        [L()[c.lang], `${c.t('ρс', 'ρl')} = ${c.n(L().rho, 0)} ${c.t('кг/м³', 'kg/m³')}`],
+        [c.t('болат шар', 'steel ball'), `${c.t('ρш', 'ρb')} = ${c.n(STEEL, 0)} ${c.t('кг/м³', 'kg/m³')}`],
+        [c.t('шар радиусы', 'ball radius'), `r = ${c.n(RADII[ri], 1)} ${S.mm}`],
+        [c.t('белгілер арасы', 'between the marks'), `l = ${c.n(MARKS * 100, 0)} ${c.t('см', 'cm')}`],
+      ], { gap: 22, size: 12 });
+      // forces on the ball: weight down; buoyancy and Stokes drag up (drag grows with speed until they balance)
+      const px0 = 420, py0 = 214, pw = 460, ph = 230, bx = px0 + 120, by = py0 + 112, mgL = 86;
+      kit.box(ctx, px0, py0, pw, ph, '#fbfcfe', D.rule, 6);
+      kit.txt(ctx, c.t('Шарға әсер ететін күштер', 'Forces on the ball'), px0 + 12, py0 + 16, { size: 12, weight: 600, align: 'left' });
+      const vNow = y >= 0 ? vT() * (1 - Math.exp(-tf / relaxTime(r(), STEEL, L().eta))) : 0;
+      const fa = (mgL * L().rho) / STEEL, fs = y >= 0 && y < (BOT - SURF) / PXCM / 100 - r() - 1e-6 ? mgL * (1 - L().rho / STEEL) * (vNow / vT()) : 0;
+      kit.circle(ctx, bx, by, 14, '#9aa0aa', D.metalDark, 1.2);
+      kit.arrow(ctx, bx, by + 14, bx, by + 14 + mgL, D.red, 3, 10);
+      kit.txt(ctx, 'mg', bx + 12, by + 14 + mgL - 8, { size: 13, weight: 600, color: D.red, align: 'left' });
+      kit.arrow(ctx, bx - 8, by - 14, bx - 8, by - 14 - fa, D.green, 3, 8);
+      kit.txt(ctx, c.t('FА', 'FA'), bx - 18, by - 14 - fa / 2, { size: 13, weight: 600, color: D.green, align: 'right' });
+      if (fs > 1) { kit.arrow(ctx, bx + 8, by - 14, bx + 8, by - 14 - fs, D.ac, 3, 10); kit.txt(ctx, c.t('FС', 'FS'), bx + 18, by - 14 - fs / 2, { size: 13, weight: 600, color: D.ac, align: 'left' }); }
+      const lines = c.t(['mg — ауырлық күші', 'FА — Архимед күші', 'FС = 6πηrv — Стокс күші', 'FА + FС = mg болғанда', 'шар бірқалыпты құлайды'], ['mg: weight', 'FA: buoyant force', 'FS = 6πηrv: Stokes drag', 'when FA + FS = mg the ball', 'falls at a steady speed']);
+      lines.forEach((q, i) => kit.txt(ctx, q, px0 + 230, py0 + 56 + i * 24, { size: 12, align: 'left', color: i < 3 ? [D.red, D.green, D.ac][i] : D.ink, weight: i < 3 ? 400 : 600 }));
     });
     c.msg.say(c.t('Шарды тастап, оны белгілер арасында секундомермен өлшеңіз.', 'Drop a ball and time it between the marks with the stopwatch.'));
   },

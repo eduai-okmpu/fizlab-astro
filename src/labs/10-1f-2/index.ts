@@ -1,12 +1,13 @@
 /** 10.1F-2 Water flows through a pipe with a narrowing: pressure tubes show that pressure falls where the flow is faster. */
 import * as kit from '../../kit';
 import * as G from '../_lib/H-gas';
+import { zoom as zoomBox } from '../_lib/QA-A';
 import { D_WIDE, HEAD, NARROW, area, speed, pressureDrop, tubeHeight, fromHeights } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
     aim: 'Ағыс үзіліссіздігі теңдеуін және Бернулли теңдеуін тексеру: құбырдың жіңішке бөлігінде ағыс жылдамырақ, ал қысым төмен болатынын көрсету.',
-    equipment: ['Су құйылған бак (деңгейі тұрақты)', 'Жіңішкерген жері бар көлденең құбыр (Вентури түтігі)', 'Үш манометрлік (пьезометрлік) түтік', 'Шүмек, өлшеуіш ыдыс және секундомер (шығынды өлшеуге)'],
+    equipment: ['Су құйылған бак (деңгейі тұрақты)', 'Жіңішкерген жері бар көлденең құбыр (Вентури түтігі)', 'Үш манометрлік (пьезометрлік) түтік', 'Шығынды реттейтін шүмек және шығын өлшегіш'],
     theory: [
       'Сұйық шығыны — уақыт бірлігінде құбырдың қимасы арқылы ағатын көлем: $Q = vS$. Сұйық сығылмайтын болғандықтан, барлық қимада шығын бірдей (үзіліссіздік теңдеуі): $$v_1 S_1 = v_2 S_2$$',
       'Бернулли теңдеуі (көлденең құбыр үшін): $$p_1 + {ρ v_1^2}/2 = p_2 + {ρ v_2^2}/2$$ Ағыс жылдам жерде статикалық қысым аз болады.',
@@ -27,7 +28,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
   en: {
     aim: 'To test the continuity equation and Bernoulli’s equation: to show that in the narrow part of a pipe the flow is faster and the pressure is lower.',
-    equipment: ['A water tank kept at a constant level', 'A level pipe with a narrowing (Venturi tube)', 'Three pressure (piezometer) tubes', 'A tap, a measuring jug and a stopwatch (to measure the flow rate)'],
+    equipment: ['A water tank kept at a constant level', 'A level pipe with a narrowing (Venturi tube)', 'Three pressure (piezometer) tubes', 'A tap to set the flow rate and a flow meter'],
     theory: [
       'The flow rate is the volume that passes through a cross-section each second: $Q = vS$. Water hardly compresses, so the flow rate is the same in every section (continuity equation): $$v_1 S_1 = v_2 S_2$$',
       'Bernoulli’s equation for a level pipe: $$p_1 + {ρ v_1^2}/2 = p_2 + {ρ v_2^2}/2$$ Where the flow is faster, the static pressure is lower.',
@@ -48,7 +49,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 470, AX = 400, PXC = 7.5, PXH = 4, TOP = 112, T1 = 210, T2 = 450, T3 = 720, NA = 380, NB = 520;
+const W = 900, H = 470, AX = 400, PXC = 7.5, PXH = 4, TOP = 124, T1 = 210, T2 = 450, T3 = 720, NA = 380, NB = 520;
 
 export default kit.defineLab({
   sheet,
@@ -101,14 +102,16 @@ export default kit.defineLab({
       const u = x < NA ? (NA - x) / 50 : (x - NB) / 50;
       return R2 + (R1 - R2) * u;
     };
-    const flow = Array.from({ length: 90 }, (_, i) => ({ x: 92 + (i * 758) / 90, f: ((i * 37) % 19) / 10 - 0.9 }));
+    // tracer specks spread at random over the pipe (f is the share of the local radius)
+    const flow = Array.from({ length: 150 }, () => ({ x: 92 + Math.random() * 758, f: (Math.random() * 2 - 1) * 0.85 }));
     const tube = (x: number, h: number) => {
       const yTop = AX - R1, lev = AX - h * PXH;
       ctx.fillStyle = D.water; ctx.fillRect(x - 6, lev, 12, yTop - lev + 2);
       ctx.strokeStyle = D.glass; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(x - 7, TOP); ctx.lineTo(x - 7, yTop); ctx.moveTo(x + 7, TOP); ctx.lineTo(x + 7, yTop); ctx.stroke();
       kit.line(ctx, x - 6, lev, x + 6, lev, D.waterLine, 1.5);
-      kit.box(ctx, x + 9, TOP - 4, 24, AX - R1 - TOP + 4, '#fbf3dc', D.woodDark, 1);
-      kit.scale(ctx, { x: x + 9, y: AX - 10 * PXH, from: 10, to: 70, px: PXH, minor: 1, major: 10, vertical: true, side: 1, tick: 7, size: 9 });
+      kit.box(ctx, x + 9, TOP - 4, 30, AX - R1 - TOP + 4, '#fbf3dc', D.woodDark, 1);
+      // the scale counts from the pipe axis, so it starts at the top of the pipe (4 cm)
+      kit.scale(ctx, { x: x + 9, y: AX - 4 * PXH, from: 4, to: 70, px: PXH, minor: 1, major: 10, vertical: true, side: 1, tick: 7, size: 9 });
     };
     c.loop((dt) => {
       const target = [h1(), h2(), h1()];
@@ -125,7 +128,7 @@ export default kit.defineLab({
       ctx.strokeStyle = D.glass; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(22, lvl - 30); ctx.lineTo(22, AX + R1 + 10); ctx.lineTo(92, AX + R1 + 10); ctx.lineTo(92, AX + R1); ctx.moveTo(92, AX - R1); ctx.lineTo(92, lvl - 30); ctx.stroke();
       kit.txt(ctx, S.tank, 57, lvl - 40, { size: 11, color: D.mute });
       kit.line(ctx, 92, lvl, 860, lvl, D.ac, 1, [6, 5]);
-      kit.txt(ctx, S.energy, 610, lvl - 10, { size: 11, color: D.ac });
+      kit.txt(ctx, S.energy, 894, lvl - 14, { size: 11, color: D.ac, align: 'right' });
       // the pipe
       ctx.fillStyle = 'rgba(126,186,236,0.55)'; ctx.beginPath();
       for (let x = 92; x <= 850; x += 4) ctx.lineTo(x, AX - rad(x));
@@ -138,15 +141,16 @@ export default kit.defineLab({
       kit.txt(ctx, S.tap, 853, AX + R1 + 26, { size: 11, color: D.mute });
       ctx.fillStyle = D.water; ctx.fillRect(862, AX - 4, 8, 50);
       tube(T1, shown[0]); tube(T2, shown[1]); tube(T3, shown[2]);
-      kit.txt(ctx, 'h₁', T1 - 16, AX - shown[0] * PXH, { size: 12, weight: 600, align: 'right' });
-      kit.txt(ctx, 'h₂', T2 - 16, AX - shown[1] * PXH, { size: 12, weight: 600, align: 'right' });
+      kit.txt(ctx, 'h₁', T1 - 20, AX - shown[0] * PXH, { size: 12, weight: 600, align: 'right' });
+      kit.txt(ctx, 'h₂', T2 - 20, AX - shown[1] * PXH, { size: 12, weight: 600, align: 'right' });
       kit.txt(ctx, `v₁ = ${c.n(v1(), 2)} ${c.t('м/с', 'm/s')}`, T1, AX + R1 + 22, { size: 12 });
       kit.txt(ctx, `v₂ = ${c.n(v2(), 2)} ${c.t('м/с', 'm/s')}`, T2, AX + R1 + 22, { size: 12 });
       kit.txt(ctx, `d₁ = ${c.n(D_WIDE * 100, 0)} ${c.t('см', 'cm')}, S₁ = ${c.n(area(D_WIDE) * 1e4, 1)} ${c.t('см²', 'cm²')}`, T1, AX + R1 + 42, { size: 11, color: D.mute });
       kit.txt(ctx, `d₂ = ${c.n(d2 * 100, 1)} ${c.t('см', 'cm')}, S₂ = ${c.n(area(d2) * 1e4, 2)} ${c.t('см²', 'cm²')}`, T2, AX + R1 + 42, { size: 11, color: D.mute });
-      const zoom = (x: number, h: number, dst: [number, number, number, number], i: number) => kit.inset(ctx, [x - 14, AX - h * PXH - 14, 50, 28], dst, () => tube(x, h), S.zoom(i));
-      zoom(T1, shown[0], [560, 6, 150, 92], 1);
-      zoom(T2, shown[1], [730, 6, 150, 92], 2);
+      // magnifiers beside tubes 1 and 2: always tall enough to show a numbered mark
+      const zoom = (x: number, h: number, dst: [number, number, number, number], i: number) => zoomBox(ctx, [x - 12, AX - h * PXH - 28, 80, 56], dst, () => tube(x, h), S.zoom(i));
+      zoom(T1, shown[0], [258, 20, 170, 112], 1);
+      zoom(T2, shown[1], [498, 20, 170, 112], 2);
     });
     c.msg.say(c.t('Шығын мен диаметрді таңдап, түтіктердегі су биіктігін оқыңыз.', 'Choose the flow rate and diameter, then read the water heights in the tubes.'));
   },

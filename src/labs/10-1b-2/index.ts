@@ -1,7 +1,9 @@
 /** 10.1B-2 A launcher fires a ball at angle α; read the range on the ground tape and plot L(α), with and without air resistance. */
 import * as kit from '../../kit';
-import { G, K_AIR, range, maxHeight, fly, rad } from './physics';
+import { G, K_AIR, range, fly, rad } from './physics';
 import { mark } from '../_lib/D-mech';
+import { hTape, infoCard } from '../_lib/QA-G';
+import { magnifier } from '../_lib/QA-E';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -50,7 +52,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 480, X0 = 50, GY = 430, PX = 18, COLORS = ['#2f6fdf', '#e8590c', '#2b8a3e', '#9c36b5', '#0b7285', '#c2255c'];
+const W = 900, H = 480, X0 = 50, GY = 430, PX = 18, BR = 6, COLORS = ['#2f6fdf', '#e8590c', '#2b8a3e', '#9c36b5', '#0b7285', '#c2255c'];
 
 export default kit.defineLab({
   sheet,
@@ -64,9 +66,9 @@ export default kit.defineLab({
     let v0 = 15, ang = 45, air = 0, tm = 0, flight: ReturnType<typeof fly> | null = null, landed = false;
     const k = () => (air ? K_AIR : 0);
     const back = () => { flight = null; landed = false; tm = 0; lE.clear(); };
-    const vS = c.slider({ label: S.v, unit: c.t('м/с', 'm/s'), min: 8, max: 20, step: 1, value: v0, onInput: (q) => { v0 = q; back(); theoryLine(); } });
+    const vS = c.slider({ label: S.v, unit: c.t('м/с', 'm/s'), min: 8, max: 20, step: 1, value: v0, onInput: (q) => { v0 = q; back(); old.length = 0; theoryLine(); } });
     const aS = c.slider({ label: S.ang, unit: '°', min: 10, max: 80, step: 5, value: ang, onInput: (q) => { ang = q; back(); } });
-    const airS = c.select<string>({ label: S.air, options: S.airs.map((t, i) => ({ value: String(i), text: t })), value: '0', onChange: (q) => { air = Number(q); back(); } });
+    const airS = c.select<string>({ label: S.air, options: S.airs.map((t, i) => ({ value: String(i), text: t })), value: '0', onChange: (q) => { air = Number(q); back(); old.length = 0; } });
     const goB = c.button(S.go, () => { back(); flight = fly(v0, ang, k()); }, 'pri');
     const lE = c.entry({ label: S.L, unit: c.t('м', 'm') });
     type Row = { v: number; a: number; air: number; L: number; ok: boolean };
@@ -97,14 +99,8 @@ export default kit.defineLab({
     const theoryLine = () => { th.points = Array.from({ length: 19 }, (_, i) => [i * 5, range(v0, i * 5)] as [number, number]); chart.draw(); };
     theoryLine();
 
-    const tape = () => {
-      kit.box(ctx, X0 - 6, GY, 46 * PX + 12, 26, '#fff3bf', '#d9a400', 2);
-      for (let i = 0; i <= 92; i++) {
-        const x = X0 + i * PX / 2, L = i % 10 === 0 ? 12 : i % 2 === 0 ? 8 : 5;
-        kit.line(ctx, x, GY, x, GY + L, D.ink, 0.8);
-        if (i % 10 === 0) kit.txt(ctx, String(i / 2), x, GY + 19, { size: 9 });
-      }
-    };
+    // the tape on the ground: 0.5 m divisions, numbers every 5 m (every metre in the magnifier)
+    const tape = (k = 1) => hTape(ctx, X0, GY, 0, 46, PX, { minor: 0.5, major: 5, every: k > 1 ? 1 : 5, fmt: (v) => String(v), size: k > 1 ? 15 : 10, k, h: 26 });
     const pos = (t: number): [number, number] => {
       if (!flight) return [0, 0];
       const p = flight.pts; let i = 1;
@@ -112,32 +108,58 @@ export default kit.defineLab({
       const [t0, x0, y0] = p[i - 1], [t1, x1, y1] = p[i], f = t1 > t0 ? kit.clamp((t - t0) / (t1 - t0), 0, 1) : 1;
       return [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f];
     };
+    // earlier shots stay on the picture as faint paths, so that equal ranges at α and 90° − α can be seen
+    const old: { pts: [number, number][]; a: number; col: string }[] = [];
+    const path = (pts: [number, number][], col: string, w: number, dash?: number[]) => {
+      ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash ?? []); ctx.beginPath();
+      pts.forEach(([x, y], i) => (i ? ctx.lineTo(X0 + x * PX, GY - BR - y * PX) : ctx.moveTo(X0 + x * PX, GY - BR - y * PX)));
+      ctx.stroke(); ctx.setLineDash([]);
+    };
+    const keep = () => {
+      if (!flight || !landed) return;
+      old.push({ pts: flight.pts.filter((_, i) => i % 6 === 0).map((p) => [p[1], p[2]] as [number, number]).concat([[flight.range, 0]]), a: ang, col: COLORS[old.length % COLORS.length] });
+      if (old.length > 5) old.shift();
+    };
+    const ball = (x: number, y: number) => { kit.circle(ctx, x, y, BR, '#f08c00', '#a85d00', 1.2); kit.circle(ctx, x - 2, y - 2, 1.6, 'rgba(255,255,255,0.8)', null); };
     c.loop((dt) => {
-      if (flight && !landed) { tm += dt * 1.2; if (tm >= flight.time) { tm = flight.time; landed = true; c.msg.say(S.read); } }
+      if (flight && !landed) { tm += dt * 1.2; if (tm >= flight.time) { tm = flight.time; landed = true; keep(); c.msg.say(S.read); } }
       st.begin();
       ctx.fillStyle = D.grass; ctx.fillRect(0, GY, W, H - GY);
       tape();
-      kit.txt(ctx, c.t('м', 'm'), X0 - 26, GY + 19, { size: 10, color: D.mute });
-      // path so far
-      if (flight) {
-        ctx.fillStyle = 'rgba(29,43,216,0.35)';
-        for (let t = 0; t < tm; t += 0.08) { const [x, y] = pos(t); ctx.beginPath(); ctx.arc(X0 + x * PX, GY - 6 - y * PX, 2.5, 0, 7); ctx.fill(); }
+      kit.txt(ctx, c.t('м', 'm'), X0 - 30, GY + 19, { size: 11, color: D.mute });
+      // earlier paths, each with its angle at the top
+      for (const o of old) {
+        path(o.pts, o.col + '66', 1.5, [5, 4]);
+        const top = o.pts.reduce((p, q) => (q[1] > p[1] ? q : p));
+        kit.txt(ctx, `${o.a}°`, X0 + top[0] * PX, GY - BR - top[1] * PX - 10, { size: 11, color: o.col });
       }
-      // launcher
+      // the present flight: dots every 0.1 s, like a flash photograph
+      if (flight) {
+        ctx.fillStyle = 'rgba(29,43,216,0.45)';
+        for (let t = 0; t < tm; t += 0.1) { const [x, y] = pos(t); ctx.beginPath(); ctx.arc(X0 + x * PX, GY - BR - y * PX, 2.4, 0, 7); ctx.fill(); }
+      }
+      // the launcher on its stand with an angle scale
       const a = rad(ang);
-      ctx.save(); ctx.translate(X0, GY - 6); ctx.rotate(-a); kit.box(ctx, -6, -7, 46, 14, '#495057', D.ink, 3); ctx.restore();
-      kit.circle(ctx, X0, GY - 6, 10, '#868e96', D.ink, 1.5);
-      ctx.strokeStyle = D.ac; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(X0, GY - 6, 58, -a, 0); ctx.stroke();
-      kit.txt(ctx, `${ang}°`, X0 + 66 * Math.cos(a / 2) + 6, GY - 6 - 66 * Math.sin(a / 2), { size: 12, color: D.ac, align: 'left' });
+      ctx.strokeStyle = D.rule; ctx.lineWidth = 1;
+      for (let d = 0; d <= 90; d += 10) { const t = -rad(d); kit.line(ctx, X0 + 46 * Math.cos(t), GY - BR + 46 * Math.sin(t), X0 + 52 * Math.cos(t), GY - BR + 52 * Math.sin(t), D.mute, 1); }
+      ctx.save(); ctx.translate(X0, GY - BR); ctx.rotate(-a); kit.box(ctx, -8, -8, 50, 16, '#495057', D.ink, 3); kit.box(ctx, 34, -9, 10, 18, '#343a40', null, 2); ctx.restore();
+      kit.box(ctx, X0 - 14, GY - BR, 28, BR, '#868e96', D.ink, 2);
+      kit.circle(ctx, X0, GY - BR, 7, '#adb5bd', D.ink, 1.5);
+      ctx.strokeStyle = D.ac; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(X0, GY - BR, 62, -a, 0); ctx.stroke();
+      kit.txt(ctx, `α = ${ang}°`, X0 + 74 * Math.cos(a / 2) + 4, GY - BR - 74 * Math.sin(a / 2), { size: 12, color: D.ac, align: 'left', weight: 600 });
       const [bx, by] = flight ? pos(tm) : [0, 0];
-      kit.circle(ctx, X0 + bx * PX, GY - 6 - by * PX, 6, '#f08c00', '#a85d00', 1.2);
-      if (landed && flight) kit.circle(ctx, X0 + flight.range * PX, GY + 2, 2.5, D.red, null);
+      if (flight) ball(X0 + bx * PX, GY - BR - by * PX);
       // magnifier on the landing spot
       const lx = X0 + (flight ? flight.range : range(v0, ang)) * PX;
-      kit.inset(ctx, [lx - 20, GY - 14, 40, 40], [640, 20, 230, 150], () => { ctx.fillStyle = D.grass; ctx.fillRect(lx - 30, GY, 60, 40); tape(); if (landed) { kit.circle(ctx, lx, GY - 6, 6, '#f08c00', '#a85d00', 1.2); kit.line(ctx, lx, GY, lx, GY + 14, D.red, 0.8); } }, S.zoom);
-      kit.txt(ctx, `v₀ = ${v0} ${c.t('м/с', 'm/s')}`, 640, 190, { size: 13, align: 'left' });
-      kit.txt(ctx, `H = ${c.n(flight ? Math.max(...flight.pts.map((p) => p[2])) : maxHeight(v0, ang), 1)} ${c.t('м', 'm')}`, 640, 212, { size: 13, align: 'left', color: D.mute });
-      kit.txt(ctx, `g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, 640, 234, { size: 13, align: 'left', color: D.mute });
+      magnifier(ctx, [lx - 30, GY - 16, 60, 44], [600, 34, 280, 205], (k) => {
+        ctx.fillStyle = D.grass; ctx.fillRect(lx - 40, GY, 80, 50); tape(k);
+        if (landed) { ball(lx, GY - BR); kit.line(ctx, lx, GY, lx, GY + 9, D.red, 1.2 / k); }
+      }, S.zoom);
+      infoCard(ctx, 300, 22, 270, [
+        [`v₀ = ${v0} ${c.t('м/с', 'm/s')},  α = ${ang}°`, D.ink, true],
+        [`${S.airs[air]},  g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, D.mute],
+        [c.t('Лентаның бөлік құны 0,5 м', 'Tape division 0.5 m'), D.mute],
+      ], { size: 12, gap: 20 });
     });
     c.msg.say(S.start);
   },

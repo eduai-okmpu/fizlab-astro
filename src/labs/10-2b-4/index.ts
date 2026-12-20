@@ -2,6 +2,8 @@
 import * as kit from '../../kit';
 import * as A from '../_lib/A-heat';
 import * as G from '../_lib/H-gas';
+import { zoom } from '../_lib/QA-A';
+import * as Q from '../_lib/QA-H';
 import { ZERO_C, pressureAt, fit, zeroFrom } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -118,8 +120,8 @@ export default kit.defineLab({
       A.thermometer(ctx, tho());
       G.gauge(ctx, GX, GY, GR, shown, { min: PMIN, max: PMAX, minor: 1, major: 10, unit: kPa, lang: c.lang });
       kit.txt(ctx, S.gauge, GX, GY + GR + 24, { size: 12, weight: 600 });
-      kit.inset(ctx, G.gaugeSpot(GX, GY, GR, shown, PMIN, PMAX), [670, 30, 200, 140], () => G.gauge(ctx, GX, GY, GR, shown, { min: PMIN, max: PMAX, minor: 1, major: 10, unit: '', lang: c.lang }), S.zoomG);
-      A.thermoZoom(ctx, tho(), [670, 200, 200, 140], S.zoomT);
+      zoom(ctx, Q.gaugeSpotWide(GX, GY, GR, shown, PMIN, PMAX), [670, 40, 200, 130], () => G.gauge(ctx, GX, GY, GR, shown, { min: PMIN, max: PMAX, minor: 1, major: 10, unit: '', lang: c.lang }), S.zoomG);
+      { const o = tho(), ty = A.thermoY(o, o.t); zoom(ctx, [o.x - 18, ty - 22, 64, 45], [670, 214, 200, 140], () => A.thermometer(ctx, { ...o, label: undefined }), S.zoomT); }
     });
     c.msg.say(c.t('Су моншасының температурасын таңдап, көрсетулер тұрақталғанда t пен p жазыңыз.', 'Choose the bath temperature and record t and p when the readings settle.'));
   },

@@ -3,6 +3,7 @@ import * as kit from '../../kit';
 import { G, BLOCKS, rad, slides, accel, accelFrom, timeTo, muFrom } from './physics';
 import { stopwatch, mark } from '../_lib/D-mech';
 import { incline, tilted } from '../_lib/G-mech';
+import { force, angleArc } from '../_lib/QA-G';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -99,6 +100,25 @@ export default kit.defineLab({
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('α, °', 'α, °'), yLabel: 'μ', x: [0, 50], y: [0, 0.5], legend: true });
 
+    // free-body diagram of the block in a card: mg, N and friction, drawn to one scale
+    const fbd = (al: number, moving: boolean) => {
+      const x = 636, y = 18, w = 252, h = 186, cx = x + 124, cy = y + 100, K = 70, sn = Math.sin(al), cs = Math.cos(al);
+      kit.box(ctx, x, y, w, h, '#fbfcfd', D.rule, 6);
+      kit.txt(ctx, c.t('Брусокқа әсер ететін күштер', 'Forces on the block'), x + 10, y + 13, { size: 11, color: D.mute, align: 'left' });
+      // a short piece of the chute under the block: u along the slope (down), n out of the surface
+      const u: [number, number] = [cs, sn], n: [number, number] = [sn, -cs];
+      const base: [number, number] = [cx - n[0] * 13, cy - n[1] * 13];
+      kit.line(ctx, base[0] - 92 * u[0], base[1] - 92 * u[1], base[0] + 92 * u[0], base[1] + 92 * u[1], D.woodDark, 3);
+      tilted(ctx, cx, cy, al, () => kit.box(ctx, -22, -13, 44, 26, b().color, D.line, 2));
+      const lo: [number, number] = [base[0] + 60 * u[0], base[1] + 60 * u[1]];
+      kit.line(ctx, lo[0] - 40, lo[1], lo[0] + 28, lo[1], D.mute, 1, [3, 3]);
+      angleArc(ctx, lo[0], lo[1], 22, Math.PI, Math.PI + al, 'α', D.ac);
+      const fr = moving ? b().mu * cs : sn;
+      force(ctx, cx, cy, 0, K, D.red, 'mg', { size: 12 });
+      force(ctx, cx, cy, n[0] * K * cs, n[1] * K * cs, D.green, 'N', { size: 12 });
+      force(ctx, base[0] - 18 * u[0], base[1] - 18 * u[1], -u[0] * K * fr, -u[1] * K * fr, D.orange, S.fr, { size: 12, off: 20 });
+      kit.txt(ctx, moving ? 'F = μN' : 'F ≤ μ₀N', x + w - 10, y + h - 13, { size: 12, align: 'right', color: D.orange, weight: 600 });
+    };
     c.loop((dt) => {
       const a = accel(ang, b().mu, b().mus), end = (L - 14 - S0 - BW) / PX;
       if (state === 'run') {
@@ -109,35 +129,26 @@ export default kit.defineLab({
       st.begin();
       kit.box(ctx, 20, FLOOR, W - 40, 10, D.table, null, 0);
       const al = rad(ang), inc = incline(ctx, XB, FLOOR, L, al, { marks: 0.1 * PX });
+      // distances along the chute from the block's front edge at the start
+      for (let k = 0; k <= 8; k += 2) { const p = inc.at(S0 + BW + k * 0.1 * PX, -24); kit.txt(ctx, c.n(k / 10, 1), p[0], p[1], { size: 10, color: D.woodDark }); }
       tilted(ctx, ...inc.at(L - 14), al, () => kit.box(ctx, 0, -18, 8, 18, '#495057', null, 1));
       tilted(ctx, ...inc.at(S0 + BW + s * PX), al, () => {
         kit.box(ctx, -16, -72, 32, 10, '#343a40', null, 3);
         kit.box(ctx, -16, -64, 6, 64, '#343a40', null, 1); kit.box(ctx, 10, -64, 6, 64, '#343a40', null, 1);
-        kit.line(ctx, -10, -40, 10, -40, 'rgba(214,69,53,0.7)', 1.5);
+        kit.line(ctx, -10, -14, 10, -14, 'rgba(214,69,53,0.8)', 1.5);
       });
-      const gp = inc.at(S0 + BW + s * PX, 84);
-      kit.txt(ctx, S.gate, gp[0], gp[1], { size: 10, color: D.mute });
-      // the block and the forces on it (in the frame of the chute)
-      const moving = slides(ang, b().mus), sn = Math.sin(al), cs = Math.cos(al), K = 70;
-      tilted(ctx, ...inc.at(S0 + x * PX), al, () => {
-        kit.box(ctx, 0, -BH, BW, BH, b().color, D.line, 2);
-        const cx = BW / 2, cy = -BH / 2;
-        kit.arrow(ctx, cx, cy, cx + K * sn, cy + K * cs, D.red, 2.2, 8);
-        kit.arrow(ctx, cx, cy, cx, cy - K * cs, D.green, 2.2, 8);
-        const f = moving ? b().mu * cs : sn;
-        kit.arrow(ctx, 0, -4, -K * f, -4, D.orange, 2.2, 8);
-      });
-      const cpt = inc.at(S0 + x * PX + BW / 2, BH / 2);
-      kit.txt(ctx, 'mg', cpt[0] + 10, cpt[1] + K + 6, { size: 12, weight: 600, color: D.red, align: 'left' });
-      const np = inc.at(S0 + x * PX + BW / 2, BH / 2 + K * cs + 12);
-      kit.txt(ctx, 'N', np[0] + 10, np[1], { size: 12, weight: 600, color: D.green, align: 'left' });
-      const fp = inc.at(S0 + x * PX - K * (moving ? b().mu * cs : sn) - 16, 14);
-      kit.txt(ctx, S.fr, fp[0], fp[1], { size: 12, weight: 600, color: D.orange });
+      const gp = inc.at(S0 + BW + s * PX, 86);
+      kit.txt(ctx, S.gate, Math.min(gp[0], 885 - 30), gp[1], { size: 11, color: D.mute });
+      // the block (its front edge starts at the 0 mark)
+      tilted(ctx, ...inc.at(S0 + x * PX), al, () => { kit.box(ctx, 0, -BH, BW, BH, b().color, D.line, 2); kit.line(ctx, BW, -BH, BW, 0, D.red, 2); });
+      const moving = slides(ang, b().mus);
+      fbd(al, moving);
       const shown = tg || (state === 'run' ? tm : 0);
       stopwatch(ctx, 110, 82, c.n(shown, 3), c.t('секундомер, с', 'timer, s'), state === 'run' && !tg);
-      kit.txt(ctx, `α = ${ang}°,  s = ${c.n(s, 1)} ${S.m}`, 196, 46, { size: 14, align: 'left' });
-      kit.txt(ctx, `${c.t('tg', 'tan')} α = ${c.n(Math.tan(al), 3)}`, 196, 68, { size: 13, align: 'left', color: D.mute });
-      kit.txt(ctx, `g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, 196, 90, { size: 13, align: 'left', color: D.mute });
+      kit.txt(ctx, `${b()[c.lang]}`, 196, 40, { size: 14, align: 'left', weight: 600 });
+      kit.txt(ctx, `α = ${ang}°,  s = ${c.n(s, 1)} ${S.m}`, 196, 64, { size: 13, align: 'left' });
+      kit.txt(ctx, `${c.t('tg', 'tan')} α = ${c.n(Math.tan(al), 3)}`, 196, 86, { size: 13, align: 'left', color: D.mute });
+      kit.txt(ctx, `g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, 196, 108, { size: 13, align: 'left', color: D.mute });
     });
     c.msg.say(S.start);
   },

@@ -2,6 +2,8 @@
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import * as G from '../_lib/H-gas';
+import * as Q from '../_lib/QA-H';
+import { zoom } from '../_lib/QA-A';
 import { P0, V0, T0, state, combined, type Process } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -10,7 +12,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     equipment: ['Поршеньді цилиндрдегі газ', 'Манометр ($0…250$ кПа)', 'Цилиндрдегі көлем шкаласы ($0…2,5$ л)', 'Термостат және термометр', 'Поршеньге қойылатын жүктер, бекіткіш'],
     theory: [
       'Газдың үш параметрінің ($p$, $V$, $T$) біреуі тұрақты болып өтетін процестер изопроцестер деп аталады.',
-      'Изотермиялық процесс ($T = "const"$): $pV = "const"$. Изобаралық процесс ($p = "const"$): $V/T = "const"$. Изохоралық процесс ($V = "const"$): $p/T = "const"$.',
+      'Изотермиялық процесс ($T = "const"$) — Бойль–Мариотт заңы: $pV = "const"$. Изобаралық процесс ($p = "const"$) — Гей-Люссак заңы: $V/T = "const"$. Изохоралық процесс ($V = "const"$) — Шарль заңы: $p/T = "const"$.',
       'Үш заң да біріккен газ заңынан шығады: $$(pV)/T = "const"$$',
       '$p$–$V$ диаграммасында изотерма — гипербола, изобара — $V$ осіне параллель түзу, изохора — $p$ осіне параллель түзу.',
     ],
@@ -32,7 +34,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     equipment: ['Gas in a cylinder with a piston', 'A pressure gauge ($0…250$ kPa)', 'A volume scale on the cylinder ($0…2.5$ L)', 'A thermostat and a thermometer', 'Weights for the piston and a clamp'],
     theory: [
       'Changes of state in which one of the three quantities ($p$, $V$, $T$) stays constant are called isoprocesses.',
-      'Isothermal ($T = "const"$): $pV = "const"$. Isobaric ($p = "const"$): $V/T = "const"$. Isochoric ($V = "const"$): $p/T = "const"$.',
+      'Isothermal ($T = "const"$), Boyle’s law: $pV = "const"$. Isobaric ($p = "const"$): $V/T = "const"$; our textbook names this law after Gay-Lussac (many English books call it Charles’s law). Isochoric ($V = "const"$): $p/T = "const"$; our textbook names it after Charles (in many English books, Gay-Lussac’s pressure law).',
       'All three laws follow from the combined gas law: $$(pV)/T = "const"$$',
       'On a $p$–$V$ diagram an isotherm is a hyperbola, an isobar is a line parallel to the $V$ axis and an isochore is a line parallel to the $p$ axis.',
     ],
@@ -59,8 +61,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Поршеньді цилиндрдегі газ, манометр және термостат', proc: 'Процесс', names: { T: 'Изотермиялық (T = const)', p: 'Изобаралық (p = const)', V: 'Изохоралық (V = const)' } as Record<Process, string>, short: { T: 'изотермиялық', p: 'изобаралық', V: 'изохоралық' } as Record<Process, string>, V: 'Көлем V (поршень)', T: 'Термостат T', pR: 'Манометр көрсетуі p', vR: 'Шкала бойынша көлем V', need: 'Өлшенген шаманы жазыңыз.', wait: 'Газ температурасы әлі тұрақталған жоқ — күтіңіз.', ok: 'Дұрыс оқылды!', bad: (v: string) => `Қате. Дұрыс мәні ${v}.`, zoom: 'Ұлғайтқыш', gauge: 'Манометр', weight: 'жүк', clamp: 'бекіткіш', hand: 'поршеньді қолмен жылжытамыз', col: { n: '№', pr: 'Процесс', p: 'p, кПа', V: 'V, л', T: 'T, К', k: 'pV/T, Дж/К', ch: 'Тексеру' }, chart: 'p–V диаграммасы' },
-      { scene: 'Gas in a cylinder with a piston, a pressure gauge and a thermostat', proc: 'Process', names: { T: 'Isothermal (T = const)', p: 'Isobaric (p = const)', V: 'Isochoric (V = const)' } as Record<Process, string>, short: { T: 'isothermal', p: 'isobaric', V: 'isochoric' } as Record<Process, string>, V: 'Volume V (piston)', T: 'Thermostat T', pR: 'Gauge reading p', vR: 'Volume on the scale V', need: 'Enter the measured quantity.', wait: 'The gas temperature has not settled yet: wait.', ok: 'Read correctly!', bad: (v: string) => `Wrong. The right value is ${v}.`, zoom: 'Magnifier', gauge: 'Pressure gauge', weight: 'weight', clamp: 'clamp', hand: 'the piston is moved by hand', col: { n: 'No.', pr: 'Process', p: 'p, kPa', V: 'V, L', T: 'T, K', k: 'pV/T, J/K', ch: 'Check' }, chart: 'p–V diagram' },
+      { scene: 'Поршеньді цилиндрдегі газ, манометр және термостат', proc: 'Процесс', names: { T: 'Изотермиялық (T = const)', p: 'Изобаралық (p = const)', V: 'Изохоралық (V = const)' } as Record<Process, string>, short: { T: 'изотермиялық', p: 'изобаралық', V: 'изохоралық' } as Record<Process, string>, V: 'Көлем V (поршень)', T: 'Термостат T', pR: 'Манометр көрсетуі p', vR: 'Шкала бойынша көлем V', need: 'Өлшенген шаманы жазыңыз.', wait: 'Газ температурасы әлі тұрақталған жоқ — күтіңіз.', ok: 'Дұрыс оқылды!', bad: (v: string) => `Қате. Дұрыс мәні ${v}.`, zoom: 'Ұлғайтқыш: манометр', zoomV: 'Ұлғайтқыш: поршень және көлем шкаласы (л)', gauge: 'Манометр', weight: 'жүк', clamp: 'бекіткіш', hand: 'поршеньді қолмен жылжытамыз', col: { n: '№', pr: 'Процесс', p: 'p, кПа', V: 'V, л', T: 'T, К', k: 'pV/T, Дж/К', ch: 'Тексеру' }, chart: 'p–V диаграммасы' },
+      { scene: 'Gas in a cylinder with a piston, a pressure gauge and a thermostat', proc: 'Process', names: { T: 'Isothermal (T = const)', p: 'Isobaric (p = const)', V: 'Isochoric (V = const)' } as Record<Process, string>, short: { T: 'isothermal', p: 'isobaric', V: 'isochoric' } as Record<Process, string>, V: 'Volume V (piston)', T: 'Thermostat T', pR: 'Gauge reading p', vR: 'Volume on the scale V', need: 'Enter the measured quantity.', wait: 'The gas temperature has not settled yet: wait.', ok: 'Read correctly!', bad: (v: string) => `Wrong. The right value is ${v}.`, zoom: 'Magnifier: pressure gauge', zoomV: 'Magnifier: piston and volume scale (L)', gauge: 'Pressure gauge', weight: 'weight', clamp: 'clamp', hand: 'the piston is moved by hand', col: { n: 'No.', pr: 'Process', p: 'p, kPa', V: 'V, L', T: 'T, K', k: 'pV/T, J/K', ch: 'Check' }, chart: 'p–V diagram' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL, kPa = c.t('кПа', 'kPa'), L = c.t('л', 'L'), K = c.t('К', 'K');
@@ -133,7 +135,9 @@ export default kit.defineLab({
       // tube from the bottom of the cylinder to the gauge
       ctx.strokeStyle = '#6f7580'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(CX + CW / 2, CB); ctx.lineTo(CX + CW / 2, CB + 30); ctx.lineTo(GX, CB + 30); ctx.lineTo(GX, GY + GR + 7); ctx.stroke();
       G.gauge(ctx, GX, GY, GR, shown, { max: PMAX, minor: 5, major: 50, unit: kPa, lang: c.lang, title: S.gauge });
-      kit.inset(ctx, G.gaugeSpot(GX, GY, GR, shown, 0, PMAX), [600, 40, 200, 130], () => G.gauge(ctx, GX, GY, GR, shown, { max: PMAX, minor: 5, major: 50, unit: '', lang: c.lang }), S.zoom);
+      // the magnifier looks at the gauge, or (isobaric process) at the piston on the volume scale
+      if (proc === 'p') zoom(ctx, [CX + CW - 40, top - 32, 98, 64], [600, 40, 200, 130], () => { kit.scale(ctx, { x: CX + CW + 2, y: CB, from: 0, to: 2.5, px: PXL, minor: 0.05, major: 0.5, vertical: true, side: 1, size: 10, fmt: (v) => c.n(v, 1) }); ctx.fillStyle = '#f7f9fd'; ctx.fillRect(CX + CW - 60, top, 60, 60); kit.box(ctx, CX + CW - 62, top - 16, 60, 16, '#8d939e', D.metalDark, 2); kit.line(ctx, CX + CW - 60, top, CX + CW + 12, top, D.red, 1); }, S.zoomV);
+      else zoom(ctx, Q.gaugeSpotWide(GX, GY, GR, shown, 0, PMAX), [600, 40, 200, 130], () => G.gauge(ctx, GX, GY, GR, shown, { max: PMAX, minor: 5, major: 50, unit: '', lang: c.lang }), S.zoom);
       E.lcd(ctx, 700, 230, 220, `T = ${c.n(Tg, 1)} ${K}`, { label: c.t('Термометр', 'Thermometer'), size: 18, h: 36 });
       kit.txt(ctx, S.names[proc], 700, 280, { size: 14, weight: 600, color: COLORS[proc] });
       if (proc === 'T') kit.txt(ctx, `V = ${c.n(Vset, 2)} ${L}`, 700, 305, { size: 13 });

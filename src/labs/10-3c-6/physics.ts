@@ -15,3 +15,9 @@ export const heatCap = (m: number): number => C_WATER * m + C_CAL;
 export const tempAt = (I: number, R: number, t: number, m: number, t0 = T0): number => t0 + jouleHeat(I, R, t) / heatCap(m);
 /** Heat taken by the water and the cup for a temperature rise dT, J. */
 export const heatTaken = (m: number, dT: number): number => heatCap(m) * dT;
+
+/** Heat-loss coefficient of the calorimeter to the room air, W/K. */
+export const K_LOSS = 0.12;
+/** Temperature after heating for t seconds when the calorimeter loses K·(T − t0) watts to the room, °C. */
+export const tempLoss = (I: number, R: number, t: number, m: number, k = K_LOSS, t0 = T0): number =>
+  t0 + (power(I, R) / k) * (1 - Math.exp((-k * t) / heatCap(m)));

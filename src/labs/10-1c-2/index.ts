@@ -1,8 +1,9 @@
 /** 10.1C-2 A ball rolls down an incline without slipping: from a = 2s/t² find k = I/(mr²) = g sin α/a − 1 and the moment of inertia I = kmr². */
 import * as kit from '../../kit';
-import { G, BODIES, rad, accel, accelFrom, timeTo, kFrom, inertia } from './physics';
+import { G, BODIES, rad, accel, accelFrom, timeTo, kFrom, inertia, rotShare } from './physics';
 import { stopwatch, mark } from '../_lib/D-mech';
 import { incline, tilted } from '../_lib/G-mech';
+import { bar } from '../_lib/QA-G';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -98,6 +99,19 @@ export default kit.defineLab({
     chart.add({ name: S.slide, color: '#adb5bd', points: [[0, 0], [0.35, 0.35 * G]], dash: [5, 4] });
     chart.draw();
 
+    // the body's cross-section, showing where its mass is
+    const section = (x: number, y: number, R: number) => {
+      const id = b().id;
+      if (id === 'ring') { kit.circle(ctx, x, y, R, 'rgba(0,0,0,0)', D.ink, 7); kit.circle(ctx, x, y, R, 'rgba(0,0,0,0)', b().color, 5); }
+      else if (id === 'shell') { kit.circle(ctx, x, y, R, '#fffdf3', D.ink, 1.5); kit.circle(ctx, x, y, R - 2, 'rgba(0,0,0,0)', '#e0b000', 3); }
+      else {
+        const g = ctx.createRadialGradient(x - R * 0.35, y - R * 0.35, 2, x, y, R);
+        g.addColorStop(0, '#ffffff'); g.addColorStop(1, b().color);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = D.ink; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+      kit.circle(ctx, x, y, 2.5, D.ink, null);
+    };
     c.loop((dt) => {
       const a = accel(ang, b().k), end = (L - 14 - S0 - 2 * RB) / PX;
       if (state === 'run') {
@@ -108,26 +122,33 @@ export default kit.defineLab({
       st.begin();
       kit.box(ctx, 20, FLOOR, W - 40, 10, D.table, null, 0);
       const al = rad(ang), inc = incline(ctx, XB, FLOOR, L, al, { marks: 0.1 * PX, color: '#dee2e6' });
+      for (let k = 0; k <= 10; k += 2) { const p = inc.at(S0 + 2 * RB + k * 0.1 * PX, -24); kit.txt(ctx, c.n(k / 10, 1), p[0], p[1], { size: 10, color: D.mute }); }
       tilted(ctx, ...inc.at(L - 14), al, () => kit.box(ctx, 0, -18, 8, 18, '#495057', null, 1));
       tilted(ctx, ...inc.at(S0 + 2 * RB + s * PX), al, () => {
         kit.box(ctx, -16, -66, 32, 10, '#343a40', null, 3);
         kit.box(ctx, -16, -58, 6, 58, '#343a40', null, 1); kit.box(ctx, 10, -58, 6, 58, '#343a40', null, 1);
-        kit.line(ctx, -10, -RB, 10, -RB, 'rgba(214,69,53,0.7)', 1.5);
+        kit.line(ctx, -10, -RB, 10, -RB, 'rgba(214,69,53,0.8)', 1.5);
       });
-      const gp = inc.at(S0 + 2 * RB + s * PX, 78);
-      kit.txt(ctx, S.gate, gp[0], gp[1], { size: 10, color: D.mute });
-      // the rolling body: it turns by x/r
+      const gp = inc.at(S0 + 2 * RB + s * PX, 80);
+      kit.txt(ctx, S.gate, gp[0], gp[1], { size: 11, color: D.mute });
+      // the rolling body: it turns by x/r (the front of the body starts at the 0 mark)
       const [bx, by] = inc.at(S0 + RB + x * PX, RB), turn = (x * PX) / RB;
-      const ring = b().k === 1, shell = b().id === 'shell';
-      kit.circle(ctx, bx, by, RB, ring ? 'rgba(0,0,0,0)' : b().color, D.ink, ring ? 4 : 1.5);
-      if (shell) kit.circle(ctx, bx, by, RB - 4, '#fff8db', null);
-      kit.line(ctx, bx, by, bx + (RB - 2) * Math.cos(turn), by + (RB - 2) * Math.sin(turn), D.red, 2);
-      kit.circle(ctx, bx, by, 2, D.ink, null);
+      section(bx, by, RB);
+      kit.line(ctx, bx, by, bx + (RB - 3) * Math.cos(turn), by + (RB - 3) * Math.sin(turn), D.red, 2);
       const shown = tg || (state === 'run' ? tm : 0);
       stopwatch(ctx, 110, 82, c.n(shown, 3), c.t('секундомер, с', 'timer, s'), state === 'run' && !tg);
-      kit.txt(ctx, `${b()[c.lang]}: m = ${c.n(b().m * 1000, 0)} ${c.t('г', 'g')}, r = ${c.n(b().r * 100, 1)} ${c.t('см', 'cm')}`, 196, 46, { size: 13, align: 'left' });
-      kit.txt(ctx, `α = ${ang}°,  sin α = ${c.n(Math.sin(al), 3)},  s = ${c.n(s, 1)} ${S.m}`, 196, 70, { size: 13, align: 'left', color: D.mute });
-      kit.txt(ctx, `g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, 196, 94, { size: 13, align: 'left', color: D.mute });
+      kit.txt(ctx, `${b()[c.lang]}: m = ${c.n(b().m * 1000, 0)} ${c.t('г', 'g')}, r = ${c.n(b().r * 100, 1)} ${c.t('см', 'cm')}`, 196, 40, { size: 13, align: 'left', weight: 600 });
+      kit.txt(ctx, `α = ${ang}°,  sin α = ${c.n(Math.sin(al), 3)},  s = ${c.n(s, 1)} ${S.m}`, 196, 64, { size: 13, align: 'left' });
+      kit.txt(ctx, `g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, 196, 88, { size: 13, align: 'left', color: D.mute });
+      // card: the body's section and how its kinetic energy is shared (needs no measurement: it follows from k)
+      const cx = 530, cy = 128, cw = 358;
+      kit.box(ctx, cx, cy, cw, 132, '#fbfcfd', D.rule, 6);
+      kit.txt(ctx, c.t('Кинетикалық энергияның бөлінуі', 'How the kinetic energy is shared'), cx + 10, cy + 14, { size: 11, color: D.mute, align: 'left' });
+      section(cx + 44, cy + 74, 28);
+      const E = 0.5 * b().m * v * v * (1 + b().k), Et = 0.5 * b().m * v * v, Er = E - Et;
+      bar(ctx, cx + 86, cy + 40, cw - 92, c.t('ілгерілемелі', 'translation'), state === 'ready' ? 0 : 1 - rotShare(b().k), 1, state === 'ready' ? '—' : `${c.n(Et * 1000, 0)} ${c.t('мДж', 'mJ')}`, '#74c0fc', 96);
+      bar(ctx, cx + 86, cy + 68, cw - 92, c.t('айналмалы', 'rotation'), state === 'ready' ? 0 : rotShare(b().k), 1, state === 'ready' ? '—' : `${c.n(Er * 1000, 0)} ${c.t('мДж', 'mJ')}`, '#ffa94d', 96);
+      kit.txt(ctx, c.t('Айналуға кететін үлес k/(1 + k)', 'Share that goes into rotation k/(1 + k)'), cx + 86, cy + 106, { size: 11, color: D.mute, align: 'left' });
     });
     c.msg.say(S.start);
   },

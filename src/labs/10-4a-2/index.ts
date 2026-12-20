@@ -2,7 +2,7 @@
 import * as kit from '../../kit';
 import { MAGNETS, reading, forceFromMass, inductionFrom, ampere } from './physics';
 import { meter, wire } from '../_lib/B-circuit';
-import { balance, endOn, tag } from '../_lib/K-mag';
+import { balance, endOn } from '../_lib/K-mag';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -117,8 +117,8 @@ export default kit.defineLab({
       kit.txt(ctx, 'S', WX + 46, 268, { size: 15, weight: 700, color: '#fff' });
       for (const dy of [-26, 0, 26]) kit.arrow(ctx, WX - 30, WY + dy, WX + 30, WY + dy, 'rgba(29,43,216,0.45)', 1.5, 7);
       endOn(ctx, WX, WY, 10, dir, '#e9a86b');
-      kit.txt(ctx, `L = ${c.n(L() * 100, 0)} ${c.t('см', 'cm')}`, WX + 22, 80, { size: 13, align: 'left' });
-      tag(ctx, `${S.wire}: ${dir > 0 ? S.fw : S.bw}`, WX + 22, 104, D.mute, 12);
+      kit.txt(ctx, `L = ${c.n(L() * 100, 0)} ${c.t('см', 'cm')}`, WX - 18, 86, { size: 13, align: 'right' });
+      kit.txt(ctx, `${S.wire}: ${dir > 0 ? S.fw : S.bw}`, WX - 18, 108, { size: 12, align: 'right', color: D.mute });
       // forces: on the wire and on the magnet
       const k = 1600;
       if (Math.abs(shownF) * k > 3) {

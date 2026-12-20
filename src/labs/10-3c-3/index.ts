@@ -1,12 +1,13 @@
 /** 10.3C-3 EMF and internal resistance of a source: points (I, U) for several loads, a straight line U = ℰ − Ir through them. */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
+import * as Q from '../_lib/QA-J';
 import { SOURCES, current, terminal, emfFit, shortCircuit } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
     aim: 'Ток көзінің қысқыштарындағы кернеудің ток күшіне тәуелділігін өлшеп, графиктен ток көзінің ЭҚК-ін және ішкі кедергісін анықтау.',
-    equipment: ['Ток көздері (белгісіз ЭҚК және ішкі кедергі)', 'Реостат ($1$–$20$ Ом)', 'Амперметр ($0$–$1$ А)', 'Вольтметр ($0$–$6$ В)', 'Кілт, жалғағыш сымдар'],
+    equipment: ['Ток көздері (белгісіз ЭҚК және ішкі кедергі)', 'Реостат ($1$–$20$ Ом)', 'Амперметр ($0$–$2$ А)', 'Вольтметр ($0$–$6$ В)', 'Кілт, жалғағыш сымдар'],
     theory: [
       'Толық тізбек үшін Ом заңы: $$I = ℰ/{R + r}$$ мұндағы $ℰ$ — ток көзінің ЭҚК-і, $r$ — оның ішкі кедергісі, $R$ — сыртқы тізбектің кедергісі.',
       'Ток жүргенде ток көзінің ішінде кернеудің бір бөлігі жоғалады, сондықтан қысқыштардағы кернеу $$U = ℰ - I r$$ $U(I)$ графигі — төмен қарай көлбеген түзу.',
@@ -27,7 +28,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
   en: {
     aim: 'To measure how the voltage at the terminals of a source depends on the current and to find its EMF and internal resistance from the graph.',
-    equipment: ['Sources (unknown EMF and internal resistance)', 'A rheostat ($1$–$20$ Ω)', 'An ammeter ($0$–$1$ A)', 'A voltmeter ($0$–$6$ V)', 'A switch and connecting wires'],
+    equipment: ['Sources (unknown EMF and internal resistance)', 'A rheostat ($1$–$20$ Ω)', 'An ammeter ($0$–$2$ A)', 'A voltmeter ($0$–$6$ V)', 'A switch and connecting wires'],
     theory: [
       'Ohm’s law for the complete circuit: $$I = ℰ/{R + r}$$ where $ℰ$ is the EMF of the source, $r$ its internal resistance and $R$ the resistance of the external circuit.',
       'While current flows, part of the voltage is lost inside the source, so the voltage at the terminals is $$U = ℰ - I r$$ The $U(I)$ graph is a straight line sloping down.',
@@ -49,7 +50,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 };
 
 const W = 900, H = 450;
-const SA: B.Scale = { max: 1, minor: 0.02, major: 0.2 }, SV: B.Scale = { max: 6, minor: 0.1, major: 1 };
+const SA: B.Scale = { max: 2, minor: 0.05, major: 0.5 }, SV: B.Scale = { max: 6, minor: 0.1, major: 1 };
 const COLORS = ['#2f6fdf', '#d64535', '#2f8a4a'];
 
 export default kit.defineLab({
@@ -84,7 +85,7 @@ export default kit.defineLab({
       if (f && f.r > 0) {
         if (!lines.has(si)) lines.set(si, chart.add({ name: '', color: COLORS[si], points: [], dash: [5, 4] }));
         const isc = shortCircuit(f.E, f.r);
-        lines.get(si)!.points = [[0, f.E], [Math.min(isc, 1.2), f.E - f.r * Math.min(isc, 1.2)]];
+        lines.get(si)!.points = [[0, f.E], [Math.min(isc, 2), f.E - f.r * Math.min(isc, 2)]];
         fitN.set(S.fit(name(si), c.n(f.E, 2), c.n(f.r, 2), c.n(isc, 1)));
       }
       chart.draw();
@@ -100,7 +101,7 @@ export default kit.defineLab({
       { head: S.col.U, cell: (r) => c.n(r.U, 2) },
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
     ]);
-    const chart = c.chart({ title: S.chart, xLabel: c.t('I, А', 'I, A'), yLabel: c.t('U, В', 'U, V'), x: [0, 1.2], y: [0, 5], legend: true });
+    const chart = c.chart({ title: S.chart, xLabel: c.t('I, А', 'I, A'), yLabel: c.t('U, В', 'U, V'), x: [0, 2], y: [0, 5], legend: true });
 
     c.loop((dt) => {
       shownI += (I() - shownI) * Math.min(1, dt * 6); shownU += (U() - shownU) * Math.min(1, dt * 6);
@@ -110,7 +111,7 @@ export default kit.defineLab({
       if (closed) B.flow(ctx, [[60, 90], [60, 60], [360, 60], [360, 280], [60, 280], [60, 250]], phase);
       // the source: EMF and internal resistance in a dashed box
       ctx.setLineDash([6, 4]); ctx.strokeStyle = D.mute; ctx.lineWidth = 1.2; ctx.strokeRect(28, 84, 64, 172); ctx.setLineDash([]);
-      B.cell(ctx, 60, 250, 60, 180, { plusFirst: false, label: 'ℰ', side: -1 });
+      B.cell(ctx, 60, 250, 60, 180, { plusFirst: false, label: 'ℰ', side: 1 });
       B.resistor(ctx, 60, 180, 60, 90, 'r', '#fff', -1);
       kit.txt(ctx, name(si), 60, 300, { size: 11, color: D.mute });
       B.wire(ctx, [[60, 90], [60, 60], [130, 60]]); B.key(ctx, 130, 60, 200, 60, closed, 'K');
@@ -120,7 +121,8 @@ export default kit.defineLab({
       B.wire(ctx, [[110, 60], [110, 110], [150, 110], [150, 140]]); B.meterSym(ctx, 150, 140, 150, 210, 'V'); B.wire(ctx, [[150, 210], [150, 280]]);
       B.node(ctx, 110, 60); B.node(ctx, 150, 280);
       B.rheostatPic(ctx, 130, 380, 220, (R - 1) / 19, S.rh);
-      B.meterPair(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
+      Q.meterPairZ(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
+      Q.miniPlot(ctx, { x: 520, y: 318, w: 340, h: 92, xr: [0, 2], yr: [0, 5], xStep: 0.5, yStep: 1, dx: 1, xLabel: c.t('I, А', 'I, A'), yLabel: c.t('U, В', 'U, V'), lang: c.lang, title: `${name(si)}: U(I)`, sets: [{ pts: series.get(si)?.points ?? [], color: COLORS[si], line: lines.get(si)?.points }] });
     });
     c.msg.say(c.t('Ток көзін таңдап, алдымен кілт ажыраулы кездегі кернеуді қараңыз.', 'Choose a source and first look at the voltage with the switch open.'));
   },

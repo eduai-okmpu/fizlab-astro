@@ -4,6 +4,7 @@ import { CITIES, coilField, deflection, earthFromAngle } from './physics';
 import { compass } from '../_lib/C-magnet';
 import { meter, rheostatPic, wire } from '../_lib/B-circuit';
 import { needleStep } from '../_lib/K-mag';
+import { zoom } from '../_lib/QA-A';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -57,8 +58,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Тангенс-гальванометр, ток көзі, реостат, амперметр және жоғарыдан көрінетін компас', city: 'Қала', N: 'Орам саны N', I: 'Ток күші I', rev: 'Ток бағытын ауыстыру', a: 'Ауытқу бұрышы α', need: 'Бұрышты жазыңыз.', zero: 'Ток жоқ немесе тым аз. Ток күшін арттырыңыз.', wait: 'Тіл әлі тербеліп тұр. Тынышталғанша күтіңіз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. α = ${v}°.`, top: 'Компас (жоғарыдан)', dirL: 'Ток бағыты', fwd: 'тура', back: 'кері', plane: 'Катушка жазықтығы = меридиан', front: 'Тангенс-гальванометр', src: 'Ток көзі', mean: (m: string, r: string) => `Өлшенген орташа Bг = ${m} мкТл. Анықтамалық мән: ${r} мкТл.`, col: { n: '№', city: 'Қала', N: 'N', I: 'I, А', a: 'α, °', tg: 'tg α', Bc: 'Bк, мкТл', Bh: 'Bг, мкТл', ch: 'Тексеру' }, chart: 'tg α-ның ток күшіне тәуелділігі', A: 'А' },
-      { scene: 'A tangent galvanometer, a power supply, a rheostat, an ammeter and the compass seen from above', city: 'City', N: 'Number of turns N', I: 'Current I', rev: 'Reverse the current', a: 'Deflection α', need: 'Enter the angle.', zero: 'No current or too little. Increase the current.', wait: 'The needle is still swinging. Wait until it settles.', ok: 'Correct!', bad: (v: string) => `Wrong. α = ${v}°.`, top: 'Compass (from above)', dirL: 'Current direction', fwd: 'forward', back: 'reversed', plane: 'Plane of the coil = meridian', front: 'Tangent galvanometer', src: 'Power supply', mean: (m: string, r: string) => `Measured mean Bh = ${m} μT. Reference value: ${r} μT.`, col: { n: 'No.', city: 'City', N: 'N', I: 'I, A', a: 'α, °', tg: 'tan α', Bc: 'Bc, μT', Bh: 'Bh, μT', ch: 'Check' }, chart: 'tan α against the current', A: 'A' },
+      { scene: 'Тангенс-гальванометр, ток көзі, реостат, амперметр және жоғарыдан көрінетін компас', city: 'Қала', N: 'Орам саны N', I: 'Ток күші I', rev: 'Ток бағытын ауыстыру', a: 'Ауытқу бұрышы α', need: 'Бұрышты жазыңыз.', zero: 'Ток жоқ немесе тым аз. Ток күшін арттырыңыз.', wait: 'Тіл әлі тербеліп тұр. Тынышталғанша күтіңіз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. α = ${v}°.`, top: 'Компас (жоғарыдан)', zoom: 'Ұлғайтқыш', dirL: 'Ток бағыты', fwd: 'тура', back: 'кері', plane: 'Катушка жазықтығы = меридиан', front: 'Тангенс-гальванометр', src: 'Ток көзі', mean: (m: string, r: string) => `Өлшенген орташа Bг = ${m} мкТл. Анықтамалық мән: ${r} мкТл.`, col: { n: '№', city: 'Қала', N: 'N', I: 'I, А', a: 'α, °', tg: 'tg α', Bc: 'Bк, мкТл', Bh: 'Bг, мкТл', ch: 'Тексеру' }, chart: 'tg α-ның ток күшіне тәуелділігі', A: 'А' },
+      { scene: 'A tangent galvanometer, a power supply, a rheostat, an ammeter and the compass seen from above', city: 'City', N: 'Number of turns N', I: 'Current I', rev: 'Reverse the current', a: 'Deflection α', need: 'Enter the angle.', zero: 'No current or too little. Increase the current.', wait: 'The needle is still swinging. Wait until it settles.', ok: 'Correct!', bad: (v: string) => `Wrong. α = ${v}°.`, top: 'Compass (from above)', zoom: 'Magnifier', dirL: 'Current direction', fwd: 'forward', back: 'reversed', plane: 'Plane of the coil = meridian', front: 'Tangent galvanometer', src: 'Power supply', mean: (m: string, r: string) => `Measured mean Bh = ${m} μT. Reference value: ${r} μT.`, col: { n: 'No.', city: 'City', N: 'N', I: 'I, A', a: 'α, °', tg: 'tan α', Bc: 'Bc, μT', Bh: 'Bh, μT', ch: 'Check' }, chart: 'tan α against the current', A: 'A' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -118,7 +119,7 @@ export default kit.defineLab({
     c.loop((dt) => {
       [ang, w] = needleStep(ang, w, (alpha() * Math.PI) / 180, dt, 26, 2.2);
       st.begin();
-      kit.box(ctx, 14, 355, 330, 8, D.table, null, 2);
+      kit.box(ctx, 60, 355, 260, 8, D.table, null, 2);
       // tangent galvanometer, front view
       kit.box(ctx, RX - 90, RY + RR + 22, 180, 18, D.wood, D.woodDark, 3);
       kit.box(ctx, RX - 6, RY + RR + 4, 12, 20, D.woodDark, null, 2);
@@ -143,12 +144,15 @@ export default kit.defineLab({
       meter(ctx, { x: 340, y: 290, w: 170, h: 150 }, I, { max: 0.5, minor: 0.01, major: 0.1, digits: 1 }, { letter: 'A', unit: S.A, lang: c.lang });
       // compass from above
       ctx.fillStyle = 'rgba(181,101,29,0.55)'; ctx.fillRect(CX - 7, CY - CR - 26, 14, 2 * CR + 52);
-      compass(ctx, CX, CY, CR, -Math.PI / 2 + ang, { dial: true });
+      const comp = () => compass(ctx, CX, CY, CR, -Math.PI / 2 + ang, { dial: true });
+      comp();
+      const ta = -Math.PI / 2 + ang, tx = CX + Math.cos(ta) * CR * 0.86, ty = CY + Math.sin(ta) * CR * 0.86;
+      zoom(ctx, [tx - 33, ty - 22, 66, 44], [362, 40, 180, 120], comp, S.zoom);
       kit.txt(ctx, S.top, CX, 22, { size: 12, color: D.mute });
       kit.arrow(ctx, 878, 130, 878, 70, D.mute, 2);
       kit.txt(ctx, c.t('С', 'N'), 878, 58, { size: 13, weight: 700, color: D.mute });
       kit.txt(ctx, S.plane, CX, CY + CR + 40, { size: 12, color: '#9b5a1f' });
-      kit.txt(ctx, `${S.dirL}: ${dir > 0 ? S.fwd : S.back}`, 560, 452, { size: 12, color: D.mute, align: 'left' });
+      kit.txt(ctx, `${S.dirL}: ${dir > 0 ? S.fwd : S.back}`, CX, CY + CR + 62, { size: 12, color: dir > 0 ? D.mute : D.red });
     });
     c.msg.say(c.t('Ток күшін орнатып, компас тілі тынышталғанда ауытқу бұрышын оқыңыз.', 'Set the current and read the deflection when the compass needle has settled.'));
   },

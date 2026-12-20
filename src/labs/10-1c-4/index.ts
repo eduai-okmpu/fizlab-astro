@@ -3,6 +3,8 @@ import * as kit from '../../kit';
 import { G, L0, CORDS, extension, stress, strain, young } from './physics';
 import { mark } from '../_lib/D-mech';
 import { stand } from '../_lib/G-mech';
+import { vRuler, infoCard } from '../_lib/QA-G';
+import { magnifier } from '../_lib/QA-E';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -49,7 +51,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 480, X = 250, TOP = 56, PXM = 700, RX = 196;
+const W = 900, H = 480, X = 262, TOP = 46, PXC = 9, RX = 214, FLOOR = 462;
 
 export default kit.defineLab({
   sheet,
@@ -96,35 +98,61 @@ export default kit.defineLab({
     ]);
     const chart = c.chart({ title: S.chart, xLabel: 'ε', yLabel: c.t('σ, кПа', 'σ, kPa'), x: [0, 0.2], y: [0, 400], legend: true });
 
-    const scaleDraw = () => {
-      kit.box(ctx, RX - 30, TOP - 10, 40, 0.42 * PXM + 20, '#f8f9fa', D.line, 2);
-      kit.scale(ctx, { x: RX + 10, y: TOP, from: 0, to: 42, px: PXM / 100, minor: 0.1, major: 1, vertical: true, down: true, side: -1, tick: 12, size: 9 });
-    };
-    const rig = () => {
-      const bot = TOP + (L0 + shown) * PXM;
-      ctx.fillStyle = cord().color; ctx.fillRect(X - cord().w / 2, TOP, cord().w, bot - TOP);
-      kit.box(ctx, X - 16, TOP - 12, 32, 16, D.metalDark, null, 2);
-      kit.box(ctx, X - 10, bot - 2, 20, 8, D.metalDark, null, 2);
-      kit.line(ctx, X - 10, bot, RX + 10, bot, D.red, 1.6);
-      ctx.fillStyle = D.red; ctx.beginPath(); ctx.moveTo(RX + 10, bot); ctx.lineTo(RX + 18, bot - 4); ctx.lineTo(RX + 18, bot + 4); ctx.closePath(); ctx.fill();
+    // the ruler: 0 at the clamp, 1 mm divisions; numbers every 5 cm here and every 1 cm in the magnifier
+    const ruler = (k = 1) => vRuler(ctx, RX, TOP, 0, 42, PXC, { minor: 0.1, major: 1, every: k > 1 ? 1 : 5, fmt: (v) => String(v), size: k > 1 ? 15 : 10, k, w: 40 });
+    const yOf = (lcm: number) => TOP + lcm * PXC;
+    const rig = (k = 1) => {
+      const bot = yOf((L0 + shown) * 100), cw = cord().w;
+      // the cord, a little thinner as it stretches
+      const wNow = cw * Math.sqrt(L0 / (L0 + shown));
+      ctx.fillStyle = cord().color; ctx.fillRect(X - wNow / 2, TOP, wNow, bot - TOP);
+      kit.box(ctx, X - 16, TOP - 12, 32, 14, D.metalDark, null, 2);
+      kit.box(ctx, X - 9, bot - 3, 18, 9, D.metalDark, null, 2);
+      // the pointer: a thin needle from the lower clip to the ruler edge
+      kit.line(ctx, X - 9, bot + 1, RX + 2, bot + 1, D.red, 1.4 / Math.max(1, k * 0.6));
+      ctx.fillStyle = D.red; ctx.beginPath(); ctx.moveTo(RX + 0.5, bot + 1); ctx.lineTo(RX + 7, bot - 2.5); ctx.lineTo(RX + 7, bot + 4.5); ctx.closePath(); ctx.fill();
       return bot;
+    };
+    // slotted masses on a hanger: each disc is 100 g
+    const load = (bot: number) => {
+      kit.line(ctx, X, bot + 6, X, bot + 16, D.metalDark, 2);
+      ctx.strokeStyle = D.metalDark; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X, bot + 20, 4, -Math.PI / 2, Math.PI); ctx.stroke();
+      const n = m / 100;
+      if (!n) return;
+      kit.line(ctx, X, bot + 24, X, bot + 30 + n * 10, D.metalDark, 3);
+      for (let i = 0; i < n; i++) {
+        const y = bot + 28 + i * 10;
+        kit.box(ctx, X - 26, y, 52, 9, i % 2 ? '#aeb4bf' : '#c3c8d1', D.line, 2);
+      }
+      kit.txt(ctx, `${m} ${S.g}`, X + 34, bot + 30 + n * 5, { size: 12, align: 'left', weight: 600 });
     };
     c.loop((dt) => {
       shown += (dl() - shown) * Math.min(1, dt * 4);
       st.begin();
-      kit.box(ctx, 20, H - 20, 500, 12, D.table, null, 0);
-      stand(ctx, 120, H - 20, 30, 140);
-      scaleDraw();
+      kit.box(ctx, 20, FLOOR, 420, 10, D.table, null, 0);
+      stand(ctx, 92, FLOOR + 10, 26, X - 92);
+      ruler();
+      kit.txt(ctx, c.t('см', 'cm'), RX - 20, TOP + 42 * PXC + 18, { size: 11, color: D.mute });
+      // the unstretched length l₀ (dashed)
+      kit.line(ctx, RX + 4, yOf(L0 * 100), X + 40, yOf(L0 * 100), D.ac, 1, [4, 4]);
+      kit.txt(ctx, 'l₀', X + 46, yOf(L0 * 100), { size: 12, color: D.ac, align: 'left' });
       const bot = rig();
-      // hook and masses
-      kit.line(ctx, X, bot + 6, X, bot + 18, D.metalDark, 2);
-      let y = bot + 18;
-      for (let i = 0; i < m / 100; i++) { kit.box(ctx, X - 22, y, 44, 20, '#b9bec7', D.line, 2); kit.txt(ctx, `100 ${S.g}`, X, y + 10, { size: 10, weight: 600 }); y += 21; }
-      kit.txt(ctx, c.t('см', 'cm'), RX - 10, TOP + 0.42 * PXM + 22, { size: 10, color: D.mute });
-      kit.inset(ctx, [RX - 18, bot - 8, 36, 16], [520, 40, 340, 155], () => { scaleDraw(); rig(); }, S.zoom);
-      kit.txt(ctx, cord()[c.lang], 520, 232, { size: 13, align: 'left', weight: 600 });
-      kit.txt(ctx, `S = ${c.n(cord().S * 1e6, 1)} ${c.t('мм²', 'mm²')},  l₀ = ${c.n(L0 * 100, 1)} ${S.cm}`, 520, 256, { size: 13, align: 'left' });
-      kit.txt(ctx, `m = ${m} ${S.g},  F = mg = ${c.n((m / 1000) * G, 2)} ${c.t('Н', 'N')}`, 520, 280, { size: 13, align: 'left', color: D.mute });
+      load(bot);
+      // magnifier on the pointer and the ruler
+      const mx = RX - 40, my = bot - 18;
+      magnifier(ctx, [mx, my, 62, 36], [470, 36, 400, 236], (k) => { ruler(k); rig(k); }, S.zoom);
+      // values
+      infoCard(ctx, 470, 300, 400, [
+        [cord()[c.lang], D.ink, true],
+        `S = ${c.n(cord().S * 1e6, 1)} ${c.t('мм²', 'mm²')},  l₀ = ${c.n(L0 * 100, 1)} ${S.cm}`,
+        [`m = ${m} ${S.g},  F = mg = ${c.n((m / 1000) * G, 2)} ${c.t('Н', 'N')}`, D.mute],
+        [c.t('Сызғыштың бөлік құны 1 мм', 'Ruler division 1 mm'), D.mute],
+      ]);
+      // the cross-section of the cord
+      const r = cord().id === 'st' ? 9 : Math.sqrt(cord().S * 1e6 / Math.PI) * 6;
+      if (cord().id === 'st') kit.box(ctx, 826 - 36, 350 - 4.5, 72, 9, cord().color, D.ink, 1);
+      else kit.circle(ctx, 826, 350, r, cord().color, D.ink, 1);
+      kit.txt(ctx, c.t('қимасы S', 'section S'), 826, 350 + r + 13, { size: 11, color: D.mute });
     });
     c.msg.say(S.start);
   },

@@ -1,8 +1,9 @@
 /** 10.1C-5 The Amontons–Coulomb law: pull a block steadily with a spring balance, read the sliding friction, vary the load, the face and the surface. */
 import * as kit from '../../kit';
 import { BLOCK, SURFACES, FACES, normal, sliding, muFrom, pullReading } from './physics';
-import { mark } from '../_lib/D-mech';
-import { flatDyn } from '../_lib/G-mech';
+import { mark, plot } from '../_lib/D-mech';
+import { springBalance, force } from '../_lib/QA-G';
+import { magnifier } from '../_lib/QA-E';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -51,7 +52,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 400, BY = 300, X0 = 80, BW = 120, SPEED = 60;
+const W = 900, H = 410, BY = 340, X0 = 200, BW = 120, SPEED = 60, TMAX = 6;
 
 export default kit.defineLab({
   sheet,
@@ -65,7 +66,8 @@ export default kit.defineLab({
     let si = 0, fi = 0, add = 0, tm = 0, x = 0, state: 'ready' | 'pull' | 'end' = 'ready', told = false;
     const sf = () => SURFACES[si], Nf = () => normal(BLOCK + add / 1000);
     const reading = () => (state === 'ready' ? { F: 0, sliding: false, tStart: 0 } : pullReading(tm, sf().mu, sf().mus, Nf()));
-    const back = () => { state = 'ready'; tm = 0; x = 0; told = false; fE.clear(); goB.textContent = S.go; };
+    const back = () => { state = 'ready'; tm = 0; x = 0; told = false; trace.length = 0; fE.clear(); goB.textContent = S.go; };
+    const trace: [number, number][] = [];
     const sS = c.select<string>({ label: S.surf, options: SURFACES.map((q, i) => ({ value: String(i), text: q[c.lang] })), value: '0', onChange: (q) => { si = Number(q); back(); } });
     const fS = c.select<string>({ label: S.face, options: FACES.map((q, i) => ({ value: String(i), text: q[c.lang] })), value: '0', onChange: (q) => { fi = Number(q); back(); } });
     const aS = c.slider({ label: S.add, unit: S.g, min: 0, max: 300, step: 100, value: 0, onInput: (q) => { add = q; back(); } });
@@ -97,36 +99,45 @@ export default kit.defineLab({
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('N, Н', 'N, N'), yLabel: c.t('F, Н', 'F, N'), x: [0, 4.5], y: [0, 2.5], legend: true });
 
-    const dyn = (hx: number, F: number) => flatDyn(ctx, hx, BY - 15, 0, F, { max: 4, minor: 0.1, major: 1, len: 200, fmt: (v) => c.n(v, 0), unit: S.N });
+    const dyn = (hx: number, F: number, k = 1) => springBalance(ctx, hx, BY - 16, 0, F, { max: 4, minor: 0.1, major: 1, len: 200, fmt: (v) => c.n(v, 0), unit: S.N, k });
     c.loop((dt) => {
       const r0 = reading();
       if (state === 'pull') {
         tm += dt;
         const r = reading();
         if (r.sliding) { x += SPEED * dt; if (!told) { told = true; c.msg.say(S.peak(c.n(sliding(sf().mus, Nf()), 1))); } }
-        if (x > 330) { x = 330; state = 'end'; }
+        if (x > 220) { x = 220; state = 'end'; }
+        if (tm <= TMAX) trace.push([tm, r.F]);
       }
       const F = state === 'end' ? sliding(sf().mu, Nf()) : r0.F;
       st.begin();
-      kit.box(ctx, 30, BY, 840, 18, sf().color, D.line, 2);
-      kit.box(ctx, 30, BY + 18, 840, 40, D.table, null, 0);
+      // the board on the table
+      kit.box(ctx, 20, BY, 860, 16, sf().color, D.line, 2);
+      if (sf().id === 'paper') { ctx.fillStyle = 'rgba(60,40,20,0.25)'; for (let i = 0; i < 300; i++) ctx.fillRect(22 + ((i * 97) % 856), BY + 2 + ((i * 7) % 12), 1.5, 1.5); }
+      kit.box(ctx, 20, BY + 16, 860, H - BY - 16, D.table, null, 0);
       // block with its load
       const fh = FACES[fi].h, bx = X0 + x;
-      kit.box(ctx, bx, BY - fh, BW, fh, '#c8a272', D.woodDark, 2);
-      for (let i = 0; i < add / 100; i++) kit.box(ctx, bx + 12 + i * 34, BY - fh - 22, 30, 22, '#b9bec7', D.line, 2);
-      if (add) kit.txt(ctx, `+${add} ${S.g}`, bx + BW / 2, BY - fh - 34, { size: 11, color: D.mute });
+      kit.box(ctx, bx, BY - fh, BW, fh, D.wood, D.woodDark, 2);
+      for (let i = 0; i < add / 100; i++) { kit.box(ctx, bx + 14 + i * 32, BY - fh - 20, 28, 20, '#b9bec7', D.line, 2); kit.txt(ctx, '100', bx + 28 + i * 32, BY - fh - 10, { size: 9, weight: 600 }); }
       kit.txt(ctx, `S = ${FACES[fi].area} ${c.t('см²', 'cm²')}`, bx + BW / 2, BY - fh / 2, { size: 11, weight: 600 });
-      // spring balance and the hand that pulls it
+      // spring balance hooked to the block and the hand that pulls it
       const hook = bx + BW + 4, d = dyn(hook, F);
-      kit.box(ctx, d.far[0] + 4, BY - 26, 34, 22, '#f0c8a8', '#c49a7a', 8);
-      // forces
-      kit.arrow(ctx, bx + BW / 2, BY - fh / 2 - 12, bx + BW / 2 + F * 40, BY - fh / 2 - 12, D.ac, 2, 8);
-      if (r0.sliding || state === 'end') kit.arrow(ctx, bx + BW / 2, BY - 4, bx + BW / 2 - F * 40, BY - 4, D.orange, 2, 8);
+      kit.line(ctx, bx + BW, BY - 16, hook, BY - 16, D.metalDark, 2);
+      kit.box(ctx, d.far[0] + 4, BY - 28, 36, 24, '#f0c8a8', '#c49a7a', 9);
+      // the pull and the friction on the block (same scale: 70 px per newton)
+      force(ctx, bx + BW / 2, BY - fh - (add ? 34 : 12), F * 70, 0, D.ac, c.t('F', 'F'), { size: 12 });
+      if ((r0.sliding || state === 'end') && F > 0.02) {
+        kit.arrow(ctx, bx + BW / 2, BY - 5, bx + BW / 2 - F * 70, BY - 5, D.orange, 2.4, 9);
+        kit.txt(ctx, c.t('Fүйк', 'Ffr'), bx + BW / 2 - F * 70, BY + 9, { size: 12, weight: 700, color: D.orange, bg: 'rgba(255,255,255,0.75)' });
+      }
       // magnifier on the pointer
       const pp = d.pointer[0];
-      kit.inset(ctx, [pp - 45, BY - 34, 90, 36], [520, 20, 340, 136], () => dyn(hook, F), S.zoom);
-      kit.txt(ctx, `m = ${c.n(BLOCK + add / 1000, 2)} ${c.t('кг', 'kg')},  N = mg = ${c.n(Nf(), 2)} ${S.N}`, 40, 36, { size: 13, align: 'left' });
-      kit.txt(ctx, `v = ${state === 'pull' && r0.sliding ? c.n(0.06, 2) : c.n(0, 2)} ${c.t('м/с', 'm/s')}`, 40, 60, { size: 13, align: 'left', color: D.mute });
+      magnifier(ctx, [pp - 36, BY - 36, 72, 40], [560, 34, 320, 160], (k) => dyn(hook, F, k), S.zoom);
+      // the reading against time: it rises, peaks when the block starts, then stays at μN
+      const g = plot(ctx, { x: 70, y: 40, w: 420, h: 170, xr: [0, TMAX], yr: [0, 3], xStep: 1, yStep: 0.5, xLabel: c.t('t, с', 't, s'), yLabel: c.t('F, Н', 'F, N'), fmt: (v) => c.n(v, v % 1 ? 1 : 0), lines: [{ pts: trace, color: D.red, width: 2 }] });
+      if (trace.length) { const [tl, Fl] = trace[trace.length - 1]; kit.circle(ctx, g.X(tl), g.Y(Fl), 3.5, D.red, null); }
+      kit.txt(ctx, `m = ${c.n(BLOCK + add / 1000, 2)} ${c.t('кг', 'kg')},  N = mg = ${c.n(Nf(), 2)} ${S.N}`, 560, 210, { size: 13, align: 'left' });
+      kit.txt(ctx, `v = ${(state === 'pull' && r0.sliding) ? c.n(SPEED / 1000, 2) : c.n(0, 2)} ${c.t('м/с', 'm/s')}`, 560, 230, { size: 13, align: 'left', color: D.mute });
     });
     c.msg.say(S.start);
   },

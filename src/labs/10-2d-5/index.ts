@@ -51,7 +51,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 };
 
 const W = 900, H = 480, CX = 170, CB = 420, PXL = 100, TEMPS = [20, 40, 60, 80];
-const MG: B.MeterGeo = { x: 400, y: 20, w: 220, h: 170 };
+const MG: B.MeterGeo = { x: 400, y: 30, w: 220, h: 164 };
 
 export default kit.defineLab({
   sheet,
@@ -98,7 +98,7 @@ export default kit.defineLab({
       // thermostat jacket
       const warm = (t - 20) / 60;
       kit.box(ctx, CX - 95, top - 4, 190, CB - top + 24, `rgba(${Math.round(150 + 90 * warm)},${Math.round(200 - 60 * warm)},${Math.round(235 - 110 * warm)},0.35)`, D.line, 8);
-      kit.txt(ctx, `${t} °C`, CX - 80, top + 12, { size: 12, weight: 600, align: 'left' });
+      kit.txt(ctx, `${t} °C`, CX - 101, top + 12, { size: 12, weight: 600, align: 'right', color: D.red });
       const vapour = Math.round(10 + 40 * (1 - liq / m) * Math.min(1, 1.2 / V));
       I.gasCylinder(ctx, { x: CX, w: 120, top, bottom: CB, pistonY: py, T: t + 273, t: T, n: vapour, gas: 'rgba(235,242,250,0.9)' });
       if (liq > 0) {
@@ -106,13 +106,15 @@ export default kit.defineLab({
         ctx.fillStyle = D.water; ctx.fillRect(CX - 60, CB - lh, 120, lh);
         for (let i = 0; i < 8; i++) kit.circle(ctx, CX - 50 + I.hash(i) * 100, py + 6 + I.hash(i + 9) * (CB - py - lh - 12), 2.5, D.water, null);
       }
-      kit.scale(ctx, { x: CX + 62, y: CB, from: 0, to: 3, px: PXL, minor: 0.1, major: 0.5, vertical: true, side: 1, size: 10, fmt: (v) => c.n(v, 1) });
-      kit.txt(ctx, c.t('V, л', 'V, L'), CX + 90, top - 14, { size: 11, color: D.mute });
+      kit.scale(ctx, { x: CX - 62, y: CB, from: 0, to: 3, px: PXL, minor: 0.1, major: 0.5, vertical: true, side: -1, size: 10, fmt: (v) => c.n(v, 1) });
+      kit.txt(ctx, c.t('V, л', 'V, L'), CX - 84, top - 16, { size: 11, color: D.mute });
       B.wire(ctx, [[CX + 60, CB - 20], [330, CB - 20], [330, MG.y + MG.h], [MG.x + MG.w / 2, MG.y + MG.h]], D.metalDark, 3);
       kit.txt(ctx, liq > 0 ? S.sat : S.unsat, CX, CB + 36, { size: 12, weight: 600, color: liq > 0 ? D.ac : D.mute });
       // gauge and its magnifier
-      B.dial(ctx, MG, shown, rng(), { letter: 'p', unit: S.kPa, lang: c.lang, title: S.gauge });
-      kit.inset(ctx, B.dialSpot(MG, shown, rng()), [MG.x, MG.y + MG.h + 14, MG.w, 90], () => B.dial(ctx, MG, shown, rng(), { letter: 'p', lang: c.lang }), S.zoom);
+      kit.txt(ctx, S.gauge, MG.x + MG.w / 2, MG.y - 14, { size: 12, weight: 600, color: D.mute });
+      B.dial(ctx, MG, shown, rng(), { letter: 'p', unit: S.kPa, lang: c.lang });
+      const ds = B.dialSpot(MG, shown, rng());
+      kit.inset(ctx, [ds[0] - 8, ds[1] - 10, ds[2] + 16, ds[3] + 12], [MG.x, MG.y + MG.h + 14, MG.w, 90], () => B.dial(ctx, MG, shown, rng(), { letter: 'p', lang: c.lang }), S.zoom);
       // saturated vapour pressure curve with the current temperature marked
       const pts: [number, number][] = Array.from({ length: 41 }, (_, i) => [i * 2.5, satPressure(i * 2.5)]);
       const pl = Dm.plot(ctx, { x: 680, y: 40, w: 190, h: 170, xr: [0, 100], yr: [0, 100], xStep: 20, yStep: 20, xLabel: 't, °C', yLabel: `p₀, ${S.kPa}`, fmt: (v) => c.n(v, 0), lines: [{ pts, color: D.ac }] });

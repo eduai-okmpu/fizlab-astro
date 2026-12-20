@@ -2,7 +2,9 @@
 import * as kit from '../../kit';
 import { COILS, EMF, R_COIL, tau, rise, decay, selfEmf, inductanceFrom, timeBase, fieldEnergy } from './physics';
 import { cell, key, lamp, resistor, wire, node } from '../_lib/B-circuit';
-import { inductor, scopeScreen, scopeTrace, tag, type Scope } from '../_lib/K-mag';
+import { inductor, scopeScreen, scopeTrace, type Scope } from '../_lib/K-mag';
+import { zoom } from '../_lib/QA-A';
+import { panel } from '../_lib/QA-K';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -14,7 +16,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'Тізбекті ажыратқанда катушка магнит өрісінің энергиясы $W = {L I^2}/2$ токты біраз уақыт ұстап тұрады, сондықтан шам жарқ етеді.',
     ],
     steps: [
-      'Катушканы және қосымша кедергіні таңдаңыз. «Кілтті тұйықтау» батырмасын басыңыз: қай шам кешігіп жанатынын байқаңыз.',
+      'Катушканы және катушка тармағындағы қосымша кедергіні $R_0$ таңдаңыз (тармақтың толық кедергісі $R = R_0 + r$, $r = 10$ Ом). «Кілтті тұйықтау» батырмасын басыңыз: қай шам кешігіп жанатынын байқаңыз.',
       'Осциллограф экранында катушка тогының өсуін қараңыз. Қисық $0,63 I_"max"$ сызығын қиып өтетін уақытты $τ$ ұлғайтқыштан оқыңыз (бөлік құны экран астында жазылған).',
       '$τ$ мәнін кестеге жазыңыз, индуктивтілік $L = τR$ есептеледі.',
       'Әр түрлі $R$ және өзек үшін қайталаңыз. Кілтті ажыратып, шамдардың қалай жанатынын байқаңыз.',
@@ -35,7 +37,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'When the circuit is opened, the energy of the coil’s magnetic field $W = {L I^2}/2$ keeps the current going for a short time, so a lamp flashes.',
     ],
     steps: [
-      'Choose the coil and the added resistance. Press "Close the switch" and see which lamp lights late.',
+      'Choose the coil and the added resistance $R_0$ in the coil branch (the total resistance of the branch is $R = R_0 + r$, $r = 10$ Ω). Press "Close the switch" and see which lamp lights late.',
       'Watch the coil current grow on the oscilloscope. Read the time $τ$ when the curve crosses the $0.63 I_"max"$ line on the magnifier (the time per division is written under the screen).',
       'Record $τ$; the inductance $L = τR$ is worked out.',
       'Repeat for different $R$ and cores. Open the switch and see how the lamps behave.',
@@ -56,8 +58,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Екі шамы бар тізбек: біреуі резистормен, екіншісі катушкамен; осциллограф', coil: 'Катушка', R: 'Қосымша кедергі', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', tau: 'Уақыт тұрақтысы τ', need: 'τ мәнін жазыңыз.', first: 'Алдымен кілтті тұйықтап, экрандағы қисық толық сызылғанша күтіңіз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. τ = ${v} мс.`, zoom: 'Ұлғайтқыш', div: (v: string) => `${v} мс/бөл.`, lamp: 'шам', line: '0,63 Imax', col: { n: '№', c: 'Катушка', R: 'R, Ом', tau: 'τ, мс', L: 'L = τR, Гн', ch: 'Тексеру' }, chart: 'Уақыт тұрақтысының 1/R-ге тәуелділігі', ms: 'мс', Om: 'Ом' },
-      { scene: 'A circuit with two lamps, one with a resistor and one with a coil; an oscilloscope', coil: 'Coil', R: 'Added resistance', on: 'Close the switch', off: 'Open the switch', tau: 'Time constant τ', need: 'Enter τ.', first: 'First close the switch and wait until the trace is drawn across the screen.', ok: 'Correct!', bad: (v: string) => `Wrong. τ = ${v} ms.`, zoom: 'Magnifier', div: (v: string) => `${v} ms/div`, lamp: 'lamp', line: '0.63 Imax', col: { n: 'No.', c: 'Coil', R: 'R, Ω', tau: 'τ, ms', L: 'L = τR, H', ch: 'Check' }, chart: 'Time constant against 1/R', ms: 'ms', Om: 'Ω' },
+      { scene: 'Екі шамы бар тізбек: біреуі резистормен, екіншісі катушкамен; осциллограф', coil: 'Катушка', R: 'Қосымша кедергі R₀', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', tau: 'Уақыт тұрақтысы τ', need: 'τ мәнін жазыңыз.', first: 'Алдымен кілтті тұйықтап, экрандағы қисық толық сызылғанша күтіңіз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. τ = ${v} мс.`, zoom: 'Ұлғайтқыш', div: (v: string) => `${v} мс/бөл.`, lamp: 'шам', line: '0,63 Imax', info: 'Катушка тармағы', iNow: 'Катушка тогы', eSelf: 'Өздік индукция ЭҚК-і', wF: 'Магнит өрісінің энергиясы', yName: 'I (катушка тогы)', col: { n: '№', c: 'Катушка', R: 'R, Ом', tau: 'τ, мс', L: 'L = τR, Гн', ch: 'Тексеру' }, chart: 'Уақыт тұрақтысының 1/R-ге тәуелділігі', ms: 'мс', Om: 'Ом' },
+      { scene: 'A circuit with two lamps, one with a resistor and one with a coil; an oscilloscope', coil: 'Coil', R: 'Added resistance R₀', on: 'Close the switch', off: 'Open the switch', tau: 'Time constant τ', need: 'Enter τ.', first: 'First close the switch and wait until the trace is drawn across the screen.', ok: 'Correct!', bad: (v: string) => `Wrong. τ = ${v} ms.`, zoom: 'Magnifier', div: (v: string) => `${v} ms/div`, lamp: 'lamp', line: '0.63 Imax', info: 'Coil branch', iNow: 'Coil current', eSelf: 'Self-induced EMF', wF: 'Energy of the magnetic field', yName: 'I (coil current)', col: { n: 'No.', c: 'Coil', R: 'R, Ω', tau: 'τ, ms', L: 'L = τR, H', ch: 'Check' }, chart: 'Time constant against 1/R', ms: 'ms', Om: 'Ω' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -105,7 +107,8 @@ export default kit.defineLab({
       scopeScreen(ctx, SC, S.div(c.n(base() * 1e3, base() < 1e-3 ? 1 : 0)));
       const y63 = SC.y + SC.h - 0.632 * FULL * (SC.h / SC.ny);
       kit.line(ctx, SC.x, y63, SC.x + SC.w, y63, D.red, 1.2, [6, 4]);
-      kit.txt(ctx, S.line, SC.x + SC.w - 6, y63 - 10, { size: 11, color: D.red, align: 'right' });
+      kit.txt(ctx, S.line, SC.x + SC.w - 6, y63 + 11, { size: 11, color: D.red, align: 'right' });
+      kit.txt(ctx, S.yName, SC.x + 6, SC.y + 12, { size: 11, color: D.mute, align: 'left' });
       const yM = SC.y + SC.h - FULL * (SC.h / SC.ny);
       kit.line(ctx, SC.x, yM, SC.x + SC.w, yM, D.mute, 1, [2, 4]);
       kit.txt(ctx, 'Imax', SC.x + SC.w - 6, yM - 10, { size: 11, color: D.mute, align: 'right' });
@@ -121,18 +124,21 @@ export default kit.defineLab({
       lamp(ctx, 110, 180, 230, 180, (i1 / Im) ** 2, `${S.lamp} 1`, -1);
       resistor(ctx, 230, 180, 420, 180, `R = ${c.n(R(), 0)} ${S.Om}`, '#fff', -1);
       lamp(ctx, 110, 300, 230, 300, (i2 / Im) ** 2, `${S.lamp} 2`, 1);
-      inductor(ctx, 230, 420, 300, coil().core);
-      kit.txt(ctx, `L, ${c.n(R_COIL, 0)} ${S.Om}`, 325, 330, { size: 12, color: D.mute });
+      resistor(ctx, 230, 300, 300, 300, `R₀ = ${c.n(Radd, 0)} ${S.Om}`, '#fff', 1);
+      inductor(ctx, 300, 420, 300, coil().core, 4);
+      kit.txt(ctx, `L; r = ${c.n(R_COIL, 0)} ${S.Om}`, 360, 330, { size: 12, color: D.mute });
       wire(ctx, [[110, 300], [110, 400]]); key(ctx, 110, 400, 250, 400, closed);
-      cell(ctx, 250, 400, 420, 400, { label: `ε = ${c.n(EMF, 0)} ${c.t('В', 'V')}`, side: -1 });
+      cell(ctx, 250, 400, 420, 400, { label: `ε = ${c.n(EMF, 0)} ${c.t('В', 'V')}`, side: 1 });
       wire(ctx, [[420, 400], [420, 300]]);
       node(ctx, 110, 300); node(ctx, 420, 300);
-      tag(ctx, `τ = L/R, W = LI²/2 = ${c.n(fieldEnergy(coil().L, i2) * 1e3, 1)} ${c.t('мДж', 'mJ')}`, 30, 40, D.ink, 13);
-      tag(ctx, `ε${c.t('өз', 'self')} = ${c.n(ev === 'on' ? selfEmf(tSim(), frozen.L, frozen.R) : 0, 2)} ${c.t('В', 'V')}`, 30, 66, D.ink, 13);
+      panel(ctx, 24, 18, 400, 96, `${S.info}: R = R₀ + r = ${c.n(R(), 0)} ${S.Om}`);
+      const eS = ev === 'on' ? selfEmf(tSim(), frozen.L, frozen.R) : ev === 'off' ? i2 * 2 * frozen.R : 0;
+      const rows: [string, string][] = [[S.iNow, `${c.n(i2, 3)} ${c.t('А', 'A')}`], [S.eSelf, `${c.n(eS, 2)} ${c.t('В', 'V')}`], [S.wF, `${c.n(fieldEnergy(coil().L, i2) * 1e3, 1)} ${c.t('мДж', 'mJ')}`]];
+      rows.forEach(([a, b], i) => { kit.txt(ctx, a, 36, 52 + i * 20, { size: 12, align: 'left', color: D.mute }); kit.txt(ctx, b, 410, 52 + i * 20, { size: 13, weight: 600, align: 'right' }); });
       // oscilloscope with a magnifier at the 63 % crossing
       screen();
-      const tauX = SC.x + Math.min(10, tau(frozen.L, frozen.R) / base()) * SC.w / 10, y63 = SC.y + SC.h - 0.632 * FULL * (SC.h / SC.ny);
-      kit.inset(ctx, [tauX - 40, y63 - 20, 80, 40], [470, 350, 400, 112], screen, S.zoom);
+      const tauX = SC.x + (Math.round(Math.min(10, tau(frozen.L, frozen.R) / base()) * 2) / 2) * SC.w / 10, y63 = SC.y + SC.h - 0.632 * FULL * (SC.h / SC.ny);
+      zoom(ctx, [tauX - 40, y63 - 18, 80, 36], [470, 362, 400, 108], screen, S.zoom);
     });
     c.msg.say(c.t('Катушканы таңдап, кілтті тұйықтаңыз да, шамдарды бақылаңыз.', 'Choose a coil, close the switch and watch the lamps.'));
   },

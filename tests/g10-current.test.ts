@@ -143,11 +143,11 @@ test('10.3D-6 transistor: cut-off, active region, saturation', () => {
   rel(d6.baseCurrent(1.64), 20e-6);
   rel(d6.collectorCurrent(1.64, 200), 4e-3);
   assert.equal(d6.mode(1.64, 200), 'active');
-  rel(d6.iSat(), 8.8e-3);
-  rel(d6.collectorCurrent(3, 300), 8.8e-3);
+  rel(d6.iSat(), 7.0e-3);
+  rel(d6.collectorCurrent(3, 300), 7.0e-3);
   assert.equal(d6.mode(3, 300), 'sat');
   near(d6.uce(3, 300), 0.2);
-  rel(d6.uce(1.64, 200), 5);
+  rel(d6.uce(1.64, 200), 3.2);
   near(d6.gain(20, 4000), 200);
   rel(d6.gainFit([[10, 2000], [20, 4000], [30, 6000]]), 200);
 });

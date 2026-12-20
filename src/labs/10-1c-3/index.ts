@@ -2,7 +2,9 @@
 import * as kit from '../../kit';
 import { G, LEN, height, period, forceFromMotion, forceFromGeometry, balancePull } from './physics';
 import { stopwatch, mark } from '../_lib/D-mech';
-import { stand, flatDyn } from '../_lib/G-mech';
+import { stand } from '../_lib/G-mech';
+import { springBalance } from '../_lib/QA-G';
+import { magnifier } from '../_lib/QA-E';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -51,7 +53,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 470, P1: [number, number] = [210, 48], PX = 450, P2: [number, number] = [520, 48], PX2 = 300, N = 10, FAST = 2;
+const W = 900, H = 470, P1: [number, number] = [210, 48], PX = 450, P2: [number, number] = [560, 52], PX2 = 300, N = 10, FAST = 2;
 
 export default kit.defineLab({
   sheet,
@@ -97,41 +99,48 @@ export default kit.defineLab({
     const pts = chart.add({ name: S.pts, color: '#2f6fdf', points: [], dots: true });
     chart.draw();
 
-    const dyn = (bx: number, by: number) => flatDyn(ctx, bx + 8, by, 0, Fb(), { max: 1, minor: 0.02, major: 0.2, len: 150, fmt: (v) => c.n(v, 1), unit: S.N });
+    const dyn = (bx: number, by: number, k = 1) => springBalance(ctx, bx + 9, by, 0, Fb(), { max: 1, minor: 0.02, major: 0.2, len: 160, fmt: (v) => c.n(v, 1), unit: S.N, k });
     c.loop((dt) => {
       if (state === 'run') {
         tm += dt * FAST; phi += (2 * Math.PI * dt * FAST) / T();
         if (tm >= N * T()) { tm = tRead(); state = 'done'; phi = 0; }
       } else if (state === 'idle') phi += (2 * Math.PI * dt) / T();
       st.begin();
-      kit.box(ctx, 20, 400, 860, 12, D.table, null, 0);
-      // left: the pendulum turning on its circle (side view in slight perspective)
-      const h = height(LEN, R), yc = P1[1] + h * PX, rx = R * PX, ry = rx * 0.28;
-      stand(ctx, P1[0] - 120, 400, P1[1] - 8, 128);
-      kit.box(ctx, P1[0] - 140, yc + 10, 280, 6, '#fff', D.rule, 1);
-      ctx.strokeStyle = D.mute; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.ellipse(P1[0], yc, rx, ry, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      kit.box(ctx, 20, 420, 860, 12, D.table, null, 0);
+      // left: the pendulum turning above a sheet with circles of radius 5…25 cm (side view in slight perspective)
+      const h = height(LEN, R), yc = P1[1] + h * PX, rx = R * PX, ry = rx * 0.28, back = Math.sin(phi) < 0;
+      stand(ctx, P1[0] - 130, 432, P1[1] - 8, 138);
+      const sheetY = yc + 16;
+      ctx.fillStyle = '#fdfdfb'; ctx.strokeStyle = D.rule; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(P1[0], sheetY, 0.29 * PX, 0.29 * PX * 0.28, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      for (let r = 0.05; r <= 0.251; r += 0.05) {
+        const on = Math.abs(r - R) < 1e-6;
+        ctx.strokeStyle = on ? D.ac : '#c9ccd3'; ctx.lineWidth = on ? 1.6 : 1;
+        ctx.beginPath(); ctx.ellipse(P1[0], sheetY, r * PX, r * PX * 0.28, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      kit.txt(ctx, `R = ${c.n(R, 2)} ${c.t('м', 'm')}`, P1[0] + rx + 8, sheetY + 2, { size: 12, color: D.ac, align: 'left', weight: 600, bg: 'rgba(255,255,255,0.8)' });
       const bx = P1[0] + rx * Math.cos(phi), by = yc + ry * Math.sin(phi);
-      kit.line(ctx, P1[0], P1[1], P1[0], yc, D.mute, 0.8, [2, 3]);
-      kit.line(ctx, P1[0], yc, P1[0] + rx, yc, D.ac, 1);
-      kit.txt(ctx, 'R', P1[0] + rx / 2, yc - 9, { size: 12, color: D.ac, weight: 600 });
+      kit.line(ctx, P1[0], P1[1], P1[0], sheetY, D.mute, 0.8, [2, 3]);
       kit.txt(ctx, `h = ${c.n(h, 3)} ${c.t('м', 'm')}`, P1[0] - 8, (P1[1] + yc) / 2, { size: 12, align: 'right', bg: 'rgba(255,255,255,0.85)' });
-      kit.line(ctx, P1[0], P1[1], bx, by, D.line, 1.2);
+      const ball = () => { kit.line(ctx, P1[0], P1[1], bx, by, D.line, 1.2); kit.circle(ctx, bx, by, 9 + 1.5 * Math.sin(phi), '#e8590c', '#a33f06', 1.4); };
+      if (back) ball();
       kit.circle(ctx, P1[0], P1[1], 3.5, D.ink, null);
-      kit.circle(ctx, bx, by, 9 + 2 * Math.sin(phi), '#e8590c', '#a33f06', 1.4);
-      kit.txt(ctx, `l = ${c.n(LEN, 2)} ${c.t('м', 'm')},  R = ${c.n(R, 2)} ${c.t('м', 'm')}`, P1[0], yc + 36, { size: 12 });
+      if (!back) ball();
+      kit.txt(ctx, `l = ${c.n(LEN, 2)} ${c.t('м', 'm')}`, P1[0] + 10, P1[1] + 22, { size: 12, align: 'left', color: D.mute });
       stopwatch(ctx, 400, 120, c.n(state === 'idle' ? 0 : Math.min(tm, tRead()), 2), c.t('секундомер, с', 'stopwatch, s'), state === 'run');
       kit.txt(ctx, `${S.turns}: ${state === 'idle' ? 0 : Math.min(N, Math.floor(tm / T() + 1e-6))} / ${N}`, 400, 208, { size: 13 });
-      // right: the ball at rest pulled sideways by a spring balance
+      // right: the same ball at rest, pulled sideways by a spring balance to the same R
       const h2 = h * PX2, b2x = P2[0] + R * PX2, b2y = P2[1] + h2;
+      kit.txt(ctx, S.bal, 700, P2[1] - 30, { size: 12, color: D.mute });
       kit.box(ctx, P2[0] - 40, P2[1] - 12, 80, 8, '#adb5bd', D.metalDark, 2);
-      kit.line(ctx, P2[0], P2[1] - 4, P2[0], b2y + 14, D.mute, 0.8, [2, 3]);
+      kit.line(ctx, P2[0], P2[1] - 4, P2[0], P2[1] + 0.6 * PX2 + 8, D.mute, 0.8, [2, 3]);
       kit.line(ctx, P2[0], P2[1] - 4, b2x, b2y, D.line, 1.2);
+      const d = dyn(b2x, b2y);
+      kit.line(ctx, b2x, b2y, b2x + 9, b2y, D.metalDark, 1.5);
       kit.circle(ctx, b2x, b2y, 8, '#e8590c', '#a33f06', 1.4);
-      dyn(b2x, b2y);
-      kit.txt(ctx, S.bal, 680, P2[1] - 22, { size: 11, color: D.mute });
-      const pp = b2x + 8 + 196 - Math.min(Fb(), 1) * 150;
-      kit.inset(ctx, [pp - 55, b2y - 18, 110, 36], [540, 270, 320, 110], () => dyn(b2x, b2y), S.zoom);
-      kit.txt(ctx, `m = ${c.n(m * 1000, 0)} ${c.t('г', 'g')},  g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, 540, 391, { size: 12, align: 'left', color: D.mute });
+      kit.box(ctx, d.far[0] + 4, b2y - 6, 12, 12, '#868e96', D.ink, 2);
+      magnifier(ctx, [d.pointer[0] - 36, b2y - 20, 72, 36], [540, 306, 330, 100], (k) => dyn(b2x, b2y, k), S.zoom);
+      kit.txt(ctx, `m = ${c.n(m * 1000, 0)} ${c.t('г', 'g')},  g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, 540, 268, { size: 12, align: 'left', color: D.mute });
     });
     c.msg.say(S.start);
   },

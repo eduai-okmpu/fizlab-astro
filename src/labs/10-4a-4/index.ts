@@ -1,5 +1,6 @@
 /** 10.4A-4 Magnetic field of a straight current and of a solenoid, measured with a Hall-probe teslameter. */
 import * as kit from '../../kit';
+import { zoom } from '../_lib/QA-A';
 import { SOL, wireField, solenoidAxis, idealSolenoid, autoRange } from './physics';
 import { dialMeter, drag } from '../_lib/C-magnet';
 import { endOn, tag } from '../_lib/K-mag';
@@ -66,7 +67,7 @@ export default kit.defineLab({
     // value in the teslameter's unit: μT for the wire, mT for the solenoid
     const B = () => (mode === 'wire' ? wireField(I, r / 100) * 1e6 : solenoidAxis(I, x / 100) * 1e3);
     const unit = () => (mode === 'wire' ? S.uT : S.mT);
-    const rng = () => autoRange(B());
+    const rng = () => autoRange(B() * 1.08);
     const mS = c.select<Mode>({ label: S.mode, options: (['wire', 'sol'] as Mode[]).map((m) => ({ value: m, text: S.modes[m] })), value: 'wire', onChange: (v) => {
       mode = v; const w = v === 'wire'; rS.setDisabled(!w); iS.setDisabled(!w); xS.setDisabled(w); jS.setDisabled(w); I = w ? iS.value : jS.value; bE.clear(); shown = 0;
     } });
@@ -169,7 +170,7 @@ export default kit.defineLab({
       }
       const tip = meterPic();
       kit.txt(ctx, S.tm, MX, MY + 44, { size: 12, color: D.mute });
-      kit.inset(ctx, [tip[0] - 34, tip[1] - 16, 68, 32], [620, 250, 250, 110], meterPic, S.zoom);
+      zoom(ctx, [tip[0] - 42, tip[1] - 12, 84, 40], [620, 250, 250, 110], meterPic, S.zoom);
     });
     c.msg.say(c.t('Датчикті тышқанмен немесе жүгірткімен жылжытып, тесламетр көрсетуін оқыңыз.', 'Move the probe with the mouse or the slider and read the teslameter.'));
     if (unitEl) c.loop(() => { if (unitEl.textContent !== unit()) unitEl.textContent = unit(); });

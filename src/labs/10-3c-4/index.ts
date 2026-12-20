@@ -1,21 +1,23 @@
 /** 10.3C-4 Resistivity of a wire: a wire on a metre rule, a sliding contact, R = U/I for each length, ρ = RS/L. */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
-import { MATERIALS, type MatId, DIAMS, R0, rhoOf, resistance, current, rhoFrom } from './physics';
+import * as Q from '../_lib/QA-J';
+import { zoom } from '../_lib/QA-A';
+import { MATERIALS, type MatId, DIAMS, R0, WIRE, rhoOf, resistance, current, rhoFrom } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
     aim: 'Өткізгіш кедергісінің оның ұзындығына тәуелділігін зерттеп, сымның меншікті кедергісін анықтау және ол бойынша сым затын табу.',
-    equipment: ['Метрлік сызғышқа керілген сымдар (нихром, константан, болат; $d = 0,3$ және $0,5$ мм)', 'Жылжымалы түйіспе', 'Реттелетін ток көзі ($1$–$4$ В), қорғаныш резистор $R_0 = 2$ Ом', 'Амперметр ($0$–$1$ А), вольтметр ($0$–$3$ В)', 'Кілт, жалғағыш сымдар'],
+    equipment: ['Метрлік сызғышқа керілген сымдар (нихром, константан, болат; жіңішке және жуан)', 'Микрометр', 'Жылжымалы түйіспе', 'Реттелетін ток көзі ($1$–$4$ В), қорғаныш резистор $R_0 = 2$ Ом', 'Амперметр ($0$–$1$ А), вольтметр ($0$–$3$ В)', 'Кілт, жалғағыш сымдар'],
     theory: [
       'Өткізгіштің кедергісі оның ұзындығына тура, көлденең қимасының ауданына кері пропорционал: $$R = {ρ L}/S$$ мұндағы $ρ$ — заттың меншікті кедергісі.',
       'Дөңгелек сымның қимасының ауданы $S = {π d^2}/4$. Кедергіні Ом заңынан табамыз: $R = U/I$. Сонда меншікті кедергі: $$ρ = {R S}/L = {U π d^2}/{4 I L}$$',
       'Мектепте меншікті кедергіні Ом·мм²/м бірлігімен өрнектейді: $1$ Ом·мм²/м $= 10^{-6}$ Ом·м. Нихром үшін $ρ ≈ 1,1$, константан үшін $0,50$, болат үшін $0,12$ Ом·мм²/м.',
     ],
     steps: [
-      'Сымды және оның диаметрін таңдап, кілтті тұйықтаңыз. Амперметр мен вольтметрдің тілдері жеткілікті ауытқитындай ток көзінің кернеуін таңдаңыз.',
+      'Сымды таңдаңыз. Оның диаметрін $d$ микрометрден оқыңыз: жеңнің шкаласы $0,5$ мм-ге дейін, барабанның бір бөлігі $0,01$ мм. Кілтті тұйықтап, амперметр мен вольтметрдің тілдері жеткілікті ауытқитындай ток көзінің кернеуін таңдаңыз.',
       'Жылжымалы түйіспені (тінтуірмен немесе сырғытпамен) жылжытып, сымның $L$ ұзындығын сызғыштан таңдаңыз.',
-      'Вольтметр мен амперметрдің көрсетулерін енгізіп, кестеге жазыңыз. $5$–$6$ түрлі ұзындық үшін қайталаңыз.',
+      'Диаметрді, вольтметр мен амперметрдің көрсетулерін енгізіп, кестеге жазыңыз. $5$–$6$ түрлі ұзындық үшін қайталаңыз.',
       'Кестедегі $ρ$ мәндерінің орташасын табыңыз да, кестедегі анықтамалық мәндермен салыстырып, сым затын анықтаңыз.',
     ],
     questions: [
@@ -27,16 +29,16 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
   en: {
     aim: 'To study how the resistance of a conductor depends on its length, find the resistivity of a wire and use it to identify the material.',
-    equipment: ['Wires stretched along a metre rule (nichrome, constantan, steel; $d = 0.3$ and $0.5$ mm)', 'A sliding contact', 'An adjustable supply ($1$–$4$ V) and a protective resistor $R_0 = 2$ Ω', 'An ammeter ($0$–$1$ A) and a voltmeter ($0$–$3$ V)', 'A switch and connecting wires'],
+    equipment: ['Wires stretched along a metre rule (nichrome, constantan, steel; thin and thick)', 'A micrometer', 'A sliding contact', 'An adjustable supply ($1$–$4$ V) and a protective resistor $R_0 = 2$ Ω', 'An ammeter ($0$–$1$ A) and a voltmeter ($0$–$3$ V)', 'A switch and connecting wires'],
     theory: [
       'The resistance of a conductor is directly proportional to its length and inversely proportional to its cross-sectional area: $$R = {ρ L}/S$$ where $ρ$ is the resistivity of the material.',
       'The cross-section of a round wire is $S = {π d^2}/4$. The resistance comes from Ohm’s law: $R = U/I$. So the resistivity is $$ρ = {R S}/L = {U π d^2}/{4 I L}$$',
       'At school resistivity is often given in Ω·mm²/m: $1$ Ω·mm²/m $= 10^{-6}$ Ω·m. For nichrome $ρ ≈ 1.1$, for constantan $0.50$ and for steel $0.12$ Ω·mm²/m.',
     ],
     steps: [
-      'Choose a wire and its diameter and close the switch. Choose a supply voltage that makes both needles move well across their scales.',
+      'Choose a wire. Read its diameter $d$ on the micrometer: the sleeve gives whole and half millimetres, one division of the thimble is $0.01$ mm. Close the switch and choose a supply voltage that makes both needles move well across their scales.',
       'Move the sliding contact (with the mouse or the slider) to choose the length $L$ of wire on the rule.',
-      'Enter the voltmeter and ammeter readings and record them. Repeat for $5$–$6$ different lengths.',
+      'Enter the diameter and the voltmeter and ammeter readings and record them. Repeat for $5$–$6$ different lengths.',
       'Find the mean of the $ρ$ values in the table, compare it with the table values and identify the material of the wire.',
     ],
     questions: [
@@ -57,42 +59,44 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Метрлік сызғышқа керілген сым, жылжымалы түйіспе, амперметр және вольтметр', wire: 'Сым', d: 'Сымның диаметрі d', mm: 'мм', L: 'Ұзындық L', cm: 'см', Us: 'Ток көзінің кернеуі', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', U: 'Вольтметр көрсетуі U', I: 'Амперметр көрсетуі I', zoom: 'Ұлғайтқыш', V: 'В', A: 'А', ohm: 'Ом', names: ['А сымы', 'Ә сымы', 'Б сымы'], need: 'Кілтті тұйықтап, екі көрсетуді енгізіңіз.', over: 'Құралдың тілі шкаладан шығып кетті! Ток көзінің кернеуін азайтыңыз.', ok: 'Дұрыс!', bad: (u: string, i: string) => `Қате. U = ${u} В, I = ${i} А.`, col: { n: '№', w: 'Сым', d: 'd, мм', L: 'L, м', U: 'U, В', I: 'I, А', R: 'R = U/I, Ом', rho: 'ρ, Ом·мм²/м', ch: 'Тексеру' }, chart: 'Сым кедергісінің ұзындыққа тәуелділігі' },
-      { scene: 'A wire stretched along a metre rule, a sliding contact, an ammeter and a voltmeter', wire: 'Wire', d: 'Wire diameter d', mm: 'mm', L: 'Length L', cm: 'cm', Us: 'Supply voltage', on: 'Close the switch', off: 'Open the switch', U: 'Voltmeter reading U', I: 'Ammeter reading I', zoom: 'Magnifier', V: 'V', A: 'A', ohm: 'Ω', names: ['Wire A', 'Wire B', 'Wire C'], need: 'Close the switch and enter both readings.', over: 'A needle is off the scale! Lower the supply voltage.', ok: 'Correct!', bad: (u: string, i: string) => `Wrong. U = ${u} V, I = ${i} A.`, col: { n: 'No.', w: 'Wire', d: 'd, mm', L: 'L, m', U: 'U, V', I: 'I, A', R: 'R = U/I, Ω', rho: 'ρ, Ω·mm²/m', ch: 'Check' }, chart: 'Resistance of the wire against length' },
+      { scene: 'Метрлік сызғышқа керілген сым, жылжымалы түйіспе, амперметр және вольтметр', wire: 'Сым', d: 'Сымның жуандығы', thick: ['жіңішке', 'жуан'], eD: 'Микрометр көрсетуі d', micro: 'Микрометр', mm: 'мм', L: 'Ұзындық L', cm: 'см', Us: 'Ток көзінің кернеуі', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', U: 'Вольтметр көрсетуі U', I: 'Амперметр көрсетуі I', zoom: 'Ұлғайтқыш', V: 'В', A: 'А', ohm: 'Ом', names: ['А сымы', 'Ә сымы', 'Б сымы'], need: 'Кілтті тұйықтап, үш көрсетуді енгізіңіз: d, U, I.', over: 'Құралдың тілі шкаладан шығып кетті! Ток көзінің кернеуін азайтыңыз.', ok: 'Дұрыс!', bad: (u: string, i: string, d: string) => `Қате. d = ${d} мм, U = ${u} В, I = ${i} А.`, col: { n: '№', w: 'Сым', d: 'd, мм', L: 'L, м', U: 'U, В', I: 'I, А', R: 'R = U/I, Ом', rho: 'ρ, Ом·мм²/м', ch: 'Тексеру' }, chart: 'Сым кедергісінің ұзындыққа тәуелділігі' },
+      { scene: 'A wire stretched along a metre rule, a sliding contact, an ammeter and a voltmeter', wire: 'Wire', d: 'Wire thickness', thick: ['thin', 'thick'], eD: 'Micrometer reading d', micro: 'Micrometer', mm: 'mm', L: 'Length L', cm: 'cm', Us: 'Supply voltage', on: 'Close the switch', off: 'Open the switch', U: 'Voltmeter reading U', I: 'Ammeter reading I', zoom: 'Magnifier', V: 'V', A: 'A', ohm: 'Ω', names: ['Wire A', 'Wire B', 'Wire C'], need: 'Close the switch and enter the three readings: d, U, I.', over: 'A needle is off the scale! Lower the supply voltage.', ok: 'Correct!', bad: (u: string, i: string, d: string) => `Wrong. d = ${d} mm, U = ${u} V, I = ${i} A.`, col: { n: 'No.', w: 'Wire', d: 'd, mm', L: 'L, m', U: 'U, V', I: 'I, A', R: 'R = U/I, Ω', rho: 'ρ, Ω·mm²/m', ch: 'Check' }, chart: 'Resistance of the wire against length' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
-    let mat: MatId = 'nichrome', d = 0.5, L = 50, Us = 2, closed = false, shownI = 0, shownU = 0, phase = 0;
+    let mat: MatId = 'nichrome', d = DIAMS[1], L = 50, Us = 2, closed = false, shownI = 0, shownU = 0, phase = 0;
     const rho = () => rhoOf(mat);
     const I = () => (closed ? current(Us, rho(), d) : 0), U = () => I() * resistance(rho(), L / 100, d);
     const wname = (m: MatId) => S.names[MATERIALS.findIndex((x) => x.id === m)];
     const clear = () => { uE.clear(); iE.clear(); };
+    const dE = c.entry({ label: S.eD, unit: S.mm });
     const warn = () => { if (I() > SA.max || U() > SV.max) c.msg.say(S.over); };
     const mS = c.select<MatId>({ label: S.wire, options: MATERIALS.map((m) => ({ value: m.id, text: wname(m.id) })), value: mat, onChange: (v) => { mat = v; clear(); warn(); } });
-    const dS = c.select<string>({ label: S.d, options: DIAMS.map((v) => ({ value: String(v), text: `${c.n(v, 1)} ${S.mm}` })), value: String(d), onChange: (v) => { d = Number(v); clear(); warn(); } });
+    const dS = c.select<string>({ label: S.d, options: DIAMS.map((v, i) => ({ value: String(v), text: S.thick[i] })), value: String(d), onChange: (v) => { d = Number(v); clear(); dE.clear(); warn(); } });
     const lS = c.slider({ label: S.L, unit: S.cm, min: 10, max: 100, step: 1, value: L, onInput: (v) => { L = v; clear(); warn(); } });
     const uS = c.slider({ label: S.Us, unit: S.V, min: 1, max: 4, step: 0.5, value: Us, digits: 1, onInput: (v) => { Us = v; clear(); warn(); } });
     const keyB = c.button(S.on, () => { closed = !closed; keyB.textContent = closed ? S.off : S.on; clear(); warn(); });
     const uE = c.entry({ label: S.U, unit: S.V }), iE = c.entry({ label: S.I, unit: S.A });
     type Row = { mat: MatId; d: number; L: number; U: number; I: number; ok: boolean };
+    const thick = (v: number) => S.thick[DIAMS.indexOf(v)];
     const series = new Map<string, kit.Series>();
     const recB = c.button(c.w.record, () => {
-      const u = uE.read(), i = iE.read();
-      if (u === null || i === null || !closed || i <= 0) { c.msg.say(S.need); return; }
+      const u = uE.read(), i = iE.read(), dd = dE.read();
+      if (u === null || i === null || dd === null || dd <= 0 || !closed || i <= 0) { c.msg.say(S.need); return; }
       if (I() > SA.max || U() > SV.max) { c.msg.say(S.over); return; }
-      const ok = B.readOk(u, U(), SV.minor) && B.readOk(i, I(), SA.minor);
-      table.add({ mat, d, L, U: u, I: i, ok });
+      const ok = B.readOk(u, U(), SV.minor) && B.readOk(i, I(), SA.minor) && B.readOk(dd, d, 0.01);
+      table.add({ mat, d: dd, L, U: u, I: i, ok });
       const key = `${mat}-${d}`;
-      if (!series.has(key)) series.set(key, chart.add({ name: `${wname(mat)}, ${c.n(d, 1)} ${S.mm}`, color: COLORS[series.size % COLORS.length], points: [[0, 0]] }));
+      if (!series.has(key)) series.set(key, chart.add({ name: `${wname(mat)}, ${thick(d)}`, color: COLORS[series.size % COLORS.length], points: [[0, 0]] }));
       const s = series.get(key)!; s.points.push([L / 100, u / i]); s.points.sort((p, q) => p[0] - q[0]); chart.draw();
-      c.msg.say(ok ? S.ok : S.bad(c.n(kit.toDivision(U(), SV.minor), 2), c.n(kit.toDivision(I(), SA.minor), 2)));
-      c.result({ wire: wname(mat), d_mm: d, L_m: L / 100, U: u, I: i, R: u / i, rho: rhoFrom(u, i, L / 100, d) });
+      c.msg.say(ok ? S.ok : S.bad(c.n(kit.toDivision(U(), SV.minor), 2), c.n(kit.toDivision(I(), SA.minor), 2), c.n(d, 2)));
+      c.result({ wire: wname(mat), d_mm: dd, L_m: L / 100, U: u, I: i, R: u / i, rho: rhoFrom(u, i, L / 100, dd) });
     }, 'pri');
-    c.panel(c.group('', mS.el, dS.el, lS.el, uS.el, c.acts(keyB)), c.group('', uE.el, iE.el, c.acts(recB)));
+    c.panel(c.group('', mS.el, dS.el, lS.el, uS.el, c.acts(keyB)), c.group('', dE.el, uE.el, iE.el, c.acts(recB)));
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
       { head: S.col.w, cell: (r) => wname(r.mat) },
-      { head: S.col.d, cell: (r) => c.n(r.d, 1) },
+      { head: S.col.d, cell: (r) => c.n(r.d, 2) },
       { head: S.col.L, cell: (r) => c.n(r.L / 100, 2) },
       { head: S.col.U, cell: (r) => c.n(r.U, 2) },
       { head: S.col.I, cell: (r) => c.n(r.I, 2) },
@@ -133,8 +137,13 @@ export default kit.defineLab({
       kit.box(ctx, cx() - 7, YW - 22, 14, 14, D.red, D.ink, 3);
       kit.line(ctx, cx(), YW - 8, cx(), YW, D.ink, 2);
       kit.txt(ctx, `L = ${L} ${S.cm}`, Math.min(cx(), 380), YW + 72, { size: 13, weight: 600, color: D.red });
-      kit.txt(ctx, `${wname(mat)}, d = ${c.n(d, 1)} ${S.mm}`, 240, 160, { size: 12, color: D.mute });
-      B.meterPair(ctx, c.lang, Math.min(shownI, SA.max * 1.04), SA, Math.min(shownU, SV.max * 1.04), SV, { zoom: S.zoom });
+      Q.micrometer(ctx, 100, 160, d, 60);
+      zoom(ctx, Q.microSpot(100, 160, d, 60), [312, 122, 118, 88], () => Q.micrometer(ctx, 100, 160, d, 60), S.zoom);
+      kit.txt(ctx, `${S.micro} · ${wname(mat)}`, 94, 124, { size: 11, align: 'left', color: D.mute });
+      Q.meterPairZ(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
+      const ser = series.get(`${mat}-${d}`), Rw = resistance(rho(), WIRE, d), Rmax = Rw <= 2 ? 2 : Math.ceil(Rw / 4) * 4;
+      const f = ser && ser.points.length > 1 ? Q.slope0(ser.points.slice(1)) : null;
+      Q.miniPlot(ctx, { x: 520, y: 318, w: 340, h: 92, xr: [0, 1], yr: [0, Rmax], xStep: 0.2, yStep: Rmax / 4, dx: 1, dy: Rmax / 4 < 1 ? 1 : 0, xLabel: c.t('L, м', 'L, m'), yLabel: c.t('R, Ом', 'R, Ω'), lang: c.lang, title: `${wname(mat)}, ${thick(d)}: R(L)`, sets: [{ pts: ser?.points.slice(1) ?? [], color: D.ac, line: f !== null ? [[0, 0], [1, f]] : undefined }] });
     });
     c.msg.say(c.t('Сымды таңдап, кілтті тұйықтаңыз да, жылжымалы түйіспені жылжытыңыз.', 'Choose a wire, close the switch and move the sliding contact.'));
   },
