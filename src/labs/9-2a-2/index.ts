@@ -105,6 +105,7 @@ export default kit.defineLab({
       kit.box(ctx, X0 - 4, GY, 20 * K + 12, 24, '#f6e7a1', '#c9a227', 2);
       kit.scale(ctx, { x: X0, y: GY, from: 0, to: 20, px: K, minor: 0.1, major: 1, side: -1, tick: 11, size: 9 });
     };
+    c.view3d(() => ({ v0, al, h, state, t }));
     c.loop((dt) => {
       const T = flightTime(v0, al, h), L = range(v0, al, h);
       if (state === 'fly') { t += dt; if (t >= T) { t = T; state = 'landed'; c.msg.say(within(Lc, L, 0.15) ? S.hit : S.miss(c.n(L, 2))); } }

@@ -114,6 +114,7 @@ export default kit.defineLab({
       if (grab === 1) m1 = v; else m2 = v;
     });
 
+    c.view3d(() => ({ o: o(), F: TENSIONS[Fi], kind, t, run, m1, m2 }));
     c.loop((dt) => {
       if (run && !paused) t += dt;
       st.begin();

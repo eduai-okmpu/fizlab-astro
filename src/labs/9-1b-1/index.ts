@@ -115,6 +115,7 @@ export default kit.defineLab({
     const xy = (Hh: number, dec: number): [number, number] => [CX + rOf(dec) * Math.sin(Hh * 15 * rad), CY + rOf(dec) * Math.cos(Hh * 15 * rad)];
     const curve = (pts: [number, number][], close = false) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); if (close) ctx.closePath(); };
     const almucantar = (lat: number, h: number) => { const p: [number, number][] = []; for (let A = 0; A <= 360; A += 4) { const [Hh, d] = toEquatorial(lat, h, A); p.push(xy(Hh, Math.max(DMIN, d))); } return p; };
+    c.view3d(() => ({ city: CITIES[ci], mo, dd, T, sel: q }));
     c.loop(() => {
       const lat = CITIES[ci].lat, Dn = dayOfYear(mo, dd), Sd = siderealTime(Dn, T);
       st.begin();

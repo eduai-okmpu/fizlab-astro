@@ -100,6 +100,7 @@ export default kit.defineLab({
       drop: () => {},
     });
 
+    c.view3d(() => ({ a: a(), U, mA, cur }));
     c.loop((dt, T) => {
       st.begin();
       // the tube

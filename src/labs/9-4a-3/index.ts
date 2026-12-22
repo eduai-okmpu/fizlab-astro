@@ -119,6 +119,7 @@ export default kit.defineLab({
     type El = { x: number; y: number; v: number; vy: number };
     const els: El[] = [], phs: { p: number; y: number }[] = [];
     let acc = 0, pacc = 0;
+    c.view3d(() => ({ m: METALS[mi], lam, inten, U, I: I(), A: A() }));
     c.loop((dt, T) => {
       shownI += (I() - shownI) * Math.min(1, dt * 6);
       const ek = kmax(lam, A()), flux = (inten / 100) * (lam / 400);

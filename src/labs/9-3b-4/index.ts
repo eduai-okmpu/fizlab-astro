@@ -117,6 +117,7 @@ export default kit.defineLab({
       for (const y of [hi, lo]) { ctx.fillStyle = D.red; ctx.beginPath(); ctx.moveTo(SX - 1, y); ctx.lineTo(SX - 10, y - 5); ctx.lineTo(SX - 10, y + 5); ctx.closePath(); ctx.fill(); }
     };
 
+    c.view3d(() => ({ mode, Q: QS[qi], f, x: s.x, t: s.t, w0, beta: beta() }));
     c.loop((dt) => {
       step(s, dt, opts());
       const wd = 2 * Math.PI * f, yd = mode === 'forced' ? DRIVE * Math.cos(wd * s.t) : 0;

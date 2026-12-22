@@ -111,6 +111,7 @@ export default kit.defineLab({
       kit.line(ctx, x, CY + R, x, RY + 24, D.red, 1, [3, 3]);
       kit.circle(ctx, x, CY, 2.5, D.red, null);
     };
+    c.view3d(() => ({ m1, m2, r }));
     c.loop(() => {
       const R1 = radiusOf(m1) * K, R2 = radiusOf(m2) * K, F = force(m1, m2, r), xb = x2();
       st.begin();

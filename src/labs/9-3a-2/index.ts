@@ -94,6 +94,7 @@ export default kit.defineLab({
     chart.draw();
 
     const X = (q: number) => X0 + q * PX;
+    c.view3d(() => ({ m, F, s, x, v, phase, dt: dtShown }));
     c.loop((dt) => {
       if (phase === 'pull') { v += (F / m) * dt; x += v * dt; if (x >= s) { x = s; v = speedAfter(F, s, m); phase = 'coast'; } }
       else if (phase === 'coast') {

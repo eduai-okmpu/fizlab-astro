@@ -101,6 +101,7 @@ export default kit.defineLab({
       kit.txt(ctx, name, x + 115, 270, { size: 22, color: '#c3c7cf', weight: 700 });
       kit.txtWrap(ctx, S.hidden, x + 115, 300, 200, { size: 12, color: D.mute, align: 'center' });
     };
+    c.view3d(() => ({ mode, v0, acc, hidden, t, running, finished, shown }));
     c.loop((dt) => {
       aLabel.textContent = S.ak(ask);
       const p = prog(), TT = totalTime(p.stages);

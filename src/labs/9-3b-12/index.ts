@@ -140,6 +140,7 @@ export default kit.defineLab({
       for (let d = lo; d <= hi; d += step) { kit.line(ctx, X(d), y + h - 32, X(d), y + h - 26, D.ink, 1); kit.txt(ctx, String(d), X(d), y + h - 16, { size: 10, color: D.mute }); }
     };
 
+    c.view3d(() => ({ g: glass(), A, li, inc }));
     c.loop(() => {
       const paths = trace(), t0 = theta0(), h = A / 2;
       const [cx, cy] = paths[li].end, sel = paths[li];

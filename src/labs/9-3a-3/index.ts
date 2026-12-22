@@ -113,6 +113,7 @@ export default kit.defineLab({
       kit.box(ctx, x - 16, TY - 40, 32, 30, '#596070', null, 4);
       kit.circle(ctx, x + (flip ? -16 : 16), TY - 25, 9, '#c9ced6', D.line);
     };
+    c.view3d(() => ({ kind, m1, m2, v1, v2, x1, x2, w1, w2, running, hit, read }));
     c.loop((dt) => {
       if (running) {
         x1 += w1 * dt; x2 += w2 * dt;

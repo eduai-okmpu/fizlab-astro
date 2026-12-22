@@ -109,6 +109,7 @@ export default kit.defineLab({
     chart.add({ name: S.theory, color: D.mute, points: curve, dash: [5, 4] });
     const pts = MASSES.map((m, i) => chart.add({ name: `${c.n(m * 1000, 0)} ${g_}`, color: COLORS[i], points: [], dots: true }));
 
+    c.view3d(() => ({ l, m: MASSES[mi], amp, th: s.th, mode, passes, tm, N }));
     c.loop((dt) => {
       const n = 8, h = dt / n;
       for (let i = 0; i < n; i++) {

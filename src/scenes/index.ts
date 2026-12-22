@@ -6,6 +6,7 @@ const files: [RegExp, () => Promise<{ default: Record<string, Scene> }>][] = [
   [/^11-(3c|4a)/, () => import('./nuclear') as any], [/^11-4b/, () => import('./space') as any],
   [/^10-1/, () => import('./g10-mech') as any], [/^10-2/, () => import('./g10-heat') as any],
   [/^10-3/, () => import('./g10-electric') as any], [/^10-4/, () => import('./g10-magnet') as any],
+  [/^9-[12]/, () => import('./g9-motion') as any], [/^9-3/, () => import('./g9-waves') as any], [/^9-4/, () => import('./g9-atom') as any],
   [/^7-6-1$/, () => import('./archimedes') as any],
 ];
 export async function sceneFor(slug: string): Promise<Scene | undefined> {

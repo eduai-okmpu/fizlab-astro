@@ -113,6 +113,7 @@ export default kit.defineLab({
       kit.line(ctx, -4, -6, -4, 6, '#8f3a08', 2); kit.line(ctx, 5, -6, 5, 6, '#8f3a08', 2);
       ctx.restore();
     };
+    c.view3d(() => ({ u, v, th, frame, t, sailing, done }));
     c.loop((dt) => {
       const T = crossTime(u, th), rad = (th * Math.PI) / 180;
       if (sailing) { t = Math.min(T, t + dt * 6); if (t >= T) { sailing = false; done = true; c.msg.say(S.landed); } }

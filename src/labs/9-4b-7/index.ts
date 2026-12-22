@@ -150,6 +150,7 @@ export default kit.defineLab({
       kit.ruler(ctx, rx, ry, RL, PXC);
     };
 
+    c.view3d(() => ({ ev, tr: tr(), prog, nEv }));
     c.loop((dt) => {
       prog = Math.min(1, prog + dt / 2.6);
       st.begin();

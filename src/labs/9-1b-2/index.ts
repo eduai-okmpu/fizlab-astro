@@ -121,6 +121,7 @@ export default kit.defineLab({
       if (o.id.startsWith('sun')) kit.circle(ctx, x, y, fine ? 1.6 : 5, '#ffd43b', D.orange, fine ? 0.4 : 1.2);
       ctx.strokeStyle = D.red; ctx.lineWidth = fine ? 0.5 : 1.8; ctx.beginPath(); ctx.arc(x, y, fine ? 2.4 : 8, 0, 7); ctx.stroke();
     };
+    c.view3d(() => ({ lat, Sd, obj: obj() }));
     c.loop(() => {
       const o = obj();
       st.begin();

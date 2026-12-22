@@ -115,6 +115,7 @@ export default kit.defineLab({
       kit.ruler(ctx, rx, RY, RCM, PX);
     };
 
+    c.view3d(() => ({ di, h: DEPTHS[di], f, t, frozen, rx, lx }));
     c.loop((dt) => {
       if (!frozen) t += dt;
       st.begin();

@@ -116,6 +116,7 @@ export default kit.defineLab({
     };
     const ballAt = (x: number, fill: string, stroke: string, lw: number) => kit.circle(ctx, x, -R, R, fill, stroke, lw);
 
+    c.view3d(() => ({ ang, s: s(), t, rolling, done, a: a(), T: T() }));
     c.loop((dt) => {
       if (rolling) { t = Math.min(T(), t + dt); if (t >= T()) { rolling = false; done = true; c.msg.say(S.read); } }
       st.begin();

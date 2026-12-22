@@ -114,6 +114,7 @@ export default kit.defineLab({
     const lines = PLANETS.map((_, i) => chart.add({ name: '', color: COLORS[i], points: [], dash: [5, 4] }));
     const pts = PLANETS.map((p, i) => chart.add({ name: p[c.lang], color: COLORS[i], points: [], dots: true }));
 
+    c.view3d(() => ({ planet: PLANETS[pi], l, amp, N, th: s.th, watchT, watchOn }));
     c.loop((dt) => {
       for (let i = 0; i < 4; i++) {
         step(s, dt / 4, l, g());

@@ -101,6 +101,7 @@ export default kit.defineLab({
     const fitS = chart.add({ name: S.line, color: '#9aa1ad', points: [], dash: [6, 4] });
     fresh();
 
+    c.view3d(() => ({ iso: ISOTOPES[iso], N0, life, t, target, pts }));
     c.loop((dtr) => {
       if (t < target) {
         t = Math.min(target, t + (dtr * dt) / 0.6);

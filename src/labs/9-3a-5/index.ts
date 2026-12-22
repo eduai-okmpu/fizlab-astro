@@ -103,6 +103,7 @@ export default kit.defineLab({
       kit.box(ctx, 26, BOT - HB * PXM - 12, 36, HB * PXM + 24, '#f3e3b9', D.woodDark, 2);
       kit.scale(ctx, { x: 30, y: BOT, from: 0, to: HB, px: PXM, minor: 0.1, major: 1, vertical: true, side: 1, tick: 10, size: 11 });
     };
+    c.view3d(() => ({ h0, m, mi, x: s.x, vs: s.vs, running, started }));
     c.loop((dt) => {
       if (running) step(s, dt, MUS[mi]);
       const h = height(s.x), v = Math.abs(s.vs), E0 = potential(m, h0), Ep = potential(m, h), Ek = kinetic(m, v);

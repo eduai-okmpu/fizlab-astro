@@ -138,6 +138,7 @@ export default kit.defineLab({
     const orig: [number, number][] = [];
     for (let t = 0; t <= T + 1e-9; t += 0.05) orig.push([t, signal(t)]);
 
+    c.view3d(() => ({ fs, bits, u, times, lv, err, T, cur: curIdx() }));
     c.loop((dt) => {
       if (!paused) u = (u + dt / 8) % 1;
       const tc = u * T, cur = curIdx();

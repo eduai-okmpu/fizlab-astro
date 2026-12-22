@@ -111,6 +111,7 @@ export default kit.defineLab({
       kit.circle(ctx, BX, y, BR, hl ? '#e8590c' : 'rgba(79,124,201,0.85)', D.line, 1 / k);
       kit.line(ctx, BX + BR, y, RX, y, hl ? D.red : 'rgba(61,64,72,0.3)', (hl ? 1.2 : 0.6) / k, hl ? undefined : [2, 2]);
     };
+    c.view3d(() => ({ g: g(), planet: PLANETS[pi], tau: tau(), n: n(), N: N(), t, falling, shot }));
     c.loop((dt) => {
       const T = fallTime(g(), HMAX);
       if (falling) { t = Math.min(T, t + dt * 0.3); if (t >= T) { falling = false; shot = true; c.msg.say(S.ready); } }

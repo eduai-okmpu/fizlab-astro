@@ -283,6 +283,7 @@ export default kit.defineLab({
       kit.txt(ctx, c.t('CO₂: IPCC (2014) медианалары; пайдалану коэффициенттері — әдеттегі мәндер, дөңгелектелген', 'CO₂: IPCC (2014) medians; capacity factors are typical values, rounded'), 870, 448, { size: 11, align: 'right', color: D.mute });
     };
 
+    c.view3d(() => ({ mode, lamp: lamp(), rg: rg(), r, src: src(), E, lux: lux() }));
     c.loop((dt, T) => {
       st.begin();
       if (mode === 'L') lampScene(dt); else plantScene(T);

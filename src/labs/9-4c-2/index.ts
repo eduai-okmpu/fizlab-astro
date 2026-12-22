@@ -216,6 +216,7 @@ export default kit.defineLab({
       ctx.restore();
     };
 
+    c.view3d(() => ({ mode, pair: pair(), town: town(), z: zTrue(), L: Ltrue(), date: DATES[di] }));
     c.loop((dt) => {
       st.begin();
       if (mode === 'T') { timeline(); return; }

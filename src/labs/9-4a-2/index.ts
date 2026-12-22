@@ -98,6 +98,7 @@ export default kit.defineLab({
       drop: () => {},
     });
 
+    c.view3d(() => ({ T, cur }));
     c.loop((dt) => {
       Tshow += (T - Tshow) * Math.min(1, dt * 6);
       st.begin();

@@ -114,6 +114,7 @@ export default kit.defineLab({
       else { kit.line(ctx, x, y + 14, x, y - 14, col, 2.5); kit.circle(ctx, x, y - 14, 4, col, null); }
     };
 
+    c.view3d(() => ({ o: o(), b, ph, p: pTrue() }));
     c.loop((dt) => {
       const x = o(), p = pTrue(), { span, div } = eyepiece(p, x.star), px = (ER - 26) / span;
       ph = (ph + (dt * 2 * Math.PI) / 6) % (2 * Math.PI);

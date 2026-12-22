@@ -128,6 +128,7 @@ export default kit.defineLab({
     const model = chart.add({ name: c.t('модель', 'model'), color: '#9aa1ad', points: curve(), dash: [6, 4] });
     chart.add({ name: 'k = 1', color: '#2f8a4a', points: [[0, 1], [150, 1]], dash: [2, 3] });
 
+    c.view3d(() => ({ m, R: Rpx(), O: [CX, CY], en: e(), gens, vis, ph, running, done, fissions }));
     c.loop((dt) => {
       if (running && pending) {
         ph += dt / 0.9;

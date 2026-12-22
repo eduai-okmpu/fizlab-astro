@@ -95,6 +95,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('r, м', 'r, m'), yLabel: c.t('a, м/с²', 'a, m/s²'), x: [0, 0.25], y: [0, 6], legend: true });
     const series = RPMS.map((_, i) => chart.add({ name: `${S.pos} ${i + 1}`, color: COLORS[i], points: [], dots: true }));
 
+    c.view3d(() => ({ rpm: RPMS[fi], r, phi, t, timing, done, T: T() }));
     c.loop((dt) => {
       const Tp = T(), k = Math.max(1, Tp / 1.5), sdt = dt * k;
       if (timing) { t = Math.min(Tp * NT, t + sdt); if (t >= Tp * NT) { timing = false; done = true; c.msg.say(S.done); } }

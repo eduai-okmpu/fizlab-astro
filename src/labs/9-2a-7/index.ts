@@ -99,6 +99,7 @@ export default kit.defineLab({
     chart.draw();
 
     const face = (P: number) => dial(ctx, DX, DY, DR, P, 60, 1, 10, S.N, (v) => String(v));
+    c.view3d(() => ({ ph: ph(), a: acc(), m, sp, pos, tt }));
     c.loop((dt) => {
       const p = ph(), a = acc(), P = weight(m, a), free = p.id === 'free';
       tt += dt; clock += dt;

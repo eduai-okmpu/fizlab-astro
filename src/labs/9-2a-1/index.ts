@@ -112,6 +112,7 @@ export default kit.defineLab({
       kit.scale(ctx, { x: RX - 4, y: Y0, from: 0, to: 150, px: PXMM, minor: 1, major: 10, vertical: true, down: true, side: 1, tick: 12, size: 10 });
     };
 
+    c.view3d(() => ({ body: BODIES[bi], si, k: K[si], F0: F0(), x0: x0(), t }));
     c.loop((dt) => {
       t += dt;
       const x = settle(x0(), t), py = Y0 + x * PXMM, F = settle(F0(), t);

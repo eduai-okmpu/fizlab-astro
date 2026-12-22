@@ -120,6 +120,7 @@ export default kit.defineLab({
       kit.line(ctx, gx - 11, TY - 40, gx + 11, TY - 40, 'rgba(214,69,53,0.7)', 1.5);
       kit.line(ctx, gx, TY - 2, gx, TY + 26, D.red, 1.5);
     };
+    c.view3d(() => ({ ser, ...masses(), gs, x, v, t, tg, state }));
     c.loop((dt) => {
       const { M, m } = masses(), a = accel(M, m);
       if (state === 'run') {

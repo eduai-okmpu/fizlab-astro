@@ -118,6 +118,7 @@ export default kit.defineLab({
       if (grab === 1) k1 = v; else k2 = v;
     });
 
+    c.view3d(() => ({ src: src(), f: f(), U: U(), r, td, vd, sound, frozen }));
     c.loop((dt) => {
       if (!frozen) ph = (ph + dt * 0.5) % 1;
       const fr = f(), lam = wavelength(fr), u = U();

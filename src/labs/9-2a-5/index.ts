@@ -190,6 +190,7 @@ export default kit.defineLab({
         zoomScale(ctx, [520, 330, 300, 74], { ...zr, value: r.s2, label: c.t('Көрсеткіш 2 (ұлғайтылған)', 'Pointer 2 (magnified)'), spot: [XC + r.s2 * KB - 18, TYB + 6, 36, 34] });
       }
     };
+    c.view3d(() => ({ mode, F, m1, m2, t, run }));
     c.loop((dt) => {
       if (run && t < TSHOT) t = Math.min(TSHOT, t + dt * 0.5);
       st.begin();

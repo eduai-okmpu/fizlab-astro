@@ -98,6 +98,7 @@ export default kit.defineLab({
       return y + 60;
     };
 
+    c.view3d(() => ({ I: I(), tilt }));
     c.loop((dt) => {
       const x = I(), dm = massDefect(x.Z, x.A, x.M);
       // exaggerated tilt toward the heavier pan (the separate nucleons)

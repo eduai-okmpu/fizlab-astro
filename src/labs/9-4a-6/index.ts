@@ -154,6 +154,7 @@ export default kit.defineLab({
       }
     }
 
+    c.view3d(() => ({ mode, B, abs, count, tCount }));
     c.loop((dt, T) => {
       // the counter behind the screen counts what reaches it, plus background
       tCount += dt; flash = Math.max(0, flash - dt);

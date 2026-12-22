@@ -110,6 +110,7 @@ export default kit.defineLab({
     const curves = NAMES.map((_, i) => chart.add({ name: '', color: COLORS[i], points: [], dash: [5, 4] }));
     const pts = NAMES.map((n, i) => chart.add({ name: `${S.sp} ${n}`, color: COLORS[i], points: [], dots: true }));
 
+    c.view3d(() => ({ si, k: k(), m, x: s.x, wT, wOn }));
     c.loop((dt) => {
       const n = 4;
       for (let i = 0; i < n; i++) {

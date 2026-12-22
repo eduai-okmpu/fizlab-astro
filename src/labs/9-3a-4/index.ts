@@ -112,6 +112,7 @@ export default kit.defineLab({
       kit.txt(ctx, c.t('отын', 'fuel'), RX - 10, RY, { size: 11, color: D.ink });
       kit.circle(ctx, RX + 100, RY, 9, '#c9e0f7', D.line);
     };
+    c.view3d(() => ({ m, u, n, t, k, v, flying, done, shift }));
     c.loop((dt) => {
       if (flying && !done) {
         t += dt;

@@ -102,6 +102,7 @@ export default kit.defineLab({
 
     const wire = (pts: number[][]) => { ctx.strokeStyle = D.line; ctx.lineWidth = 2; ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); };
 
+    c.view3d(() => ({ L: L(), C, R, pos, ts, td, T: Tr() }));
     c.loop((dt) => {
       const T = Tr() / 1000, slow = 4 / T; // one period lasts about 4 s on screen
       if (pos === 2) ts += dt / slow;

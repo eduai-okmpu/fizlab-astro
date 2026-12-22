@@ -117,6 +117,7 @@ export default kit.defineLab({
     // the ball's centre on the chute: the chute point moved R towards the circle's centre
     const ballOn = (th: number, top: number): [number, number] => { const [x, y] = chute(th, top); return [x + R * Math.sin(th), y - R * Math.cos(th)]; };
 
+    c.view3d(() => ({ h: h(), hr: MARKS[mi], v0: v0(), phase, tc, tf }));
     c.loop((dt) => {
       const top = FLOOR - hCm * PX, th0 = thOf(MARKS[mi]), T = fallTime(h());
       if (phase === 1) { tc += dt; if (tc >= 0.6) { phase = 2; tf = 0; } }

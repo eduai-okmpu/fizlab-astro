@@ -132,6 +132,7 @@ export default kit.defineLab({
       kit.circle(ctx, x, y, 5, D.red, null);
       return [x + (r - 10) * Math.cos(sa), y + (r - 10) * Math.sin(sa)];
     };
+    c.view3d(() => ({ place: PLACES[pi], g: g(), l, k, mode, tp, T: T(), sw: swShown() }));
     c.loop((dt) => {
       if (mode !== 'held') tp += dt * k;
       if (mode === 'run') sw += dt * k;

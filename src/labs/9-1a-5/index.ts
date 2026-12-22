@@ -116,6 +116,7 @@ export default kit.defineLab({
       if (dash) { kit.line(ctx, from[0], from[1], to[0], to[1], col, 1.8, dash); return; }
       kit.arrow(ctx, from[0], from[1], to[0], to[1], col, w, 12);
     };
+    c.view3d(() => ({ a, b, op, rule, R: R() }));
     c.loop(() => {
       st.begin();
       for (let i = -16; i <= 16; i++) if (i) kit.line(ctx, OX + i * U, OY - 8 * U, OX + i * U, OY + 8 * U, '#e6e8ed', 1);

@@ -123,6 +123,7 @@ export default kit.defineLab({
     ]);
     newProblem();
 
+    c.view3d(() => ({ p, metal: metal(), tried, solved, t0 }));
     c.loop((dt) => {
       t0 += dt;
       st.begin();

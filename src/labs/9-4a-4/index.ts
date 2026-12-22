@@ -112,6 +112,7 @@ export default kit.defineLab({
     const theory = chart.add({ name: S.theory, color: '#9aa1ad', points: curve(), dash: [6, 4] });
     const pts = chart.add({ name: c.t('өлшеу', 'measured'), color: '#d64535', points: [], dots: true });
 
+    c.view3d(() => ({ tg: TARGETS[ti], E, b, d: d(), shots, counts, sent }));
     c.loop((dt) => {
       if (shots.length > 150) shots.splice(0, shots.length - 150);
       for (const s of shots) s.t += dt;

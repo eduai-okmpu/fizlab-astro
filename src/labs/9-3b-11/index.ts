@@ -119,6 +119,7 @@ export default kit.defineLab({
       }
     };
 
+    c.view3d(() => ({ g: GENS[gi], lam: lamCm(), xp, x, ph }));
     c.loop((dt) => {
       ph = (ph + dt * 2) % 1;
       const L = lamCm(), read = 100 * (0.03 + 0.97 * standing((xp - x) / 100, L / 100));

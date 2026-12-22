@@ -125,6 +125,7 @@ export default kit.defineLab({
       kit.circle(ctx, x - 48, ROAD - 9, 3, '#adb5bd', null); kit.circle(ctx, x - 14, ROAD - 9, 3, '#adb5bd', null);
     };
 
+    c.view3d(() => ({ kind, p, tau, playing, checked, xv: motionAt(p, tau) }));
     c.loop((dt) => {
       unitEl.textContent = U[kind];
       const dur = p.t, k = Math.max(1, dur / 6);

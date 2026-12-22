@@ -108,6 +108,7 @@ export default kit.defineLab({
       kit.box(ctx, x - 13, y - 3, 8, 6, '#4c6ef5', '#364fc7', 1); kit.box(ctx, x + 5, y - 3, 8, 6, '#4c6ef5', '#364fc7', 1);
       kit.circle(ctx, x, y, 4.5, '#f08c00', D.ink, 1);
     };
+    c.view3d(() => ({ h, v, state, s, t, trail, view, Tm }));
     c.loop((dt) => {
       const sh = shape(h, v), o = orbit(h, v), Test = Number.isFinite(o.a) ? period(o.a) : 3 * 3600;
       const span = dt * Math.max(600, Test / 6), n = Math.max(1, Math.ceil(span / 20)), d = span / n;

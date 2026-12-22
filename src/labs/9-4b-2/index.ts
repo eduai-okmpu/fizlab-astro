@@ -106,6 +106,7 @@ export default kit.defineLab({
     });
     const hl = (x: Nuclide) => `${c.n(x.hl![0], x.hl![0] < 10 ? 2 : 0)} ${S.units[x.hl![1]]}`;
 
+    c.view3d(() => ({ Z, N, task, name: name(Z, Z + N), st: stab(Z, Z + N) }));
     c.loop((dt, T) => {
       pulse = Math.max(0, pulse - dt);
       st.begin();

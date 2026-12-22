@@ -132,6 +132,7 @@ export default kit.defineLab({
       ctx.strokeRect(X(tc) - 0.15 * pxs, TY - 4, 0.3 * pxs, TH + 30); ctx.setLineDash([]);
     };
 
+    c.view3d(() => ({ word, code, tau, t0, ps, dur, playing, pos }));
     c.loop((dt) => {
       const total = t0 + units(code) * tau + 0.2;
       if (playing) { pos += dt; if (pos > total) { playing = false; tone.off(); } }

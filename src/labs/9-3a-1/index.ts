@@ -122,6 +122,7 @@ export default kit.defineLab({
       kit.txt(ctx, `E = ${c.n(kinetic(m1, a) + kinetic(m2, b), 4)} ${c.t('Дж', 'J')}`, x + 150, base + 50, { size: 11, color: D.mute });
     };
 
+    c.view3d(() => ({ kind, m1, m2, v1, v2, x1, x2, w1, w2, running, hit }));
     c.loop((dt) => {
       if (running) {
         x1 += w1 * dt; x2 += w2 * dt;

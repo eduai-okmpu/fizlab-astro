@@ -117,6 +117,7 @@ export default kit.defineLab({
         if (i % 10 === 0) kit.txt(ctx, c.n(Math.abs(i) * dv, dv < 0.1 ? 1 : 0), x, y + 19, { size: 8 });
       }
     };
+    c.view3d(() => ({ orb: orb(), own: own(), M, t, lap }));
     c.loop((dt) => {
       const g = geom(), { o, b, k, sx } = g;
       const T = o.T;

@@ -107,6 +107,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('d, мм', 'd, mm'), yLabel: c.t('N, имп. / 10 с', 'N, counts / 10 s'), x: [0, 1], y: [0, 3200], autoX: true });
     const line = chart.add({ name: '', color: '#d64535', points: [], dots: true });
 
+    c.view3d(() => ({ src: SOURCES[si], mat: MATERIALS[mi], d, tC, N, last }));
     c.loop((dt, T) => {
       // counting: 10 s of counting shown in 2 s
       if (tC >= 0 && last === null) {

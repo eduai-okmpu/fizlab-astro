@@ -110,6 +110,7 @@ export default kit.defineLab({
       kit.circle(ctx, cx, cy, 5, D.red, null);
     };
 
+    c.view3d(() => ({ city: city(), ut, run }));
     c.loop((dt) => {
       if (run) ut = wrap24(ut + (dt * 4) / 60);
       const x = city();

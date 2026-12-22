@@ -113,6 +113,7 @@ export default kit.defineLab({
       ctx.lineDashOffset = 0; ctx.lineCap = 'butt';
     };
 
+    c.view3d(() => ({ mod: MODERATORS[mi], x, q, P, k, scram, tOut: tOut(), steady: isSteady() }));
     c.loop((dt, T) => {
       // kinetics in small sub-steps
       const n = Math.ceil(dt / 0.01);
