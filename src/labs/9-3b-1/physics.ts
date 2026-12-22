@@ -26,3 +26,15 @@ export const PLANETS = [
   { id: 'mars', kk: 'Марс', en: 'Mars', g: 3.71 },
   { id: 'jupiter', kk: 'Юпитер', en: 'Jupiter', g: 24.79 },
 ];
+
+/** The next thread length after lengthening (dir = +1) or shortening (dir = −1) by 10…20 cm (r in 0…1), kept in 0,30…1,90 m and whole centimetres. */
+export function nextLength(l: number, dir: 1 | -1, r: number): number {
+  const d = 0.1 + 0.1 * r;
+  let v = l + dir * d;
+  if (v > 1.9) v = l - d;
+  if (v < 0.3) v = l + d;
+  return Math.round(Math.min(1.9, Math.max(0.3, v)) * 100) / 100;
+}
+
+/** Phase of the swing (rad) from the angle and the angular velocity: grows by 2π each full oscillation. */
+export const phase = (th: number, w: number, l: number, g: number): number => Math.atan2(-w / Math.sqrt(g / l), th);

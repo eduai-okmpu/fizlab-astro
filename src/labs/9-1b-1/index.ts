@@ -121,7 +121,7 @@ export default kit.defineLab({
       // star disk
       kit.circle(ctx, CX, CY, RM + 18, '#e6ecf7', D.line, 1.5);
       kit.circle(ctx, CX, CY, RM, '#f7f9fd', '#9aa7bf', 1);
-      ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, RM, 0, 7); ctx.clip();
+      ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, RM, 0, 2 * Math.PI); ctx.clip();
       for (const d of [60, 30, 0, -30]) kit.circle(ctx, CX, CY, rOf(d), 'rgba(0,0,0,0)', d ? '#d3dbea' : '#9aa7bf', d ? 0.8 : 1.3);
       for (let a = 0; a < 24; a += 2) { const [x, y] = xy(Sd - a, DMIN); kit.line(ctx, CX, CY, x, y, '#d3dbea', 0.8); }
       const ecl: [number, number][] = []; for (let l = 0; l <= 360; l += 5) { const [a, d] = eclipticPoint(l); ecl.push(xy(Sd - a, d)); }
@@ -129,7 +129,7 @@ export default kit.defineLab({
       const pos = new Map(STARS.map((s) => [s.id, xy(hourAngle(Sd, s.ra), s.dec)]));
       for (const [a, b] of LINES) { const p = pos.get(a)!, r = pos.get(b)!; kit.line(ctx, p[0], p[1], r[0], r[1], 'rgba(47,111,223,0.45)', 1); }
       for (const s of STARS) { const [x, y] = pos.get(s.id)!; kit.circle(ctx, x, y, Math.max(1.3, 4.4 - s.mag * 0.9), '#1b2a4a', null); }
-      for (const s of STARS) if (s.kk) { const [x, y] = pos.get(s.id)!; kit.txt(ctx, s[c.lang] ?? '', x + 6, y - 7, { size: 10, align: 'left', color: '#33415c' }); }
+      for (const s of STARS) if (s.kk) { const [x, y] = pos.get(s.id)!; kit.txt(ctx, s[c.lang] ?? '', x + 6, y - 7, { size: 10, align: 'left', color: '#33415c', bg: 'rgba(247,249,253,0.75)' }); }
       ctx.restore();
       // date ring on the disk
       for (let k = 1; k <= 365; k++) {
@@ -137,22 +137,26 @@ export default kit.defineLab({
         const dm = k - dayOfYear(m, 0), aD = 6.6208 + 0.0657098 * k, ang = (Sd - aD) * 15 * rad;
         const L = dm === 1 ? 14 : dm % 5 === 0 ? 7 : 3;
         if (dm === 1 || dm % 5 === 0 || k % 1 === 0) kit.line(ctx, CX + RM * Math.sin(ang), CY + RM * Math.cos(ang), CX + (RM + L) * Math.sin(ang), CY + (RM + L) * Math.cos(ang), dm === 1 ? D.ink : '#8792a8', dm === 1 ? 1.4 : 0.6);
-        if (dm === 16) kit.txt(ctx, ROMAN[m], CX + (RM + 10) * Math.sin(ang), CY + (RM + 10) * Math.cos(ang), { size: 9, weight: 600, color: '#33415c' });
+        if (dm === 16) kit.txt(ctx, ROMAN[m], CX + (RM + 11) * Math.sin(ang), CY + (RM + 11) * Math.cos(ang), { size: 10, weight: 700, color: '#33415c' });
       }
       // overlay with the horizon window
       const win = almucantar(lat, 0);
-      ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, RM + 46, 0, 7);
+      // the overlay covers the disk outside the window and carries the hour ring; the date ring of the disk stays visible between them
+      ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, RM, 0, 2 * Math.PI);
       win.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath();
-      ctx.fillStyle = 'rgba(214,219,228,0.93)'; ctx.fill('evenodd'); ctx.restore();
+      ctx.fillStyle = 'rgba(214,219,228,0.93)'; ctx.fill('evenodd');
+      ctx.beginPath(); ctx.arc(CX, CY, RM + 46, 0, 2 * Math.PI); ctx.moveTo(CX + RM + 20, CY); ctx.arc(CX, CY, RM + 20, 2 * Math.PI, 0, true); ctx.fill();
+      ctx.restore();
+      kit.circle(ctx, CX, CY, RM + 20, 'rgba(0,0,0,0)', '#9aa7bf', 1);
       ctx.strokeStyle = D.line; ctx.lineWidth = 1.5; curve(win, true); ctx.stroke();
       ctx.strokeStyle = 'rgba(47,138,74,0.6)'; ctx.lineWidth = 0.8; ctx.setLineDash([3, 3]);
       for (const h of [30, 60]) { curve(almucantar(lat, h), true); ctx.stroke(); }
       ctx.setLineDash([]);
       const [zx, zy] = xy(0, lat);
       kit.line(ctx, zx - 6, zy, zx + 6, zy, D.green, 1.5); kit.line(ctx, zx, zy - 6, zx, zy + 6, D.green, 1.5);
-      kit.txt(ctx, S.zen, zx + 8, zy + 9, { size: 9, color: D.green, align: 'left' });
+      kit.txt(ctx, S.zen, zx, zy + 14, { size: 9, color: D.green, bg: 'rgba(247,249,253,0.75)' });
       for (const [sd, A] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]] as [Side, number][]) {
-        const [Hh, d] = toEquatorial(lat, 0, A), [x, y] = xy(Hh, Math.max(DMIN, d)), dx = x - CX, dy = y - CY, k = 1 + 16 / Math.hypot(dx, dy);
+        const [Hh, d] = toEquatorial(lat, 0, A), [x, y] = xy(Hh, Math.max(DMIN, d)), dx = x - CX, dy = y - CY, k = 1 - 14 / Math.hypot(dx, dy);
         kit.txt(ctx, S.hor[sd], CX + dx * k, CY + dy * k, { size: 13, weight: 700, color: D.red });
       }
       // hour ring of the overlay

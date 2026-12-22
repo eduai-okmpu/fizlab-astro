@@ -50,7 +50,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 520, SX = 60, SY = 340, SW = 540, SH = 160, NY = 8, VD = 5;
+const W = 900, H = 520, SX = 54, SY = 318, SW = 600, SH = 180, NY = 8, VD = 5;
 const TDIV = [2, 5, 10, 20, 50], COLORS = ['#2f6fdf', '#d9480f', '#2b8a3e'];
 
 export default kit.defineLab({
@@ -112,7 +112,7 @@ export default kit.defineLab({
       wire([[60, 140], [60, 60], [168, 60]]); wire([[232, 60], [340, 60], [340, 110]]); wire([[340, 230], [340, 270], [60, 270], [60, 172]]);
       wire([[200, 270], [200, 182]]); wire([[200, 92], [200, 150]]);
       kit.line(ctx, 44, 146, 76, 146, D.ink, 2); kit.line(ctx, 52, 166, 68, 166, D.ink, 4);
-      kit.txt(ctx, `U₀ = ${U0} ${c.t('В', 'V')}`, 60, 196, { size: 12 }); kit.txt(ctx, '+', 86, 142, { size: 12 });
+      kit.txt(ctx, `U₀ = ${U0} ${c.t('В', 'V')}`, 68, 200, { size: 12, align: 'left' }); kit.txt(ctx, '+', 86, 142, { size: 12 });
       kit.circle(ctx, 168, 60, 4, '#fff', D.ink); kit.circle(ctx, 232, 60, 4, '#fff', D.ink); kit.circle(ctx, 200, 92, 4, D.ink, null);
       kit.line(ctx, 200, 92, pos === 1 ? 170 : 230, 63, D.ink, 3);
       kit.txt(ctx, '1', 168, 44, { size: 12, weight: 600 }); kit.txt(ctx, '2', 232, 44, { size: 12, weight: 600 });
@@ -128,8 +128,9 @@ export default kit.defineLab({
       // coil with its magnetic field
       const a = Math.abs(inrm);
       if (a > 0.03) for (let k = 1; k <= 3; k++) { ctx.strokeStyle = `rgba(29,43,216,${(0.6 * a).toFixed(2)})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(340, 170, 22 + k * 14, 70 + k * 8, 0, 0, Math.PI * 2); ctx.stroke(); }
-      kit.box(ctx, 334, 108, 12, 124, '#868e96', null, 2);
-      for (let y = 112; y < 230; y += 10) { ctx.strokeStyle = '#b8742a'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(340, y, 18, 4, 0, 0, Math.PI); ctx.stroke(); }
+      for (let y = 114; y < 230; y += 9) { ctx.strokeStyle = 'rgba(184,116,42,0.45)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.ellipse(340, y, 18, 4, 0, Math.PI, 2 * Math.PI); ctx.stroke(); }
+      kit.box(ctx, 333, 104, 14, 132, '#868e96', D.metalDark, 2);
+      for (let y = 114; y < 230; y += 9) { ctx.strokeStyle = '#b8742a'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.ellipse(340, y, 18, 4, 0, 0, Math.PI); ctx.stroke(); }
       kit.txt(ctx, `L = ${c.n(L(), 1)} ${c.t('Гн', 'H')}`, 420, 248, { size: 12 });
       kit.txt(ctx, `R = ${R} ${c.t('Ом', 'Ω')}`, 420, 266, { size: 12, color: D.mute });
       // current arrow on the top wire (positive i flows leftwards into the upper plate)
@@ -147,15 +148,18 @@ export default kit.defineLab({
         E.scopeTrace(ctx, SX, SY, SW * shown, SH, NY, (u) => charge(q0(), L(), C, R, u * shown * span) / C / VD, '#2b8a3e', 2.2);
         E.scopeTrace(ctx, SX, SY, SW * shown, SH, NY, (u) => (2 * current(q0(), L(), C, R, u * shown * span)) / imax, 'rgba(217,130,43,0.7)', 1.5);
       } else E.scopeTrace(ctx, SX, SY, SW, SH, NY, () => U0 / VD, '#2b8a3e', 2.2);
-      kit.txt(ctx, `${td} ${msU}/${dv}`, SX + SW, SY + SH + 26, { size: 12, align: 'right', color: D.mute });
-      kit.txt(ctx, `${VD} ${c.t('В', 'V')}/${dv}`, SX, SY + SH + 26, { size: 12, align: 'left', color: D.mute });
-      kit.txt(ctx, `— ${S.uc}`, SX + 130, SY + SH + 26, { size: 11, align: 'left', color: '#2b8a3e' });
-      kit.txt(ctx, `— ${S.ic}`, SX + 300, SY + SH + 26, { size: 11, align: 'left', color: D.orange });
+      // the scope's settings and legend, to the right of the screen
+      kit.box(ctx, 690, SY - 14, 190, SH + 28, '#fbfcfd', D.rule, 8);
+      kit.txt(ctx, c.t('Осциллограф', 'Oscilloscope'), 702, SY + 2, { size: 11, color: D.mute, align: 'left' });
+      E.lcd(ctx, 785, SY + 48, 166, `${td} ${msU}/${dv}`, { size: 15, label: c.t('уақыт бойынша', 'time') });
+      E.lcd(ctx, 785, SY + 102, 166, `${VD} ${c.t('В', 'V')}/${dv}`, { size: 15, label: c.t('кернеу бойынша', 'voltage') });
+      kit.line(ctx, 704, SY + 140, 724, SY + 140, '#2b8a3e', 2.5); kit.txt(ctx, S.uc, 730, SY + 140, { size: 11, align: 'left', color: D.ink });
+      kit.line(ctx, 704, SY + 160, 724, SY + 160, D.orange, 2); kit.txt(ctx, S.ic, 730, SY + 160, { size: 11, align: 'left', color: D.ink });
       // readouts
-      E.lcd(ctx, 760, 80, 200, `t = ${c.n(ts * 1000, 1)} ${msU}`, { size: 16, label: c.t('Кілт 2-ге қосылғаннан бергі уақыт', 'Time since switching to 2') });
-      E.lcd(ctx, 760, 150, 200, `u = ${c.n(q / C, 2)} ${c.t('В', 'V')}`, { size: 16, label: S.uc });
-      kit.txt(ctx, S.slow(c.n(slow, 0)), 760, 200, { size: 12, color: D.mute });
-      kit.txt(ctx, `${c.t('Кілт', 'Switch')}: ${pos}`, 760, 226, { size: 13, weight: 600, color: pos === 2 ? D.green : D.mute });
+      E.lcd(ctx, 770, 80, 200, `t = ${c.n(ts * 1000, 1)} ${msU}`, { size: 16, label: c.t('Кілт 2-ге қосылғаннан бергі уақыт', 'Time since switching to 2') });
+      E.lcd(ctx, 770, 150, 200, `u = ${c.n(q / C, 2)} ${c.t('В', 'V')}`, { size: 16, label: S.uc });
+      kit.txt(ctx, S.slow(c.n(slow, 0)), 770, 200, { size: 12, color: D.mute });
+      kit.txt(ctx, `${c.t('Кілт', 'Switch')}: ${pos}`, 770, 226, { size: 13, weight: 600, color: pos === 2 ? D.green : D.mute });
     });
     c.msg.say(c.t('Конденсаторды зарядтап, кілтті 2-жағдайға ауыстырыңыз да, осциллографтан периодты өлшеңіз.', 'Charge the capacitor, move the switch to position 2 and measure the period on the oscilloscope.'));
   },

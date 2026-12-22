@@ -103,16 +103,18 @@ export default kit.defineLab({
       const o = orb(), b = semiMinor(o.a, o.e), k = Math.min(AREA_W / o.a, AREA_H / b);
       return { o, b, k, sx: OX + o.a * o.e * k };
     };
+    // the ruler with its zero under the Sun: to the left as far as the aphelion, to the right as far as the perihelion, with a few divisions to spare
+    const rulerEnds = (g: ReturnType<typeof geom>): [number, number] => {
+      const dv = division(g.o.a);
+      return [Math.ceil(aphelion(g.o.a, g.o.e) / dv) + 4, Math.ceil(perihelion(g.o.a, g.o.e) / dv) + 6];
+    };
     const ruler = (g: ReturnType<typeof geom>, y: number) => {
-      const dv = division(g.o.a), span = g.o.a * (1 + g.o.e) + dv * 3, n = Math.ceil(span / dv);
-      kit.box(ctx, g.sx - span * g.k - 8, y, 2 * span * g.k + 16, 26, '#f3e3b9', D.woodDark, 2);
-      for (let i = 0; i <= n; i++) {
-        const L = i % 10 === 0 ? 12 : i % 5 === 0 ? 8 : 4;
-        for (const sgn of i ? [1, -1] : [1]) {
-          const x = g.sx + sgn * i * dv * g.k;
-          kit.line(ctx, x, y, x, y + L, D.ink, 0.6);
-          if (i % 10 === 0) kit.txt(ctx, c.n(i * dv, dv < 0.1 ? 1 : 0), x, y + 19, { size: 8 });
-        }
+      const dv = division(g.o.a), [nL, nR] = rulerEnds(g);
+      kit.box(ctx, g.sx - nL * dv * g.k - 8, y, (nL + nR) * dv * g.k + 16, 26, '#f3e3b9', D.woodDark, 2);
+      for (let i = -nL; i <= nR; i++) {
+        const L = i % 10 === 0 ? 12 : i % 5 === 0 ? 8 : 4, x = g.sx + i * dv * g.k;
+        kit.line(ctx, x, y, x, y + L, D.ink, 0.6);
+        if (i % 10 === 0) kit.txt(ctx, c.n(Math.abs(i) * dv, dv < 0.1 ? 1 : 0), x, y + 19, { size: 8 });
       }
     };
     c.loop((dt) => {
@@ -147,20 +149,19 @@ export default kit.defineLab({
       kit.txt(ctx, c.t('П', 'P'), xp + 8, OY - 8, { size: 11, weight: 700, color: D.red });
       kit.txt(ctx, c.t('А', 'A'), xa - 8, OY - 8, { size: 11, weight: 700, color: D.red });
       ruler(g, RY);
-      kit.txt(ctx, S.au, sx + (aphelion(o.a, o.e) + division(o.a) * 3) * k + 18, RY + 13, { size: 10, color: D.mute, align: 'left' });
+      kit.txt(ctx, S.au, Math.min(W - 30, sx + rulerEnds(g)[1] * division(o.a) * k + 14), RY + 13, { size: 10, color: D.mute, align: 'left' });
       // magnifiers and readouts
-      const dv = division(o.a);
-      kit.inset(ctx, [xp - dv * k * 6, RY - 6, dv * k * 12, 34], [600, 236, 280, 74], () => ruler(g, RY), S.zoomP);
-      kit.inset(ctx, [xa - dv * k * 6, RY - 6, dv * k * 12, 34], [600, 322, 280, 74], () => ruler(g, RY), S.zoomA);
+      const sw = (34 * 280) / 74;
+      kit.inset(ctx, [xp - sw / 2, RY - 6, sw, 34], [600, 236, 280, 74], () => ruler(g, RY), S.zoomP);
+      kit.inset(ctx, [xa - sw / 2, RY - 6, sw, 34], [600, 322, 280, 74], () => ruler(g, RY), S.zoomA);
       ctx.strokeStyle = D.red; ctx.lineWidth = 1.5;
       for (const [x0, yy] of [[xp, 236], [xa, 322]] as const) { const q = 600 + 140; kit.line(ctx, q, yy + 4, q, yy + 70, 'rgba(214,69,53,0.5)', 1, [3, 3]); void x0; }
       readout(ctx, 600, 20, 136, S.time, c.n(t, 2));
       readout(ctx, 744, 20, 136, S.lap, lap ? c.n(lap, 3) : S.none);
       readout(ctx, 600, 80, 136, S.r, c.n(r, 3));
       readout(ctx, 744, 80, 136, S.v, c.n(v, 1));
-      kit.txt(ctx, `${o.name}: e = ${c.n(o.e, 4)}`, 600, 156, { size: 13, align: 'left', weight: 600 });
+      kit.txt(ctx, own() ? `${o.name}: a = ${c.n(o.a, 1)} ${S.au}, e = ${c.n(o.e, 2)}` : o.name, 600, 156, { size: 13, align: 'left', weight: 600 });
       kit.txtWrap(ctx, S.sect(c.n(ellipseArea(o.a, o.e) / N, 3)), 600, 180, 280, { size: 12, align: 'left', color: D.mute });
-      kit.txt(ctx, `vп / vа = ${c.n(speed(perihelion(o.a, o.e), o.a) / speed(aphelion(o.a, o.e), o.a), 2)}`.replace('vп / vа', c.t('vп / vа', 'vp / va')), 600, 216, { size: 12, align: 'left', color: D.mute });
     });
     c.msg.say(S.start);
   },

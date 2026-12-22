@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import { G, L, HB, height, slope, step, startX, potential, kinetic } from './physics';
+import { zoomScale } from '../_lib/QA-M';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -54,8 +55,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Ойыс жолдағы скейтбордшы, метрлік сызғыш, жылдамдық датчигі және энергия диаграммасы', h0: 'Бастапқы биіктік h₀', m: 'Масса', mu: 'Үйкеліс', mus: ['жоқ', 'аз', 'көп'], go: 'Бастау', pause: 'Кідірту', back: 'Қайта бастау', h: 'Биіктік h', v: 'Жылдамдық v', need: 'Қозғалысты кідіртіп, h пен v мәндерін жазыңыз.', ok: 'Дұрыс!', bad: (h: string, v: string) => `Қате. h = ${h} м, v = ${v} м/с.`, zoom: 'Ұлғайтқыш', heat: 'Q', speed: 'Жылдамдық датчигі', col: { n: '№', m: 'm, кг', mu: 'Үйкеліс', h: 'h, м', v: 'v, м/с', Ep: 'Ep, Дж', Ek: 'Ek, Дж', E: 'Ep + Ek, Дж', ch: 'Тексеру' }, chart: 'Энергияның биіктікке тәуелділігі' },
-      { scene: 'A skater in a bowl, a metre stick, a speed sensor and an energy diagram', h0: 'Start height h₀', m: 'Mass', mu: 'Friction', mus: ['none', 'little', 'a lot'], go: 'Start', pause: 'Pause', back: 'Start again', h: 'Height h', v: 'Speed v', need: 'Pause the motion, then enter h and v.', ok: 'Correct!', bad: (h: string, v: string) => `Wrong. h = ${h} m, v = ${v} m/s.`, zoom: 'Magnifier', heat: 'Q', speed: 'Speed sensor', col: { n: 'No.', m: 'm, kg', mu: 'Friction', h: 'h, m', v: 'v, m/s', Ep: 'Ep, J', Ek: 'Ek, J', E: 'Ep + Ek, J', ch: 'Check' }, chart: 'Energy against height' },
+      { scene: 'Ойыс жолдағы скейтбордшы, метрлік сызғыш, жылдамдық датчигі және энергия диаграммасы', h0: 'Бастапқы биіктік h₀', m: 'Масса', mu: 'Үйкеліс', mus: ['жоқ', 'аз', 'көп'], go: 'Бастау', pause: 'Кідірту', back: 'Қайта бастау', h: 'Биіктік h', v: 'Жылдамдық v', need: 'Қозғалысты кідіртіп, h пен v мәндерін жазыңыз.', ok: 'Дұрыс!', bad: (h: string, v: string) => `Қате. h = ${h} м, v = ${v} м/с.`, zoom: 'Сызғыш', heat: 'Q', speed: 'Жылдамдық датчигі', diag: 'Энергия диаграммасы', read: 'Кідіртілді: h мен v оқыңыз', moving: 'Қозғалыс жүріп жатыр', ready: '«Бастау» басыңыз', col: { n: '№', m: 'm, кг', mu: 'Үйкеліс', h: 'h, м', v: 'v, м/с', Ep: 'Ep, Дж', Ek: 'Ek, Дж', E: 'Ep + Ek, Дж', ch: 'Тексеру' }, chart: 'Энергияның биіктікке тәуелділігі' },
+      { scene: 'A skater in a bowl, a metre stick, a speed sensor and an energy diagram', h0: 'Start height h₀', m: 'Mass', mu: 'Friction', mus: ['none', 'little', 'a lot'], go: 'Start', pause: 'Pause', back: 'Start again', h: 'Height h', v: 'Speed v', need: 'Pause the motion, then enter h and v.', ok: 'Correct!', bad: (h: string, v: string) => `Wrong. h = ${h} m, v = ${v} m/s.`, zoom: 'Stick', heat: 'Q', speed: 'Speed sensor', diag: 'Energy diagram', read: 'Paused: read h and v', moving: 'Moving', ready: 'Press “Start”', col: { n: 'No.', m: 'm, kg', mu: 'Friction', h: 'h, m', v: 'v, m/s', Ep: 'Ep, J', Ek: 'Ek, J', E: 'Ep + Ek, J', ch: 'Check' }, chart: 'Energy against height' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL, J = c.t('Дж', 'J');
@@ -122,20 +123,21 @@ export default kit.defineLab({
       kit.line(ctx, -16, -4, 16, -4, D.ink, 3); kit.circle(ctx, -10, -1, 3, D.ink, null); kit.circle(ctx, 10, -1, 3, D.ink, null);
       kit.box(ctx, -6, -36, 12, 30, '#2f6fdf', null, 4); kit.circle(ctx, 0, -44, 8, '#f0c8a8', D.line, 1);
       ctx.restore();
-      if (!running && started) {
-        kit.line(ctx, 62, py, px - 10, py, D.ac, 1, [4, 3]);
-        kit.inset(ctx, [24, py - 16, 60, 32], [700, 290, 180, 100], stick, S.zoom);
-      }
-      E.lcd(ctx, 790, 438, 160, `v = ${c.n(v, 1)} ${c.t('м/с', 'm/s')}`, { label: S.speed });
+      const paused = !running && started;
+      if (paused) kit.line(ctx, 62, py, px - 10, py, D.ac, 1, [4, 3]);
+      zoomScale(ctx, [700, 300, 74, 150], { value: h, span: 1.2, minor: 0.1, major: 1, every: 0.5, vertical: true, reverse: true, fmt: (q) => c.n(q, 1), unit: c.t('м', 'm'), label: S.zoom, spot: paused ? [22, py - 14, 46, 28] : undefined, min: 0, max: HB, fill: '#f3e3b9' });
+      E.lcd(ctx, 840, 345, 104, `${c.n(v, 1)} ${c.t('м/с', 'm/s')}`, { label: S.speed });
+      kit.txtWrap(ctx, paused ? S.read : running ? S.moving : S.ready, 840, 384, 104, { size: 11, color: paused ? D.green : D.mute, align: 'center' });
       // energy diagram
-      const k = 200 / E0, base = 210;
-      kit.box(ctx, 690, 20, 200, 230, '#fff', D.rule, 6);
+      const k = 168 / E0, base = 212;
+      kit.box(ctx, 690, 20, 200, 232, '#fff', D.rule, 6);
+      kit.txt(ctx, S.diag, 790, 34, { size: 11, color: D.mute });
       E.bar(ctx, 705, base, 34, Ep, k, '#2f6fdf', 'Ep');
       E.bar(ctx, 750, base, 34, Ek, k, '#e8590c', 'Ek');
       E.bar(ctx, 795, base, 34, Math.max(0, E0 - Ep - Ek), k, D.red, S.heat);
       E.bar(ctx, 840, base, 34, E0, k, D.green, 'E₀');
-      kit.txt(ctx, `E₀ = ${c.n(E0, 0)} ${J}`, 790, 236, { size: 12, color: D.mute });
-      kit.txt(ctx, `m = ${m} ${c.t('кг', 'kg')},  g = ${c.n(G, 1)} ${c.t('Н/кг', 'N/kg')}`, 690, 270, { size: 12, align: 'left' });
+      kit.txt(ctx, `E₀ = ${c.n(E0, 0)} ${J}`, 790, 240, { size: 12, color: D.mute });
+      kit.txt(ctx, `m = ${m} ${c.t('кг', 'kg')},  g = ${c.n(G, 1)} ${c.t('Н/кг', 'N/kg')}`, 690, 272, { size: 12, align: 'left' });
     });
     c.msg.say(c.t('Биіктікті таңдап, «Бастау» батырмасын басыңыз.', 'Choose the height and press "Start".'));
   },

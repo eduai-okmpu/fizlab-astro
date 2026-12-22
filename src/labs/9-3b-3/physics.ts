@@ -23,3 +23,9 @@ export function step(s: { th: number; w: number }, dt: number, l: number, g = G)
 
 export const MASSES = [0.05, 0.1, 0.2]; // kg
 export const SWINGS = 5; // oscillations timed by the light gate
+
+/** Light-gate timer: given the gate passes counted since it started, has it finished N full oscillations (2N passes)? */
+export const gateDone = (passes: number, N: number): boolean => passes >= 2 * N;
+
+/** Percentage difference between a measured and a calculated value. */
+export const diffPct = (meas: number, calc: number): number => ((meas - calc) / calc) * 100;

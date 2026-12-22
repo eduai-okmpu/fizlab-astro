@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import { PLACES, period, gFrom, periodFrom, angle, errorPct, slope, gFromSlope } from './physics';
 import { mark, readout } from '../_lib/D-mech';
+import { zoomScale } from '../_lib/QA-M';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -56,8 +57,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Штативке ілінген математикалық маятник, сызғыш және механикалық секундомер', place: 'Орын', l: 'Ұзындық l', m: 'м', speed: 'Уақыт жылдамдығы', t: 'Уақыт t (20 тербеліс)', s: 'с', start: 'Бастау', stop: 'Тоқтату', reset: 'Қайта бастау', need: 't уақытын енгізіңіз.', run: 'Алдымен секундомерді тоқтатыңыз.', ok: (g: string) => `Дұрыс оқылды. g = ${g} м/с².`, bad: (t: string) => `Секундомерден қате оқылды: t = ${t} с.`, n: 'Тербелістер', zoom: 'Ұлғайтқыш', min: 'мин', col: { n: '№', p: 'Орын', l: 'l, м', t: 't, с', T: 'T, с', T2: 'T², с²', g: 'g, м/с²', e: 'Қате, %', ch: 'Оқу' }, chart: 'Период квадратының ұзындыққа тәуелділігі', hello: 'Ұзындықты таңдап, «Бастау» басыңыз. 20 тербелістен кейін «Тоқтату» басыңыз.', fit: (g: string) => `Графиктен: g = ${g} м/с²` },
-      { scene: 'A simple pendulum on a stand, a ruler and a mechanical stopwatch', place: 'Place', l: 'Length l', m: 'm', speed: 'Time speed', t: 'Time t (20 oscillations)', s: 's', start: 'Start', stop: 'Stop', reset: 'Start again', need: 'Enter the time t.', run: 'Stop the stopwatch first.', ok: (g: string) => `Read correctly. g = ${g} m/s².`, bad: (t: string) => `Wrong stopwatch reading: t = ${t} s.`, n: 'Oscillations', zoom: 'Magnifier', min: 'min', col: { n: 'No.', p: 'Place', l: 'l, m', t: 't, s', T: 'T, s', T2: 'T², s²', g: 'g, m/s²', e: 'Error, %', ch: 'Reading' }, chart: 'Period squared against length', hello: 'Choose the length and press “Start”. Press “Stop” after 20 oscillations.', fit: (g: string) => `From the graph: g = ${g} m/s²` },
+      { scene: 'Штативке ілінген математикалық маятник, сызғыш және механикалық секундомер', place: 'Орын', l: 'Ұзындық l', m: 'м', speed: 'Уақыт жылдамдығы', t: 'Уақыт t (20 тербеліс)', s: 'с', start: 'Бастау', stop: 'Тоқтату', reset: 'Қайта бастау', need: 't уақытын енгізіңіз.', run: 'Алдымен секундомерді тоқтатыңыз.', ok: (g: string) => `Дұрыс оқылды. g = ${g} м/с².`, bad: (t: string) => `Секундомерден қате оқылды: t = ${t} с.`, n: 'Тербелістер', zoom: 'Ұлғайтқыш: секундтар', secHand: 'Минуттарды кіші циферблаттан оқыңыз', min: 'мин', col: { n: '№', p: 'Орын', l: 'l, м', t: 't, с', T: 'T, с', T2: 'T², с²', g: 'g, м/с²', e: 'Қате, %', ch: 'Оқу' }, chart: 'Период квадратының ұзындыққа тәуелділігі', hello: 'Ұзындықты таңдап, «Бастау» басыңыз. 20 тербелістен кейін «Тоқтату» басыңыз.', fit: (g: string) => `Графиктен: g = ${g} м/с²` },
+      { scene: 'A simple pendulum on a stand, a ruler and a mechanical stopwatch', place: 'Place', l: 'Length l', m: 'm', speed: 'Time speed', t: 'Time t (20 oscillations)', s: 's', start: 'Start', stop: 'Stop', reset: 'Start again', need: 'Enter the time t.', run: 'Stop the stopwatch first.', ok: (g: string) => `Read correctly. g = ${g} m/s².`, bad: (t: string) => `Wrong stopwatch reading: t = ${t} s.`, n: 'Oscillations', zoom: 'Magnifier: seconds', secHand: 'Read the minutes on the small dial', min: 'min', col: { n: 'No.', p: 'Place', l: 'l, m', t: 't, s', T: 'T, s', T2: 'T², s²', g: 'g, m/s²', e: 'Error, %', ch: 'Reading' }, chart: 'Period squared against length', hello: 'Choose the length and press “Start”. Press “Stop” after 20 oscillations.', fit: (g: string) => `From the graph: g = ${g} m/s²` },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -115,12 +116,17 @@ export default kit.defineLab({
         kit.line(ctx, x + (r - 2) * Math.cos(a), y + (r - 2) * Math.sin(a), x + (r - 2 - L) * Math.cos(a), y + (r - 2 - L) * Math.sin(a), D.ink, i % 5 === 0 ? 1.2 : 0.6);
         if (i % 25 === 0) kit.txt(ctx, String(i / 5 || 60), x + (r - 28) * Math.cos(a), y + (r - 28) * Math.sin(a), { size: 12, weight: 600 });
       }
-      const my = y + r * 0.38;
-      kit.circle(ctx, x, my, 24, '#f8f9fa', D.line, 1);
-      for (let i = 0; i < 15; i++) { const a = (i / 15) * 2 * Math.PI - Math.PI / 2; kit.line(ctx, x + 22 * Math.cos(a), my + 22 * Math.sin(a), x + (i % 5 ? 18 : 15) * Math.cos(a), my + (i % 5 ? 18 : 15) * Math.sin(a), D.ink, 0.8); }
-      kit.txt(ctx, S.min, x, my + 10, { size: 8, color: D.mute });
+      const my = y + r * 0.4, mr = 30;
+      kit.circle(ctx, x, my, mr, '#f8f9fa', D.line, 1);
+      for (let i = 0; i < 15; i++) {
+        const a = (i / 15) * 2 * Math.PI - Math.PI / 2;
+        kit.line(ctx, x + (mr - 2) * Math.cos(a), my + (mr - 2) * Math.sin(a), x + (mr - (i % 5 ? 6 : 9)) * Math.cos(a), my + (mr - (i % 5 ? 6 : 9)) * Math.sin(a), D.ink, i % 5 ? 0.8 : 1.4);
+        if (i % 5 === 0) kit.txt(ctx, String(i), x + (mr - 16) * Math.cos(a), my + (mr - 16) * Math.sin(a), { size: 9, weight: 600 });
+      }
+      kit.txt(ctx, S.min, x, my + 12, { size: 8, color: D.mute });
       const ma = ((s / 60) % 15) / 15 * 2 * Math.PI - Math.PI / 2;
-      kit.line(ctx, x, my, x + 17 * Math.cos(ma), my + 17 * Math.sin(ma), D.ink, 1.8);
+      kit.line(ctx, x, my, x + (mr - 7) * Math.cos(ma), my + (mr - 7) * Math.sin(ma), D.ink, 2);
+      kit.circle(ctx, x, my, 2.5, D.ink, null);
       const sa = ((s % 60) / 60) * 2 * Math.PI - Math.PI / 2;
       kit.line(ctx, x - 16 * Math.cos(sa), y - 16 * Math.sin(sa), x + (r - 4) * Math.cos(sa), y + (r - 4) * Math.sin(sa), D.red, 1.6);
       kit.circle(ctx, x, y, 5, D.red, null);
@@ -145,9 +151,12 @@ export default kit.defineLab({
       kit.circle(ctx, bx, by, 11, '#868e96', D.ink, 1.5);
       // stopwatch and counter
       const shown = swShown(), [tx, ty] = watch(CX, CY, R, shown);
-      kit.inset(ctx, [tx - 22, ty - 22, 44, 44], [748, 30, 136, 136], () => watch(CX, CY, R, shown), S.zoom);
-      const nn = mode === 'held' ? 0 : Math.floor(tp / T() + 1e-9);
-      readout(ctx, 748, 190, 136, S.n, String(nn));
+      zoomScale(ctx, [712, 46, 176, 84], { value: shown % 60, span: 5, minor: 0.2, major: 1, fmt: (v) => String(((Math.round(v) % 60) + 60) % 60), unit: S.s, label: S.zoom, spot: [tx - 16, ty - 16, 32, 32], fill: '#fff' });
+      kit.txtWrap(ctx, S.secHand, 800, 148, 176, { size: 11, color: D.mute, align: 'center' });
+      const nn = mode === 'held' ? 0 : Math.floor(sw / T() + 1e-9);
+      readout(ctx, 712, 182, 176, S.n, `${nn} / ${N}`);
+      kit.txt(ctx, `l = ${c.n(l, 1)} ${S.m}`, 800, 258, { size: 13, weight: 600 });
+      kit.txt(ctx, PLACES[pi][c.lang], 800, 280, { size: 12, color: D.mute });
     });
     c.msg.say(S.hello);
   },

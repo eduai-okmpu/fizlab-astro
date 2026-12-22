@@ -1,6 +1,7 @@
 /** 9.4B-1 Calculating half-life: a sample of nuclei decays at random; record N(t), fit the curve and read T½. */
 import * as kit from '../../kit';
 import * as F from '../_lib/F-nuclear';
+import * as QA from '../_lib/QA-A';
 import { ISOTOPES, expected, lifetimes, remaining, fitHalfLife, fitN0, activity } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -52,7 +53,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 460;
+const W = 900, H = 476;
 const BX = 30, BY = 50, BW = 360, BH = 370;
 const PX = 580, PY = 50, PW = 290, PH = 250;
 
@@ -148,9 +149,14 @@ export default kit.defineLab({
         kit.txt(ctx, S.fit, X(tMax * 0.75), Y(a * Math.pow(2, -tMax * 0.75 / f)) - 12, { size: 11, color: D.green });
       }
       for (const [x, y] of pts) kit.circle(ctx, X(x), Y(y), 3.5, D.red, null);
-      // magnifier near the half-way crossing
-      const xc = f ? Math.min(tMax, f) : Th();
-      kit.inset(ctx, [X(xc) - 30, Y(N0 / 2) - 22, 60, 44], [PX + 60, 345, 150, 110], () => { F.plotFrame(ctx, { x: PX, y: PY, w: PW, h: PH, x0: 0, x1: tMax, y0: 0, y1: N0, xStep: niceStep(tMax) / 5, xLabel: '', yLabel: '', fmtX: () => '' }); kit.line(ctx, PX, Y(N0 / 2), PX + PW, Y(N0 / 2), D.ac, 1, [4, 4]); if (f && pts.length >= 4) { const a = fitN0(pts); ctx.strokeStyle = D.green; ctx.lineWidth = 1.5; ctx.beginPath(); for (let i = 0; i <= 120; i++) { const tt = (i / 120) * tMax; i ? ctx.lineTo(X(tt), Y(Math.min(N0, a * Math.pow(2, -tt / f)))) : ctx.moveTo(X(tt), Y(Math.min(N0, a * Math.pow(2, -tt / f)))); } ctx.stroke(); } }, `×${c.n(2.5, 1)}`);
+      // a zoomed, numbered window around the N₀/2 crossing (once the curve exists)
+      if (f && pts.length >= 4) {
+        const a = fitN0(pts), span = niceStep(tMax), mx = span / 5;
+        const t0 = Math.max(0, Math.floor((f - span / 2) / mx) * mx);
+        const win = { x: 652, y: 368, w: 210, h: 74, x0: t0, x1: t0 + span, y0: 0.4 * N0, y1: 0.6 * N0 };
+        QA.zoomGraph(ctx, win, (tt) => a * Math.pow(2, -tt / f), { mx, my: 0.1 * N0, nx: 5, ny: 4, dx: 0, dy: 0, lang: L, color: D.green, xl: c.t('t, с', 't, s'), yl: 'N', title: c.t('N₀/2 маңы үлкейтілген', 'Close-up near N₀/2') });
+        kit.line(ctx, win.x, win.y + win.h / 2, win.x + win.w, win.y + win.h / 2, D.ac, 1.2, [4, 4]);
+      } else kit.txtWrap(ctx, c.t('Кемінде 4 нүкте жинаңыз: сонда N₀/2 маңы сандары бар үлкейтілген терезеде көрсетіледі.', 'Collect at least 4 points: then the region near N₀/2 is shown in a numbered close-up window.'), PX, 360, PW, { size: 12, color: D.mute, align: 'left' });
     });
     function niceStep(span: number) { const raw = span / 5, p = 10 ** Math.floor(Math.log10(raw)), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
     c.msg.say(c.t('«Δt күту» батырмасын басып, ядролардың ыдырауын бақылаңыз.', 'Press "Wait Δt" and watch the nuclei decay.'));

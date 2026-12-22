@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import { carts } from './physics';
 import { mark, trolley, readout } from '../_lib/D-mech';
+import { zoomScale } from '../_lib/QA-M';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -54,8 +55,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Бір-біріне ілінген екі динамометр немесе арасында серіппесі бар екі арба', exp: 'Тәжірибе', eA: 'Екі динамометр', eB: 'Екі арба', more: 'Тартуды күшейту', less: 'Әлсірету', F1: 'Сол жақ F₁', F2: 'Оң жақ F₂', N: 'Н', m1: 'Арба массасы m₁', m2: 'Арба массасы m₂', kg: 'кг', go: 'Жіберу', back: 'Орнына қою', s1: 'Жол s₁', s2: 'Жол s₂', m: 'м', needF: 'F₁ мен F₂ енгізіңіз.', needS: 's₁ мен s₂ енгізіңіз.', shot: 'Алдымен арбаларды жіберіп, суретті күтіңіз.', ok: 'Дұрыс оқылды!', badF: (f: string) => `Қате. Екі динамометр де ${f} Н көрсетеді.`, badS: (a: string, b: string) => `Қате. s₁ = ${a} м, s₂ = ${b} м.`, wall: 'қабырға', zoom1: 'Динамометр 1', zoom2: 'Динамометр 2', flash: 'Стробоскоп: t = 0,5 с', peak: 'Ең үлкен күш', drag: 'Қолды тінтуірмен тартыңыз', colA: { n: '№', f1: 'F₁, Н', f2: 'F₂, Н', ch: 'Тексеру' }, colB: { n: '№', m1: 'm₁, кг', m2: 'm₂, кг', s1: 's₁, м', s2: 's₂, м', r: 's₁/s₂', q: 'm₂/m₁', p1: 'm₁s₁', p2: 'm₂s₂', ch: 'Тексеру' }, chart: 'Жолдар қатынасының массалар қатынасына тәуелділігі', start: 'Оң жақ қолды тартып, екі динамометрдің көрсетуін салыстырыңыз.' },
-      { scene: 'Two spring balances hooked to each other, or two carts with a spring between them', exp: 'Experiment', eA: 'Two spring balances', eB: 'Two carts', more: 'Pull harder', less: 'Pull less', F1: 'Left F₁', F2: 'Right F₂', N: 'N', m1: 'Cart mass m₁', m2: 'Cart mass m₂', kg: 'kg', go: 'Release', back: 'Put back', s1: 'Distance s₁', s2: 'Distance s₂', m: 'm', needF: 'Enter F₁ and F₂.', needS: 'Enter s₁ and s₂.', shot: 'Release the carts first and wait for the picture.', ok: 'Read correctly!', badF: (f: string) => `Wrong. Both balances show ${f} N.`, badS: (a: string, b: string) => `Wrong. s₁ = ${a} m, s₂ = ${b} m.`, wall: 'wall', zoom1: 'Balance 1', zoom2: 'Balance 2', flash: 'Strobe: t = 0.5 s', peak: 'Greatest force', drag: 'Pull the hand with the mouse', colA: { n: 'No.', f1: 'F₁, N', f2: 'F₂, N', ch: 'Check' }, colB: { n: 'No.', m1: 'm₁, kg', m2: 'm₂, kg', s1: 's₁, m', s2: 's₂, m', r: 's₁/s₂', q: 'm₂/m₁', p1: 'm₁s₁', p2: 'm₂s₂', ch: 'Check' }, chart: 'Ratio of distances against ratio of masses', start: 'Pull the right hand and compare the readings of the two balances.' },
+      { scene: 'Бір-біріне ілінген екі динамометр немесе арасында серіппесі бар екі арба', exp: 'Тәжірибе', eA: 'Екі динамометр', eB: 'Екі арба', more: 'Тартуды күшейту', less: 'Әлсірету', F1: 'Сол жақ F₁', F2: 'Оң жақ F₂', N: 'Н', m1: 'Арба массасы m₁', m2: 'Арба массасы m₂', kg: 'кг', go: 'Жіберу', back: 'Орнына қою', s1: 'Жол s₁', s2: 'Жол s₂', m: 'м', needF: 'F₁ мен F₂ енгізіңіз.', needS: 's₁ мен s₂ енгізіңіз.', shot: 'Алдымен арбаларды жіберіп, суретті күтіңіз.', ok: 'Дұрыс оқылды!', badF: (f: string) => `Қате. Екі динамометр де ${f} Н көрсетеді.`, badS: (a: string, b: string) => `Қате. s₁ = ${a} м, s₂ = ${b} м.`, wall: 'қабырға', zoom1: '1-динамометр (ұлғайтылған)', zoom2: '2-динамометр (ұлғайтылған)', cap1: 'қабырғаға бекітілген', cap2: 'қолмен тартылады', flash: 'Стробоскоп: t = 0,5 с', peak: 'Ең үлкен күш', drag: 'Қолды тінтуірмен тартыңыз', colA: { n: '№', f1: 'F₁, Н', f2: 'F₂, Н', ch: 'Тексеру' }, colB: { n: '№', m1: 'm₁, кг', m2: 'm₂, кг', s1: 's₁, м', s2: 's₂, м', r: 's₁/s₂', q: 'm₂/m₁', p1: 'm₁s₁', p2: 'm₂s₂', ch: 'Тексеру' }, chart: 'Жолдар қатынасының массалар қатынасына тәуелділігі', start: 'Оң жақ қолды тартып, екі динамометрдің көрсетуін салыстырыңыз.' },
+      { scene: 'Two spring balances hooked to each other, or two carts with a spring between them', exp: 'Experiment', eA: 'Two spring balances', eB: 'Two carts', more: 'Pull harder', less: 'Pull less', F1: 'Left F₁', F2: 'Right F₂', N: 'N', m1: 'Cart mass m₁', m2: 'Cart mass m₂', kg: 'kg', go: 'Release', back: 'Put back', s1: 'Distance s₁', s2: 'Distance s₂', m: 'm', needF: 'Enter F₁ and F₂.', needS: 'Enter s₁ and s₂.', shot: 'Release the carts first and wait for the picture.', ok: 'Read correctly!', badF: (f: string) => `Wrong. Both balances show ${f} N.`, badS: (a: string, b: string) => `Wrong. s₁ = ${a} m, s₂ = ${b} m.`, wall: 'wall', zoom1: 'Balance 1 (magnified)', zoom2: 'Balance 2 (magnified)', cap1: 'fixed to the wall', cap2: 'pulled by the hand', flash: 'Strobe: t = 0.5 s', peak: 'Greatest force', drag: 'Pull the hand with the mouse', colA: { n: 'No.', f1: 'F₁, N', f2: 'F₂, N', ch: 'Check' }, colB: { n: 'No.', m1: 'm₁, kg', m2: 'm₂, kg', s1: 's₁, m', s2: 's₂, m', r: 's₁/s₂', q: 'm₂/m₁', p1: 'm₁s₁', p2: 'm₂s₂', ch: 'Check' }, chart: 'Ratio of distances against ratio of masses', start: 'Pull the right hand and compare the readings of the two balances.' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -154,8 +155,12 @@ export default kit.defineLab({
         kit.txt(ctx, c.t('F₂₁ (1-ге)', 'F₂₁ (on 1)'), hj + 8, YA - 50, { size: 11, color: D.red, align: 'left' });
         kit.txt(ctx, c.t('F₁₂ (2-ге)', 'F₁₂ (on 2)'), hj - 8, YA + 54, { size: 11, color: D.ac, align: 'right' });
       }
-      kit.inset(ctx, [p1 - 26, YA - 20, 52, 30], [40, 230, 300, 172], () => balance(40, false), S.zoom1);
-      kit.inset(ctx, [p2 - 26, YA - 20, 52, 30], [460, 230, 300, 172], () => balance(b2, true), S.zoom2);
+      const zo = { value: F, span: 1.2, minor: 0.1, major: 1, every: 0.5, fmt: (v: number) => c.n(v, 1), unit: S.N, min: 0, max: 5, fill: '#fff' };
+      zoomScale(ctx, [60, 250, 330, 84], { ...zo, label: S.zoom1, spot: [p1 - 18, YA - 18, 36, 26] });
+      zoomScale(ctx, [510, 250, 330, 84], { ...zo, label: S.zoom2, spot: [p2 - 18, YA - 18, 36, 26], reverse: true });
+      kit.txt(ctx, S.cap1, 225, 352, { size: 11, color: D.mute });
+      kit.txt(ctx, S.cap2, 675, 352, { size: 11, color: D.mute });
+      kit.txt(ctx, '1', 140, YA + 36, { size: 13, weight: 700, color: D.mute }); kit.txt(ctx, '2', b2 + 100, YA + 36, { size: 13, weight: 700, color: D.mute });
       kit.txt(ctx, S.drag, 880, 30, { size: 11, color: D.mute, align: 'right' });
     };
     // ── two carts pushed apart by a spring
@@ -180,14 +185,9 @@ export default kit.defineLab({
       readout(ctx, 700, 20, 170, `${S.peak} 2`, `${peak} ${S.N}`);
       if (t >= TSHOT) {
         kit.txt(ctx, S.flash, XC, 40, { size: 13, weight: 700, color: D.violet });
-        kit.inset(ctx, [XC - r.s1 * KB - 20, TYB, 40, 40], [80, 310, 300, 120], () => sceneRuler(), c.t('Көрсеткіш 1', 'Pointer 1'));
-        kit.inset(ctx, [XC + r.s2 * KB - 20, TYB, 40, 40], [520, 310, 300, 120], () => sceneRuler(), c.t('Көрсеткіш 2', 'Pointer 2'));
-      }
-      function sceneRuler() {
-        kit.box(ctx, XC - 0.6 * KB - 8, TYB + 10, 1.2 * KB + 16, 28, '#f3e3b9', D.woodDark, 2);
-        kit.scale(ctx, { x: XC - 0.6 * KB, y: TYB + 10, from: -0.6, to: 0.6, px: KB, minor: 0.01, major: 0.1, side: -1, tick: 10, size: 9, fmt: (v) => c.n(Math.abs(v), 1) });
-        kit.line(ctx, XC - r.s1 * KB, TYB - 10, XC - r.s1 * KB, TYB + 22, '#4f7cc9', 1);
-        kit.line(ctx, XC + r.s2 * KB, TYB - 10, XC + r.s2 * KB, TYB + 22, D.orange, 1);
+        const zr = { span: 0.12, minor: 0.01, major: 0.1, every: 0.05, fmt: (v: number) => c.n(Math.abs(v), 2), unit: S.m, min: -0.6, max: 0.6, fill: '#f3e3b9', pointer: 'full' as const };
+        zoomScale(ctx, [80, 330, 300, 74], { ...zr, value: -r.s1, label: c.t('Көрсеткіш 1 (ұлғайтылған)', 'Pointer 1 (magnified)'), spot: [XC - r.s1 * KB - 18, TYB + 6, 36, 34] });
+        zoomScale(ctx, [520, 330, 300, 74], { ...zr, value: r.s2, label: c.t('Көрсеткіш 2 (ұлғайтылған)', 'Pointer 2 (magnified)'), spot: [XC + r.s2 * KB - 18, TYB + 6, 36, 34] });
       }
     };
     c.loop((dt) => {

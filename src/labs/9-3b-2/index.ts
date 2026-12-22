@@ -1,7 +1,7 @@
 /** 9.3B-2 Finding the speed of surface waves in a ripple tank: λ from a ruler, ν from the generator, v = λν. */
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
-import { wavelength, shallow, DEPTHS } from './physics';
+import { wavelength, DEPTHS } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -16,8 +16,8 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     steps: [
       'Су тереңдігін $h$ және генератордың жиілігін $ν$ таңдаңыз.',
       'Стробоскопты қосып, толқынның суретін «тоқтатыңыз».',
-      'Сызғышты тышқанмен жылжытып, нөлін бір ашық жолаққа келтіріңіз. Бірнеше ($N$) толқынның ұзындығын $L$ өлшеп, $λ = L/N$ табыңыз (ұлғайтқыш әйнекті пайдаланыңыз).',
-      '$λ$ мәнін см-мен жазып, «Кестеге жазу» батырмасын басыңыз. Кестеде $v = λν$ есептеледі.',
+      'Сызғышты тышқанмен жылжытып, нөлін бір ашық жолаққа келтіріңіз. Бірнеше ($N$) толқын сыятын ұзындықты $L$ өлшеңіз (ұлғайтқышты пайдаланыңыз).',
+      'Толқындар санын $N$ және ұзындықты $L$ (см) жазып, «Кестеге жазу» батырмасын басыңыз. Кестеде $λ = L/N$ және $v = λν$ есептеледі.',
       'Әр түрлі жиіліктер мен тереңдіктер үшін қайталап, $v(ν)$ графигін қарастырыңыз.',
     ],
     questions: [
@@ -39,8 +39,8 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     steps: [
       'Choose the depth of water $h$ and the generator frequency $ν$.',
       'Switch on the stroboscope to "freeze" the picture of the waves.',
-      'Drag the ruler so that its zero is on a bright stripe. Measure the length $L$ of several ($N$) waves and find $λ = L/N$ (use the magnifier).',
-      'Enter $λ$ in cm and press "Record in the table". The table works out $v = λν$.',
+      'Drag the ruler so that its zero is on a bright stripe. Measure the length $L$ that holds several ($N$) waves (use the magnifier).',
+      'Enter the number of waves $N$ and the length $L$ (cm) and press "Record in the table". The table works out $λ = L/N$ and $v = λν$.',
       'Repeat for other frequencies and depths and look at the graph of $v$ against $ν$.',
     ],
     questions: [
@@ -59,8 +59,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Толқындық ванна: жазық толқындар, жылжымалы сызғыш, ұлғайтқыш, генератор', h: 'Су тереңдігі h', f: 'Генератор жиілігі ν', strobe: 'Стробоскоп: қосу / өшіру', lam: 'Толқын ұзындығы λ', need: 'Толқын ұзындығын см-мен жазыңыз.', ok: (v: string) => `Дұрыс! v = ${v} см/с.`, bad: (l: string) => `Алшақ: λ ≈ ${l} см болуы керек. Бірнеше толқынды қайта өлшеңіз.`, gen: 'Генератор', side: 'Бүйірінен (тереңдігі үлкейтілген)', lens: 'Ұлғайтқыш', frozen: 'Стробоскоп қосулы', col: { n: '№', h: 'h, мм', f: 'ν, Гц', l: 'λ, см', v: 'v = λν, см/с', ch: 'Тексеру' }, chart: 'Толқын жылдамдығының жиілікке тәуелділігі' },
-      { scene: 'A ripple tank with plane waves, a sliding ruler, a magnifier and the generator', h: 'Depth of water h', f: 'Generator frequency ν', strobe: 'Stroboscope: on / off', lam: 'Wavelength λ', need: 'Enter the wavelength in cm.', ok: (v: string) => `Correct! v = ${v} cm/s.`, bad: (l: string) => `Too far off: λ should be about ${l} cm. Measure several waves again.`, gen: 'Generator', side: 'Side view (depth enlarged)', lens: 'Magnifier', frozen: 'Stroboscope on', col: { n: 'No.', h: 'h, mm', f: 'ν, Hz', l: 'λ, cm', v: 'v = λν, cm/s', ch: 'Check' }, chart: 'Speed of the waves against frequency' },
+      { scene: 'Толқындық ванна: жазық толқындар, жылжымалы сызғыш, ұлғайтқыш, генератор', h: 'Су тереңдігі h', f: 'Генератор жиілігі ν', strobe: 'Стробоскоп: қосу / өшіру', nw: 'Толқындар саны N', L: 'N толқынның ұзындығы L', need: 'Толқындар санын (бүтін сан) және олардың ұзындығын см-мен жазыңыз.', ok: (v: string) => `Дұрыс! v = ${v} см/с.`, bad: (l: string) => `Алшақ: λ ≈ ${l} см болуы керек. N толқынды ашық жолақтың ортасынан келесі ашық жолақтың ортасына дейін өлшеңіз.`, gen: 'Генератор', side: 'Бүйірінен (тереңдігі үлкейтілген)', lens: 'Ұлғайтқыш', frozen: 'Стробоскоп қосулы', col: { n: '№', h: 'h, мм', f: 'ν, Гц', L: 'L, см', l: 'λ = L/N, см', v: 'v = λν, см/с', ch: 'Тексеру' }, chart: 'Толқын жылдамдығының жиілікке тәуелділігі' },
+      { scene: 'A ripple tank with plane waves, a sliding ruler, a magnifier and the generator', h: 'Depth of water h', f: 'Generator frequency ν', strobe: 'Stroboscope: on / off', nw: 'Number of waves N', L: 'Length of N waves L', need: 'Enter the number of waves (a whole number) and their length in cm.', ok: (v: string) => `Correct! v = ${v} cm/s.`, bad: (l: string) => `Too far off: λ should be about ${l} cm. Measure N waves from the middle of one bright stripe to the middle of another.`, gen: 'Generator', side: 'Side view (depth enlarged)', lens: 'Magnifier', frozen: 'Stroboscope on', col: { n: 'No.', h: 'h, mm', f: 'ν, Hz', L: 'L, cm', l: 'λ = L/N, cm', v: 'v = λν, cm/s', ch: 'Check' }, chart: 'Speed of the waves against frequency' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL, cm = c.t('см', 'cm'), Hz = c.t('Гц', 'Hz'), mm = c.t('мм', 'mm');
@@ -68,22 +68,24 @@ export default kit.defineLab({
     const hSel = c.select<string>({ label: S.h, options: DEPTHS.map((d, i) => ({ value: String(i), text: `${c.n(d * 1000, 0)} ${mm}` })), value: '1', onChange: (v) => { di = Number(v); } });
     const fS = c.slider({ label: S.f, unit: Hz, min: 4, max: 30, step: 1, value: f, onInput: (v) => { f = v; } });
     const sB = c.button(S.strobe, () => { frozen = !frozen; });
-    const lE = c.entry({ label: S.lam, unit: cm });
-    type Row = { di: number; f: number; l: number; ok: boolean };
+    const nE = c.entry({ label: S.nw, unit: '', width: '4em' }), lE = c.entry({ label: S.L, unit: cm });
+    type Row = { di: number; f: number; n: number; L: number; l: number; ok: boolean };
     const recB = c.button(c.w.record, () => {
-      const l = lE.read();
-      if (l === null || l <= 0) { c.msg.say(S.need); return; }
-      const lt = wavelength(f, DEPTHS[di]) * 100, ok = Math.abs(l - lt) <= Math.max(0.05, 0.03 * lt);
-      table.add({ di, f, l, ok });
+      const n = nE.read(), L = lE.read();
+      if (n === null || L === null || n < 1 || n !== Math.round(n) || L <= 0) { c.msg.say(S.need); return; }
+      const l = L / n, lt = wavelength(f, DEPTHS[di]) * 100, ok = Math.abs(L - n * lt) <= 0.25 + 0.02 * n * lt;
+      table.add({ di, f, n, L, l, ok });
       pts[di].points.push([f, l * f]); pts[di].points.sort((a, b) => a[0] - b[0]); chart.draw();
       c.msg.say(ok ? S.ok(c.n(l * f, 1)) : S.bad(c.n(lt, 2)));
-      c.result({ h_mm: DEPTHS[di] * 1000, f_Hz: f, lambda_cm: l, v_cm_s: l * f });
+      c.result({ h_mm: DEPTHS[di] * 1000, f_Hz: f, N: n, L_cm: L, lambda_cm: l, v_cm_s: l * f });
     }, 'pri');
-    c.panel(c.group('', hSel.el, fS.el, c.acts(sB)), c.group('', lE.el, c.acts(recB)));
+    c.panel(c.group('', hSel.el, fS.el, c.acts(sB)), c.group('', nE.el, lE.el, c.acts(recB)));
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
       { head: S.col.h, cell: (r) => c.n(DEPTHS[r.di] * 1000, 0) },
       { head: S.col.f, cell: (r) => String(r.f) },
+      { head: 'N', cell: (r) => String(r.n) },
+      { head: S.col.L, cell: (r) => c.n(r.L, 1) },
       { head: S.col.l, cell: (r) => c.n(r.l, 2) },
       { head: S.col.v, cell: (r) => c.n(r.l * r.f, 1) },
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
@@ -135,16 +137,21 @@ export default kit.defineLab({
       E.lcd(ctx, 135, 382, 120, `${f} ${Hz}`, { size: 18 });
       kit.circle(ctx, 80, 420, 9, '#ced4da', D.line); kit.circle(ctx, 190, 420, 9, '#ced4da', D.line);
       kit.line(ctx, 64, 320, 64, 330, D.metalDark, 3);
-      // side view: same wavelength scale, depth enlarged ×4
-      const sx0 = 270, sx1 = 590, base = 448, top = base - h * 1000 * 4;
-      kit.txt(ctx, S.side, (sx0 + sx1) / 2, 338, { size: 11, color: D.mute });
-      ctx.fillStyle = 'rgba(126,186,236,0.7)'; ctx.beginPath(); ctx.moveTo(sx0, base);
+      // side view: the same wavelength scale, depth enlarged ×6
+      const sx0 = 276, sx1 = 590, base = 448, top = base - h * 1000 * 6;
+      kit.txt(ctx, S.side, (sx0 + sx1) / 2, 340, { size: 11, color: D.mute });
+      ctx.fillStyle = 'rgba(126,186,236,0.75)'; ctx.beginPath(); ctx.moveTo(sx0, base);
       for (let x = sx0; x <= sx1; x += 2) ctx.lineTo(x, top - 4 * shade(X0 + (x - sx0)));
       ctx.lineTo(sx1, base); ctx.closePath(); ctx.fill();
-      kit.line(ctx, sx0 - 4, base, sx1 + 4, base, D.glass, 2);
-      kit.line(ctx, sx0 - 14, base, sx0 - 14, top, D.mute, 1);
-      kit.txt(ctx, 'h', sx0 - 22, (base + top) / 2, { size: 12, color: D.mute });
-      kit.txt(ctx, `√(gh) = ${c.n(shallow(h) * 100, 0)} ${cm}/${c.t('с', 's')}`, sx1, 360, { size: 11, color: D.mute, align: 'right' });
+      ctx.strokeStyle = D.waterLine; ctx.lineWidth = 1.4; ctx.beginPath();
+      for (let x = sx0; x <= sx1; x += 2) { const y = top - 4 * shade(X0 + (x - sx0)); x === sx0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+      ctx.stroke();
+      ctx.strokeStyle = D.glass; ctx.lineWidth = 2; ctx.beginPath();
+      ctx.moveTo(sx0 - 6, 360); ctx.lineTo(sx0 - 6, base + 3); ctx.lineTo(sx1 + 6, base + 3); ctx.lineTo(sx1 + 6, 360); ctx.stroke();
+      kit.box(ctx, sx0 + 2 + shake, top - 20, 8, 22, '#596070', null, 2);
+      kit.arrow(ctx, sx1 - 22, top + 1, sx1 - 22, base, D.mute, 1.2, 6);
+      kit.arrow(ctx, sx1 - 22, base, sx1 - 22, top + 1, D.mute, 1.2, 6);
+      kit.txt(ctx, `h = ${c.n(h * 1000, 0)} ${mm}`, sx1 - 30, top - 14, { size: 11, color: D.ink, align: 'right', bg: 'rgba(255,255,255,0.85)' });
     });
     c.msg.say(c.t('Стробоскопты қосып, сызғышпен бірнеше толқынның ұзындығын өлшеңіз.', 'Switch on the stroboscope and measure several wavelengths with the ruler.'));
   },

@@ -1,183 +1,169 @@
-/** 9.3B-11 The electromagnetic spectrum: an interactive scale of wavelengths and frequencies, and sorting real sources into bands (an activity). */
+/** 9.3B-11 The electromagnetic spectrum: the wavelength of microwaves measured with a standing wave (λ = 2(x₂ − x₁)/n), c = λν checked and λ marked on the spectrum. */
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
-import { C, freq, wave, photonEV, BANDS, bandOf, ITEMS, itemLambda } from './physics';
+import * as M from '../_lib/QA-M';
+import { C, BANDS, standing, lambdaFrom, toNode, GENS } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
-    aim: 'Электромагниттік толқындар шкаласымен танысу: толқын ұзындығы, жиілік және фотон энергиясы арасындағы байланысты түсіну, түрлі сәуле көздерін шкаладағы орнына қою.',
-    equipment: ['Электромагниттік толқындар шкаласы (интерактивті)', 'Сәуле көздерінің карточкалары', 'Калькулятор'],
+    aim: 'Тұрғын толқын әдісімен микротолқынның ұзындығын өлшеп, $c = λν$ қатынасын тексеру және микротолқындардың электромагниттік толқындар шкаласындағы орнын анықтау.',
+    equipment: ['Жиілігі белгілі микротолқын генераторы мен рупорлы антенна', 'Металл шағылдырғыш пластина', 'Қабылдағыш зонд және микроамперметр', 'Миллиметрлік шкаласы бар өлшеуіш сызғыш'],
     theory: [
-      'Барлық электромагниттік толқындар вакуумде бірдей жылдамдықпен таралады: $c ≈ 3·10^8$ м/с. Толқын ұзындығы мен жиілік байланысы: $$c = λν, " " ν = c/λ$$',
-      'Толқын ұзындығы бойынша шкала: радиотолқындар ($λ > 1$ мм), микротолқындар, инфрақызыл сәуле ($780$ нм – $1$ мм), көрінетін жарық ($380$–$780$ нм), ультракүлгін сәуле, рентген сәулесі және гамма-сәуле.',
-      'Жиілік артқан сайын фотон энергиясы артады: $$E = hν = {hc}/λ$$ мұндағы $h = 6,63·10^{-34}$ Дж·с. Сондықтан ультракүлгін, рентген және гамма-сәулелер тірі ағзаға қауіпті.',
+      'Барлық электромагниттік толқындар вакуумде (және ауада) бірдей жылдамдықпен таралады: $c ≈ 3·10^8$ м/с. Толқын ұзындығы мен жиілік байланысы: $$c = λν$$',
+      'Толқын ұзындығы бойынша шкала: радиотолқындар ($λ > 1$ м), микротолқындар ($1$ мм – $1$ м), инфрақызыл сәуле, көрінетін жарық ($380$–$780$ нм), ультракүлгін, рентген және гамма-сәуле. Жиілік артқан сайын фотон энергиясы $E = hν$ артады.',
+      'Генератор толқынын металл пластинаға бағыттаса, түскен және шағылған толқындар қосылып, тұрғын толқын түзеді. Пластинадан $λ/2$, $λ$, ${3λ}/2$ … қашықтықтарда өріс ең әлсіз (түйін), сондықтан зонд көрсетуі ең аз болады.',
+      'Көршілес түйіндердің арақашықтығы $λ/2$. Араларында $n$ жарты толқын бар екі түйіннің орны $x_1$ мен $x_2$ болса: $$λ = {2(x_2 - x_1)}/n$$',
     ],
     steps: [
-      'Зонд жүгірткісін жылжытып, шкаланың әр аймағында толқын ұзындығын, жиілікті және фотон энергиясын бақылаңыз.',
-      'Төмендегі карточкаларды тышқанмен шкалаға сүйреп апарыңыз (немесе тізімнен объект пен аймақты таңдап, «Орналастыру» батырмасын басыңыз).',
-      'Әр объект үшін жетпейтін шаманы есептеңіз: берілгені $ν$ болса $λ = c/ν$, берілгені $λ$ болса $ν = c/λ$. «Есептеуді тексеру» батырмасын басыңыз.',
-      '«Тексеру» батырмасын басыңыз: кестеде дұрыс және қате орналастырылған объектілер көрсетіледі.',
+      'Генераторды таңдаңыз. Оның жиілігі $ν$ дисплейде көрсетілген.',
+      'Зондты тышқанмен немесе батырмалармен жылжытып, микроамперметр ең аз көрсететін орынды (түйінді) табыңыз. Оның орнын $x_1$ ұлғайтқыштан $1$ мм дәлдікпен оқыңыз.',
+      'Зондты пластинаға қарай жылжыта отырып, тағы бірнеше минимумды санаңыз. Соңғы минимумның орнын $x_2$ және жарты толқындар санын $n$ жазыңыз.',
+      '«Кестеге жазу» батырмасын басыңыз: кестеде $λ$ және $v = λν$ есептеледі, ал $λ$ шкалада белгіленеді.',
+      'Барлық генераторлар үшін қайталап, $λ(1/ν)$ графигін қарастырыңыз.',
     ],
     questions: [
-      'Ұялы телефонның толқын ұзындығы қандай? Ол шкаланың қай аймағына жатады?',
-      'Көрінетін жарық шкаланың қандай үлесін алады? Неліктен адам көзі тек осы аймақты сезеді?',
-      'Неліктен рентген сәулесінің бір фотонының энергиясы радиотолқын фотонынан миллиондаған есе үлкен?',
-      'Микротолқынды пеш пен Wi-Fi жиіліктері неге жақын? Олар бір-біріне кедергі жасауы мүмкін бе?',
+      'Әр генератор үшін $v = λν$ қандай болды? Ол $3·10^8$ м/с-қа жақын ба?',
+      'Неге бір емес, бірнеше жарты толқынның ұзындығын өлшеген дәлірек?',
+      'Сіз өлшеген толқындар шкаланың қай аймағына жатады? Олардан көрінетін жарықтың толқын ұзындығы шамамен неше есе үлкен?',
+      '$λ(1/ν)$ графигі қандай болды? Оның еңісі нені көрсетеді?',
     ],
   },
   en: {
-    aim: 'To get to know the electromagnetic spectrum: understand how wavelength, frequency and photon energy are related, and place different sources on the scale.',
-    equipment: ['An interactive scale of electromagnetic waves', 'Cards with sources of radiation', 'A calculator'],
+    aim: 'To measure the wavelength of microwaves by the standing-wave method, check that $c = λν$ and find where microwaves lie in the electromagnetic spectrum.',
+    equipment: ['A microwave generator of known frequency with a horn aerial', 'A metal reflecting plate', 'A probe receiver and a microammeter', 'A measuring rule with millimetre marks'],
     theory: [
-      'All electromagnetic waves travel through a vacuum at the same speed $c ≈ 3·10^8$ m/s. The wavelength and the frequency are related by $$c = λν, " " ν = c/λ$$',
-      'The bands from long to short waves are radio waves ($λ > 1$ mm), microwaves, infrared ($780$ nm – $1$ mm), visible light ($380$–$780$ nm), ultraviolet, X-rays and gamma rays.',
-      'The higher the frequency, the larger the energy of a photon: $$E = hν = {hc}/λ$$ where $h = 6.63·10^{-34}$ J·s. That is why ultraviolet, X-rays and gamma rays are harmful to living things.',
+      'All electromagnetic waves travel through a vacuum (and air) at the same speed $c ≈ 3·10^8$ m/s. The wavelength and the frequency are related by $$c = λν$$',
+      'The bands by wavelength are radio waves ($λ > 1$ m), microwaves ($1$ mm – $1$ m), infrared, visible light ($380$–$780$ nm), ultraviolet, X-rays and gamma rays. The higher the frequency, the larger the photon energy $E = hν$.',
+      'When the wave from the generator falls on a metal plate, the incident and reflected waves add up to a standing wave. At distances $λ/2$, $λ$, ${3λ}/2$ … from the plate the field is weakest (a node), so the probe reading is smallest.',
+      'Neighbouring nodes are $λ/2$ apart. If two nodes at $x_1$ and $x_2$ have $n$ half-waves between them, $$λ = {2(x_2 - x_1)}/n$$',
     ],
     steps: [
-      'Move the probe slider and watch the wavelength, frequency and photon energy in each part of the scale.',
-      'Drag the cards below onto the scale with the mouse (or choose a source and a band in the lists and press "Place").',
-      'For each source calculate the missing quantity: if $ν$ is given, $λ = c/ν$; if $λ$ is given, $ν = c/λ$. Press "Check the calculation".',
-      'Press "Check": the table shows which sources were placed correctly.',
+      'Choose a generator. Its frequency $ν$ is shown on the display.',
+      'Move the probe with the mouse or the buttons and find a place where the microammeter reads least (a node). Read its position $x_1$ in the magnifier to $1$ mm.',
+      'Moving the probe towards the plate, count several more minima. Enter the position of the last one $x_2$ and the number of half-waves $n$.',
+      'Press "Record in the table": it works out $λ$ and $v = λν$, and marks $λ$ on the spectrum.',
+      'Repeat for every generator and look at the graph of $λ$ against $1/ν$.',
     ],
     questions: [
-      'What is the wavelength of a mobile phone signal? Which band does it belong to?',
-      'What part of the scale does visible light take up? Why does the human eye sense only this band?',
-      'Why is the energy of one X-ray photon millions of times larger than that of a radio photon?',
-      'Why are the frequencies of a microwave oven and Wi-Fi close? Could they interfere with each other?',
+      'What was $v = λν$ for each generator? Is it close to $3·10^8$ m/s?',
+      'Why is it more accurate to measure several half-waves than one?',
+      'Which band of the spectrum do your waves belong to? Roughly how many times longer are they than visible light?',
+      'What did the graph of $λ$ against $1/ν$ look like? What does its slope show?',
     ],
   },
 };
 
-const W = 900, H = 500, X0 = 40, X1 = 860, LMAX = 4, LMIN = -14, BY = 74, BH = 40;
-const CW = 158, CH = 72, TY = 300;
+const W = 900, H = 500, X0 = 40, X1 = 860, LMAX = 4, LMIN = -14, BY = 44, BH = 34;
+const RX = 120, PXC = 12, RCM = 60, BENCH = 268;
 const SUP: Record<string, string> = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
 const p10 = (e: number) => '10' + String(e).split('').map((ch) => SUP[ch] ?? ch).join('');
 const X = (l: number) => X0 + ((LMAX - Math.log10(l)) / (LMAX - LMIN)) * (X1 - X0);
-const lamAt = (x: number) => 10 ** (LMAX - ((x - X0) / (X1 - X0)) * (LMAX - LMIN));
 const RAIN = ['#7a3fc8', '#2b4bd8', '#1c9cc4', '#2f9e44', '#e8c100', '#f07a1a', '#e0312a'];
+const COLORS = ['#2f6fdf', '#2b8a3e', '#d9480f', '#7048e8'];
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Электромагниттік толқындар шкаласы толқын ұзындығы мен жиілік осьтерімен және сәуле көздерінің карточкалары', probe: 'Зонд: толқын ұзындығы (дәреже көрсеткіші)', item: 'Объект', band: 'Аймақ', place: 'Орналастыру', check: 'Тексеру', again: 'Қайта бастау', calc: 'Есептелген шама', calcB: 'Есептеуді тексеру', lamQ: 'λ, м', nuQ: 'ν, Гц', needC: 'Санды жазыңыз, мысалы 3,3e-1 немесе 0,33.', okC: 'Есептеу дұрыс!', badC: (v: string) => `Қате. Дұрыс жауабы: ${v}.`, none: 'Алдымен карточкаларды шкалаға орналастырыңыз.', score: (a: number, b: number) => `${b} объектінің ${a}-і дұрыс орналастырылды.`, lam: 'Толқын ұзындығы λ, м', nu: 'Жиілік ν, Гц', ph: 'Фотон энергиясы', tray: 'Карточкаларды шкалаға сүйреңіз', col: { n: '№', it: 'Объект', g: 'Берілгені', l: 'λ, м', f: 'ν, Гц', e: 'E, эВ', b: 'Таңдалған аймақ', r: 'Дұрыс аймақ', ch: 'Тексеру' } },
-      { scene: 'The electromagnetic spectrum with wavelength and frequency axes, and cards with sources of radiation', probe: 'Probe: wavelength (power of ten)', item: 'Source', band: 'Band', place: 'Place', check: 'Check', again: 'Start again', calc: 'Calculated value', calcB: 'Check the calculation', lamQ: 'λ, m', nuQ: 'ν, Hz', needC: 'Enter a number, e.g. 3.3e-1 or 0.33.', okC: 'The calculation is correct!', badC: (v: string) => `Wrong. The answer is ${v}.`, none: 'Place some cards on the scale first.', score: (a: number, b: number) => `${a} of ${b} sources placed correctly.`, lam: 'Wavelength λ, m', nu: 'Frequency ν, Hz', ph: 'Photon energy', tray: 'Drag the cards onto the scale', col: { n: 'No.', it: 'Source', g: 'Given', l: 'λ, m', f: 'ν, Hz', e: 'E, eV', b: 'Band chosen', r: 'Correct band', ch: 'Check' } },
+      { scene: 'Электромагниттік толқындар шкаласы; микротолқын генераторы, металл пластина, жылжымалы зонд, сызғыш, микроамперметр және ұлғайтқыш', gen: 'Генератор', l1: '← 1 мм', r1: '1 мм →', l10: '← 1 см', r10: '1 см →', x1: 'Бірінші минимум x₁', x2: 'Соңғы минимум x₂', n: 'Жарты толқындар саны n', need: 'x₁ < x₂ орындарын см-мен және бүтін n санын жазыңыз.', ok: (v: string) => `Дұрыс! v = λν = ${v}·10⁸ м/с.`, badR: 'Бұл орындар минимумға дәл келмейді. Микроамперметр ең аз көрсететін нүктені табыңыз.', badN: (l: string) => `Орындар дұрыс, бірақ λ алшақ (≈ ${l} см): жарты толқындар санын n қайта санаңыз.`, spec: 'Жиілік ν, Гц', lam: 'Толқын ұзындығы λ, м', horn: 'генератор', plate: 'металл пластина', probe: 'зонд', meter: 'Микроамперметр', lens: 'Ұлғайтқыш: зонд көрсеткіші', disp: 'Генератор жиілігі', drag: 'Зондты тышқанмен жылжытыңыз', col: { n: '№', g: 'Генератор', f: 'ν, ГГц', x1: 'x₁, см', x2: 'x₂, см', k: 'n', l: 'λ, см', v: 'v = λν, 10⁸ м/с', c1: 'Минимумдар', c2: 'λ' }, chart: 'Толқын ұзындығының 1/ν шамасына тәуелділігі' },
+      { scene: 'The electromagnetic spectrum; a microwave generator, a metal plate, a sliding probe, a rule, a microammeter and a magnifier', gen: 'Generator', l1: '← 1 mm', r1: '1 mm →', l10: '← 1 cm', r10: '1 cm →', x1: 'First minimum x₁', x2: 'Last minimum x₂', n: 'Number of half-waves n', need: 'Enter the positions x₁ < x₂ in cm and a whole number n.', ok: (v: string) => `Correct! v = λν = ${v}·10⁸ m/s.`, badR: 'These positions are not at minima. Find where the microammeter reads least.', badN: (l: string) => `The positions are right, but λ is off (≈ ${l} cm): count the half-waves n again.`, spec: 'Frequency ν, Hz', lam: 'Wavelength λ, m', horn: 'generator', plate: 'metal plate', probe: 'probe', meter: 'Microammeter', lens: 'Magnifier: the probe pointer', disp: 'Generator frequency', drag: 'Drag the probe with the mouse', col: { n: 'No.', g: 'Generator', f: 'ν, GHz', x1: 'x₁, cm', x2: 'x₂, cm', k: 'n', l: 'λ, cm', v: 'v = λν, 10⁸ m/s', c1: 'Minima', c2: 'λ' }, chart: 'Wavelength against 1/ν' },
     );
     const st = c.stage(W, H, S.scene);
-    const ctx = st.ctx, D = kit.COL, Hz = c.t('Гц', 'Hz'), eV = c.t('эВ', 'eV'), mU = c.t('м', 'm');
-    const bandName = (id: string) => BANDS.find((b) => b.id === id)![c.lang];
-    const sci = (v: number) => E.sci(v, 2, c.lang);
-    const given = (it: (typeof ITEMS)[number]) => (it.f ? `ν = ${sci(it.f)} ${Hz}` : `λ = ${sci(it.l!)} ${mU}`);
-    // placement: x on the bar (or null in the tray), and whether it has been checked
-    const placed: (number | null)[] = ITEMS.map(() => null);
-    const shown: (boolean | null)[] = ITEMS.map(() => null);
-    let probe = -6.3, drag = -1, dx = 0, dy = 0, sel = 0, selBand = BANDS[0].id, dragAt: [number, number] = [0, 0];
-    const cardPos = (i: number): [number, number] => [X0 + (i % 5) * (CW + 6), TY + Math.floor(i / 5) * (CH + 10)];
-    const bandMid = (id: string) => {
-      const k = BANDS.findIndex((b) => b.id === id), hi = k === 0 ? 10 ** LMAX : BANDS[k - 1].min, lo = BANDS[k].min || 10 ** LMIN;
-      return (X(hi) + X(lo)) / 2;
-    };
-    const put = (i: number, x: number | null) => { placed[i] = x; shown[i] = null; };
-
-    const pS = c.slider({ label: S.probe, unit: '', min: -13, max: 3, step: 0.1, value: probe, digits: 1, onInput: (v) => { probe = v; } });
-    const iSel = c.select<string>({ label: S.item, options: ITEMS.map((it, i) => ({ value: String(i), text: `${i + 1}. ${it[c.lang]}` })), value: '0', onChange: (v) => { sel = Number(v); relabel(); } });
-    const bSel = c.select<string>({ label: S.band, options: BANDS.map((b) => ({ value: b.id, text: b[c.lang] })), value: selBand, onChange: (v) => { selBand = v; } });
-    const placeB = c.button(S.place, () => put(sel, bandMid(selBand)));
-    type Row = { i: number; band: string };
-    const checkB = c.button(S.check, () => {
-      let ok = 0, n = 0;
-      ITEMS.forEach((it, i) => {
-        const x = placed[i]; if (x === null) return;
-        const band = bandOf(lamAt(x)), right = band === bandOf(itemLambda(it));
-        n++; if (right) ok++;
-        if (shown[i] === null) table.add({ i, band });
-        shown[i] = right;
-      });
-      c.msg.say(n ? S.score(ok, n) : S.none);
-      if (n) c.result({ placed: n, correct: ok });
+    const ctx = st.ctx, D = kit.COL, cm = c.t('см', 'cm');
+    let gi = 3, xp = kit.rand(55, 59, 0.1), x = 20, ph = 0;
+    const lamCm = () => (C / GENS[gi].f) * 100;
+    const marks: { gi: number; l: number }[] = [];
+    const move = (d: number) => { x = Math.round(kit.clamp(x + d, 0, xp - 0.5) * 10) / 10; };
+    const gSel = c.select<string>({ label: S.gen, options: GENS.map((g, i) => ({ value: String(i), text: `${g[c.lang]} (${c.n(g.f / 1e9, 2)} ${c.t('ГГц', 'GHz')})` })), value: String(gi), onChange: (v) => { gi = Number(v); } });
+    const bs = [[S.l10, -1], [S.l1, -0.1], [S.r1, 0.1], [S.r10, 1]] as const;
+    const moveBs = bs.map(([t, d]) => c.button(t, () => move(d)));
+    const e1 = c.entry({ label: S.x1, unit: cm }), e2 = c.entry({ label: S.x2, unit: cm }), nE = c.entry({ label: S.n, unit: '', width: '4em' });
+    type Row = { gi: number; x1: number; x2: number; n: number; okR: boolean; okL: boolean };
+    const recB = c.button(c.w.record, () => {
+      const x1 = e1.read(), x2 = e2.read(), n = nE.read();
+      if (x1 === null || x2 === null || n === null || x2 <= x1 || n < 1 || n !== Math.round(n)) { c.msg.say(S.need); return; }
+      const L = lamCm(), okR = toNode(x1, xp, L) <= 0.12 && toNode(x2, xp, L) <= 0.12;
+      const l = lambdaFrom(x1, x2, n), okL = okR && Math.abs(l - L) <= 0.04 * L;
+      table.add({ gi, x1, x2, n, okR, okL });
+      marks.push({ gi, l });
+      pts[gi].points.push([1e9 / GENS[gi].f, l]); chart.draw();
+      c.msg.say(!okR ? S.badR : !okL ? S.badN(c.n(L, 2)) : S.ok(c.n((l / 100) * GENS[gi].f / 1e8, 2)));
+      c.result({ generator: GENS[gi].id, f_GHz: GENS[gi].f / 1e9, x1_cm: x1, x2_cm: x2, n, lambda_cm: l, v_m_s: (l / 100) * GENS[gi].f });
     }, 'pri');
-    const againB = c.button(S.again, () => ITEMS.forEach((_, i) => put(i, null)));
-    const cE = c.entry({ label: S.calc, unit: '', width: '7em' });
-    const relabel = () => { const lb = cE.el.querySelector('label'); if (lb) lb.textContent = `${S.calc}: ${ITEMS[sel].f ? S.lamQ : S.nuQ}`; };
-    const calcB = c.button(S.calcB, () => {
-      const v = cE.read(), it = ITEMS[sel];
-      if (v === null || v <= 0) { c.msg.say(S.needC); return; }
-      const truth = it.f ? wave(it.f) : freq(it.l!), ok = Math.abs(v - truth) <= 0.03 * truth;
-      c.msg.say(ok ? S.okC : S.badC(`${sci(truth)} ${it.f ? mU : Hz}`));
-      c.result({ source: it.id, answer: v, correct: ok ? 1 : 0 });
-    });
-    c.panel(c.group('', pS.el), c.group('', iSel.el, bSel.el, c.acts(placeB, checkB, againB)), c.group('', cE.el, c.acts(calcB)));
-    relabel();
+    c.panel(c.group('', gSel.el, c.acts(...moveBs)), c.group('', e1.el, e2.el, nE.el, c.acts(recB)));
     const table = c.table<Row>([
-      { head: S.col.n, cell: (_, k) => String(k + 1) },
-      { head: S.col.it, cell: (r) => `${r.i + 1}. ${ITEMS[r.i][c.lang]}` },
-      { head: S.col.g, cell: (r) => given(ITEMS[r.i]) },
-      { head: S.col.l, cell: (r) => sci(itemLambda(ITEMS[r.i])) },
-      { head: S.col.f, cell: (r) => sci(freq(itemLambda(ITEMS[r.i]))) },
-      { head: S.col.e, cell: (r) => sci(photonEV(itemLambda(ITEMS[r.i]))) },
-      { head: S.col.b, cell: (r) => bandName(r.band) },
-      { head: S.col.r, cell: (r) => bandName(bandOf(itemLambda(ITEMS[r.i]))) },
-      { head: S.col.ch, cell: (r) => (r.band === bandOf(itemLambda(ITEMS[r.i])) ? '✓' : '✗') },
+      { head: S.col.n, cell: (_, i) => String(i + 1) },
+      { head: S.col.g, cell: (r) => GENS[r.gi][c.lang] },
+      { head: S.col.f, cell: (r) => c.n(GENS[r.gi].f / 1e9, 2) },
+      { head: S.col.x1, cell: (r) => c.n(r.x1, 1) },
+      { head: S.col.x2, cell: (r) => c.n(r.x2, 1) },
+      { head: S.col.k, cell: (r) => String(r.n) },
+      { head: S.col.l, cell: (r) => c.n(lambdaFrom(r.x1, r.x2, r.n), 2) },
+      { head: S.col.v, cell: (r) => c.n((lambdaFrom(r.x1, r.x2, r.n) / 100) * GENS[r.gi].f / 1e8, 2) },
+      { head: S.col.c1, cell: (r) => (r.okR ? '✓' : '✗') },
+      { head: S.col.c2, cell: (r) => (r.okL ? '✓' : '✗') },
     ]);
+    const chart = c.chart({ title: S.chart, xLabel: c.t('1/ν, нс', '1/ν, ns'), yLabel: c.t('λ, см', 'λ, cm'), x: [0, 0.45], y: [0, 14], legend: true });
+    chart.add({ name: 'λ = c/ν', color: D.mute, points: [[0, 0], [0.45, 0.45e-9 * C * 100]], dash: [5, 4] });
+    const pts = GENS.map((g, i) => chart.add({ name: g[c.lang], color: COLORS[i], points: [], dots: true }));
 
-    // drag a card from the tray onto the bar, or a pin back off it
-    E.drag(st, (x, y) => {
-      for (let i = ITEMS.length - 1; i >= 0; i--) {
-        const p = placed[i];
-        if (p !== null && Math.abs(x - p) < 10 && y > 190 && y < 275) { drag = i; dx = 0; dy = 0; return true; }
-        const [cx, cy] = cardPos(i);
-        if (x > cx && x < cx + CW && y > cy && y < cy + CH) { drag = i; dx = x - cx; dy = y - cy; return true; }
+    const XB = (v: number) => RX + v * PXC;
+    E.drag(st, (px, py) => py > BENCH - 110 && py < BENCH + 40 && Math.abs(px - XB(x)) < 30, (px) => { x = Math.round(kit.clamp((px - RX) / PXC, 0, xp - 0.5) * 10) / 10; });
+    const ruler = () => {
+      kit.box(ctx, RX - 10, BENCH, RCM * PXC + 20, 30, '#f6ecd0', D.woodDark, 2);
+      for (const v of M.tickValues(0, RCM, 0.1)) {
+        const maj = M.onStep(v, 1), mid = !maj && M.onStep(v, 0.5), L = maj ? (M.onStep(v, 5) ? 13 : 10) : mid ? 7 : 4;
+        if (!maj && !mid) continue;
+        kit.line(ctx, XB(v), BENCH, XB(v), BENCH + L, D.ink, maj ? 1 : 0.7);
+        if (M.onStep(v, 5)) kit.txt(ctx, String(v), XB(v), BENCH + 22, { size: 10 });
       }
-      return false;
-    }, (x, y) => { if (drag >= 0) { dragAt = [x - dx, y - dy]; } }, (x, y) => {
-      if (drag < 0) return;
-      put(drag, y < 280 && x > X0 && x < X1 ? x : null);
-      sel = drag; (iSel.el.querySelector('select') as HTMLSelectElement).value = String(drag); relabel();
-      drag = -1;
-    });
-
-    const card = (i: number, x: number, y: number, ghost = false) => {
-      const st2 = shown[i];
-      kit.box(ctx, x, y, CW, CH, ghost ? '#f8f9fa' : '#fff', st2 === true ? D.green : st2 === false ? D.red : ghost ? D.rule : D.line, 6);
-      kit.circle(ctx, x + 14, y + 15, 10, ghost ? '#ced4da' : D.ac, null);
-      kit.txt(ctx, String(i + 1), x + 14, y + 15, { size: 11, weight: 700, color: '#fff' });
-      kit.txtWrap(ctx, ITEMS[i][c.lang], x + 30, y + 14, CW - 36, { size: 12, weight: 600, align: 'left', color: ghost ? D.mute : D.ink, lineH: 14 });
-      kit.txt(ctx, given(ITEMS[i]), x + 10, y + CH - 12, { size: 12, align: 'left', color: ghost ? D.mute : D.ac });
     };
 
-    c.loop(() => {
+    c.loop((dt) => {
+      ph = (ph + dt * 2) % 1;
+      const L = lamCm(), read = 100 * (0.03 + 0.97 * standing((xp - x) / 100, L / 100));
       st.begin();
-      // frequency axis above, the bands, the wavelength axis below
-      for (let e = 4; e <= 22; e += 2) { const x = X(C / 10 ** e); if (x >= X0 && x <= X1) { kit.line(ctx, x, BY - 8, x, BY, D.mute, 1); kit.txt(ctx, p10(e), x, BY - 18, { size: 10, color: D.mute }); } }
-      kit.txt(ctx, S.nu, X0, BY - 38, { size: 12, weight: 600, align: 'left' });
+      // spectrum: frequency axis above, bands, wavelength axis below, measured marks
+      for (let e = 4; e <= 22; e += 2) { const xx = X(C / 10 ** e); if (xx >= X0 && xx <= X1) { kit.line(ctx, xx, BY - 6, xx, BY, D.mute, 1); kit.txt(ctx, p10(e), xx, BY - 14, { size: 10, color: D.mute }); } }
+      kit.txt(ctx, S.spec, X0, BY - 30, { size: 11, weight: 600, align: 'left' });
       BANDS.forEach((b, k) => {
         const hi = k === 0 ? 10 ** LMAX : BANDS[k - 1].min, lo = b.min || 10 ** LMIN, xa = X(hi), xb = X(lo);
-        if (b.id === 'vis') { for (let j = 0; j < 7; j++) { ctx.fillStyle = RAIN[j]; ctx.fillRect(xb + ((xa - xb) * j) / 7, BY, (xa - xb) / 7 + 0.5, BH); } kit.line(ctx, (xa + xb) / 2, BY - 2, (xa + xb) / 2 + 30, BY - 28, D.ink, 1); kit.txt(ctx, b[c.lang], (xa + xb) / 2 + 34, BY - 30, { size: 11, weight: 600, align: 'left', bg: 'rgba(255,255,255,0.9)' }); return; }
+        if (b.id === 'vis') { for (let j = 0; j < 7; j++) { ctx.fillStyle = RAIN[j]; ctx.fillRect(xb + ((xa - xb) * j) / 7, BY, (xa - xb) / 7 + 0.5, BH); } kit.txt(ctx, b[c.lang], (xa + xb) / 2 + 6, BY - 30, { size: 11, weight: 600, align: 'left', bg: 'rgba(255,255,255,0.9)' }); kit.line(ctx, (xa + xb) / 2, BY - 2, (xa + xb) / 2 + 6, BY - 24, D.ink, 1); return; }
         ctx.fillStyle = b.color; ctx.fillRect(xa, BY, xb - xa, BH);
-        kit.txtWrap(ctx, b[c.lang], (xa + xb) / 2, BY + (xb - xa < 90 ? 12 : 20), xb - xa - 6, { size: 11, weight: 600, lineH: 13 });
+        kit.txtWrap(ctx, b[c.lang], (xa + xb) / 2, BY + (xb - xa < 90 ? 11 : 17), xb - xa - 6, { size: 11, weight: 600, lineH: 12 });
       });
       ctx.strokeStyle = D.line; ctx.lineWidth = 1.5; ctx.strokeRect(X0, BY, X1 - X0, BH);
-      for (let e = LMAX; e >= LMIN; e--) { const x = X(10 ** e); kit.line(ctx, x, BY + BH, x, BY + BH + (e % 2 ? 4 : 8), D.ink, 1); if (!(e % 2)) kit.txt(ctx, p10(e), x, BY + BH + 18, { size: 10 }); }
-      kit.txt(ctx, S.lam, X1, BY + BH + 34, { size: 12, weight: 600, align: 'right' });
-      // the probe
-      const pl = 10 ** probe, px = X(pl);
-      kit.line(ctx, px, BY - 4, px, BY + BH + 4, D.red, 2);
-      ctx.fillStyle = D.red; ctx.beginPath(); ctx.moveTo(px, BY + BH + 2); ctx.lineTo(px - 6, BY + BH + 12); ctx.lineTo(px + 6, BY + BH + 12); ctx.closePath(); ctx.fill();
-      kit.txt(ctx, `λ = ${sci(pl)} ${mU}   ν = ${sci(freq(pl))} ${Hz}   ${S.ph}: ${sci(photonEV(pl))} ${eV}   (${bandName(bandOf(pl))})`, W / 2, 172, { size: 13, weight: 600, color: D.red });
-      // pins of placed cards
-      let lv = 0;
-      ITEMS.forEach((_, i) => {
-        const x = placed[i]; if (x === null || i === drag) return;
-        const y = 202 + (lv++ % 4) * 20, s2 = shown[i];
-        kit.line(ctx, x, BY + BH, x, y - 9, D.mute, 1, [2, 2]);
-        kit.circle(ctx, x, y, 9, s2 === true ? D.green : s2 === false ? D.red : D.ac, null);
-        kit.txt(ctx, String(i + 1), x, y, { size: 10, weight: 700, color: '#fff' });
-      });
-      // the tray
-      kit.txt(ctx, S.tray, X0, TY - 14, { size: 12, color: D.mute, align: 'left' });
-      ITEMS.forEach((_, i) => { if (i !== drag) { const [x, y] = cardPos(i); card(i, x, y, placed[i] !== null); } });
-      if (drag >= 0) card(drag, kit.clamp(dragAt[0], 0, W - CW), kit.clamp(dragAt[1], 0, H - CH));
+      for (let e = LMAX; e >= LMIN; e--) { const xx = X(10 ** e); kit.line(ctx, xx, BY + BH, xx, BY + BH + (e % 2 ? 4 : 8), D.ink, 1); if (!(e % 2)) kit.txt(ctx, p10(e), xx, BY + BH + 17, { size: 10 }); }
+      kit.txt(ctx, S.lam, X1, BY + BH + 32, { size: 11, weight: 600, align: 'right' });
+      const gx = X(L / 100);
+      ctx.fillStyle = D.red; ctx.beginPath(); ctx.moveTo(gx, BY + BH + 2); ctx.lineTo(gx - 6, BY + BH + 12); ctx.lineTo(gx + 6, BY + BH + 12); ctx.closePath(); ctx.fill();
+      for (const m of marks) kit.circle(ctx, X(m.l / 100), BY + BH / 2, 4, COLORS[m.gi], '#fff', 1.5);
+      // the bench: horn, wave arrows, plate, rule and the probe
+      kit.box(ctx, 34, BENCH - 70, 50, 44, '#596070', null, 4);
+      ctx.fillStyle = '#868e96'; ctx.beginPath(); ctx.moveTo(84, BENCH - 62); ctx.lineTo(112, BENCH - 82); ctx.lineTo(112, BENCH - 14); ctx.lineTo(84, BENCH - 34); ctx.closePath(); ctx.fill();
+      kit.txt(ctx, S.horn, 60, BENCH - 84, { size: 11, color: D.mute });
+      for (let k = 0; k < 6; k++) { const ax = 130 + ((k + ph) / 6) * (XB(xp) - 150); kit.arrow(ctx, ax, BENCH - 60, ax + 16, BENCH - 60, 'rgba(29,43,216,0.35)', 1.6, 6); }
+      kit.box(ctx, XB(xp), BENCH - 110, 8, 108, '#adb5bd', D.metalDark, 1);
+      kit.txt(ctx, S.plate, XB(xp) + 4, BENCH - 120, { size: 11, color: D.mute });
+      const pxp = XB(x);
+      ctx.strokeStyle = D.line; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(pxp, BENCH); ctx.lineTo(pxp, 328); ctx.lineTo(150, 328); ctx.lineTo(150, 344); ctx.stroke();
+      ruler();
+      kit.line(ctx, pxp, BENCH - 46, pxp, BENCH - 2, D.metalDark, 3);
+      kit.box(ctx, pxp - 4, BENCH - 66, 8, 22, '#343a40', null, 2);
+      kit.line(ctx, pxp, BENCH - 66, pxp, BENCH - 82, D.ink, 2);
+      ctx.fillStyle = D.red; ctx.beginPath(); ctx.moveTo(pxp, BENCH); ctx.lineTo(pxp - 5, BENCH - 8); ctx.lineTo(pxp + 5, BENCH - 8); ctx.closePath(); ctx.fill();
+      kit.txt(ctx, S.probe, pxp, BENCH - 92, { size: 11, color: D.mute });
+      kit.txt(ctx, S.drag, XB(RCM) + 10, BENCH + 44, { size: 11, color: D.mute, align: 'right' });
+      // meter, magnifier, generator display
+      kit.box(ctx, 40, 344, 220, 146, '#fbfcfd', D.rule, 8);
+      kit.txt(ctx, S.meter, 50, 358, { size: 11, color: D.mute, align: 'left' });
+      M.dialFace(ctx, 150, 426, 52, read, { max: 100, minor: 2, major: 20, fmt: (v) => String(v), unit: c.t('мкА', 'µA') });
+      M.zoomScale(ctx, [300, 366, 300, 70], { value: x, span: 3, minor: 0.1, major: 1, fmt: (v) => c.n(v, 0), unit: cm, label: S.lens, spot: [pxp - 18, BENCH - 4, 36, 34], min: 0, max: RCM });
+      kit.box(ctx, 640, 344, 240, 146, '#fbfcfd', D.rule, 8);
+      E.lcd(ctx, 760, 390, 190, `${c.n(GENS[gi].f / 1e9, 2)} ${c.t('ГГц', 'GHz')}`, { size: 18, label: S.disp });
+      kit.txt(ctx, GENS[gi][c.lang], 760, 428, { size: 13, weight: 600 });
+      kit.txt(ctx, `c = 3·10⁸ ${c.t('м/с', 'm/s')}`, 760, 456, { size: 12, color: D.mute });
     });
-    c.msg.say(c.t('Карточкаларды шкаладағы өз аймағына сүйреп апарыңыз да, «Тексеру» батырмасын басыңыз.', 'Drag each card to its band on the scale and press "Check".'));
+    c.msg.say(c.t('Зондты жылжытып, микроамперметр ең аз көрсететін орындарды табыңыз.', 'Move the probe and find the places where the microammeter reads least.'));
   },
 });

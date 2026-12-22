@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import { BODIES, weightOf, extension, stiffness, fitStiffness, settle, within } from './physics';
 import { mark } from '../_lib/D-mech';
+import { zoomScale, panel } from '../_lib/QA-M';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -56,8 +57,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Штативке ілінген серіппе мен миллиметрлік сызғыш, оң жақта сол денені ұстап тұрған динамометр', body: 'Дене', spring: 'Серіппе', sp: ['1-серіппе', '2-серіппе (қатаңырақ)'], x: 'Созылу x', F: 'Динамометр F', mm: 'мм', N: 'Н', need: 'x пен F мәндерін енгізіңіз.', wait: 'Тербеліс басылғанша күтіңіз.', ok: 'Дұрыс оқылды!', bad: (x: string, F: string) => `Қате. x = ${x} мм, F = ${F} Н.`, zoomX: 'Сызғыш', zoomF: 'Динамометр', col: { n: '№', b: 'Дене', s: 'Серіппе', x: 'x, мм', F: 'F, Н', k: 'k = F/x, Н/м', kx: 'F = k̄x, Н', ch: 'Тексеру' }, chart: 'Серпімділік күшінің созылуға тәуелділігі', start: 'Серіппеге жүк іліп, созылуды сызғыштан және күшті динамометрден оқыңыз.', none: '—' },
-      { scene: 'A spring hanging from a stand next to a millimetre ruler; on the right a spring balance holding the same body', body: 'Body', spring: 'Spring', sp: ['Spring 1', 'Spring 2 (stiffer)'], x: 'Extension x', F: 'Spring balance F', mm: 'mm', N: 'N', need: 'Enter x and F.', wait: 'Wait until the oscillations die away.', ok: 'Read correctly!', bad: (x: string, F: string) => `Wrong. x = ${x} mm, F = ${F} N.`, zoomX: 'Ruler', zoomF: 'Spring balance', col: { n: 'No.', b: 'Body', s: 'Spring', x: 'x, mm', F: 'F, N', k: 'k = F/x, N/m', kx: 'F = k̄x, N', ch: 'Check' }, chart: 'Elastic force against extension', start: 'Hang a mass on the spring, read the extension on the ruler and the force on the spring balance.', none: '—' },
+      { scene: 'Штативке ілінген серіппе мен миллиметрлік сызғыш, оң жақта сол денені ұстап тұрған динамометр', body: 'Дене', spring: 'Серіппе', sp: ['1-серіппе', '2-серіппе (қатаңырақ)'], x: 'Созылу x', F: 'Динамометр F', mm: 'мм', N: 'Н', need: 'x пен F мәндерін енгізіңіз.', wait: 'Тербеліс басылғанша күтіңіз.', ok: 'Дұрыс оқылды!', bad: (x: string, F: string) => `Қате. x = ${x} мм, F = ${F} Н.`, zoomX: 'Сызғыш (ұлғайтылған)', zoomF: 'Динамометр (ұлғайтылған)', card: 'Тәжірибе', read: 'Көрсеткіштерді оқуға болады', col: { n: '№', b: 'Дене', s: 'Серіппе', x: 'x, мм', F: 'F, Н', k: 'k = F/x, Н/м', kx: 'F = k̄x, Н', ch: 'Тексеру' }, chart: 'Серпімділік күшінің созылуға тәуелділігі', start: 'Серіппеге жүк іліп, созылуды сызғыштан және күшті динамометрден оқыңыз.', none: '—' },
+      { scene: 'A spring hanging from a stand next to a millimetre ruler; on the right a spring balance holding the same body', body: 'Body', spring: 'Spring', sp: ['Spring 1', 'Spring 2 (stiffer)'], x: 'Extension x', F: 'Spring balance F', mm: 'mm', N: 'N', need: 'Enter x and F.', wait: 'Wait until the oscillations die away.', ok: 'Read correctly!', bad: (x: string, F: string) => `Wrong. x = ${x} mm, F = ${F} N.`, zoomX: 'Ruler (magnified)', zoomF: 'Spring balance (magnified)', card: 'Experiment', read: 'Ready to read', col: { n: 'No.', b: 'Body', s: 'Spring', x: 'x, mm', F: 'F, N', k: 'k = F/x, N/m', kx: 'F = k̄x, N', ch: 'Check' }, chart: 'Elastic force against extension', start: 'Hang a mass on the spring, read the extension on the ruler and the force on the spring balance.', none: '—' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -127,14 +128,21 @@ export default kit.defineLab({
       kit.line(ctx, SXp, py - 6, SXp, py, D.line, 2);
       kit.line(ctx, SXp, py, RX - 2, py, D.red, 2);
       body(SXp, py);
-      kit.inset(ctx, [RX - 10, py - 14, 46, 28], [300, 150, 170, 104], () => { ruler(); kit.line(ctx, SXp, py, RX - 2, py, D.red, 1.2); }, S.zoomX);
+      zoomScale(ctx, [320, 64, 160, 380], { value: x, span: 50, minor: 1, major: 10, vertical: true, fmt: (v) => c.n(v, 0), unit: S.mm, label: S.zoomX, spot: [RX - 8, py - 15, 44, 30], min: 0, max: 150 });
       // spring balance
       const hook = kit.dynamometer(ctx, DX, DTOP, F, 5, { minor: 0.1, major: 1, len: DLEN, unit: S.N });
       kit.line(ctx, DX, 20, DX, DTOP - 22, D.metalDark, 2);
       kit.box(ctx, DX - 60, 12, 120, 10, D.metal, D.metalDark, 2);
       body(DX, hook - 4);
       const fy = DTOP + 16 + F * (DLEN / 5);
-      kit.inset(ctx, [DX - 14, fy - 12, 40, 24], [720, 150, 160, 96], () => kit.dynamometer(ctx, DX, DTOP, F, 5, { minor: 0.1, major: 1, len: DLEN }), S.zoomF);
+      zoomScale(ctx, [728, 64, 150, 226], { value: F, span: 1.3, minor: 0.1, major: 1, every: 0.5, vertical: true, fmt: (v) => c.n(v, 1), unit: S.N, label: S.zoomF, spot: [DX - 14, fy - 14, 40, 28], fill: '#fff', min: 0, max: 5 });
+      // what hangs and on which spring
+      const b = BODIES[bi];
+      panel(ctx, 696, 306, 192, 140, S.card);
+      kit.txt(ctx, S.sp[si], 708, 340, { size: 14, weight: 600, align: 'left', color: si ? '#8a5a2b' : D.ink });
+      kit.txtWrap(ctx, `${S.body}: ${b[c.lang]}`, 708, 366, 172, { size: 13, align: 'left' });
+      kit.txt(ctx, b.known ? `m = ${c.n(b.m * 1000, 0)} ${c.t('г', 'g')}` : 'm = ?', 708, 400, { size: 13, align: 'left', color: b.known ? D.ink : D.mute });
+      kit.txtWrap(ctx, t < 2.5 ? S.wait : S.read, 708, 424, 172, { size: 12, align: 'left', color: t < 2.5 ? D.orange : D.green });
     });
     c.msg.say(S.start);
   },

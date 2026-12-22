@@ -58,3 +58,60 @@ export const hadronType = (quarks: string[]): Cat | null => (quarks.length === 3
 export const isFermion = (p: Particle): boolean => Math.abs((p.spin * 2) % 2) === 1;
 /** Number of particles placed in their right group; placement maps particle id → group (or null). */
 export const score = (placement: Record<string, Cat | null>): number => PARTICLES.filter((p) => placement[p.id] === p.cat).length;
+
+// ---- Cloud-chamber measurement: identify a charged particle from its track ----
+
+/** Electron mass, kg. */
+export const ME_KG = 9.1093837e-31;
+/** Elementary charge, C. */
+export const E_C = 1.602176634e-19;
+
+/** A charged particle that leaves a track: sign of charge, mass in electron masses, group. */
+export interface Tracker { id: string; base: string; sym: string; kk: string; en: string; q: 1 | -1; mRel: number; cat: Cat; quarks?: string }
+/** Charged particles seen in the chamber (masses from PDG, in electron masses). */
+export const TRACKERS: Tracker[] = [
+  { id: 'e-', base: 'e', sym: 'e⁻', kk: 'электрон', en: 'electron', q: -1, mRel: 1, cat: 'lepton' },
+  { id: 'e+', base: 'e', sym: 'e⁺', kk: 'позитрон', en: 'positron', q: 1, mRel: 1, cat: 'lepton' },
+  { id: 'mu-', base: 'mu', sym: 'μ⁻', kk: 'мюон', en: 'muon', q: -1, mRel: 206.77, cat: 'lepton' },
+  { id: 'mu+', base: 'mu', sym: 'μ⁺', kk: 'антимюон', en: 'antimuon', q: 1, mRel: 206.77, cat: 'lepton' },
+  { id: 'pi+', base: 'pi', sym: 'π⁺', kk: 'пи-мезон', en: 'pion', q: 1, mRel: 273.13, cat: 'meson', quarks: 'ud̄' },
+  { id: 'pi-', base: 'pi', sym: 'π⁻', kk: 'пи-мезон', en: 'pion', q: -1, mRel: 273.13, cat: 'meson', quarks: 'dū' },
+  { id: 'K+', base: 'K', sym: 'K⁺', kk: 'К-мезон', en: 'kaon', q: 1, mRel: 966.1, cat: 'meson', quarks: 'us̄' },
+  { id: 'K-', base: 'K', sym: 'K⁻', kk: 'К-мезон', en: 'kaon', q: -1, mRel: 966.1, cat: 'meson', quarks: 'sū' },
+  { id: 'p', base: 'p', sym: 'p', kk: 'протон', en: 'proton', q: 1, mRel: 1836.15, cat: 'baryon', quarks: 'uud' },
+];
+/** The five kinds of charged particle the student can name (charge sign aside). */
+export const KINDS = [
+  { id: 'e', kk: 'электрон (позитрон)', en: 'electron (positron)', mRel: 1, cat: 'lepton' as Cat },
+  { id: 'mu', kk: 'мюон', en: 'muon', mRel: 206.77, cat: 'lepton' as Cat },
+  { id: 'pi', kk: 'пи-мезон', en: 'pion', mRel: 273.13, cat: 'meson' as Cat },
+  { id: 'K', kk: 'К-мезон', en: 'kaon', mRel: 966.1, cat: 'meson' as Cat },
+  { id: 'p', kk: 'протон', en: 'proton', mRel: 1836.15, cat: 'baryon' as Cat },
+];
+
+/** Radius of the track, m: r = mv/(|q|B) (v ≪ c, so the classical formula holds). */
+export const trackRadius = (mRel: number, v: number, B: number): number => (mRel * ME_KG * v) / (E_C * B);
+/** Mass in electron masses from a measured track diameter d (mm), field B (T) and speed v (m/s): m = eBr/v. */
+export const massFromTrack = (dMm: number, B: number, v: number): number => (E_C * B * (dMm / 2000)) / (v * ME_KG);
+/** The kind of particle whose mass is closest (by ratio) to a measured mass. */
+export function nearestKind(mRel: number): string {
+  let best = KINDS[0], bd = Infinity;
+  for (const k of KINDS) { const d = Math.abs(Math.log(Math.max(mRel, 1e-6) / k.mRel)); if (d < bd) { bd = d; best = k; } }
+  return best.id;
+}
+
+/** One event in the chamber: the particle, the field B (T), the speed v (m/s) and the true track diameter, mm. */
+export interface Event { t: number; B: number; v: number; d: number }
+/** Speeds (m/s) and fields (T) the chamber is run with. */
+export const SPEEDS = [2e6, 3e6, 5e6, 1e7, 1.5e7, 2e7, 3e7];
+export const FIELDS = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2];
+/** A random event whose track diameter lies between 24 and 50 mm (fits the chamber, easy to read). */
+export function makeEvent(r: () => number = Math.random, only = -1): Event {
+  const t = only >= 0 ? only : Math.floor(r() * TRACKERS.length);
+  const ok: Event[] = [];
+  for (const v of SPEEDS) for (const B of FIELDS) {
+    const d = 2000 * trackRadius(TRACKERS[t].mRel, v, B);
+    if (d >= 24 && d <= 50) ok.push({ t, B, v, d });
+  }
+  return ok[Math.floor(r() * ok.length)];
+}

@@ -144,7 +144,7 @@ export default kit.defineLab({
       lines.forEach((s, i) => kit.txt(ctx, s, 605, 96 + i * 30, { size: 13, align: 'left' }));
       kit.txt(ctx, `E = Δm·c²`, 735, 320, { size: 16, weight: 700, color: D.ac });
       kit.txt(ctx, c.t('1 кг-ға шаққанда:', 'per 1 kg of nuclei:'), 735, 352, { size: 12, color: D.mute });
-      kit.txt(ctx, `${c.n(joules(dm) / (x.M * 1.66054e-27) / 1e13, 1)}·10¹³ ${c.t('Дж', 'J')}`, 735, 374, { size: 14, weight: 600 });
+      { const v = joules(dm) / (x.M * 1.66054e-27), e = Math.floor(Math.log10(v)); kit.txt(ctx, `${c.n(v / 10 ** e, 2)}·10${String(e).split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('')} ${c.t('Дж', 'J')}`, 735, 374, { size: 14, weight: 600 }); }
     });
     c.msg.say(c.t('Изотопты таңдап, масса ақауын есептеңіз.', 'Choose an isotope and work out its mass defect.'));
   },

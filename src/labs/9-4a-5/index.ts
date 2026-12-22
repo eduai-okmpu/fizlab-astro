@@ -112,7 +112,7 @@ export default kit.defineLab({
       ctx.fillStyle = '#b08a5a'; ctx.beginPath(); ctx.moveTo(300, 110); ctx.lineTo(250, 130); ctx.lineTo(250, 170); ctx.lineTo(300, 190); ctx.closePath(); ctx.fill();
       kit.box(ctx, 300, 110, 30, 80, '#c87533', D.woodDark, 2);
       kit.txt(ctx, a().id, 268, 150, { size: 13, weight: 700, color: '#fff' });
-      kit.txt(ctx, S.cath, 60, 228, { size: 11, color: D.mute }); kit.txt(ctx, S.anode, 270, 98, { size: 11, color: D.mute });
+      kit.txt(ctx, S.cath, 60, 178, { size: 11, color: D.mute }); kit.txt(ctx, S.anode, 270, 98, { size: 11, color: D.mute });
       // electrons
       const n = 3 + mA;
       for (let i = 0; i < n; i++) { const p = (T * (0.6 + U / 60) + i / n) % 1; kit.circle(ctx, 120 + p * 128, 150 + Math.sin(i * 7.1) * 8, 2.5, '#2f6fdf', null); }
@@ -131,7 +131,10 @@ export default kit.defineLab({
       kit.txt(ctx, S.eff(c.n(efficiency(U, a().Z) * 100, 2)), 165, 390, { size: 12, color: D.mute });
       // spectrum
       const peak = continuum(2 * lambdaMin(U), U, a().Z, mA); // the continuum peak is at 2·λmin
-      const { X, Y } = F.plotFrame(ctx, { x: PX, y: PY, w: PW, h: PH, x0: 0, x1: XMAX, y0: 0, y1: 1.1, xStep: 0.025, xLabel: S.x, yLabel: S.y, fmtX: (v) => c.n(v, 3) });
+      let vmax = 1;
+      for (let i = 0; i <= 530; i++) { const nm = (i / 530) * XMAX; vmax = Math.max(vmax, (continuum(nm, U, a().Z, mA) + lines(nm, U, a(), mA)) / peak); }
+      const y1 = Math.min(3.4, vmax * 1.08);
+      const { X, Y } = F.plotFrame(ctx, { x: PX, y: PY, w: PW, h: PH, x0: 0, x1: XMAX, y0: 0, y1, xStep: 0.025, xLabel: S.x, yLabel: S.y, fmtX: (v) => c.n(v, 3) });
       ctx.save(); ctx.beginPath(); ctx.rect(PX, PY, PW, PH); ctx.clip();
       ctx.fillStyle = 'rgba(122,79,194,0.18)'; ctx.strokeStyle = D.violet; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(X(0), Y(0));

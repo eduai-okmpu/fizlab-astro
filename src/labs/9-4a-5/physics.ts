@@ -18,10 +18,11 @@ export function continuum(nm: number, UkV: number, Z: number, mA = 1): number {
   const lm = lambdaMin(UkV);
   return nm <= lm ? 0 : (mA * Z * (nm / lm - 1)) / (nm * nm) * 1e-4;
 }
-/** Characteristic lines (Gaussians 0.0012 nm wide), zero below the excitation voltage. */
+/** Characteristic lines (Gaussians 0.0012 nm wide), zero below the excitation voltage; their height grows as (1 − U_exc/U)^1.5 and is scaled to the continuum's peak. */
 export function lines(nm: number, UkV: number, a: (typeof ANODES)[number], mA = 1): number {
   if (UkV <= a.excite) return 0;
-  const k = mA * a.Z * 0.05 * Math.pow(UkV / a.excite - 1, 1.4);
+  const peak = continuum(2 * lambdaMin(UkV), UkV, a.Z, mA);
+  const k = 4 * peak * Math.pow(1 - a.excite / UkV, 1.5);
   return a.lines.reduce((s, l, i) => s + (i ? 0.25 : 1) * k * Math.exp(-(((nm - l.nm) / 0.0012) ** 2)), 0);
 }
 /** Share of the electron beam's energy that becomes X-rays (η ≈ 1.1·10⁻⁹·Z·U, U in volts). */

@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import { work, speedAfter, kinetic, gateTime, speedFromGate, FLAG, MASSES } from './physics';
+import { hBalance } from '../_lib/QA-M';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -46,7 +47,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 400, X0 = 70, PX = 520, TY = 230, LEN = 1.4, GAP = 0.03;
+const W = 900, H = 380, X0 = 70, PX = 520, TY = 230, LEN = 1.4, GAP = 0.03;
 
 export default kit.defineLab({
   sheet,
@@ -110,21 +111,24 @@ export default kit.defineLab({
       // light gate just after s
       const gx = X(s + GAP), lit = x > s + GAP - FLAG / 2 && x < s + GAP + FLAG / 2;
       E.gate(ctx, gx, TY, lit);
-      kit.txt(ctx, S.gate, gx, TY - 106, { size: 11, color: D.mute });
       // glider: the flag (at x) sits in its middle
       const cx = X(x);
       E.cart(ctx, cx, TY, 80, 28 + m * 30, '#2f6fdf', `${c.n(m, 1)} ${c.t('кг', 'kg')}`);
       kit.box(ctx, cx - (FLAG * PX) / 2, TY - 70, FLAG * PX, 28, '#333', null, 1);
-      // spring balance pulls while the force acts
+      // a rod on the glider carries the thread high enough for the spring balance to pass over the light gate
+      const PY = TY - 120;
+      kit.line(ctx, cx + 30, TY - 30, cx + 30, PY, D.metalDark, 2.5);
       if (phase === 'rest' || phase === 'pull') {
-        const hook = E.hDyn(ctx, cx + 52, TY - 18, F, 2, { minor: 0.05, major: 0.5, len: 120, unit: c.t('Н', 'N') });
-        kit.line(ctx, cx + 40, TY - 18, cx + 46, TY - 18, D.metalDark, 2);
-        kit.box(ctx, hook, TY - 30, 34, 24, '#f1c27d', D.line, 9);
+        const hook = hBalance(ctx, cx + 62, PY, F, 2, { minor: 0.05, major: 0.5, len: 120, unit: c.t('Н', 'N'), fmt: (q) => c.n(q, q % 1 ? 1 : 0) });
+        kit.line(ctx, cx + 30, PY, cx + 56, PY, D.line, 1.2);
+        kit.box(ctx, hook, PY - 12, 34, 24, '#f1c27d', D.line, 9);
+        if (phase === 'pull') kit.arrow(ctx, cx + 62, PY - 30, cx + 62 + 30 + F * 20, PY - 30, D.red, 2.5, 9);
+        if (phase === 'pull') kit.txt(ctx, 'F', cx + 66 + 30 + F * 20, PY - 30, { size: 13, weight: 700, color: D.red, align: 'left' });
       }
       // timer
-      E.lcd(ctx, 770, 60, 150, dtShown ? `Δt = ${c.n(dtShown, 2)} ${c.t('мс', 'ms')}` : `Δt = —`, { label: S.timer });
-      kit.line(ctx, gx + 13, TY - 92, gx + 13, 84, D.line, 1, [2, 3]); kit.line(ctx, gx + 13, 84, 770, 84, D.line, 1, [2, 3]);
-      kit.txt(ctx, `d = ${c.n(FLAG * 100, 0)} ${c.t('см', 'cm')}`, 770, 110, { size: 12, color: D.mute });
+      E.lcd(ctx, 790, 352, 150, dtShown ? `Δt = ${c.n(dtShown, 2)} ${c.t('мс', 'ms')}` : `Δt = —`, { label: `${S.timer} (${S.gate.toLowerCase()})` });
+      kit.line(ctx, gx + 13, TY, gx + 13, TY + 30, D.line, 1, [2, 3]); kit.line(ctx, gx + 13, TY + 30, 884, TY + 30, D.line, 1, [2, 3]); kit.line(ctx, 884, TY + 30, 884, 352, D.line, 1, [2, 3]); kit.line(ctx, 884, 352, 866, 352, D.line, 1, [2, 3]);
+      kit.txt(ctx, `d = ${c.n(FLAG * 100, 0)} ${c.t('см', 'cm')}`, 660, 352, { size: 12, color: D.mute });
       kit.txt(ctx, `F = ${c.n(F, 1)} ${c.t('Н', 'N')},  m = ${c.n(m, 1)} ${c.t('кг', 'kg')}`, 20, 22, { size: 14, weight: 600, align: 'left' });
     });
     c.msg.say(c.t('Күш пен жолды таңдап, «Тарту» батырмасын басыңыз.', 'Choose the force and the distance, then press "Pull".'));

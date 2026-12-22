@@ -73,7 +73,7 @@ export default kit.defineLab({
     const clearAll = () => { shots = []; last = null; counts = [0, 0, 0, 0]; sent = 0; aE.clear(); theory.points = curve(); chart.draw(); };
     const tSel = c.select<string>({ label: S.tgt, options: TARGETS.map((t, i) => ({ value: String(i), text: `${t[L]} (Z = ${t.Z})` })), value: '0', onChange: (v) => { ti = Number(v); clearAll(); } });
     const eS = c.slider({ label: S.E, unit: S.MeV, min: 2, max: 8, step: 0.1, value: E, onInput: (v) => { E = v; clearAll(); } });
-    const bS = c.slider({ label: S.b, unit: S.fm, min: 0, max: 200, step: 5, value: b, onInput: (v) => { b = v; aE.clear(); } });
+    const bS = c.slider({ label: S.b, unit: S.fm, min: 0, max: 200, step: 5, value: b, onInput: (v) => { b = v; last = null; aE.clear(); } });
     const oneB = c.button(S.one, () => { const tr = trajectory(b, d(), RFM + 5); last = { ...tr, t: 0, one: true }; shots.push(last); aE.clear(); });
     const beamB = c.button(S.beam, () => {
       // impact parameters spread evenly over a beam 600 fm in radius; only paths inside the view are drawn
@@ -90,7 +90,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = aE.read();
       if (a === null || !last) { c.msg.say(S.need); return; }
-      const tt = scatterAngle(b, d()), ok = Math.abs(a - tt) <= 2.5;
+      const tt = scatterAngle(b, d()), ok = Math.abs(a - tt) <= 1;
       table.add({ t: ti, E, b, th: a, ok });
       pts.points.push([b, a]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(tt, 0)));
@@ -107,6 +107,7 @@ export default kit.defineLab({
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('b, фм', 'b, fm'), yLabel: 'θ, °', x: [0, 200], y: [0, 180], legend: true });
+    { const tr = trajectory(b, d(), RFM + 5); last = { ...tr, t: 0, one: true }; shots.push(last); }
     const curve = (): [number, number][] => Array.from({ length: 81 }, (_, i) => [i * 2.5, scatterAngle(i * 2.5, d())]);
     const theory = chart.add({ name: S.theory, color: '#9aa1ad', points: curve(), dash: [6, 4] });
     const pts = chart.add({ name: c.t('өлшеу', 'measured'), color: '#d64535', points: [], dots: true });
@@ -141,29 +142,42 @@ export default kit.defineLab({
       kit.txt(ctx, `50 ${S.fm}`, 40 + 25 * K, 450, { size: 11 });
       kit.txt(ctx, `${TARGETS[ti].id}: R ≈ ${c.n(nuclearRadius(TARGETS[ti].A), 1)} ${S.fm}`, 40, 30, { size: 12, align: 'left', color: D.mute });
       kit.txt(ctx, c.t('атом радиусы ≈ 140 000 фм', 'atom radius ≈ 140 000 fm'), 40, 48, { size: 12, align: 'left', color: D.mute });
-      // goniometer
-      const gx = 765, gy = 185, gr = 105;
+      // goniometer with a magnifier on its pointer
+      const gx = 765, gy = 172, gr = 110;
+      const gonio = () => {
+        ctx.fillStyle = '#f7f7f9'; ctx.beginPath(); ctx.arc(gx, gy, gr, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.strokeStyle = D.line; ctx.lineWidth = 1.5; ctx.stroke();
+        for (let a = 0; a <= 180; a++) {
+          const r = (a * Math.PI) / 180, L1 = a % 30 === 0 ? 13 : a % 10 === 0 ? 10 : a % 5 === 0 ? 7 : 4;
+          kit.line(ctx, gx + Math.cos(r) * gr, gy - Math.sin(r) * gr, gx + Math.cos(r) * (gr - L1), gy - Math.sin(r) * (gr - L1), D.line, a % 5 ? 0.6 : 1);
+          if (a % 10 === 0) kit.txt(ctx, `${a}`, gx + Math.cos(r) * (gr - 21), gy - Math.sin(r) * (gr - 21), { size: a % 30 === 0 ? 10 : 7.5, color: D.mute });
+        }
+        if (last && last.t * 260 >= last.pts.length) {
+          const r = (Math.abs(last.angle) * Math.PI) / 180;
+          kit.line(ctx, gx, gy, gx + Math.cos(r) * (gr + 4), gy - Math.sin(r) * (gr + 4), D.ac, 1.4);
+        }
+        kit.circle(ctx, gx, gy, 4, D.ink, null);
+      };
       kit.txt(ctx, S.gon, gx, 30, { size: 13, weight: 600 });
-      ctx.fillStyle = '#f7f7f9'; ctx.beginPath(); ctx.arc(gx, gy, gr, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.strokeStyle = D.line; ctx.lineWidth = 1.5; ctx.stroke();
-      for (let a = 0; a <= 180; a += 5) {
-        const r = (a * Math.PI) / 180, L1 = a % 30 === 0 ? 12 : a % 10 === 0 ? 8 : 5;
-        kit.line(ctx, gx + Math.cos(r) * gr, gy - Math.sin(r) * gr, gx + Math.cos(r) * (gr - L1), gy - Math.sin(r) * (gr - L1), D.line, 1);
-        if (a % 30 === 0) kit.txt(ctx, `${a}°`, gx + Math.cos(r) * (gr - 24), gy - Math.sin(r) * (gr - 24), { size: 10, color: D.mute });
-      }
-      if (last && last.t * 260 >= last.pts.length) {
-        const r = (Math.abs(last.angle) * Math.PI) / 180;
-        kit.arrow(ctx, gx, gy, gx + Math.cos(r) * (gr - 2), gy - Math.sin(r) * (gr - 2), D.ac, 2.2, 9);
-      }
-      kit.circle(ctx, gx, gy, 4, D.ink, null);
+      gonio();
+      const done = last && last.t * 260 >= last.pts.length;
+      const ar = done ? (Math.abs(last!.angle) * Math.PI) / 180 : Math.PI / 2;
+      const tx = gx + Math.cos(ar) * (gr - 6), ty = gy - Math.sin(ar) * (gr - 6);
+      kit.inset(ctx, [tx - 26, ty - 13, 52, 26], [660, 204, 210, 76], gonio);
+      kit.txt(ctx, c.t('Лупа: гониометр көрсеткіші', 'Magnifier: goniometer pointer'), 660, 194, { size: 11, color: D.mute, align: 'left' });
       // counter
-      kit.txt(ctx, S.cnt, gx, 232, { size: 12, weight: 600 });
+      kit.txt(ctx, S.cnt, gx, 304, { size: 12, weight: 600 });
       const mx = Math.max(1, ...counts);
       counts.forEach((n, i) => {
-        const y = 252 + i * 34, w = (n / mx) * 90;
+        const y = 320 + i * 34, w = (n / mx) * 90;
         kit.txt(ctx, S.bins[i], 650, y + 10, { size: 11, align: 'left' });
         ctx.fillStyle = i < 2 ? '#9aa1ad' : D.orange; ctx.fillRect(712, y, Math.max(1, w), 20);
         kit.txt(ctx, sent ? `${n} (${c.n((100 * n) / sent, 1)} %)` : '0', 716 + Math.max(1, w), y + 10, { size: 11, align: 'left' });
       });
+      // the α source on the left, at the height b
+      const sy = CY - b * K;
+      kit.box(ctx, 14, sy - 14, 52, 28, '#5a5f68', D.line, 4); kit.box(ctx, 62, sy - 5, 8, 10, '#f2c14e', null, 2);
+      kit.txt(ctx, 'α', 40, sy, { size: 13, weight: 700, color: '#fff' });
+      kit.arrow(ctx, 72, sy, CX - VR + 2, sy, '#d9822b', 1.5, 7);
     });
     c.msg.say(c.t('b мәнін таңдап, «Бір бөлшек» батырмасын басыңыз.', 'Set b and press "One particle".'));
   },

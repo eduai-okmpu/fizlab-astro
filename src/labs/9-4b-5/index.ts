@@ -123,7 +123,7 @@ export default kit.defineLab({
       // heat exchanger and pipes
       kit.box(ctx, 560, 110, 80, 330, '#eef1f5', D.line, 8);
       for (let i = 0; i < 9; i++) kit.line(ctx, 572, 140 + i * 32, 628, 156 + i * 32, '#c87533', 2);
-      kit.txt(ctx, S.hx, 600, 458, { size: 11, color: D.mute });
+      kit.txt(ctx, S.hx, 600, 100, { size: 11, color: D.mute });
       const to = outletT(P, q), hot = Math.min(1, (to - T_IN) / 30);
       pipe([[390, 130], [560, 130]], `rgb(${200 + hot * 40},${150 - hot * 90},${140 - hot * 100})`, T, 1);
       pipe([[560, 415], [390, 415]], '#7fb3e6', T, 1);
@@ -156,6 +156,14 @@ export default kit.defineLab({
       kit.txt(ctx, S.drive, 270, 30, { size: 11, color: D.mute });
       for (let i = 0; i < 4; i++) { const rx = 204 + i * 40, top = Math.max(64, bot - 205); kit.box(ctx, rx - 4, top, 8, bot - top, '#2b2e35', null, 2); }
       kit.txt(ctx, `${c.n(x * 100, 0)} %`, 384 - 6, Math.min(bot, 395), { size: 12, weight: 600, align: 'right', bg: 'rgba(255,255,255,0.85)' });
+      // legend
+      const lg: [string, (y: number) => void][] = [
+        [S.fuel, (y) => kit.box(ctx, 22, y - 9, 8, 18, 'rgb(230,130,50)', D.woodDark, 2)],
+        [c.t('стержень', 'control rod'), (y) => kit.box(ctx, 22, y - 9, 8, 18, '#2b2e35', null, 2)],
+        [c.t('нейтрон', 'neutron'), (y) => kit.circle(ctx, 26, y, 3, '#1d2bd8', null)],
+        [MODERATORS[mi][L], (y) => kit.box(ctx, 18, y - 8, 16, 16, mod === 'water' ? 'rgba(126,186,236,0.55)' : mod === 'graphite' ? '#5b5f66' : '#f9fafb', D.line, 2)],
+      ];
+      lg.forEach(([t, f], i) => { const y = 214 + i * 30; f(y); kit.txtWrap(ctx, t, 42, y, 100, { size: 11, align: 'left', color: D.mute }); });
       // instruments
       digital(475, 95, S.tout, `${c.n(tOut(), 1)} °C`, 120);
       digital(420, 462, S.tin, `${c.n(T_IN, 1)} °C`, 110);

@@ -50,7 +50,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 460, SX = 90, SY = 200, PX = 300, TX = 600;
+const W = 900, H = 400, SX = 90, SY = 200, PX = 300, TX = 600;
 const COLOR: Record<Ray, string> = { alpha: '#d64535', beta: '#1d2bd8', gamma: '#7a4fc2' };
 const SLAB: Record<Mat, string> = { paper: '#f6efd9', al: '#cfd4db', pb: '#6b7180' };
 type Pt = { x: number; y: number; stop: number; vy: number };
@@ -136,8 +136,10 @@ export default kit.defineLab({
       kit.box(ctx, SX + 8, SY - 10, 14, 20, '#f2c14e', D.line, 3);
       kit.txt(ctx, SOURCES[si].src, SX - 15, SY + 50, { size: 13, weight: 700 });
       kit.txt(ctx, SOURCES[si][L], SX - 15, SY - 48, { size: 13, weight: 600, color: COLOR[ray()] });
-      // shield plate on a stand
+      // shield plate in a holder on a stand
       const w = slabW();
+      kit.box(ctx, PX - 10, SY + 66, Math.max(w, 20) + 20, 6, D.metalDark, null, 2);
+      kit.line(ctx, PX - 6, SY + 66, PX - 6, SY - 86, D.metal, 3); kit.line(ctx, PX + Math.max(w, 20) + 6, SY + 66, PX + Math.max(w, 20) + 6, SY - 86, D.metal, 3);
       if (w > 0) {
         kit.box(ctx, PX, SY - 80, w, 150, SLAB[mat()], D.line, 2);
         if (mat() === 'paper') for (let yy = SY - 70; yy < SY + 70; yy += 10) kit.line(ctx, PX + 2, yy, PX + w - 2, yy, '#e2d6b2', 1);
@@ -151,14 +153,14 @@ export default kit.defineLab({
       }
       // Geiger counter
       const shown = last ?? (tC >= 0 ? N : 0);
-      F.geiger(ctx, { x: 770, y: 330, count: String(shown), label: tC >= 0 ? `${S.t} = ${c.n(Math.min(tC, 10), 1)} ${S.s}` : S.bg, tubeX: TX, tubeY: SY, flash });
-      kit.txt(ctx, S.geig, 770, 400, { size: 12, color: D.mute });
-      // info card
-      kit.box(ctx, 700, 40, 185, 92, '#fbfbfd', D.line, 8);
-      const R = range(ray(), mat());
-      kit.txt(ctx, `${c.t('Өтеді', 'Passes')}: ${c.n(transmission(ray(), mat(), d) * 100, 1)} %`, 712, 62, { size: 12, align: 'left', weight: 600 });
-      kit.txt(ctx, `${c.t('Фон', 'Background')}: ${c.n(BACKGROUND, 1)} ${c.t('имп./с', 'counts/s')}`, 712, 86, { size: 12, align: 'left', color: D.mute });
-      kit.txt(ctx, Number.isFinite(R) ? `${c.t('Жүгіру жолы', 'Range')}: ${c.n(R, R < 1 ? 3 : 1)} ${S.mm}` : c.t('Жүгіру жолы шектеусіз', 'No definite range'), 712, 110, { size: 12, align: 'left', color: D.mute });
+      F.geiger(ctx, { x: 770, y: 316, count: String(shown), label: tC >= 0 ? `${S.t} = ${c.n(Math.min(tC, 10), 1)} ${S.s}` : '', tubeX: TX, tubeY: SY, flash });
+      kit.txt(ctx, S.geig, 770, 372, { size: 12, color: D.mute });
+      // info card: what has been measured so far
+      kit.box(ctx, 690, 40, 196, 110, '#fbfbfd', D.line, 8);
+      kit.txt(ctx, c.t('Санау уақыты: 10 с', 'Counting time: 10 s'), 704, 62, { size: 12, align: 'left', weight: 600 });
+      kit.txt(ctx, S.bg, 704, 86, { size: 12, align: 'left', color: D.mute });
+      kit.txt(ctx, n0 !== null ? `N₀ = ${n0} (${c.t('пластинасыз', 'no plate')})` : c.t('N₀ (d = 0): әлі жазылмаған', 'N₀ (d = 0): not recorded'), 704, 110, { size: 12, align: 'left', color: n0 !== null ? D.ink : D.mute });
+      if (n0 !== null && last !== null && d > 0) kit.txt(ctx, `N / N₀ ≈ ${c.n(Math.max(0, last - 4) / Math.max(1, n0 - 4), 2)}`, 704, 134, { size: 12, align: 'left', weight: 600, color: D.ac });
     });
     c.msg.say(c.t('Сәуле көзін таңдап, алдымен пластинасыз санаңыз.', 'Choose a source and first count with no plate.'));
   },

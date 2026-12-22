@@ -58,8 +58,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Ақ жарық көзі, шыны призма, түрлі түсті сәулелер, бұрыш шкаласы және ұлғайтқыш', g: 'Шыны', A: 'Сындырушы бұрыш A', line: 'Өлшенетін түс', i: 'Түсу бұрышы i', d: 'Ең аз ауытқу δ(min)', need: 'Ұлғайтқыштан ең аз ауытқу бұрышын градуспен жазыңыз.', ok: (n: string) => `Дұрыс! n = ${n}.`, bad: (v: string) => `Алшақ: δ(min) ≈ ${v}°. Түсу бұрышын баяу өзгертіп, сәуле кері бұрылатын сәтті табыңыз.`, tir: 'толық ішкі шағылу', lens: 'Ұлғайтқыш', lamp: 'ақ жарық', scl: 'ауытқу бұрышы δ, °', col: { n: '№', g: 'Шыны', A: 'A, °', c: 'Түс', l: 'λ, нм', d: 'δ(min), °', nm: 'n (өлшеу)', nt: 'n (анықтама)', ch: 'Тексеру' }, chart: 'Сыну көрсеткішінің толқын ұзындығына тәуелділігі' },
-      { scene: 'A white light source, a glass prism, coloured rays, an angle scale and a magnifier', g: 'Glass', A: 'Apex angle A', line: 'Colour to measure', i: 'Angle of incidence i', d: 'Least deviation δ(min)', need: 'Enter the least deviation from the magnifier in degrees.', ok: (n: string) => `Correct! n = ${n}.`, bad: (v: string) => `Too far off: δ(min) ≈ ${v}°. Change the angle of incidence slowly and find where the ray turns back.`, tir: 'total internal reflection', lens: 'Magnifier', lamp: 'white light', scl: 'deviation δ, °', col: { n: 'No.', g: 'Glass', A: 'A, °', c: 'Colour', l: 'λ, nm', d: 'δ(min), °', nm: 'n (measured)', nt: 'n (reference)', ch: 'Check' }, chart: 'Refractive index against wavelength' },
+      { scene: 'Ақ жарық көзі, шыны призма, түрлі түсті сәулелер, бұрыш шкаласы және ұлғайтқыш', g: 'Шыны', A: 'Сындырушы бұрыш A', line: 'Өлшенетін түс', i: 'Түсу бұрышы i', d: 'Ең аз ауытқу δ(min)', need: 'Ұлғайтқыштан ең аз ауытқу бұрышын градуспен жазыңыз.', ok: (n: string) => `Дұрыс! n = ${n}.`, bad: (v: string) => `Алшақ: δ(min) ≈ ${v}°. Түсу бұрышын баяу өзгертіп, сәуле кері бұрылатын сәтті табыңыз.`, tir: 'толық ішкі шағылу', lens: 'Ұлғайтқыш', lamp: 'ақ жарық', screen: 'Алыстағы экрандағы спектр (ауытқу δ, °)', scl: 'ауытқу бұрышы δ, °', col: { n: '№', g: 'Шыны', A: 'A, °', c: 'Түс', l: 'λ, нм', d: 'δ(min), °', nm: 'n (өлшеу)', nt: 'n (анықтама)', ch: 'Тексеру' }, chart: 'Сыну көрсеткішінің толқын ұзындығына тәуелділігі' },
+      { scene: 'A white light source, a glass prism, coloured rays, an angle scale and a magnifier', g: 'Glass', A: 'Apex angle A', line: 'Colour to measure', i: 'Angle of incidence i', d: 'Least deviation δ(min)', need: 'Enter the least deviation from the magnifier in degrees.', ok: (n: string) => `Correct! n = ${n}.`, bad: (v: string) => `Too far off: δ(min) ≈ ${v}°. Change the angle of incidence slowly and find where the ray turns back.`, tir: 'total internal reflection', lens: 'Magnifier', lamp: 'white light', screen: 'Spectrum on a distant screen (deviation δ, °)', scl: 'deviation δ, °', col: { n: 'No.', g: 'Glass', A: 'A, °', c: 'Colour', l: 'λ, nm', d: 'δ(min), °', nm: 'n (measured)', nt: 'n (reference)', ch: 'Check' }, chart: 'Refractive index against wavelength' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -115,17 +115,29 @@ export default kit.defineLab({
       });
     };
     const theta0 = () => A / 2 - inc; // direction of the incident beam
-    const scaleArc = (cx: number, cy: number) => {
+    const scaleArc = (cx: number, cy: number, k = 1) => {
       const t0 = theta0();
-      ctx.strokeStyle = D.line; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, R, (t0 + MIN) * RAD, (t0 + MAX) * RAD); ctx.stroke();
+      ctx.strokeStyle = D.line; ctx.lineWidth = 1.2 / k; ctx.beginPath(); ctx.arc(cx, cy, R, (t0 + MIN) * RAD, (t0 + MAX) * RAD); ctx.stroke();
       for (let d = MIN; d <= MAX + 1e-9; d += 0.5) {
-        const maj = Math.abs(d % 5) < 1e-6, mid = !maj && Math.abs(d % 1) < 1e-6, [ex, ey] = dir(t0 + d), k = maj ? 12 : mid ? 8 : 5;
-        kit.line(ctx, cx + R * ex, cy + R * ey, cx + (R + k) * ex, cy + (R + k) * ey, D.ink, maj ? 1.4 : 0.8);
-        if (maj) kit.txt(ctx, String(d), cx + (R + 22) * ex, cy + (R + 22) * ey, { size: 10 });
+        const maj = Math.abs(d % 5) < 1e-6, mid = !maj && Math.abs(d % 1) < 1e-6, [ex, ey] = dir(t0 + d), L2 = maj ? 12 : mid ? 8 : 5;
+        kit.line(ctx, cx + R * ex, cy + R * ey, cx + (R + L2) * ex, cy + (R + L2) * ey, D.ink, (maj ? 1.4 : 0.8) / Math.max(1, k * 0.6));
+        if (maj) kit.txt(ctx, String(d), cx + (R + 22) * ex, cy + (R + 22) * ey, { size: k > 1 ? 14 / k : 10 });
       }
     };
-    const rays = (paths: ReturnType<typeof trace>, cx: number, cy: number) => {
-      for (const p of paths) if (p.d !== null) { const [ex, ey] = dir(theta0() + p.d); kit.line(ctx, p.end[0], p.end[1], cx + (R + 30) * ex, cy + (R + 30) * ey, p.ln.color, p === paths[li] ? 2.2 : 1.3); }
+    const rays = (paths: ReturnType<typeof trace>, cx: number, cy: number, k = 1) => {
+      for (const p of paths) if (p.d !== null) { const [ex, ey] = dir(theta0() + p.d); kit.line(ctx, p.end[0], p.end[1], cx + (R + 14) * ex, cy + (R + 14) * ey, p.ln.color, (p === paths[li] ? 2.2 : 1.3) / Math.max(1, k * 0.6)); }
+    };
+    /** A screen far away: where each colour lands (its deviation), on an axis in degrees. */
+    const spectrum = (paths: ReturnType<typeof trace>, x: number, y: number, w: number, h: number) => {
+      const ds = paths.map((p) => p.d).filter((d): d is number => d !== null);
+      kit.box(ctx, x, y, w, h, '#fbfcfd', D.rule, 8);
+      kit.txt(ctx, S.screen, x + 10, y + 14, { size: 11, color: D.mute, align: 'left' });
+      if (!ds.length) return;
+      const lo = Math.floor(Math.min(...ds)) - 1, hi = Math.ceil(Math.max(...ds)) + 1, X = (d: number) => x + 14 + ((d - lo) / (hi - lo)) * (w - 28);
+      ctx.fillStyle = '#20232a'; ctx.fillRect(x + 14, y + 26, w - 28, h - 58);
+      for (const p of paths) if (p.d !== null) kit.line(ctx, X(p.d), y + 28, X(p.d), y + h - 34, p.ln.color, p === paths[li] ? 3 : 2);
+      const step = hi - lo > 8 ? 2 : 1;
+      for (let d = lo; d <= hi; d += step) { kit.line(ctx, X(d), y + h - 32, X(d), y + h - 26, D.ink, 1); kit.txt(ctx, String(d), X(d), y + h - 16, { size: 10, color: D.mute }); }
     };
 
     c.loop(() => {
@@ -137,7 +149,7 @@ export default kit.defineLab({
       kit.line(ctx, M1[0] - 150 * bx, M1[1] - 150 * by, M1[0], M1[1], '#adb5bd', 4);
       ctx.save(); ctx.translate(M1[0] - 160 * bx, M1[1] - 160 * by); ctx.rotate(t0 * RAD);
       kit.box(ctx, -46, -14, 40, 28, '#495057', null, 3); kit.box(ctx, -6, -4, 6, 8, '#ffe066', null, 1); ctx.restore();
-      kit.txt(ctx, S.lamp, M1[0] - 160 * bx, M1[1] - 160 * by + 28, { size: 11, color: D.mute });
+      kit.txt(ctx, S.lamp, M1[0] - 160 * bx, M1[1] - 160 * by + 34, { size: 11, color: D.mute });
       const [nx, ny] = dir(180 + h);
       kit.line(ctx, M1[0] - 60 * nx, M1[1] - 60 * ny, M1[0] + 50 * nx, M1[1] + 50 * ny, D.mute, 1, [4, 4]);
       kit.line(ctx, M1[0], M1[1], M1[0] + 120 * bx, M1[1] + 120 * by, D.rule, 1, [3, 4]);
@@ -155,12 +167,14 @@ export default kit.defineLab({
       // magnifier on the chosen ray where it crosses the scale
       if (sel.d !== null) {
         const [ex, ey] = dir(t0 + sel.d), qx = cx + R * ex, qy = cy + R * ey;
-        kit.inset(ctx, [qx - 24, qy - 17, 48, 34], [650, 30, 230, 162], () => { scaleArc(cx, cy); rays(paths, cx, cy); }, S.lens);
+        const k = Math.min(230 / 60, 162 / 42);
+        kit.inset(ctx, [qx - 30, qy - 21, 60, 42], [650, 30, 230, 162], () => { scaleArc(cx, cy, k); rays(paths, cx, cy, k); }, S.lens);
       }
       E.lcd(ctx, 765, 240, 160, `i = ${c.n(inc, 1)}°`, { size: 17, label: S.i });
       kit.txt(ctx, `${S.line}: ${LINES[li][c.lang]}, ${LINES[li].nm} ${c.t('нм', 'nm')}`, 765, 286, { size: 12 });
       LINES.forEach((ln, k) => { kit.box(ctx, 662 + k * 30, 304, 24, 14, ln.color, k === li ? D.ink : null, 2); });
       kit.txt(ctx, `${c.t('Шкала', 'Scale')}: ${S.scl}`, 765, 342, { size: 12, color: D.mute });
+      spectrum(paths, 640, 376, 250, 110);
     });
     c.msg.say(c.t('Түсу бұрышын баяу өзгертіп, таңдалған түсті сәуленің ең аз ауытқуын табыңыз.', 'Change the angle of incidence slowly and find the least deviation of the chosen colour.'));
   },

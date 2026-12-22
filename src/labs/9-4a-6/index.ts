@@ -166,14 +166,9 @@ export default kit.defineLab({
       scene(T);
       // magnifier around the spot of the chosen kind (or the centre)
       const k0 = kinds()[0], h0 = path(k0, B / 1000).hit, yc = SY - (h0 ?? 0) * KPX;
-      kit.inset(ctx, [XS - 14, yc - 18, 40, 36], [700, 40, 180, 162], () => scene(T), S.mag);
+      kit.inset(ctx, [XS - 34, yc - 40, 90, 81], [700, 44, 180, 162], () => scene(T));
+      kit.txt(ctx, c.t('Лупа (×2): экрандағы дақ', 'Magnifier (×2): the spot on the screen'), 700, 32, { size: 11, color: D.mute, align: 'left' });
       F.geiger(ctx, { x: 800, y: 380, count: String(count), label: S.cnt, tubeX: 690, tubeY: 280, flash });
-      if (mode !== 'all') {
-        const r = radius(mode, B / 1000);
-        const p = momentum(RAYS[mode].T, RAYS[mode].mc2);
-        kit.txt(ctx, `p = ${c.n(p / 1e-21, 2)}·10⁻²¹ ${c.t('кг·м/с', 'kg·m/s')}`, 700, 222, { size: 12, align: 'left', color: D.mute });
-        if (Number.isFinite(r) && r < 100) kit.txt(ctx, `r = ${c.n(r, 3)} ${c.t('м', 'm')}`, 700, 240, { size: 12, align: 'left', color: D.mute });
-      }
     });
     c.msg.say(c.t('Сәуле түрін таңдап, магнит индукциясын өзгертіңіз.', 'Choose the radiation and change the magnetic field.'));
   },

@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import { add, sub, length, angle, type V } from './physics';
 import { mark } from '../_lib/D-mech';
+import { vecName, sideOf } from '../_lib/QA-L';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -23,6 +24,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'Үшбұрыш ережесі мен параллелограмм ережесі бірдей нәтиже бере ме?',
       'Қандай жағдайда $|a + b| = a + b$? Ал $|a + b| = |a - b|$ қашан орындалады?',
       'Вектор оське перпендикуляр болса, оның сол оське проекциясы неге тең?',
+      'Кестедегі әр қосу үшін $R$ мен $a + b$ (модульдердің қосындысы) мәндерін салыстырыңыз. Қайсысы үлкен және олар қашан тең болады?',
     ],
   },
   en: {
@@ -44,6 +46,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'Do the triangle rule and the parallelogram rule give the same result?',
       'When is $|a + b| = a + b$? When is $|a + b| = |a - b|$?',
       'If a vector is perpendicular to an axis, what is its component along that axis?',
+      'For each sum in your table compare $R$ with $a + b$ (the sum of the sizes). Which is larger, and when are they equal?',
     ],
   },
 };
@@ -54,8 +57,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Торкөз, екі вектор және олардың қосындысы немесе айырмасы', op: 'Амал', ops: { add: 'Қосу: a + b', sub: 'Азайту: a − b' }, rule: 'Салу ережесі', rules: { tri: 'Үшбұрыш', par: 'Параллелограмм' }, rnd: 'Кездейсоқ векторлар', rx: 'Rx', ry: 'Ry', r: 'Модулі R', need: 'Rx, Ry және R мәндерін енгізіңіз.', ok: 'Дұрыс!', bad: (x: string, y: string, r: string) => `Қате. Rx = ${x}, Ry = ${y}, R = ${r}.`, col: { n: '№', a: 'a⃗', b: 'b⃗', op: 'Амал', rx: 'Rx', ry: 'Ry', r: 'R', al: 'α, °', ch: 'Тексеру' }, drag: 'Векторлардың ұштарын жылжытыңыз.' },
-      { scene: 'A grid, two vectors and their sum or difference', op: 'Operation', ops: { add: 'Add: a + b', sub: 'Subtract: a − b' }, rule: 'Rule', rules: { tri: 'Triangle', par: 'Parallelogram' }, rnd: 'Random vectors', rx: 'Rx', ry: 'Ry', r: 'Size R', need: 'Enter Rx, Ry and R.', ok: 'Correct!', bad: (x: string, y: string, r: string) => `Wrong. Rx = ${x}, Ry = ${y}, R = ${r}.`, col: { n: 'No.', a: 'a⃗', b: 'b⃗', op: 'Operation', rx: 'Rx', ry: 'Ry', r: 'R', al: 'α, °', ch: 'Check' }, drag: 'Drag the tips of the vectors.' },
+      { scene: 'Торкөз, екі вектор және олардың қосындысы немесе айырмасы', op: 'Амал', ops: { add: 'Қосу: a + b', sub: 'Азайту: a − b' }, rule: 'Салу ережесі', rules: { tri: 'Үшбұрыш', par: 'Параллелограмм' }, rnd: 'Кездейсоқ векторлар', rx: 'Rx', ry: 'Ry', r: 'Модулі R', need: 'Rx, Ry және R мәндерін енгізіңіз.', ok: 'Дұрыс!', bad: (x: string, y: string, r: string) => `Қате. Rx = ${x}, Ry = ${y}, R = ${r}.`, col: { n: '№', a: 'a⃗', b: 'b⃗', op: 'Амал', rx: 'Rx', ry: 'Ry', r: 'R', al: 'α, °', ch: 'Тексеру' }, cell: '1 торкөз = 1 бірлік', drag: 'Векторлардың ұштарын жылжытыңыз.' },
+      { scene: 'A grid, two vectors and their sum or difference', op: 'Operation', ops: { add: 'Add: a + b', sub: 'Subtract: a − b' }, rule: 'Rule', rules: { tri: 'Triangle', par: 'Parallelogram' }, rnd: 'Random vectors', rx: 'Rx', ry: 'Ry', r: 'Size R', need: 'Enter Rx, Ry and R.', ok: 'Correct!', bad: (x: string, y: string, r: string) => `Wrong. Rx = ${x}, Ry = ${y}, R = ${r}.`, col: { n: 'No.', a: 'a⃗', b: 'b⃗', op: 'Operation', rx: 'Rx', ry: 'Ry', r: 'R', al: 'α, °', ch: 'Check' }, cell: '1 grid square = 1 unit', drag: 'Drag the tips of the vectors.' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -73,18 +76,19 @@ export default kit.defineLab({
       if (x === null || y === null || r === null) { c.msg.say(S.need); return; }
       const [rx, ry] = R(), ok = x === rx && y === ry && Math.abs(r - length(R())) <= 0.06;
       table.add({ a: [...a], b: [...b], op, x, y, r, ok });
-      c.msg.say(ok ? S.ok : S.bad(String(rx), String(ry), c.n(length(R()), 2)));
+      c.msg.say(ok ? S.ok : S.bad(sg(rx), sg(ry), c.n(length(R()), 2)));
       c.result({ ax: a[0], ay: a[1], bx: b[0], by: b[1], op, Rx: x, Ry: y, R: r });
     }, 'pri');
     c.panel(c.group('', oS.el, rS.el, c.acts(rnB)), c.group('', xE.el, yE.el, rE.el, c.acts(recB)));
-    const vs = (v: V) => `(${v[0]}; ${v[1]})`;
+    const sg = (x: number) => (x < 0 ? `−${-x}` : String(x));
+    const vs = (v: V) => `(${sg(v[0])}; ${sg(v[1])})`;
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
       { head: S.col.a, cell: (r) => vs(r.a) },
       { head: S.col.b, cell: (r) => vs(r.b) },
       { head: S.col.op, cell: (r) => (r.op === 'add' ? 'a⃗ + b⃗' : 'a⃗ − b⃗') },
-      { head: S.col.rx, cell: (r) => String(r.x) },
-      { head: S.col.ry, cell: (r) => String(r.y) },
+      { head: S.col.rx, cell: (r) => sg(r.x) },
+      { head: S.col.ry, cell: (r) => sg(r.y) },
       { head: S.col.r, cell: (r) => c.n(r.r, 2) },
       { head: S.col.al, cell: (r) => c.n(angle(r.op === 'add' ? add(r.a, r.b) : sub(r.a, r.b)), 0) },
       { head: S.col.ch, cell: (r) => mark(r.ok) },
@@ -114,36 +118,43 @@ export default kit.defineLab({
     };
     c.loop(() => {
       st.begin();
-      for (let i = -16; i <= 16; i++) kit.line(ctx, OX + i * U, OY - 8 * U, OX + i * U, OY + 8 * U, i ? D.rule : D.ink, i ? 1 : 1.4);
-      for (let j = -8; j <= 8; j++) kit.line(ctx, OX - 16 * U, OY + j * U, OX + 16 * U, OY + j * U, j ? D.rule : D.ink, j ? 1 : 1.4);
-      kit.txt(ctx, 'x', OX + 16 * U - 8, OY + 12, { size: 13, weight: 600 }); kit.txt(ctx, 'y', OX + 12, OY - 8 * U + 8, { size: 13, weight: 600 });
-      for (let i = -16; i <= 16; i += 2) if (i) kit.txt(ctx, String(i), OX + i * U, OY + 12, { size: 9, color: D.mute });
-      for (let j = -8; j <= 8; j += 2) if (j) kit.txt(ctx, String(j), OX - 10, OY - j * U, { size: 9, color: D.mute, align: 'right' });
+      for (let i = -16; i <= 16; i++) if (i) kit.line(ctx, OX + i * U, OY - 8 * U, OX + i * U, OY + 8 * U, '#e6e8ed', 1);
+      for (let j = -8; j <= 8; j++) if (j) kit.line(ctx, OX - 16 * U, OY + j * U, OX + 16 * U, OY + j * U, '#e6e8ed', 1);
+      kit.arrow(ctx, OX - 16 * U, OY, OX + 16 * U + 14, OY, D.ink, 1.4, 9); kit.arrow(ctx, OX, OY + 8 * U, OX, OY - 8 * U - 14, D.ink, 1.4, 9);
+      kit.txt(ctx, 'x', OX + 16 * U + 14, OY + 14, { size: 14, weight: 600 }); kit.txt(ctx, 'y', OX - 14, OY - 8 * U - 10, { size: 14, weight: 600 });
+      for (let i = -14; i <= 14; i += 2) if (i) kit.txt(ctx, String(i), OX + i * U, OY + 13, { size: 11, color: D.mute });
+      for (let j = -8; j <= 8; j += 2) if (j) kit.txt(ctx, String(j), OX - 7, OY - j * U, { size: 11, color: D.mute, align: 'right' });
+      kit.txt(ctx, '0', OX - 7, OY + 12, { size: 11, color: D.mute, align: 'right' });
       const O: [number, number] = [OX, OY], A = P(a), B = P(b), r = R(), Rp = P(r);
       const nb: V = op === 'add' ? b : [-b[0], -b[1]];
       if (rule === 'tri') {
-        vec(A, P(add(a, nb)), op === 'add' ? '#5f8fe8' : D.violet, 2.2);
-        if (op === 'sub') kit.txt(ctx, '−b⃗', (A[0] + Rp[0]) / 2 + 12, (A[1] + Rp[1]) / 2 - 10, { size: 13, color: D.violet, weight: 600 });
+        const col = op === 'add' ? '#5f8fe8' : D.violet, E = P(add(a, nb));
+        vec(A, E, col, 2.2);
+        const [lx, ly] = sideOf(A, E, -16);
+        vecName(ctx, op === 'add' ? 'b' : '−b', lx, ly, col, 14);
       } else {
         const NB = P(nb);
-        if (op === 'sub') { vec(O, NB, D.violet, 2.2); kit.txt(ctx, '−b⃗', NB[0] + 14, NB[1] - 10, { size: 13, color: D.violet, weight: 600 }); }
+        if (op === 'sub') { vec(O, NB, D.violet, 2.2); const [lx, ly] = sideOf(O, NB, -16); vecName(ctx, '−b', lx, ly, D.violet, 14); }
         vec(A, Rp, D.mute, 1, [5, 4]); vec(NB, Rp, D.mute, 1, [5, 4]);
       }
       // projections of the result on the axes
       if (length(r)) {
         kit.line(ctx, Rp[0], Rp[1], Rp[0], OY, D.green, 1.2, [3, 3]); kit.line(ctx, Rp[0], Rp[1], OX, Rp[1], D.green, 1.2, [3, 3]);
-        ctx.strokeStyle = D.green; ctx.lineWidth = 4; ctx.globalAlpha = 0.5;
+        ctx.strokeStyle = D.green; ctx.lineWidth = 5; ctx.globalAlpha = 0.45;
         ctx.beginPath(); ctx.moveTo(OX, OY); ctx.lineTo(Rp[0], OY); ctx.moveTo(OX, OY); ctx.lineTo(OX, Rp[1]); ctx.stroke(); ctx.globalAlpha = 1;
+        if (r[0]) kit.txt(ctx, 'Rx', (OX + Rp[0]) / 2, OY + (r[1] >= 0 ? 26 : -12), { size: 12, color: D.green, weight: 600 });
+        if (r[1]) kit.txt(ctx, 'Ry', OX + (r[0] >= 0 ? -22 : 22), (OY + Rp[1]) / 2, { size: 12, color: D.green, weight: 600 });
         vec(O, Rp, D.green, 3.5);
       }
       vec(O, A, D.red); vec(O, B, D.ac);
       kit.circle(ctx, A[0], A[1], 6, '#fff', D.red, 2); kit.circle(ctx, B[0], B[1], 6, '#fff', D.ac, 2);
-      kit.txt(ctx, 'a⃗', A[0] + 12, A[1] - 12, { size: 15, color: D.red, weight: 700 });
-      kit.txt(ctx, 'b⃗', B[0] + 12, B[1] - 12, { size: 15, color: D.ac, weight: 700 });
-      if (length(r)) kit.txt(ctx, 'R⃗', Rp[0] + 14, Rp[1] + 14, { size: 15, color: D.green, weight: 700 });
-      kit.txt(ctx, `a⃗ = ${vs(a)},  |a⃗| = ${c.n(length(a), 2)}`, 16, 16, { size: 13, align: 'left', color: D.red, bg: 'rgba(255,255,255,0.9)' });
-      kit.txt(ctx, `b⃗ = ${vs(b)},  |b⃗| = ${c.n(length(b), 2)}`, 16, 38, { size: 13, align: 'left', color: D.ac, bg: 'rgba(255,255,255,0.9)' });
-      kit.txt(ctx, op === 'add' ? 'R⃗ = a⃗ + b⃗' : 'R⃗ = a⃗ − b⃗', 16, 60, { size: 13, align: 'left', color: D.green, weight: 600, bg: 'rgba(255,255,255,0.9)' });
+      const [ax, ay] = sideOf(O, A, 15), [bx, by] = sideOf(O, B, 15);
+      vecName(ctx, 'a', ax, ay, D.red); vecName(ctx, 'b', bx, by, D.ac);
+      if (length(r)) { const [rx, ry] = sideOf(O, Rp, -16); vecName(ctx, 'R', rx, ry, D.green); }
+      kit.txt(ctx, `a = ${vs(a)},  |a| = ${c.n(length(a), 2)}`, 16, 18, { size: 13, align: 'left', color: D.red, bg: 'rgba(255,255,255,0.9)' });
+      kit.txt(ctx, `b = ${vs(b)},  |b| = ${c.n(length(b), 2)}`, 16, 40, { size: 13, align: 'left', color: D.ac, bg: 'rgba(255,255,255,0.9)' });
+      kit.txt(ctx, op === 'add' ? 'R = a + b' : 'R = a − b', 16, 62, { size: 13, align: 'left', color: D.green, weight: 600, bg: 'rgba(255,255,255,0.9)' });
+      kit.txt(ctx, S.cell, W - 16, H - 14, { size: 11, align: 'right', color: D.mute, bg: 'rgba(255,255,255,0.9)' });
     });
     c.msg.say(S.drag);
   },

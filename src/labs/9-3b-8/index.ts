@@ -1,6 +1,9 @@
 /** 9.3B-8 A load on a spring: stiffness from the stretch, period from a stopwatch, and how the period depends on mass and stiffness. */
 import * as kit from '../../kit';
-import * as E from '../_lib/E-waves';
+import * as G_ from '../_lib/QA-G';
+import * as Hh from '../_lib/QA-H';
+import * as M from '../_lib/QA-M';
+import * as N_ from '../_lib/QA-N';
 import { G, stretch, kFrom, period, step, SPRINGS, MASSES } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -50,44 +53,44 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 480, X0 = 300, TOP = 46, P0 = 126, PX = 1000, RX = 360, N = 10, BETA = 0.04, PULL = 0.03;
+const W = 900, H = 490, X0 = 300, TOP = 40, P0 = 132, PX = 1000, RX = 352, N = 10, BETA = 0.04, PULL = 0.03;
 const NAMES = ['A', 'B', 'C'], COLORS = ['#2f6fdf', '#d9480f', '#2b8a3e'];
-const TR = [620, 150, 250, 100];
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Штативке ілінген серіппе мен жүк, сызғыш, ұлғайтқыш, секундомер және тербеліс графигі', sp: 'Серіппе', m: 'Жүктің массасы m', pull: 'Жүкті тартып жіберу', calm: 'Жүкті тоқтату', sw: 'Секундомер: қосу / тоқтату', sw0: 'Секундомерді нөлдеу', dl: 'Созылу Δl', t: `${N} тербеліс уақыты t`, need: 'Созылуды см-мен және 10 тербеліс уақытын секундпен жазыңыз.', ok: 'Жақсы өлшеу!', badL: (v: string) => `Созылу дұрыс оқылмады: Δl ≈ ${v} см. Жүк тоқтағанда сызғышты қайта оқыңыз.`, badT: (v: string) => `Уақыт алшақ: t ≈ ${v} с. Секундомерді қайта қосып, 10 тербелісті санаңыз.`, lens: 'Ұлғайтқыш', cnt: 'Тербеліс саны', tr: 'Жүктің орны, соңғы 5 с', col: { n: '№', sp: 'Серіппе', m: 'm, кг', dl: 'Δl, см', k: 'k, Н/м', t: 't, с', T: 'T, с', Tf: 'T (формула), с', ch: 'Тексеру' }, chart: 'Периодтың массаға тәуелділігі' },
-      { scene: 'A spring and a load on a clamp stand, a ruler, a magnifier, a stopwatch and a graph of the motion', sp: 'Spring', m: 'Mass of the load m', pull: 'Pull and release the load', calm: 'Stop the load', sw: 'Stopwatch: start / stop', sw0: 'Reset the stopwatch', dl: 'Stretch Δl', t: `Time of ${N} oscillations t`, need: 'Enter the stretch in cm and the time of 10 oscillations in seconds.', ok: 'Good measurement!', badL: (v: string) => `The stretch is off: Δl ≈ ${v} cm. Read the ruler again with the load at rest.`, badT: (v: string) => `The time is off: t ≈ ${v} s. Restart the stopwatch and count 10 oscillations.`, lens: 'Magnifier', cnt: 'Oscillations', tr: 'Position of the load, last 5 s', col: { n: 'No.', sp: 'Spring', m: 'm, kg', dl: 'Δl, cm', k: 'k, N/m', t: 't, s', T: 'T, s', Tf: 'T (formula), s', ch: 'Check' }, chart: 'Period against mass' },
+      { scene: 'Штативке ілінген серіппе мен жүк, сызғыш, ұлғайтқыш, секундомер және тербеліс графигі', sp: 'Серіппе', m: 'Жүктің массасы m', pull: 'Жүкті тартып жіберу', calm: 'Жүкті тоқтату', sw: 'Секундомер: қосу / тоқтату', sw0: 'Секундомерді нөлдеу', dl: 'Созылу Δl', t: `${N} тербеліс уақыты t`, need: 'Созылуды см-мен және 10 тербеліс уақытын секундпен жазыңыз.', ok: (k: string) => `Жақсы өлшеу! k ≈ ${k} Н/м.`, badL: (v: string) => `Созылу дұрыс оқылмады: Δl ≈ ${v} см. Жүк тоқтағанда сызғышты қайта оқыңыз.`, badT: (v: string) => `Уақыт алшақ: t ≈ ${v} с. Санағыш 10 көрсеткенде секундомерді тоқтатыңыз.`, lens: 'Ұлғайтқыш', watch: 'Секундомер', cnt: 'Толық тербелістер', zero: '0 — жүксіз серіппенің ұшы', tr: 'Жүктің ығысуы x, см (соңғы 6 с)', card: 'Жүк', col: { n: '№', sp: 'Серіппе', m: 'm, кг', dl: 'Δl, см', k: 'k, Н/м', t: 't, с', T: 'T, с', Tf: 'T (формула), с', c1: 'Δl', c2: 't' }, chart: 'Периодтың массаға тәуелділігі' },
+      { scene: 'A spring and a load on a clamp stand, a ruler, a magnifier, a stopwatch and a graph of the motion', sp: 'Spring', m: 'Mass of the load m', pull: 'Pull and release the load', calm: 'Stop the load', sw: 'Stopwatch: start / stop', sw0: 'Reset the stopwatch', dl: 'Stretch Δl', t: `Time of ${N} oscillations t`, need: 'Enter the stretch in cm and the time of 10 oscillations in seconds.', ok: (k: string) => `Good measurement! k ≈ ${k} N/m.`, badL: (v: string) => `The stretch is off: Δl ≈ ${v} cm. Read the ruler again with the load at rest.`, badT: (v: string) => `The time is off: t ≈ ${v} s. Stop the stopwatch when the counter shows 10.`, lens: 'Magnifier', watch: 'Stopwatch', cnt: 'Full oscillations', zero: '0 is the end of the spring with no load', tr: 'Displacement of the load x, cm (last 6 s)', card: 'Load', col: { n: 'No.', sp: 'Spring', m: 'm, kg', dl: 'Δl, cm', k: 'k, N/m', t: 't, s', T: 'T, s', Tf: 'T (formula), s', c1: 'Δl', c2: 't' }, chart: 'Period against mass' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL, cm = c.t('см', 'cm'), g = c.t('г', 'g');
-    let si = 0, m = 0.1, s = { x: 0, v: 0 }, t = 0, count = 0;
+    let si = 0, m = 0.1, s = { x: 0, v: 0 }, t = 0, acc = 0, ph = 0, wT = 0, wOn = false;
     let buf: [number, number][] = [];
-    const watch = new E.Watch();
     const k = () => SPRINGS[si];
-    const rest = () => { s = { x: 0, v: 0 }; buf = []; };
-    const spSel = c.select<string>({ label: S.sp, options: NAMES.map((n, i) => ({ value: String(i), text: n })), value: '0', onChange: (v) => { si = Number(v); rest(); watch.reset(); } });
-    const mSel = c.select<string>({ label: S.m, options: MASSES.map((q) => ({ value: String(q), text: `${Math.round(q * 1000)} ${g}` })), value: String(m), onChange: (v) => { m = Number(v); rest(); watch.reset(); } });
-    const pullB = c.button(S.pull, () => { s = { x: PULL, v: 0 }; });
+    const phase = () => Math.atan2(-s.v / Math.sqrt(k() / m), s.x);
+    const resetW = () => { wOn = false; wT = 0; acc = 0; };
+    const rest = () => { s = { x: 0, v: 0 }; resetW(); };
+    const spSel = c.select<string>({ label: S.sp, options: NAMES.map((n, i) => ({ value: String(i), text: n })), value: '0', onChange: (v) => { si = Number(v); rest(); } });
+    const mSel = c.select<string>({ label: S.m, options: MASSES.map((q) => ({ value: String(q), text: `${Math.round(q * 1000)} ${g}` })), value: String(m), onChange: (v) => { m = Number(v); rest(); } });
+    const pullB = c.button(S.pull, () => { s = { x: PULL, v: 0 }; ph = phase(); });
     const calmB = c.button(S.calm, rest);
-    const swB = c.button(S.sw, () => { if (!watch.on && watch.t === 0) count = 0; watch.toggle(); });
-    const sw0B = c.button(S.sw0, () => { watch.reset(); count = 0; });
+    const swB = c.button(S.sw, () => { wOn = !wOn; });
+    const sw0B = c.button(S.sw0, resetW);
     const lE = c.entry({ label: S.dl, unit: cm });
     const tE = c.entry({ label: S.t, unit: c.t('с', 's') });
-    type Row = { si: number; m: number; dl: number; t: number; ok: boolean };
+    type Row = { si: number; m: number; dl: number; t: number; okL: boolean; okT: boolean };
     const recB = c.button(c.w.record, () => {
       const dl = lE.read(), tt = tE.read();
       if (dl === null || tt === null || dl <= 0 || tt <= 0) { c.msg.say(S.need); return; }
       const dlT = stretch(m, k()) * 100, tT = N * period(m, k());
-      const okL = Math.abs(dl - dlT) <= 0.25, okT = Math.abs(tt - tT) <= Math.max(0.2, 0.03 * tT);
-      table.add({ si, m, dl, t: tt, ok: okL && okT });
+      const okL = M.withinHalf(dl, dlT, 0.5), okT = Math.abs(tt - tT) <= Math.max(0.15, 0.02 * tT);
+      table.add({ si, m, dl, t: tt, okL, okT });
       pts[si].points.push([m, tt / N]); pts[si].points.sort((a, b) => a[0] - b[0]);
       const kk = kFrom(m, dl / 100);
       curves[si].points = []; for (let x = 0.02; x <= 0.3001; x += 0.01) curves[si].points.push([x, period(x, kk)]);
       chart.draw();
-      c.msg.say(okL && okT ? S.ok : !okL ? S.badL(c.n(dlT, 1)) : S.badT(c.n(tT, 2)));
+      c.msg.say(okL && okT ? S.ok(c.n(kk, 1)) : !okL ? S.badL(c.n(dlT, 1)) : S.badT(c.n(tT, 2)));
       c.result({ spring: NAMES[si], m_kg: m, dl_cm: dl, k_Nm: kk, t_s: tt, T_s: tt / N });
     }, 'pri');
     c.panel(c.group('', spSel.el, mSel.el, c.acts(pullB, calmB)), c.group('', c.acts(swB, sw0B), lE.el, tE.el, c.acts(recB)));
@@ -100,53 +103,46 @@ export default kit.defineLab({
       { head: S.col.t, cell: (r) => c.n(r.t, 2) },
       { head: S.col.T, cell: (r) => c.n(r.t / N, 3) },
       { head: S.col.Tf, cell: (r) => c.n(period(r.m, kFrom(r.m, r.dl / 100)), 3) },
-      { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
+      { head: S.col.c1, cell: (r) => (r.okL ? '✓' : '✗') },
+      { head: S.col.c2, cell: (r) => (r.okT ? '✓' : '✗') },
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('m, кг', 'm, kg'), yLabel: c.t('T, с', 'T, s'), x: [0, 0.3], y: [0, 1.2], legend: true });
     const curves = NAMES.map((_, i) => chart.add({ name: '', color: COLORS[i], points: [], dash: [5, 4] }));
     const pts = NAMES.map((n, i) => chart.add({ name: `${S.sp} ${n}`, color: COLORS[i], points: [], dots: true }));
 
-    const ruler = (py: number) => {
-      kit.box(ctx, RX - 8, P0 - 14, 48, 30 * 10 + 28, '#fff7d6', D.woodDark, 2);
-      kit.scale(ctx, { x: RX, y: P0, from: 0, to: 30, px: 10, minor: 0.5, major: 5, vertical: true, down: true, side: 1, tick: 12, size: 10 });
-      ctx.fillStyle = D.red; ctx.beginPath(); ctx.moveTo(RX - 1, py); ctx.lineTo(RX - 10, py - 4); ctx.lineTo(RX - 10, py + 4); ctx.closePath(); ctx.fill();
-    };
-
     c.loop((dt) => {
-      const prev = s.x;
-      step(s, dt, k(), m, BETA);
-      t += dt; watch.tick(dt);
-      if (watch.on && prev < 0 && s.x >= 0 && Math.abs(s.v) > 0.005) count++;
-      buf.push([t, s.x]); while (buf.length && buf[0][0] < t - 5) buf.shift();
-      const py = P0 + (stretch(m, k()) + s.x) * PX;
+      const n = 4;
+      for (let i = 0; i < n; i++) {
+        step(s, dt / n, k(), m, BETA);
+        const p = phase();
+        let d = p - ph; if (d < -Math.PI) d += 2 * Math.PI; if (d > Math.PI) d -= 2 * Math.PI;
+        if (wOn && Math.abs(s.x) + Math.abs(s.v) > 1e-6) acc += d;
+        ph = p;
+      }
+      t += dt; if (wOn) wT += dt;
+      buf.push([t, s.x * 100]); while (buf.length && buf[0][0] < t - 6) buf.shift();
+      const py = P0 + (stretch(m, k()) + s.x) * PX, full = Math.max(0, Math.floor(acc / (2 * Math.PI) + 1e-6));
       st.begin();
-      // stand
-      kit.box(ctx, 140, TOP - 14, 200, 12, '#c3c7cf', D.metalDark, 2);
-      kit.box(ctx, 140, TOP - 14, 12, H - TOP, '#c3c7cf', D.metalDark, 2);
-      kit.box(ctx, 100, H - 16, 130, 14, '#9aa1ad', D.metalDark, 3);
-      kit.circle(ctx, X0, TOP - 2, 4, D.metalDark, null);
+      N_.stand(ctx, 110, TOP, H, X0 + 30);
+      // ruler: its zero is level with the end of the spring with no load
+      kit.box(ctx, RX - 8, P0 - 16, 50, 30 * 10 + 32, '#f6ecd0', D.woodDark, 2);
+      kit.scale(ctx, { x: RX, y: P0, from: 0, to: 30, px: 10, minor: 0.5, major: 5, vertical: true, down: true, side: 1, tick: 12, size: 10 });
+      kit.txt(ctx, cm, RX + 17, P0 - 26, { size: 10, color: D.mute });
+      kit.txt(ctx, S.zero, RX - 4, P0 + 340, { size: 11, color: D.mute, align: 'left' });
       // spring, pointer and load
-      kit.spring(ctx, X0, TOP, X0, py, 16, 22, COLORS[si]);
-      kit.txt(ctx, `${S.sp} ${NAMES[si]}`, X0 - 52, TOP + 30, { size: 12, color: D.mute });
-      kit.line(ctx, X0, py, RX - 4, py, D.red, 1.5);
+      kit.spring(ctx, X0, TOP + 18, X0, py, 16, 22, COLORS[si]);
+      kit.txt(ctx, `${S.sp} ${NAMES[si]}`, X0 - 56, TOP + 50, { size: 12, color: D.mute });
+      kit.line(ctx, X0, py, RX - 2, py, D.red, 1.5);
+      ctx.fillStyle = D.red; ctx.beginPath(); ctx.moveTo(RX - 1, py); ctx.lineTo(RX - 10, py - 4); ctx.lineTo(RX - 10, py + 4); ctx.closePath(); ctx.fill();
       kit.weight(ctx, X0, py, `${Math.round(m * 1000)} ${g}`, 16 + m * 100, 44);
-      ruler(py);
-      kit.txt(ctx, cm, RX + 20, P0 - 22, { size: 11, color: D.mute });
-      // magnifier around the pointer
-      kit.inset(ctx, [RX - 14, py - 18, 52, 36], [440, 40, 150, 104], () => ruler(py), S.lens);
-      // trace of the motion
-      const [tx, ty, tw, th] = TR;
-      kit.box(ctx, tx, ty, tw, th, '#fbfcfd', D.line, 4);
-      for (let q = 1; q < 5; q++) kit.line(ctx, tx + (q * tw) / 5, ty, tx + (q * tw) / 5, ty + th, D.rule, 1);
-      kit.line(ctx, tx, ty + th / 2, tx + tw, ty + th / 2, D.rule, 1);
-      ctx.strokeStyle = COLORS[si]; ctx.lineWidth = 2; ctx.beginPath();
-      buf.forEach(([bt, bx], j) => { const X = tx + tw - ((t - bt) / 5) * tw, Y = ty + th / 2 + kit.clamp((bx / PULL) * (th / 2 - 6), -th / 2 + 2, th / 2 - 2); j ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
-      ctx.stroke();
-      kit.txt(ctx, S.tr, tx, ty + th + 14, { size: 11, color: D.mute, align: 'left' });
-      // stopwatch and counter
-      E.stopwatch(ctx, 520, 330, watch.reading, c.lang, watch.on);
-      E.lcd(ctx, 745, 330, 120, String(count), { label: S.cnt, size: 18 });
-      kit.txt(ctx, `m = ${c.n(m, 2)} ${c.t('кг', 'kg')},  g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, 640, 420, { size: 13 });
+      // magnifier on the pointer
+      const v = (py - P0) / 10;
+      M.zoomScale(ctx, [432, 150, 100, 230], { value: v, span: 5, minor: 0.5, major: 1, fmt: (q) => c.n(q, 0), vertical: true, unit: cm, label: S.lens, spot: [RX - 12, py - 14, 48, 28], min: 0, max: 30 });
+      // stopwatch, counter, trace
+      N_.watch(ctx, 640, 118, 1.2, Math.floor(wT * 100 + 1e-6) / 100, c.lang, wOn, S.watch);
+      N_.counter(ctx, 812, 58, 116, S.cnt, String(full), full >= N && wOn ? D.red : '#1f3b1a');
+      Hh.stripChart(ctx, 596, 244, 284, 130, buf.map(([a, b]) => [a - (buf[0]?.[0] ?? 0), b] as [number, number]), { t1: 6, y0: -4, y1: 4, ystep: 2, lang: c.lang, title: S.tr, color: COLORS[si] });
+      G_.infoCard(ctx, 572, 404, 308, [[`m = ${c.n(m, 2)} ${c.t('кг', 'kg')}      g = ${c.n(G, 2)} ${c.t('м/с²', 'm/s²')}`, D.ink, true]], { title: S.card });
     });
     c.msg.say(c.t('Жүк тыныш тұрғанда созылуды оқыңыз, сосын тартып жіберіп, 10 тербелістің уақытын өлшеңіз.', 'Read the stretch with the load at rest, then pull it, release it and time 10 oscillations.'));
   },

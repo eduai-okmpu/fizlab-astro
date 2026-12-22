@@ -45,3 +45,32 @@ export const hubbleDistance = (v: number, H0: number): number => v / H0;
 export const hubbleAgeGyr = (H0: number): number => 977.8 / H0;
 /** Number of events placed in the right slot; placement maps slot index → event id. */
 export const matchScore = (placement: (string | null)[]): number => placement.filter((id, i) => id === EVENTS[i]?.id).length;
+
+// ---- Repeating Eratosthenes: noon shadows of a 1 m stick in two towns on one meridian ----
+
+/** Mean circumference of the Earth along a meridian, km. */
+export const EARTH_C = 40008;
+/** A town: name, latitude (°N) and longitude (°E). */
+export interface Town { kk: string; en: string; lat: number; lon: number }
+/** A pair of towns (south one first) and the north–south distance between them along the meridian, km (as read off a map, to 10 km). */
+export interface Pair { id: string; kk: string; en: string; towns: [Town, Town]; s: number }
+const along = (a: number, b: number) => Math.round(((b - a) * EARTH_C) / 360 / 10) * 10;
+const T = (kk: string, en: string, lat: number, lon: number): Town => ({ kk, en, lat, lon });
+export const PAIRS: Pair[] = [
+  { id: 'eg', kk: 'Сиена — Александрия (Эратосфен)', en: 'Syene — Alexandria (Eratosthenes)', towns: [T('Сиена (Асуан)', 'Syene (Aswan)', 24.09, 32.9), T('Александрия', 'Alexandria', 31.2, 29.92)], s: along(24.09, 31.2) },
+  { id: 'sp', kk: 'Шымкент — Петропавл', en: 'Shymkent — Petropavl', towns: [T('Шымкент', 'Shymkent', 42.32, 69.59), T('Петропавл', 'Petropavl', 54.87, 69.15)], s: along(42.32, 54.87) },
+  { id: 'ap', kk: 'Алматы — Павлодар', en: 'Almaty — Pavlodar', towns: [T('Алматы', 'Almaty', 43.24, 76.89), T('Павлодар', 'Pavlodar', 52.29, 76.95)], s: along(43.24, 52.29) },
+];
+/** Dates of the measurement and the Sun's declination on them, degrees. */
+export const DATES = [
+  { id: 'mar', kk: '21 наурыз', en: '21 March', decl: 0 },
+  { id: 'jun', kk: '21 маусым', en: '21 June', decl: 23.44 },
+];
+/** Height of the stick (gnomon), cm. */
+export const STICK = 100;
+/** Angle of the noon Sun from the vertical at latitude lat (°) when the Sun's declination is decl (°). */
+export const noonZenith = (lat: number, decl: number): number => Math.abs(lat - decl);
+/** Length of the noon shadow of a stick of height h for a Sun z degrees from the vertical. */
+export const shadow = (h: number, zDeg: number): number => h * Math.tan((zDeg * Math.PI) / 180);
+/** Angle of the Sun's rays from the vertical, degrees, found from a stick h and its shadow L: φ = arctan(L/h). */
+export const rayAngle = (L: number, h: number): number => (Math.atan2(L, h) * 180) / Math.PI;

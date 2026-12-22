@@ -1,206 +1,177 @@
-/** 9.3B-7 Morse code: coding and decoding a message, a telegraph key, a lamp, a sound and the signal in time (an activity). */
+/** 9.3B-7 Morse code: a radio message recorded on a tape is decoded, and its speed is measured from the time scale (τ = t / N). */
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
-import { MORSE, encode, decode, timeline, units, unitSec, WORDS } from './physics';
+import * as M from '../_lib/QA-M';
+import * as G from '../_lib/QA-G';
+import { MORSE, encode, units, pulses, wpmFrom, TAUS, WORDS } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
-    aim: 'Морзе әліпбиімен танысу: мәтінді нүкте мен сызықшаға айналдыру, жарық пен дыбыс сигналын оқу, хабардың ұзақтығын есептеу.',
-    equipment: ['Телеграф кілті', 'Шам (жарық сигналы)', 'Дыбыс шығарғыш', 'Морзе әліпбиінің кестесі'],
+    aim: 'Радио арқылы қабылданған Морзе хабарын оқу және лентаға жазылған сигналдың уақыт шкаласы бойынша хабардың берілу жылдамдығын өлшеу.',
+    equipment: ['Радиоқабылдағыш', 'Сигналды лентаға жазатын құрылғы (уақыт шкаласы бар)', 'Ұлғайтқыш', 'Морзе әліпбиінің кестесі'],
     theory: [
-      'Морзе әліпбиінде әр әріп пен цифр қысқа (нүкте) және ұзын (сызықша) сигналдардың тізбегімен беріледі. Оны 1838 жылы С. Морзе ұсынған. Сигналды сыммен, радиотолқынмен, жарықпен немесе дыбыспен жіберуге болады.',
-      'Уақыт бірлігі — нүктенің ұзақтығы $τ$. Сызықша $3τ$, бір әріптің ішіндегі белгілер арасындағы үзіліс $τ$, әріптер арасы $3τ$, сөздер арасы $7τ$.',
-      'Хабарда $N$ бірлік болса, оның ұзақтығы $$t = N·τ$$ «PARIS» сөзі $50$ бірлік, сондықтан минутына $v$ сөз жылдамдықта $$τ = {1,2 "с"}/v$$',
-      'Морзе әліпбиіндегі SOS сигналы («· · · — — — · · ·») бүгін де халықаралық апат сигналы ретінде қолданылады.',
+      'Морзе әліпбиінде әр әріп пен цифр қысқа (нүкте) және ұзын (сызықша) сигналдардың тізбегімен беріледі. Радиостанция белгілі жиіліктегі тербелістерді қосып-өшіреді, ал қабылдағыш оларды шамның жарқылына, дыбысқа немесе лентадағы белгіге айналдырады.',
+      'Уақыт бірлігі — нүктенің ұзақтығы $τ$. Сызықша $3τ$, бір әріптің ішіндегі белгілер арасы $τ$, әріптер арасы $3τ$, сөздер арасы $7τ$.',
+      'Хабар $N$ бірліктен тұрса, оның ұзақтығы $t = Nτ$. Сондықтан бүкіл хабардың уақытын өлшеп, бір бірліктің ұзақтығын табамыз: $$τ = {t_2 - t_1}/N$$ мұндағы $t_1$ — бірінші импульстің басы, $t_2$ — соңғы импульстің соңы.',
+      'Жылдамдық минутына берілген сөздер санымен өлшенеді. «PARIS» сөзі $50$ бірлік (сөз арасымен бірге), сондықтан $$v = {1,2 "с"}/τ$$ сөз/мин.',
     ],
     steps: [
-      '«Кодтау» режимінде мәтінді (латын әріптерімен) жазып, «Ойнату» батырмасын басыңыз. Шам мен дыбысты бақылап, кодты кестемен салыстырыңыз.',
-      'Хабардың неше бірліктен тұратынын санап, жылдамдыққа сәйкес ұзақтығын $t = N·τ$ формуласымен есептеңіз. «Кестеге жазу» арқылы тексеріңіз.',
-      '«Кодты оқу» режимінде «Жаңа сигнал» батырмасын басыңыз. Шамның жыпылықтауынан сөзді анықтап жазыңыз да, «Тексеру» батырмасын басыңыз.',
-      'Тышқанмен телеграф кілтін басып, өз атыңызды жіберіп көріңіз: қысқа басу — нүкте, ұзақ басу — сызықша.',
+      '«Жаңа хабар» батырмасын басыңыз. «Ойнату» арқылы шамның жарқылын бақылап, дыбысын тыңдаңыз.',
+      'Лентадағы импульстерді Морзе кестесімен салыстырып, сөзді анықтаңыз да, оны латын әріптерімен жазыңыз.',
+      'Ұлғайтқыштар арқылы бірінші импульстің басталу уақытын $t_1$ және соңғы импульстің аяқталу уақытын $t_2$ $0,01$ с дәлдікпен оқыңыз.',
+      'Хабардағы бірліктер санын $N$ есептеңіз: нүкте $1$, сызықша $3$, белгілер арасы $1$, әріптер арасы $3$.',
+      '«Кестеге жазу» батырмасын басыңыз: кестеде $τ$ және жылдамдық $v$ есептеледі. Тағы 3–4 хабар үшін қайталаңыз.',
     ],
     questions: [
-      'Неліктен E және T сияқты жиі кездесетін әріптердің коды ең қысқа?',
-      'SOS сигналы неше бірліктен тұрады? Минутына $10$ сөз жылдамдықта ол қанша уақыт алады?',
-      'Морзе сигналын жарықпен беру мен дыбыспен берудің қандай артықшылықтары мен кемшіліктері бар?',
-      'Морзе коды цифрлық сигналға жата ма? Жауабыңызды түсіндіріңіз.',
+      'Сіз қабылдаған хабарлардың жылдамдығы минутына неше сөз болды? Олардың $τ$ мәндері бірдей ме?',
+      'Неге бір нүктенің ұзақтығын емес, бүкіл хабардың уақытын өлшеп, $N$-ге бөлеміз?',
+      'SOS сигналы неше бірліктен тұрады? Сіз өлшеген ең үлкен жылдамдықта ол қанша уақыт алады?',
+      'Морзе коды цифрлық сигналға жата ма? Жауабыңызды лентадағы сигналдың түрімен түсіндіріңіз.',
     ],
   },
   en: {
-    aim: 'To learn Morse code: turn a text into dots and dashes, read a light and sound signal, and calculate how long a message lasts.',
-    equipment: ['A telegraph key', 'A lamp (light signal)', 'A sounder', 'A table of Morse code'],
+    aim: 'To read a Morse message received by radio and to measure the speed of the message from the time scale of the signal recorded on a tape.',
+    equipment: ['A radio receiver', 'A recorder that writes the signal on a tape (with a time scale)', 'A magnifier', 'A table of Morse code'],
     theory: [
-      'In Morse code each letter and digit is a sequence of short (dot) and long (dash) signals. It was proposed by S. Morse in 1838. The signal can be sent along a wire, by radio waves, by light or by sound.',
+      'In Morse code each letter and digit is a sequence of short (dot) and long (dash) signals. A radio station switches oscillations of a set frequency on and off, and the receiver turns them into flashes of a lamp, a sound or marks on a tape.',
       'The time unit is the length of a dot, $τ$. A dash lasts $3τ$, the gap between signs inside a letter is $τ$, between letters $3τ$ and between words $7τ$.',
-      'A message of $N$ units lasts $$t = N·τ$$ The word "PARIS" is $50$ units, so at a speed of $v$ words per minute $$τ = {1.2 "s"}/v$$',
-      'Morse code is still used for the international distress signal SOS: "· · · — — — · · ·".',
+      'A message of $N$ units lasts $t = Nτ$. So we time the whole message and find the length of one unit: $$τ = {t_2 - t_1}/N$$ where $t_1$ is the start of the first pulse and $t_2$ the end of the last pulse.',
+      'The speed is measured in words per minute. The word "PARIS" is $50$ units (with the gap after it), so $$v = {1.2 "s"}/τ$$ words per minute.',
     ],
     steps: [
-      'In "Encode" mode type a text (Latin letters) and press "Play". Watch the lamp, listen to the sound and compare the code with the table.',
-      'Count how many units the message has and calculate its duration with $t = N·τ$ for the chosen speed. Check it with "Record in the table".',
-      'In "Decode" mode press "New signal". Read the word from the flashes of the lamp, type it and press "Check".',
-      'Press the telegraph key with the mouse and send your own name: a short press is a dot, a long press is a dash.',
+      'Press "New message". Press "Play", watch the lamp flash and listen to the sound.',
+      'Compare the pulses on the tape with the Morse table, find the word and type it in Latin letters.',
+      'Through the magnifiers read the start time of the first pulse $t_1$ and the end time of the last pulse $t_2$, to $0.01$ s.',
+      'Work out the number of units $N$ in the message: a dot $1$, a dash $3$, a gap between signs $1$, between letters $3$.',
+      'Press "Record in the table": it works out $τ$ and the speed $v$. Repeat for 3–4 more messages.',
     ],
     questions: [
-      'Why do the most common letters, such as E and T, have the shortest codes?',
-      'How many units is the SOS signal? How long does it take at $10$ words per minute?',
-      'What are the advantages and drawbacks of sending Morse code by light and by sound?',
-      'Is Morse code a digital signal? Explain your answer.',
+      'What were the speeds of your messages in words per minute? Was $τ$ the same for all of them?',
+      'Why do we time the whole message and divide by $N$ instead of timing one dot?',
+      'How many units is the SOS signal? How long does it take at the highest speed you measured?',
+      'Is Morse code a digital signal? Explain using the shape of the signal on the tape.',
     ],
   },
 };
 
-const W = 900, H = 460, TX0 = 40, TX1 = 860, BAR = 196;
+const W = 900, H = 500, TX0 = 40, TX1 = 860, TY = 118, TH = 46;
 const KEYS = Object.keys(MORSE);
-type Mode = 'enc' | 'dec';
-type Seg = { a: number; b: number; g: string };
-
-/** Letter groups of a code with their start and end in time units (same rules as `timeline`). */
-function segments(code: string): Seg[] {
-  const out: Seg[] = [];
-  let p = 0;
-  code.trim().split(/\s*\/\s*/).filter(Boolean).forEach((w, wi) => {
-    if (wi) p += 7;
-    w.split(/\s+/).filter(Boolean).forEach((g, gi) => {
-      if (gi) p += 3;
-      const len = [...g].reduce((s, ch) => s + (ch === '-' ? 3 : 1), 0) + g.length - 1;
-      out.push({ a: p, b: p + len, g }); p += len;
-    });
-  });
-  return out;
-}
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Телеграф кілті, шам, дыбыс шығарғыш, сигналдың уақыт бойынша сызбасы және Морзе әліпбиінің кестесі', mode: 'Режим', modes: { enc: 'Кодтау', dec: 'Кодты оқу' }, text: 'Мәтін', wpm: 'Жылдамдық', play: 'Ойнату', stopP: 'Тоқтату', next: 'Жаңа сигнал', ans: 'Сөз', check: 'Тексеру', clearK: 'Кілтті тазарту', key: 'Телеграф кілті (басыңыз)', lamp: 'шам', snd: 'дыбыс', strip: (t: string) => `Сигнал уақыт бойынша (1 бірлік = ${t} с)`, abc: 'Морзе әліпбиі', sent: 'Кілт', none: 'Кодталатын әріп жоқ: латын әріптерін немесе цифрларды жазыңыз.', noW: 'Алдымен «Жаңа сигнал» батырмасын басыңыз.', listen: 'Шамды бақылап, сөзді жазыңыз.', ok: 'Дұрыс оқылды!', bad: (w: string) => `Қате. Жіберілген сөз: ${w}.`, rec: (n: number, t: string) => `${n} бірлік, ұзақтығы ${t} с.`, col: { n: '№', m: 'Режим', w: 'Мәтін', code: 'Код', N: 'N, бірлік', t: 't, с', ch: 'Тексеру' } },
-      { scene: 'A telegraph key, a lamp, a sounder, the signal against time and a table of Morse code', mode: 'Mode', modes: { enc: 'Encode', dec: 'Decode' }, text: 'Text', wpm: 'Speed', play: 'Play', stopP: 'Stop', next: 'New signal', ans: 'Word', check: 'Check', clearK: 'Clear the key', key: 'Telegraph key (press it)', lamp: 'lamp', snd: 'sound', strip: (t: string) => `Signal against time (1 unit = ${t} s)`, abc: 'Morse code', sent: 'Key', none: 'Nothing to encode: type Latin letters or digits.', noW: 'Press "New signal" first.', listen: 'Watch the lamp and type the word.', ok: 'Read correctly!', bad: (w: string) => `Wrong. The word sent was ${w}.`, rec: (n: number, t: string) => `${n} units, duration ${t} s.`, col: { n: 'No.', m: 'Mode', w: 'Text', code: 'Code', N: 'N, units', t: 't, s', ch: 'Check' } },
+      { scene: 'Радиоқабылдағыш, шам, Морзе сигналы жазылған лента, уақыт шкаласы, екі ұлғайтқыш және Морзе әліпбиінің кестесі', next: 'Жаңа хабар', play: 'Ойнату', stop: 'Тоқтату', word: 'Сөз', t1: 'Басталу уақыты t₁', t2: 'Аяқталу уақыты t₂', N: 'Бірліктер саны N', need: 'Сөзді, t₁ < t₂ уақыттарын және бүтін N санын жазыңыз.', ok: (v: string) => `Бәрі дұрыс! Жылдамдық минутына ${v} сөз.`, badR: (a: string, b: string) => `Уақыт дұрыс оқылмады: t₁ = ${a} с, t₂ = ${b} с. Ұлғайтқышқа қараңыз.`, badN: (n: number) => `Бірліктер саны қате: N = ${n}. Әріп арасы 3, белгі арасы 1 бірлік екенін ескеріңіз.`, badW: 'Сөз дұрыс оқылмады. Импульстерді кестемен салыстырыңыз.', radio: 'Радиоқабылдағыш', lamp: 'шам', tape: 'Жазатын құрылғының лентасы', sec: 'уақыт, с', z1: 'Ұлғайтқыш: бірінші импульстің басы', z2: 'Ұлғайтқыш: соңғы импульстің соңы', abc: 'Морзе әліпбиі', units: 'Бірліктер (τ)', u1: 'нүкте — 1,  сызықша — 3', u2: 'белгі арасы — 1,  әріп арасы — 3,  сөз арасы — 7', msgN: (k: number) => `Хабар № ${k}`, col: { n: '№', w: 'Сөз', t1: 't₁, с', t2: 't₂, с', N: 'N', tau: 'τ = (t₂ − t₁)/N, с', v: 'v, сөз/мин', c1: 'Оқу', c2: 'N', c3: 'Сөз' } },
+      { scene: 'A radio receiver, a lamp, a tape with a recorded Morse signal, a time scale, two magnifiers and a table of Morse code', next: 'New message', play: 'Play', stop: 'Stop', word: 'Word', t1: 'Start time t₁', t2: 'End time t₂', N: 'Number of units N', need: 'Enter the word, the times t₁ < t₂ and a whole number N.', ok: (v: string) => `All correct! The speed is ${v} words per minute.`, badR: (a: string, b: string) => `The times are misread: t₁ = ${a} s, t₂ = ${b} s. Look through the magnifiers.`, badN: (n: number) => `The number of units is wrong: N = ${n}. Remember: 3 units between letters, 1 between signs.`, badW: 'The word is misread. Compare the pulses with the table.', radio: 'Radio receiver', lamp: 'lamp', tape: 'Tape of the recorder', sec: 'time, s', z1: 'Magnifier: start of the first pulse', z2: 'Magnifier: end of the last pulse', abc: 'Morse code', units: 'Units (τ)', u1: 'dot — 1,  dash — 3', u2: 'gap between signs — 1,  letters — 3,  words — 7', msgN: (k: number) => `Message no. ${k}`, col: { n: 'No.', w: 'Word', t1: 't₁, s', t2: 't₂, s', N: 'N', tau: 'τ = (t₂ − t₁)/N, s', v: 'v, words/min', c1: 'Reading', c2: 'N', c3: 'Word' } },
     );
     const st = c.stage(W, H, S.scene);
-    const ctx = st.ctx, D = kit.COL, tone = new E.Tone();
+    const ctx = st.ctx, D = kit.COL, tone = new E.Tone(), s_ = c.t('с', 's');
     c.onDestroy(() => tone.close());
-    let mode: Mode = 'enc', wpm = 10, text = 'SOS', secret = '', shown = false;
-    let code = encode(text), tl = timeline(code), segs = segments(code), total = units(code);
-    let playing = false, pos = 0, keyDown = false, keyT = 0, gapT = 0, keyGroup = '', keyCode = '';
-    const tau = () => unitSec(wpm);
-    const load = (s: string) => { code = encode(s); tl = timeline(code); segs = segments(code); total = units(code); pos = 0; };
-    const play = () => {
-      if (!code) { c.msg.say(mode === 'dec' ? S.noW : S.none); return; }
-      pos = 0; playing = true; playB.textContent = S.stopP;
+    const words = WORDS[c.lang];
+    let k = 0, word = '', code = '', tau = 0.1, t0 = 0.3, ps: [number, number][] = [], dur = 1, pxs = 100, playing = false, pos = 0;
+    const fresh = () => {
+      k++; playing = false; tone.off();
+      word = words[Math.floor(Math.random() * words.length)];
+      code = encode(word); tau = TAUS[Math.floor(Math.random() * TAUS.length)];
+      t0 = kit.rand(0.2, 0.6, 0.01);
+      ps = pulses(code, t0, tau);
+      dur = Math.ceil((t0 + units(code) * tau + 0.3) * 2) / 2;
+      pxs = (TX1 - TX0) / dur;
     };
-    const stop = () => { playing = false; playB.textContent = S.play; tone.off(); };
-
-    const mSel = c.select<Mode>({ label: S.mode, options: (['enc', 'dec'] as Mode[]).map((m) => ({ value: m, text: S.modes[m] })), value: mode, onChange: (v) => {
-      mode = v; stop(); shown = false;
-      if (mode === 'enc') load(text); else { secret = ''; load(''); c.msg.say(c.t('«Жаңа сигнал» батырмасын басыңыз.', 'Press "New signal".')); }
-    } });
-    const tBox = E.textBox(S.text, '10em'); tBox.value = text; tBox.box.maxLength = 24;
-    tBox.box.addEventListener('input', () => { text = tBox.value; if (mode === 'enc') { stop(); load(text); } });
-    const sS = c.slider({ label: S.wpm, unit: c.t('сөз/мин', 'wpm'), min: 5, max: 20, step: 1, value: wpm, onInput: (v) => { wpm = v; } });
-    const playB = c.button(S.play, () => (playing ? stop() : play()));
-    const nextB = c.button(S.next, () => {
-      if (mode !== 'dec') { mSel.el.querySelector('select')!.value = 'dec'; mode = 'dec'; }
-      const list = WORDS[c.lang]; secret = list[Math.floor(Math.random() * list.length)]; shown = false;
-      load(secret); play(); c.msg.say(S.listen);
-    });
-    const aBox = E.textBox(S.ans, '8em');
-    const checkB = c.button(S.check, () => {
-      if (!secret) { c.msg.say(S.noW); return; }
-      const ok = aBox.value.trim().toUpperCase() === secret; shown = true;
-      table.add({ m: 'dec', w: `${aBox.value.trim().toUpperCase() || '—'} (${secret})`, code, t: total * tau(), ok });
-      c.msg.say(ok ? S.ok : S.bad(secret));
-      c.result({ word: secret, answer: aBox.value.trim().toUpperCase(), correct: ok ? 1 : 0 });
-    });
-    type Row = { m: Mode; w: string; code: string; t: number; ok: boolean | null };
+    fresh();
+    const nextB = c.button(S.next, fresh);
+    const playB = c.button(S.play, () => { playing = !playing; pos = 0; if (!playing) tone.off(); });
+    const wE = E.textBox(S.word, '8em');
+    const e1 = c.entry({ label: S.t1, unit: s_ }), e2 = c.entry({ label: S.t2, unit: s_ }), nE = c.entry({ label: S.N, unit: '', width: '4em' });
+    type Row = { w: string; t1: number; t2: number; n: number; okR: boolean; okN: boolean; okW: boolean };
     const recB = c.button(c.w.record, () => {
-      if (mode !== 'enc' || !code) { c.msg.say(S.none); return; }
-      table.add({ m: 'enc', w: decode(code), code, t: total * tau(), ok: null });
-      c.msg.say(S.rec(total, c.n(total * tau(), 2)));
-      c.result({ text: decode(code), units: total, wpm, duration_s: total * tau() });
+      const t1 = e1.read(), t2 = e2.read(), n = nE.read(), w = wE.value.trim().toUpperCase();
+      if (t1 === null || t2 === null || n === null || t2 <= t1 || n < 1 || n !== Math.round(n) || !w) { c.msg.say(S.need); return; }
+      const T1 = ps[0][0], T2 = ps[ps.length - 1][1], N = units(code);
+      const okR = M.withinHalf(t1, T1, 0.01) && M.withinHalf(t2, T2, 0.01), okN = n === N, okW = w === word;
+      table.add({ w, t1, t2, n, okR, okN, okW });
+      c.msg.say(!okR ? S.badR(c.n(T1, 2), c.n(T2, 2)) : !okN ? S.badN(N) : !okW ? S.badW : S.ok(c.n(wpmFrom((t2 - t1) / n), 1)));
+      c.result({ word: w, t1_s: t1, t2_s: t2, N: n, tau_s: (t2 - t1) / n, wpm: wpmFrom((t2 - t1) / n) });
     }, 'pri');
-    const clrB = c.button(S.clearK, () => { keyCode = ''; keyGroup = ''; });
-    c.panel(c.group('', mSel.el, tBox.el, sS.el, c.acts(playB, recB)), c.group('', aBox.el, c.acts(nextB, checkB, clrB)));
+    c.panel(c.group('', c.acts(nextB, playB), wE.el), c.group('', e1.el, e2.el, nE.el, c.acts(recB)));
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
-      { head: S.col.m, cell: (r) => S.modes[r.m] },
       { head: S.col.w, cell: (r) => r.w },
-      { head: S.col.code, cell: (r) => r.code.replace(/\./g, '·').replace(/-/g, '—') },
-      { head: S.col.N, cell: (r) => String(units(r.code)) },
-      { head: S.col.t, cell: (r) => c.n(r.t, 2) },
-      { head: S.col.ch, cell: (r) => (r.ok === null ? '—' : r.ok ? '✓' : '✗') },
+      { head: S.col.t1, cell: (r) => c.n(r.t1, 2) },
+      { head: S.col.t2, cell: (r) => c.n(r.t2, 2) },
+      { head: S.col.N, cell: (r) => String(r.n) },
+      { head: S.col.tau, cell: (r) => c.n((r.t2 - r.t1) / r.n, 3) },
+      { head: S.col.v, cell: (r) => c.n(wpmFrom((r.t2 - r.t1) / r.n), 1) },
+      { head: S.col.c1, cell: (r) => (r.okR ? '✓' : '✗') },
+      { head: S.col.c2, cell: (r) => (r.okN ? '✓' : '✗') },
+      { head: S.col.c3, cell: (r) => (r.okW ? '✓' : '✗') },
     ]);
 
-    // telegraph key on the canvas: a short press is a dot, a long one a dash
-    const onKey = (x: number, y: number) => x > 30 && x < 270 && y > 40 && y < 150;
-    const release = () => {
-      if (!keyDown) return;
-      keyDown = false; keyGroup += keyT < 2 * tau() ? '.' : '-'; keyT = 0; gapT = 0;
-    };
-    E.drag(st, (x, y) => { if (!onKey(x, y)) return false; keyDown = true; keyT = 0; return true; }, () => {}, release);
-
-    /** Dots and dashes of a group, centred at (x, y). */
-    const glyph = (g: string, x: number, y: number, k = 1, col: string = D.ink) => {
-      const wd = [...g].reduce((s, ch) => s + (ch === '-' ? 10 : 4) * k, 0) + (g.length - 1) * 3 * k;
+    const X = (t: number) => TX0 + t * pxs;
+    const glyph = (g: string, x: number, y: number, col: string = D.ink) => {
+      const wd = [...g].reduce((s, ch) => s + (ch === '-' ? 9 : 4), 0) + (g.length - 1) * 3;
       let px = x - wd / 2;
-      for (const ch of g) {
-        if (ch === '-') kit.box(ctx, px, y - 2 * k, 10 * k, 4 * k, col, null, 1); else kit.circle(ctx, px + 2 * k, y, 2 * k, col, null);
-        px += (ch === '-' ? 10 : 4) * k + 3 * k;
+      for (const ch of g) { if (ch === '-') kit.box(ctx, px, y - 2, 9, 4, col, null, 1); else kit.circle(ctx, px + 2, y, 2, col, null); px += (ch === '-' ? 9 : 4) + 3; }
+    };
+    /** A magnified piece of the tape around time tc: pulses on top, a scale with 0,01 s ticks below. */
+    const zoomTape = (x: number, y: number, w: number, h: number, tc: number, label: string) => {
+      const span = 0.3, q = w / span, T = (t: number) => x + w / 2 + (t - tc) * q;
+      kit.box(ctx, x, y, w, h, '#fffdf4', D.line, 4);
+      ctx.save(); ctx.beginPath(); ctx.rect(x + 1, y + 1, w - 2, h - 2); ctx.clip();
+      for (const [a, b] of ps) if (b > tc - span && a < tc + span) kit.box(ctx, T(a), y + 10, T(b) - T(a), 26, '#343a40', null, 0);
+      for (const v of M.tickValues(tc - span / 2 - 0.01, tc + span / 2 + 0.01, 0.01)) {
+        const maj = M.onStep(v, 0.1), mid = !maj && M.onStep(v, 0.05), L = maj ? 18 : mid ? 13 : 8;
+        kit.line(ctx, T(v), y + 44, T(v), y + 44 + L, D.ink, maj ? 1.8 : 1.1);
+        if (maj && T(v) > x + 16 && T(v) < x + w - 30) kit.txt(ctx, c.n(v, 1), T(v), y + h - 12, { size: 15 });
       }
+      kit.line(ctx, x, y + 44, x + w, y + 44, D.ink, 1);
+      ctx.restore();
+      kit.txt(ctx, `${s_}`, x + w - 8, y + h - 12, { size: 12, color: D.mute, align: 'right' });
+      kit.txt(ctx, label, x + 2, y - 9, { size: 11, align: 'left', color: D.mute });
+      ctx.strokeStyle = 'rgba(29,43,216,0.55)'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
+      ctx.strokeRect(X(tc) - 0.15 * pxs, TY - 4, 0.3 * pxs, TH + 30); ctx.setLineDash([]);
     };
 
     c.loop((dt) => {
-      if (playing) { pos += dt / tau(); if (pos >= total) stop(); }
-      if (keyDown) keyT += dt;
-      else if (keyGroup) { gapT += dt; if (gapT > 3 * tau()) { keyCode = (keyCode + ' ' + keyGroup).trim().slice(-40); keyGroup = ''; } }
-      let on = keyDown, cum = 0;
-      if (playing) for (const p of tl) { if (pos < cum + p.u) { on = on || p.on; break; } cum += p.u; }
-      if (on) tone.set(600, 1); else tone.off();
+      const total = t0 + units(code) * tau + 0.2;
+      if (playing) { pos += dt; if (pos > total) { playing = false; tone.off(); } }
+      const on = playing && ps.some(([a, b]) => pos >= a && pos < b);
+      if (on) tone.set(700, 0.6); else if (playing) tone.off();
       st.begin();
-      // telegraph key, wires, lamp and sounder
-      kit.box(ctx, 40, 118, 220, 18, D.wood, D.woodDark, 3);
-      kit.circle(ctx, 225, 104, 9, D.metal, D.metalDark);
-      const ky = keyDown ? 96 : 82;
-      kit.line(ctx, 225, 104, 80, ky, D.metalDark, 6);
-      kit.circle(ctx, 70, ky - 2, 15, '#343a40', null);
-      kit.box(ctx, 64, 108, 12, 10, D.metal, D.metalDark, 1);
-      kit.txt(ctx, S.key, 150, 152, { size: 12, color: D.mute });
-      kit.line(ctx, 260, 127, 340, 127, D.line, 2); kit.line(ctx, 340, 127, 340, 104, D.line, 2);
-      if (on) { ctx.fillStyle = 'rgba(255,212,59,0.35)'; ctx.beginPath(); ctx.arc(370, 66, 46, 0, Math.PI * 2); ctx.fill(); }
-      kit.circle(ctx, 370, 66, 26, on ? '#ffd43b' : '#f1f3f5', D.line, 1.5);
-      kit.box(ctx, 358, 92, 24, 16, D.metal, D.metalDark, 2);
-      kit.line(ctx, 382, 100, 470, 100, D.line, 2);
-      kit.txt(ctx, S.lamp, 370, 124, { size: 12, color: D.mute });
-      E.speaker(ctx, 500, 76, 1.1);
-      if (on) for (let k = 0; k < 3; k++) { ctx.strokeStyle = 'rgba(29,43,216,0.5)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(510, 76, 26 + k * 10, -0.7, 0.7); ctx.stroke(); }
-      kit.txt(ctx, S.snd, 500, 124, { size: 12, color: D.mute });
-      E.lcd(ctx, 720, 56, 220, `${wpm} ${c.t('сөз/мин', 'wpm')} · τ = ${c.n(tau(), 3)} ${c.t('с', 's')}`, { size: 14, label: S.wpm });
-      const keyTxt = `${keyCode} ${keyGroup}`.trim();
-      kit.txt(ctx, `${S.sent}: ${keyTxt ? keyTxt.replace(/\./g, '·').replace(/-/g, '—') : '—'}`, 610, 104, { size: 12, align: 'left' });
-      kit.txt(ctx, `→ ${keyCode ? decode(keyCode) : '—'}`, 610, 126, { size: 14, weight: 600, align: 'left', color: D.ac });
-      // signal against time
-      kit.txt(ctx, S.strip(c.n(tau(), 3)), TX0, 172, { size: 13, weight: 600, align: 'left' });
-      kit.box(ctx, TX0 - 6, 182, TX1 - TX0 + 12, 86, '#fbfcfd', D.rule, 4);
-      kit.line(ctx, TX0, BAR + 26, TX1, BAR + 26, D.rule, 1);
-      const px = total ? Math.min(24, (TX1 - TX0) / total) : 1;
-      cum = 0;
-      for (const p of tl) { if (p.on) kit.box(ctx, TX0 + cum * px, BAR, Math.max(1, p.u * px - 0.5), 26, pos > cum && playing ? '#f59f00' : '#495057', null, 1); cum += p.u; }
-      for (const s of segs) {
-        const ch = mode === 'dec' && !shown ? '?' : decode(s.g);
-        kit.txt(ctx, ch, TX0 + ((s.a + s.b) / 2) * px, BAR + 44, { size: 12, weight: 600, color: D.mute });
+      // the receiver with its antenna, loudspeaker grille and lamp
+      kit.line(ctx, 70, 8, 70, 22, D.metalDark, 2); kit.line(ctx, 70, 8, 60, 2, D.metalDark, 2);
+      kit.box(ctx, 40, 22, 230, 54, '#eef0f3', D.line, 8);
+      for (let i = 0; i < 4; i++) kit.line(ctx, 54, 34 + i * 9, 104, 34 + i * 9, D.metalDark, 2);
+      E.lcd(ctx, 168, 49, 100, S.msgN(k), { h: 22, size: 12 });
+      kit.circle(ctx, 244, 44, 9, on ? '#ffd43b' : '#dee2e6', D.line, 1.5);
+      if (on) kit.circle(ctx, 244, 44, 15, 'rgba(255,212,59,0.35)', null);
+      kit.txt(ctx, S.radio, 284, 40, { size: 12, weight: 600, align: 'left' });
+      kit.txt(ctx, S.lamp, 244, 70, { size: 10, color: D.mute });
+      G.infoCard(ctx, 520, 8, 360, [S.u1, S.u2], { title: S.units, size: 12, gap: 20 });
+      // tape with the recorded pulses and its time scale
+      kit.txt(ctx, S.tape, TX0, TY - 16, { size: 12, weight: 600, align: 'left' });
+      kit.box(ctx, TX0 - 10, TY - 6, TX1 - TX0 + 20, TH, '#fffdf4', D.rule, 3);
+      for (const [a, b] of ps) kit.box(ctx, X(a), TY + 4, Math.max(1, X(b) - X(a)), TH - 20, playing && pos >= a ? '#f08c00' : '#343a40', null, 1);
+      const minor = pxs > 120 ? 0.05 : 0.1, every = pxs > 120 ? 0.5 : 1;
+      for (const v of M.tickValues(0, dur, minor)) {
+        const maj = M.onStep(v, every), L = maj ? 10 : M.onStep(v, 0.5) ? 7 : 4;
+        kit.line(ctx, X(v), TY + TH - 6, X(v), TY + TH - 6 + L, D.ink, maj ? 1.2 : 0.8);
+        if (maj) kit.txt(ctx, c.n(v, every < 1 ? 1 : 0), X(v), TY + TH + 14, { size: 10, color: D.mute });
       }
-      if (playing) kit.line(ctx, TX0 + pos * px, 186, TX0 + pos * px, 264, D.red, 1.5);
-      kit.txt(ctx, total ? `N = ${total} · t = ${c.n(total * tau(), 2)} ${c.t('с', 's')}` : '—', TX1, 172, { size: 12, align: 'right', color: D.mute });
-      // the alphabet; the letter being played is highlighted (not while decoding)
-      const cur = playing && !(mode === 'dec' && !shown) ? segs.find((s) => pos >= s.a && pos <= s.b + 3) : undefined;
-      kit.txt(ctx, S.abc, TX0, 290, { size: 13, weight: 600, align: 'left' });
-      KEYS.forEach((k, i) => {
-        const x = 30 + (i % 12) * 70, y = 302 + Math.floor(i / 12) * 48, hi = cur && decode(cur.g) === k;
-        kit.box(ctx, x + 2, y, 66, 42, hi ? '#fff3bf' : '#f8f9fa', hi ? D.orange : D.rule, 4);
-        kit.txt(ctx, k, x + 35, y + 13, { size: 13, weight: 700 });
-        glyph(MORSE[k], x + 35, y + 30, 0.9, hi ? D.orange : D.ink);
+      kit.txt(ctx, S.sec, TX1, TY - 16, { size: 11, align: 'right', color: D.mute });
+      if (playing) kit.line(ctx, X(pos), TY - 8, X(pos), TY + TH + 2, D.red, 1.5);
+      // magnifiers on the first and the last edge
+      zoomTape(TX0, 214, 395, 86, ps[0][0], S.z1);
+      zoomTape(TX1 - 395, 214, 395, 86, ps[ps.length - 1][1], S.z2);
+      // the alphabet
+      kit.txt(ctx, S.abc, TX0, 330, { size: 12, weight: 600, align: 'left' });
+      KEYS.forEach((key, i) => {
+        const x = TX0 - 10 + (i % 12) * 70, y = 342 + Math.floor(i / 12) * 52;
+        kit.box(ctx, x + 2, y, 66, 40, '#f8f9fa', D.rule, 4);
+        kit.txt(ctx, key, x + 35, y + 12, { size: 13, weight: 700 });
+        glyph(MORSE[key], x + 35, y + 28);
       });
     });
-    c.msg.say(c.t('Мәтінді жазып, «Ойнату» батырмасын басыңыз немесе телеграф кілтін басып көріңіз.', 'Type a text and press "Play", or try pressing the telegraph key.'));
+    c.msg.say(c.t('Хабарды «Ойнату» арқылы тыңдап, сөзді кестеден анықтаңыз, сосын t₁, t₂ және N мәндерін өлшеңіз.', 'Play the message and decode the word with the table, then measure t₁, t₂ and N.'));
   },
 });

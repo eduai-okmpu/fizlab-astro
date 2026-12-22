@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import * as E from '../_lib/E-waves';
 import { portions, burst, tsiolkovsky, DRY } from './physics';
+import { zoomScale } from '../_lib/QA-M';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -54,8 +55,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Ғарыштағы зымыран, газ бөліктері және жылдамдық көрсеткіші', m: 'Отын массасы m', u: 'Газдың шығу жылдамдығы u', n: 'Отын шығады', ns: (n: number) => (n === 1 ? 'бір мезетте' : n === 100 ? 'біртіндеп (100 бөлік)' : `${n} бөлікпен`), go: 'Ұшыру', back: 'Қайта бастау', v: 'Зымыран жылдамдығы v', need: 'Алдымен зымыранды ұшырып, жылдамдықты жазыңыз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. v = ${v} км/с.`, zoom: 'Ұлғайтқыш', mass: 'Масса', speed: 'Жылдамдық', col: { n: '№', m: 'm, кг', u: 'u, км/с', k: 'Бөлік', v: 'v, км/с', b: 'mu/M₀, км/с', t: 'u·ln(M₀/M), км/с', ch: 'Тексеру' }, chart: 'Зымыран жылдамдығының отын үлесіне тәуелділігі', one: 'бір мезетте', many: 'біртіндеп' },
-      { scene: 'A rocket in space, portions of gas and a speed indicator', m: 'Fuel mass m', u: 'Exhaust speed u', n: 'Fuel leaves', ns: (n: number) => (n === 1 ? 'all at once' : n === 100 ? 'smoothly (100 portions)' : `in ${n} portions`), go: 'Launch', back: 'Start again', v: 'Rocket speed v', need: 'Launch the rocket first, then enter its speed.', ok: 'Correct!', bad: (v: string) => `Wrong. v = ${v} km/s.`, zoom: 'Magnifier', mass: 'Mass', speed: 'Speed', col: { n: 'No.', m: 'm, kg', u: 'u, km/s', k: 'Portions', v: 'v, km/s', b: 'mu/M₀, km/s', t: 'u·ln(M₀/M), km/s', ch: 'Check' }, chart: 'Rocket speed against the share of fuel', one: 'at once', many: 'smoothly' },
+      { scene: 'Ғарыштағы зымыран, газ бөліктері және жылдамдық көрсеткіші', m: 'Отын массасы m', u: 'Газдың шығу жылдамдығы u', n: 'Отын шығады', ns: (n: number) => (n === 1 ? 'бір мезетте' : n === 100 ? 'біртіндеп (100 бөлік)' : `${n} бөлікпен`), go: 'Ұшыру', back: 'Қайта бастау', v: 'Зымыран жылдамдығы v', need: 'Алдымен зымыранды ұшырып, жылдамдықты жазыңыз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. v = ${v} км/с.`, zoom: 'Жылдамдық шкаласы (ұлғайтылған)', left: 'Қалған отын бөліктері', mass: 'Масса', speed: 'Жылдамдық', col: { n: '№', m: 'm, кг', u: 'u, км/с', k: 'Бөлік', v: 'v, км/с', b: 'mu/M₀, км/с', t: 'u·ln(M₀/M), км/с', ch: 'Тексеру' }, chart: 'Зымыран жылдамдығының отын үлесіне тәуелділігі', one: 'бір мезетте', many: 'біртіндеп' },
+      { scene: 'A rocket in space, portions of gas and a speed indicator', m: 'Fuel mass m', u: 'Exhaust speed u', n: 'Fuel leaves', ns: (n: number) => (n === 1 ? 'all at once' : n === 100 ? 'smoothly (100 portions)' : `in ${n} portions`), go: 'Launch', back: 'Start again', v: 'Rocket speed v', need: 'Launch the rocket first, then enter its speed.', ok: 'Correct!', bad: (v: string) => `Wrong. v = ${v} km/s.`, zoom: 'Speed scale (magnified)', left: 'Fuel portions left', mass: 'Mass', speed: 'Speed', col: { n: 'No.', m: 'm, kg', u: 'u, km/s', k: 'Portions', v: 'v, km/s', b: 'mu/M₀, km/s', t: 'u·ln(M₀/M), km/s', ch: 'Check' }, chart: 'Rocket speed against the share of fuel', one: 'at once', many: 'smoothly' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -140,7 +141,9 @@ export default kit.defineLab({
       E.dial(ctx, 730, 140, 110, v / 1000, 7, dialOpts());
       kit.txt(ctx, S.speed, 730, 180, { size: 12, color: D.mute });
       const a = Math.PI + (Math.min(v / 1000, 7.14) / 7) * Math.PI, tx = 730 + 104 * Math.cos(a), ty = 140 + 104 * Math.sin(a);
-      kit.inset(ctx, [tx - 22, ty - 14, 44, 28], [600, 230, 260, 160], () => E.dial(ctx, 730, 140, 110, v / 1000, 7, dialOpts()), S.zoom);
+      zoomScale(ctx, [596, 236, 268, 72], { value: v / 1000, span: 1.4, minor: 0.1, major: 1, every: 0.5, fmt: (q) => c.n(q, 1), unit: c.t('км/с', 'km/s'), label: S.zoom, spot: [tx - 16, ty - 14, 32, 28], min: 0, max: 7, fill: '#fff' });
+      kit.txt(ctx, `${S.left}: ${n - k} / ${n}`, 730, 340, { size: 13, weight: 600 });
+      kit.txt(ctx, S.ns(n), 730, 362, { size: 12, color: D.mute });
     });
     c.msg.say(c.t('Отын мен газ жылдамдығын таңдап, «Ұшыру» батырмасын басыңыз.', 'Choose the fuel and the exhaust speed, then press "Launch".'));
   },

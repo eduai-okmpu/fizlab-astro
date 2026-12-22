@@ -118,8 +118,8 @@ export default kit.defineLab({
       E.bar(ctx, x, base, 22, p1, pp, '#2f6fdf', 'p₁', 60); E.bar(ctx, x + 28, base, 22, p2, pp, '#2b8a3e', 'p₂', 60); E.bar(ctx, x + 56, base, 22, p1 + p2, pp, D.ink, 'p', 60);
       E.bar(ctx, x + 110, base, 22, kinetic(m1, a), ep, '#f08c00', 'E₁', 60); E.bar(ctx, x + 138, base, 22, kinetic(m2, b), ep, '#e8590c', 'E₂', 60);
       E.bar(ctx, x + 166, base, 22, kinetic(m1, a) + kinetic(m2, b), ep, D.violet, 'E', 60);
-      kit.txt(ctx, `p = ${c.n(p1 + p2, 3)}`, x + 40, base + 50, { size: 11, color: D.mute });
-      kit.txt(ctx, `E = ${c.n(kinetic(m1, a) + kinetic(m2, b), 4)}`, x + 150, base + 50, { size: 11, color: D.mute });
+      kit.txt(ctx, `p = ${c.n(p1 + p2, 3)} ${c.t('кг·м/с', 'kg·m/s')}`, x + 40, base + 50, { size: 11, color: D.mute });
+      kit.txt(ctx, `E = ${c.n(kinetic(m1, a) + kinetic(m2, b), 4)} ${c.t('Дж', 'J')}`, x + 150, base + 50, { size: 11, color: D.mute });
     };
 
     c.loop((dt) => {
@@ -137,9 +137,11 @@ export default kit.defineLab({
       E.cart(ctx, X(x1), TY, CW * PX, 26 + m1 * 20, '#2f6fdf', `${c.n(m1, 1)} ${kg}`);
       E.cart(ctx, X(x2), TY, CW * PX, 26 + m2 * 20, '#2b8a3e', `${c.n(m2, 1)} ${kg}`);
       if (hit && kind === 'inelastic') kit.box(ctx, X(x1) + CW * PX / 2 - 5, TY - 18, 10, 12, '#a17d55', null, 3);
-      const showV = !running && !hit;
-      vArrow(X(x1), showV ? v1 : w1, '#2f6fdf', TY - 80, hit ? 'v₁′' : 'v₁');
-      vArrow(X(x2), showV ? v2 : w2, '#2b8a3e', TY - 110, hit ? 'v₂′' : 'v₂');
+      // speeds before the collision, and just after it (kept after a glider reaches an end stop)
+      const [u1, u2] = after(kind, m1, v1, m2, v2);
+      vArrow(X(x1), hit ? u1 : v1, '#2f6fdf', TY - 80, hit ? 'v₁′' : 'v₁');
+      vArrow(X(x2), hit ? u2 : v2, '#2b8a3e', TY - 110, hit ? 'v₂′' : 'v₂');
+      for (const ex of [X(0) - 6, X(LEN)]) kit.box(ctx, ex, TY - 16, 6, 16, '#495057', null, 2);
       kit.txt(ctx, `${S.kinds[kind]}: m₁ = ${c.n(m1, 1)} ${kg}, v₁ = ${c.n(v1, 1)} ${ms};  m₂ = ${c.n(m2, 1)} ${kg}, v₂ = ${c.n(v2, 1)} ${ms}`, 20, 20, { size: 14, weight: 600, align: 'left' });
       diagram(140, S.before, v1, v2, true);
       const [a, b] = after(kind, m1, v1, m2, v2);

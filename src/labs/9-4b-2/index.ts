@@ -117,10 +117,11 @@ export default kit.defineLab({
         ctx.strokeStyle = D.rule; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(AX, AY, R, 0, Math.PI * 2); ctx.stroke();
         for (let k = 0; k < ne; k++) { const a = (k / ne) * 2 * Math.PI + T * (0.6 - i * 0.12); kit.circle(ctx, AX + Math.cos(a) * R, AY + Math.sin(a) * R, 4.5, '#2f6fdf', null); }
       });
-      const r = A > 24 ? 6 : 7.5, k = 1 + pulse * 0.4;
+      const r = A <= 4 ? 12 : A <= 12 ? 10 : A <= 24 ? 8.5 : 7, k = 1 + pulse * 0.25;
       ctx.save(); ctx.translate(AX, AY); ctx.scale(k, k); F.nucleus(ctx, 0, 0, Z, N, r); ctx.restore();
       kit.txt(ctx, c.t('электрондар', 'electrons') + `: ${Z}`, AX, 455, { size: 12, color: '#2f6fdf' });
-      kit.txt(ctx, `R ≈ ${c.n(radiusFm(Math.max(A, 1)), 1)} ${S.fm}`, AX, 25, { size: 12, color: D.mute });
+      kit.txt(ctx, `${c.t('Ядро радиусы', 'Nuclear radius')} R ≈ ${c.n(radiusFm(Math.max(A, 1)), 1)} ${S.fm}`, AX, 25, { size: 12, color: D.mute });
+      kit.txt(ctx, c.t('(ядро масштабсыз үлкейтіліп салынған)', '(nucleus drawn much larger than to scale)'), AX, 43, { size: 11, color: D.mute });
       // symbol card
       kit.box(ctx, 420, 40, 200, 150, '#fff', D.line, 8);
       if (el) {
@@ -145,7 +146,7 @@ export default kit.defineLab({
       kit.txt(ctx, S.chart, GX + GW / 2, GY - 30, { size: 12, weight: 600 });
       ctx.fillStyle = '#fff'; ctx.fillRect(GX, GY, GW, GH);
       kit.line(ctx, GX, GY + GH, GX + Math.min(GW, (GH * cw) / chh), GY + GH - Math.min(GH, (GW * chh) / cw), D.ac, 1, [4, 4]);
-      kit.txt(ctx, 'N = Z', GX + 150, GY + GH - 175, { size: 11, color: D.ac });
+      kit.line(ctx, GX, 437, GX + 14, 437, D.ac, 1.2, [4, 3]); kit.txt(ctx, 'N = Z', GX + 20, 437, { size: 11, color: D.ac, align: 'left' });
       for (const x of NUCLIDES) {
         const n = x.A - x.Z;
         ctx.fillStyle = x.hl ? 'rgba(217,130,43,0.75)' : D.ink;

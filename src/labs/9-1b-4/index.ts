@@ -101,11 +101,11 @@ export default kit.defineLab({
     // eyepiece scale along y = EY + 40; value v maps to x = EX + v / span · (ER − 12)
     const scaleY = EY + 40;
     const drawScale = (span: number, div: number) => {
-      const px = (ER - 12) / span, n = Math.round(span / div);
+      const px = (ER - 26) / span, n = Math.round(span / div);
       for (let i = -n; i <= n; i++) {
         const x = EX + i * div * px, L = i % 10 === 0 ? 12 : i % 5 === 0 ? 8 : 4;
         kit.line(ctx, x, scaleY, x, scaleY + L, D.ink, i % 10 === 0 ? 1 : 0.6);
-        if (i % 10 === 0) kit.txt(ctx, c.n(Math.abs(i * div), div < 0.01 ? 2 : div < 0.1 ? 2 : div < 1 ? 1 : 0), x, scaleY + 20, { size: 9, color: D.mute });
+        if (i % 10 === 0) kit.txt(ctx, kit.num(Math.abs(i * div), 3, c.lang).replace(/([.,]\d*?)0+$/, '$1').replace(/[.,]$/, ''), x, scaleY + 20, { size: 9, color: D.mute });
       }
       kit.line(ctx, EX - ER + 12, scaleY, EX + ER - 12, scaleY, D.ink, 1);
     };
@@ -115,7 +115,7 @@ export default kit.defineLab({
     };
 
     c.loop((dt) => {
-      const x = o(), p = pTrue(), { span, div } = eyepiece(p, x.star), px = (ER - 12) / span;
+      const x = o(), p = pTrue(), { span, div } = eyepiece(p, x.star), px = (ER - 26) / span;
       ph = (ph + (dt * 2 * Math.PI) / 6) % (2 * Math.PI);
       const s = Math.cos(ph); // −1 at A (January), +1 at B (July)
       st.begin();

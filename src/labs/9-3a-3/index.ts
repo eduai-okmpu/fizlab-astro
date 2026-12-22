@@ -52,8 +52,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Ауа жастықты жолдағы екі арба және жылдамдық датчиктері', kind: 'Әрекеттесу', kinds: { elastic: 'серпімді соқтығысу', inelastic: 'серпімсіз соқтығысу', explosion: 'серіппе итереді' }, m1: 'Масса m₁', m2: 'Масса m₂', v1: 'Жылдамдық v₁', v2: 'Жылдамдық v₂', run: 'Іске қосу', back: 'Қайта қою', p: 'Импульс дейін p', pa: 'Импульс кейін p′', need: 'Алдымен тәжірибе жасап, екі импульсті де жазыңыз.', ok: 'Дұрыс!', bad: (a: string, b: string) => `Қате. Датчиктер бойынша p = ${a}, p′ = ${b} кг·м/с.`, never: 'Арбалар соқтығыспайды: v₁ > v₂ болуы керек.', sensor: 'Датчик', col: { n: '№', k: 'Түрі', m: 'm₁; m₂, кг', v: 'v₁; v₂, м/с', u: 'v₁′; v₂′, м/с', p: 'p, кг·м/с', pa: 'p′, кг·м/с', ch: 'Тексеру' }, chart: 'Әрекеттесуден кейінгі және дейінгі толық импульс' },
-      { scene: 'Two gliders on an air track with speed sensors', kind: 'Interaction', kinds: { elastic: 'elastic collision', inelastic: 'inelastic collision', explosion: 'spring pushes apart' }, m1: 'Mass m₁', m2: 'Mass m₂', v1: 'Speed v₁', v2: 'Speed v₂', run: 'Run', back: 'Put back', p: 'Momentum before p', pa: 'Momentum after p′', need: 'Run the experiment first, then enter both momenta.', ok: 'Correct!', bad: (a: string, b: string) => `Wrong. From the sensors p = ${a}, p′ = ${b} kg·m/s.`, never: 'The gliders never meet: v₁ must be greater than v₂.', sensor: 'Sensor', col: { n: 'No.', k: 'Kind', m: 'm₁; m₂, kg', v: 'v₁; v₂, m/s', u: 'v₁′; v₂′, m/s', p: 'p, kg·m/s', pa: 'p′, kg·m/s', ch: 'Check' }, chart: 'Total momentum after against total momentum before' },
+      { scene: 'Ауа жастықты жолдағы екі арба және жылдамдық датчиктері', kind: 'Әрекеттесу', kinds: { elastic: 'серпімді соқтығысу', inelastic: 'серпімсіз соқтығысу', explosion: 'серіппе итереді' }, m1: 'Масса m₁', m2: 'Масса m₂', v1: 'Жылдамдық v₁', v2: 'Жылдамдық v₂', run: 'Іске қосу', back: 'Қайта қою', p: 'Импульс дейін p', pa: 'Импульс кейін p′', need: 'Алдымен тәжірибе жасап, екі импульсті де жазыңыз.', ok: 'Дұрыс!', bad: (a: string, b: string) => `Қате. Датчиктер бойынша p = ${a}, p′ = ${b} кг·м/с.`, never: 'Арбалар соқтығыспайды: v₁ > v₂ болуы керек.', sensor: 'Датчик', col: { n: '№', k: 'Түрі', m: 'm₁; m₂, кг', v: 'v₁; v₂, м/с', u: 'v₁′; v₂′, м/с', p: 'p, кг·м/с', pa: 'p′, кг·м/с', ch: 'Тексеру' }, chart: 'Әрекеттесуден кейінгі және дейінгі толық импульс', vec: 'Импульс векторлары', bef: 'Дейін', aft: 'Кейін' },
+      { scene: 'Two gliders on an air track with speed sensors', kind: 'Interaction', kinds: { elastic: 'elastic collision', inelastic: 'inelastic collision', explosion: 'spring pushes apart' }, m1: 'Mass m₁', m2: 'Mass m₂', v1: 'Speed v₁', v2: 'Speed v₂', run: 'Run', back: 'Put back', p: 'Momentum before p', pa: 'Momentum after p′', need: 'Run the experiment first, then enter both momenta.', ok: 'Correct!', bad: (a: string, b: string) => `Wrong. From the sensors p = ${a}, p′ = ${b} kg·m/s.`, never: 'The gliders never meet: v₁ must be greater than v₂.', sensor: 'Sensor', col: { n: 'No.', k: 'Kind', m: 'm₁; m₂, kg', v: 'v₁; v₂, m/s', u: 'v₁′; v₂′, m/s', p: 'p, kg·m/s', pa: 'p′, kg·m/s', ch: 'Check' }, chart: 'Total momentum after against total momentum before', vec: 'Momentum vectors', bef: 'Before', aft: 'After' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL, ms = c.t('м/с', 'm/s'), kg = c.t('кг', 'kg');
@@ -142,6 +142,25 @@ export default kit.defineLab({
       kit.txt(ctx, `m₁ = ${c.n(m1, 1)} ${kg}`, 560, 60, { size: 13, align: 'left', color: '#2f6fdf' });
       kit.txt(ctx, `m₂ = ${c.n(m2, 1)} ${kg}`, 560, 110, { size: 13, align: 'left', color: '#2b8a3e' });
       kit.txt(ctx, S.kinds[kind], 880, 60, { size: 13, align: 'right', weight: 600 });
+      // velocity arrows over the gliders
+      const va = (x: number, v: number, col: string) => { if (Math.abs(v) > 0.005) kit.arrow(ctx, x, TY - 96, x + v * 160, TY - 96, col, 2.5, 9); };
+      va(X(x1), w1, '#2f6fdf'); va(X(x2), w2, '#2b8a3e');
+      // momentum vectors, head to tail: before and after
+      const K = 380, OXp = 470;
+      kit.txt(ctx, S.vec, OXp, 292, { size: 11, color: D.mute });
+      kit.line(ctx, OXp, 300, OXp, 372, D.rule, 1, [3, 3]);
+      const row = (y: number, a: number, b: number, lab: string) => {
+        kit.txt(ctx, lab, 130, y, { size: 12, weight: 600, align: 'left' });
+        const p1 = m1 * a, p2 = m2 * b;
+        if (Math.abs(p1) > 1e-4) kit.arrow(ctx, OXp, y - 13, OXp + p1 * K, y - 13, '#2f6fdf', 2.5, 8);
+        if (Math.abs(p2) > 1e-4) { kit.line(ctx, OXp + p1 * K, y - 13, OXp + p1 * K, y - 4, '#2b8a3e', 1, [2, 2]); kit.arrow(ctx, OXp + p1 * K, y - 4, OXp + (p1 + p2) * K, y - 4, '#2b8a3e', 2.5, 8); }
+        if (Math.abs(p1 + p2) > 1e-4) kit.arrow(ctx, OXp, y + 8, OXp + (p1 + p2) * K, y + 8, D.ink, 3, 9);
+        else kit.circle(ctx, OXp, y + 8, 3, D.ink, null);
+      };
+      const b1 = kind === 'explosion' ? 0 : v1, b2 = kind === 'explosion' ? 0 : v2;
+      row(318, b1, b2, S.bef);
+      if (read) row(356, read.u1, read.u2, S.aft);
+      kit.txt(ctx, 'p₁', 830, 318, { size: 12, weight: 700, color: '#2f6fdf' }); kit.txt(ctx, 'p₂', 856, 318, { size: 12, weight: 700, color: '#2b8a3e' }); kit.txt(ctx, 'p', 880, 318, { size: 12, weight: 700, color: D.ink });
     });
     c.msg.say(c.t('Массалар мен жылдамдықтарды таңдап, «Іске қосу» батырмасын басыңыз.', 'Choose the masses and speeds, then press "Run".'));
   },

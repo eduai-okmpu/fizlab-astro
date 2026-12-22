@@ -39,3 +39,7 @@ export function step(s: [number, number, number, number], dt: number): [number, 
   const k1 = f(s), k2 = f(s.map((v, i) => v + (dt / 2) * k1[i])), k3 = f(s.map((v, i) => v + (dt / 2) * k2[i])), k4 = f(s.map((v, i) => v + dt * k3[i]));
   return s.map((v, i) => v + (dt / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i])) as [number, number, number, number];
 }
+/** Orbital speed from a measured period of a circular orbit at height h (m): v = 2π(R + h)/T. */
+export const speedFromPeriod = (h: number, T: number): number => (2 * Math.PI * (R_E + h)) / T;
+/** A clock reading rounded to whole divisions of size div (same units as t). */
+export const clockReading = (t: number, div = 1): number => Math.round(t / div) * div;

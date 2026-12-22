@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import { STARS, SUN_POINTS, altitude, azimuth, hourAngle, eclipticPoint, toHorizon, view, hm, within } from './physics';
 import { mark } from '../_lib/D-mech';
+import { magnifier } from '../_lib/QA-E';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -162,7 +163,7 @@ export default kit.defineLab({
       kit.txt(ctx, `α ←`, MX + 24 * PXH, MY - 10, { size: 11, align: 'right', weight: 600 });
       kit.txt(ctx, 'δ', MX - 4, MY - 10, { size: 11, align: 'right', weight: 600 });
       const [mx, my] = mapXY(o.ra, o.dec);
-      kit.inset(ctx, [mx - 27, my - 16, 54, 32], [MX, 300, 270, 160], () => {
+      magnifier(ctx, [mx - 27, my - 16, 54, 32], [MX, 300, 270, 160], () => {
         map(true);
         for (let a = Math.ceil(o.ra - 2); a <= Math.min(24, o.ra + 2); a += 1) { const [x] = mapXY(a, 0); for (let d = Math.ceil((o.dec - 20) / 10) * 10; d <= Math.min(90, o.dec + 20); d += 10) kit.txt(ctx, `${a}ʰ ${d}°`, x + 1, mapXY(0, d)[1] - 1.2, { size: 2.2, color: '#6b7a99', align: 'left' }); }
       }, S.zoom);

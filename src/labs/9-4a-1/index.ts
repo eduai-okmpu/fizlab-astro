@@ -135,7 +135,7 @@ export default kit.defineLab({
       ctx.strokeStyle = F.wavelengthColor(lamC); ctx.lineWidth = 2.5; ctx.beginPath();
       for (let i = 0; i <= 40; i++) { const s = i / 40, x = 90 + (px - 90) * s, y = 90 + (py - 90) * s, o = Math.sin(s * 28 - t0 * 12) * 5; i ? ctx.lineTo(x + o * 0.9, y - o * 0.4) : ctx.moveTo(x, y); }
       ctx.stroke();
-      kit.txt(ctx, red ? 'λ₀ = ?' : `λ = ${p.nm} ${S.nm}`, 70, 70, { size: 13, weight: 600, align: 'left', color: red ? D.red : D.ink });
+      kit.txt(ctx, red ? 'λ₀ = ?' : `λ = ${p.nm} ${S.nm}${p.nm < 380 ? c.t(' (УК, көрінбейді)', ' (UV, invisible)') : ''}`, 70, 70, { size: 13, weight: 600, align: 'left', color: red ? D.red : D.ink });
       if (k > 1) {
         const q = k - 1, ex = 185 + q * 110, ey = 296 - q * 190;
         kit.circle(ctx, ex, ey, 7, '#2f6fdf', null); kit.txt(ctx, 'e', ex, ey, { size: 10, color: '#fff', weight: 700 });

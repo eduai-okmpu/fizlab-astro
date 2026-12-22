@@ -42,3 +42,23 @@ export const ITEMS = [
 
 /** Wavelength of an item, m. */
 export const itemLambda = (it: { f?: number; l?: number }): number => it.l ?? wave(it.f!);
+
+/** Reading of a detector in a standing wave d metres in front of a metal plate (0…1): E² ∝ sin²(2πd/λ), nodes every λ/2. */
+export const standing = (d: number, lambda: number): number => Math.sin((2 * Math.PI * d) / lambda) ** 2;
+
+/** Wavelength from two minima x₁, x₂ with n half-waves between them: λ = 2(x₂ − x₁)/n. */
+export const lambdaFrom = (x1: number, x2: number, n: number): number => (2 * (x2 - x1)) / n;
+
+/** Distance from x to the nearest minimum of the standing wave in front of a plate at xp (same units as λ). */
+export const toNode = (x: number, xp: number, lambda: number): number => {
+  const h = lambda / 2, d = (xp - x) / h;
+  return Math.abs(d - Math.round(d)) * h;
+};
+
+/** Microwave generators of the school kit and of everyday devices, Hz. */
+export const GENS = [
+  { id: 'wifi24', kk: 'Wi-Fi / пеш', en: 'Wi-Fi / oven', f: 2.45e9 },
+  { id: 'wifi5', kk: 'Wi-Fi 5 ГГц', en: 'Wi-Fi 5 GHz', f: 5.0e9 },
+  { id: 'radar', kk: 'Кеме радары', en: 'Ship radar', f: 9.4e9 },
+  { id: 'kit', kk: 'Мектеп генераторы', en: 'School generator', f: 10.5e9 },
+];

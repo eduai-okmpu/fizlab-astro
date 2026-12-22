@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import { force, accel, accelFrom } from './physics';
 import { mark, readout, trolley } from '../_lib/D-mech';
+import { zoomScale, panel } from '../_lib/QA-M';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -56,8 +57,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Ауа жастықшалы жолдағы арба, блок арқылы ілінген жүк, фотоқақпа және сызғыш', ser: 'Серия', serA: 'Жалпы масса тұрақты (F өзгереді)', serB: 'Күш тұрақты (масса өзгереді)', mh: 'Ілінген жүк mж', add: 'Арбадағы қосымша жүк', g: 'г', s: 'Қақпаға дейін s', t: 'Уақыт t', m: 'м', sec: 'с', go: 'Жіберу', back: 'Орнына қою', cm: 'см', need: 's пен t енгізіңіз.', wait: 'Алдымен арбаны жіберіңіз.', ok: (a: string) => `Дұрыс! a = ${a} м/с².`, bad: (s: string, t: string) => `Қате. s = ${s} м, t = ${t} с.`, timer: 'Секундомер, с', mass: 'M + mж, кг', zoom: 'Ұлғайтқыш', drag: 'Фотоқақпаны тінтуірмен жылжытыңыз', col: { n: '№', M: 'M, кг', mh: 'mж, г', F: 'F = mж g, Н', m: 'm, кг', s: 's, м', t: 't, с', a: 'a = 2s/t², м/с²', Fm: 'F/m, м/с²', ch: 'Тексеру' }, chA: 'Үдеудің күшке тәуелділігі (m = const)', chB: 'Үдеудің 1/m шамасына тәуелділігі (F = const)', start: 'Фотоқақпаның орнын оқып, арбаны жіберіңіз.' },
-      { scene: 'A glider on an air track, a mass hanging over a pulley, a photogate and a ruler', ser: 'Series', serA: 'Total mass constant (F changes)', serB: 'Force constant (mass changes)', mh: 'Hanging mass mh', add: 'Extra mass on the glider', g: 'g', s: 'Distance to gate s', t: 'Time t', m: 'm', sec: 's', go: 'Release', back: 'Put back', cm: 'cm', need: 'Enter s and t.', wait: 'Release the glider first.', ok: (a: string) => `Correct! a = ${a} m/s².`, bad: (s: string, t: string) => `Wrong. s = ${s} m, t = ${t} s.`, timer: 'Timer, s', mass: 'M + mh, kg', zoom: 'Magnifier', drag: 'Drag the photogate with the mouse', col: { n: 'No.', M: 'M, kg', mh: 'mh, g', F: 'F = mh g, N', m: 'm, kg', s: 's, m', t: 't, s', a: 'a = 2s/t², m/s²', Fm: 'F/m, m/s²', ch: 'Check' }, chA: 'Acceleration against force (m = const)', chB: 'Acceleration against 1/m (F = const)', start: 'Read the position of the photogate and release the glider.' },
+      { scene: 'Ауа жастықшалы жолдағы арба, блок арқылы ілінген жүк, фотоқақпа және сызғыш', ser: 'Серия', serA: 'Жалпы масса тұрақты (F өзгереді)', serB: 'Күш тұрақты (масса өзгереді)', mh: 'Ілінген жүк mж', add: 'Арбадағы қосымша жүк', g: 'г', s: 'Қақпаға дейін s', t: 'Уақыт t', m: 'м', sec: 'с', go: 'Жіберу', back: 'Орнына қою', cm: 'см', need: 's пен t енгізіңіз.', wait: 'Алдымен арбаны жіберіңіз.', ok: (a: string) => `Дұрыс! a = ${a} м/с².`, bad: (s: string, t: string) => `Қате. s = ${s} м, t = ${t} с.`, timer: 'Секундомер, с', mass: 'M + mж, кг', zoom: 'Сызғыш (ұлғайтылған): фотоқақпаның орны', given: 'Тәжірибе шарты', drag: 'Фотоқақпаны тінтуірмен жылжытыңыз', col: { n: '№', M: 'M, кг', mh: 'mж, г', F: 'F = mж g, Н', m: 'm, кг', s: 's, м', t: 't, с', a: 'a = 2s/t², м/с²', Fm: 'F/m, м/с²', ch: 'Тексеру' }, chA: 'Үдеудің күшке тәуелділігі (m = const)', chB: 'Үдеудің 1/m шамасына тәуелділігі (F = const)', start: 'Фотоқақпаның орнын оқып, арбаны жіберіңіз.' },
+      { scene: 'A glider on an air track, a mass hanging over a pulley, a photogate and a ruler', ser: 'Series', serA: 'Total mass constant (F changes)', serB: 'Force constant (mass changes)', mh: 'Hanging mass mh', add: 'Extra mass on the glider', g: 'g', s: 'Distance to gate s', t: 'Time t', m: 'm', sec: 's', go: 'Release', back: 'Put back', cm: 'cm', need: 'Enter s and t.', wait: 'Release the glider first.', ok: (a: string) => `Correct! a = ${a} m/s².`, bad: (s: string, t: string) => `Wrong. s = ${s} m, t = ${t} s.`, timer: 'Timer, s', mass: 'M + mh, kg', zoom: 'Ruler (magnified): position of the photogate', given: 'Set-up', drag: 'Drag the photogate with the mouse', col: { n: 'No.', M: 'M, kg', mh: 'mh, g', F: 'F = mh g, N', m: 'm, kg', s: 's, m', t: 't, s', a: 'a = 2s/t², m/s²', Fm: 'F/m, m/s²', ch: 'Check' }, chA: 'Acceleration against force (m = const)', chB: 'Acceleration against 1/m (F = const)', start: 'Read the position of the photogate and release the glider.' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -142,16 +143,26 @@ export default kit.defineLab({
       kit.line(ctx, fx, TY - 20, px, py - 13, D.line, 1);
       kit.box(ctx, px - 4, py, 8, 30, D.metalDark, null, 1);
       kit.circle(ctx, px, py, 13, '#dee2e6', D.line, 1.5); kit.circle(ctx, px, py, 3, D.line, null);
-      const hy = TY + 40 + x * K;
-      ctx.save(); ctx.beginPath(); ctx.rect(px - 40, py, 90, H - py); ctx.clip();
-      kit.line(ctx, px + 13, py, px + 13, hy, D.line, 1);
-      kit.weight(ctx, px + 13, hy, `${c.n(m * 1000, 0)} ${S.g}`, 22, 40);
-      ctx.restore();
-      // timer and readouts
+      // the hanger's fall is drawn shortened (a break on the thread), so it stays in view
+      const hy = TY + 70 + x * K * 0.25, bx = px + 13, by0 = TY + 34;
+      kit.line(ctx, bx, py, bx, by0, D.line, 1);
+      ctx.strokeStyle = D.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx, by0); ctx.lineTo(bx - 5, by0 + 4); ctx.lineTo(bx + 5, by0 + 9); ctx.lineTo(bx, by0 + 13); ctx.stroke();
+      kit.line(ctx, bx - 8, by0 + 2, bx + 8, by0 + 2, D.mute, 1); kit.line(ctx, bx - 8, by0 + 11, bx + 8, by0 + 11, D.mute, 1);
+      kit.line(ctx, bx, by0 + 13, bx, hy, D.line, 1);
+      kit.weight(ctx, bx, hy, `${c.n(m * 1000, 0)} ${S.g}`, 22, 40);
+      kit.arrow(ctx, bx + 22, hy + 8, bx + 22, hy + 8 + Math.min(40, 8 + force(m) * 32), D.ac, 2, 8);
+      kit.txt(ctx, `${c.t('mж', 'mh')}g`, bx + 28, hy + 30, { size: 11, color: D.ac, align: 'left', weight: 600 });
+      // timer (wired to the gate) and the given values
+      kit.line(ctx, gX() + 18, TY - 70, gX() + 40, TY - 100, D.mute, 1, [3, 3]); kit.line(ctx, gX() + 40, TY - 100, 385, 72, D.mute, 1, [3, 3]);
       readout(ctx, 300, 20, 170, S.timer, c.n(tg || (state === 'run' ? t : 0), 3));
       readout(ctx, 490, 20, 150, S.mass, c.n(M + m, 2));
-      kit.inset(ctx, [gX() - 24, TY + 8, 48, 38], [150, 300, 280, 140], () => { ruler(); kit.line(ctx, gX(), TY + 8, gX(), TY + 40, D.red, 0.8); }, S.zoom);
-      kit.txt(ctx, S.drag, 460, 290, { size: 11, color: D.mute, align: 'left' });
+      zoomScale(ctx, [60, 300, 330, 74], { value: gs, span: 0.14, minor: 0.01, major: 0.1, every: 0.05, fmt: (u) => c.n(u, 2), unit: S.m, label: S.zoom, spot: [gX() - 20, TY + 10, 40, 34], min: 0, max: 1, fill: '#f3e3b9', pointer: 'full' });
+      kit.txt(ctx, S.drag, 225, 392, { size: 11, color: D.mute });
+      panel(ctx, 430, 290, 300, 112, S.given);
+      kit.txt(ctx, `M = ${c.n(M * 1000, 0)} ${S.g}`, 444, 320, { size: 13, align: 'left', color: '#4f7cc9', weight: 600 });
+      kit.txt(ctx, `mж = ${c.n(m * 1000, 0)} ${S.g}`.replace('mж', c.t('mж', 'mh')), 444, 346, { size: 13, align: 'left', color: D.ink, weight: 600 });
+      kit.txt(ctx, `F = ${c.t('mж', 'mh')}g = ${c.n(force(m), 3)} ${c.t('Н', 'N')}`, 444, 372, { size: 13, align: 'left' });
+      kit.txt(ctx, `m = M + ${c.t('mж', 'mh')} = ${c.n(M + m, 2)} ${c.t('кг', 'kg')}`, 590, 320, { size: 12, align: 'left', color: D.mute });
     });
     c.msg.say(S.start);
   },

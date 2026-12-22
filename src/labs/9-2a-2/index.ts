@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import { flightTime, range, position, within } from './physics';
 import { mark, readout } from '../_lib/D-mech';
+import { zoomScale, panel } from '../_lib/QA-M';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -54,8 +55,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Үстел үстіндегі лақтырғыш, доптың траекториясы, жердегі өлшеуіш таспа және нысана-себет', v: 'Жылдамдық v₀', a: 'Бұрыш α', h: 'Биіктік h', ms: 'м/с', m: 'м', Lc: 'Есептелген L', Lm: 'Өлшенген L', fire: 'Ату', needC: 'Алдымен ұшу қашықтығын L есептеп енгізіңіз.', needM: 'Таспадан өлшенген L енгізіңіз.', fly: 'Алдымен атып көріңіз.', hit: 'Себетке тиді!', miss: (L: string) => `Себетке тимеді: доп ${L} м жерге түсті.`, ok: 'Дұрыс оқылды!', bad: (L: string) => `Таспадан оқу қате: L = ${L} м.`, zoom: 'Ұлғайтқыш', t: 't, с', x: 'x, м', y: 'y, м', col: { n: '№', v: 'v₀, м/с', a: 'α, °', h: 'h, м', c: 'L есеп., м', m: 'L өлш., м', t: 't, с', hit: 'Себет', ch: 'Оқу' }, chart: 'Ұшу қашықтығының лақтыру бұрышына тәуелділігі', start: 'Ұшу қашықтығын есептеп, енгізіңіз де, «Ату» басыңыз.' },
-      { scene: 'A launcher on a table, the path of the ball, a measuring tape on the ground and a target basket', v: 'Speed v₀', a: 'Angle α', h: 'Height h', ms: 'm/s', m: 'm', Lc: 'Calculated L', Lm: 'Measured L', fire: 'Launch', needC: 'First work out the range L and enter it.', needM: 'Enter the range L measured on the tape.', fly: 'Launch the ball first.', hit: 'It hit the basket!', miss: (L: string) => `Missed the basket: the ball landed at ${L} m.`, ok: 'Read correctly!', bad: (L: string) => `Wrong tape reading: L = ${L} m.`, zoom: 'Magnifier', t: 't, s', x: 'x, m', y: 'y, m', col: { n: 'No.', v: 'v₀, m/s', a: 'α, °', h: 'h, m', c: 'L calc., m', m: 'L meas., m', t: 't, s', hit: 'Basket', ch: 'Reading' }, chart: 'Range against launch angle', start: 'Work out the range, enter it and press “Launch”.' },
+      { scene: 'Үстел үстіндегі лақтырғыш, доптың траекториясы, жердегі өлшеуіш таспа және нысана-себет', v: 'Жылдамдық v₀', a: 'Бұрыш α', h: 'Биіктік h', ms: 'м/с', m: 'м', Lc: 'Есептелген L', Lm: 'Өлшенген L', fire: 'Ату', needC: 'Алдымен ұшу қашықтығын L есептеп енгізіңіз.', needM: 'Таспадан өлшенген L енгізіңіз.', fly: 'Алдымен атып көріңіз.', hit: 'Себетке тиді!', miss: (L: string) => `Себетке тимеді: доп ${L} м жерге түсті.`, ok: 'Дұрыс оқылды!', bad: (L: string) => `Таспадан оқу қате: L = ${L} м.`, zoom: 'Таспа (ұлғайтылған)', given: 'Берілгені', t: 't, с', x: 'x, м', y: 'y, м', col: { n: '№', v: 'v₀, м/с', a: 'α, °', h: 'h, м', c: 'L есеп., м', m: 'L өлш., м', t: 't, с', hit: 'Себет', ch: 'Оқу' }, chart: 'Ұшу қашықтығының лақтыру бұрышына тәуелділігі', start: 'Ұшу қашықтығын есептеп, енгізіңіз де, «Ату» басыңыз.' },
+      { scene: 'A launcher on a table, the path of the ball, a measuring tape on the ground and a target basket', v: 'Speed v₀', a: 'Angle α', h: 'Height h', ms: 'm/s', m: 'm', Lc: 'Calculated L', Lm: 'Measured L', fire: 'Launch', needC: 'First work out the range L and enter it.', needM: 'Enter the range L measured on the tape.', fly: 'Launch the ball first.', hit: 'It hit the basket!', miss: (L: string) => `Missed the basket: the ball landed at ${L} m.`, ok: 'Read correctly!', bad: (L: string) => `Wrong tape reading: L = ${L} m.`, zoom: 'Tape (magnified)', given: 'Given', t: 't, s', x: 'x, m', y: 'y, m', col: { n: 'No.', v: 'v₀, m/s', a: 'α, °', h: 'h, m', c: 'L calc., m', m: 'L meas., m', t: 't, s', hit: 'Basket', ch: 'Reading' }, chart: 'Range against launch angle', start: 'Work out the range, enter it and press “Launch”.' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -113,32 +114,46 @@ export default kit.defineLab({
       ctx.fillStyle = D.grass; ctx.fillRect(0, GY, W, H - GY);
       tape();
       kit.txt(ctx, S.m, X0 + 20 * K + 16, GY + 12, { size: 10, color: D.mute, align: 'left' });
-      // table and launcher
-      if (h > 0) { kit.box(ctx, X0 - 46, GY - h * K, 52, 8, D.wood, D.woodDark, 2); kit.box(ctx, X0 - 40, GY - h * K + 8, 6, h * K - 8, D.woodDark, null, 0); kit.box(ctx, X0 - 6, GY - h * K + 8, 6, h * K - 8, D.woodDark, null, 0); }
-      const [lx, ly] = [X0, GY - h * K];
-      ctx.save(); ctx.translate(lx, ly - 6); ctx.rotate((-al * Math.PI) / 180);
-      kit.box(ctx, -14, -6, 34, 12, '#495057', D.ink, 3); ctx.restore();
-      kit.circle(ctx, lx - 4, ly - 4, 6, '#868e96', D.ink, 1);
-      // predicted path (faint) is not shown: students calculate it
+      // table with its height marked, and the launcher with v₀ and α
+      const [lx, ly] = [X0, GY - h * K], ar = (al * Math.PI) / 180;
+      if (h > 0) {
+        kit.box(ctx, X0 - 46, ly, 52, 8, D.wood, D.woodDark, 2); kit.box(ctx, X0 - 40, ly + 8, 6, h * K - 8, D.woodDark, null, 0); kit.box(ctx, X0 - 6, ly + 8, 6, h * K - 8, D.woodDark, null, 0);
+        kit.line(ctx, X0 - 60, ly, X0 - 60, GY, D.mute, 1); kit.line(ctx, X0 - 65, ly, X0 - 55, ly, D.mute, 1); kit.line(ctx, X0 - 65, GY, X0 - 55, GY, D.mute, 1);
+        kit.txt(ctx, 'h', X0 - 68, (ly + GY) / 2, { size: 13, weight: 600, color: D.mute, align: 'right' });
+      }
+      ctx.save(); ctx.translate(lx, ly - 6); ctx.rotate(-ar);
+      kit.box(ctx, -12, -7, 40, 14, '#495057', D.ink, 3); kit.box(ctx, 24, -8, 6, 16, '#343a40', null, 2); ctx.restore();
+      kit.circle(ctx, lx - 4, ly - 4, 7, '#868e96', D.ink, 1);
+      if (state === 'ready') {
+        kit.line(ctx, lx, ly - 6, lx + 60, ly - 6, D.mute, 1, [3, 3]);
+        ctx.strokeStyle = D.orange; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(lx, ly - 6, 44, -ar, 0); ctx.stroke();
+        kit.txt(ctx, 'α', lx + 52, ly - 6 - 44 * Math.sin(ar / 2) - 2, { size: 13, weight: 600, color: D.orange, align: 'left' });
+        kit.arrow(ctx, lx + 30 * Math.cos(ar), ly - 6 - 30 * Math.sin(ar), lx + (30 + v0 * 6) * Math.cos(ar), ly - 6 - (30 + v0 * 6) * Math.sin(ar), D.ac, 2.5, 9);
+        kit.txt(ctx, 'v₀', lx + (36 + v0 * 6) * Math.cos(ar) + 4, ly - 14 - (36 + v0 * 6) * Math.sin(ar), { size: 13, weight: 600, color: D.ac, align: 'left' });
+      }
       if (state !== 'ready') {
-        for (let s = 0.1; s < t; s += 0.1) kit.circle(ctx, ...P(s), 2.2, 'rgba(29,43,216,0.45)', null);
+        for (let s2 = 0.1; s2 < t; s2 += 0.1) kit.circle(ctx, ...P(s2), 2.2, 'rgba(29,43,216,0.45)', null);
         const [bx, by] = P(t);
         kit.circle(ctx, bx, Math.min(by, GY - 5), 5.5, '#f08c00', D.ink, 1);
       }
       // basket at the calculated range
       if (state !== 'ready' && Lc > 0 && Lc <= 21) {
         const bx = X0 + Lc * K;
-        ctx.strokeStyle = D.green; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(bx - 7, GY - 14); ctx.lineTo(bx - 5, GY); ctx.lineTo(bx + 5, GY); ctx.lineTo(bx + 7, GY - 14); ctx.stroke();
+        ctx.strokeStyle = D.green; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(bx - 9, GY - 16); ctx.lineTo(bx - 6, GY); ctx.lineTo(bx + 6, GY); ctx.lineTo(bx + 9, GY - 16); ctx.stroke();
+        for (const q of [-4, 0, 4]) kit.line(ctx, bx + q, GY - 15, bx + q * 0.7, GY, D.green, 1);
       }
+      // the given values and the calculated range
+      panel(ctx, 290, 14, 250, 74, S.given);
+      kit.txt(ctx, `v₀ = ${c.n(v0, 1)} ${S.ms},  α = ${al}°,  h = ${c.n(h, 1)} ${S.m}`, 302, 44, { size: 13, align: 'left' });
+      kit.txt(ctx, `${S.Lc}: ${Lc > 0 && state !== 'ready' ? `${c.n(Lc, 2)} ${S.m}` : '?'}`, 302, 70, { size: 13, weight: 600, align: 'left', color: D.green });
       if (state === 'landed') {
         const lxx = X0 + L * K;
         kit.line(ctx, lxx, GY - 12, lxx, GY + 24, D.red, 1.5);
-        kit.inset(ctx, [lxx - 20, GY - 8, 40, 34], [600, 14, 280, 100], () => { tape(); kit.line(ctx, lxx, GY - 12, lxx, GY + 24, D.red, 0.8); }, S.zoom);
+        zoomScale(ctx, [600, 30, 280, 64], { value: L, span: 2.4, minor: 0.1, major: 1, every: 0.5, fmt: (q) => c.n(q, 1), unit: S.m, label: S.zoom, spot: [lxx - 18, GY - 6, 36, 32], min: 0, max: 20, fill: '#f6e7a1' });
       }
       const [, yy] = position(v0, al, h, t);
-      readout(ctx, 770, 124, 110, S.t, c.n(t, 2));
-      readout(ctx, 770, 182, 110, S.x, state === 'landed' ? '—' : c.n(state === 'ready' ? 0 : (P(t)[0] - X0) / K, 2));
-      readout(ctx, 770, 240, 110, S.y, c.n(Math.max(0, state === 'ready' ? h : yy), 2));
+      readout(ctx, 770, 120, 110, S.t, c.n(t, 2));
+      readout(ctx, 770, 180, 110, S.y, c.n(Math.max(0, state === 'ready' ? h : yy), 2));
     });
     c.msg.say(S.start);
   },

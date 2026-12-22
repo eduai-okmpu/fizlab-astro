@@ -2,6 +2,7 @@
 import * as kit from '../../kit';
 import { force, radiusOf, gFrom, sci, EARTH, surfaceG } from './physics';
 import { mark, readout } from '../_lib/D-mech';
+import { zoomScale } from '../_lib/QA-M';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -57,8 +58,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Екі қорғасын шар, олардың тартылыс күштері, күш өлшегіштер және сызғыш', m1: 'Үлкен шар m₁', m2: 'Кіші шар m₂', kg: 'кг', near: 'Жақындату', far: 'Алыстату', r: 'Арақашықтық r', m: 'м', need: 'r мәнін енгізіңіз.', ok: (g: string) => `Дұрыс оқылды. G = ${g} Н·м²/кг².`, bad: (r: string) => `Қате. r = ${r} м.`, F1: 'F₁₂ (1-шарға), Н', F2: 'F₂₁ (2-шарға), Н', zoom: 'Ұлғайтқыш', drag: 'Кіші шарды тінтуірмен жылжытыңыз', pb: 'қорғасын', col: { n: '№', m1: 'm₁, кг', m2: 'm₂, кг', r: 'r, м', F: 'F, Н', G: 'G, Н·м²/кг²', ch: 'Тексеру' }, chart: 'Тартылыс күшінің 1/r² шамасына тәуелділігі', earth: (f: string) => `Салыстыру: Жер ${f} Н күшпен 1 кг жүкті тартады`, start: 'Кіші шарды жылжытып, центрлер арақашықтығын сызғыштан оқыңыз.' },
-      { scene: 'Two lead spheres, their forces of attraction, force meters and a ruler', m1: 'Large sphere m₁', m2: 'Small sphere m₂', kg: 'kg', near: 'Move closer', far: 'Move away', r: 'Distance r', m: 'm', need: 'Enter r.', ok: (g: string) => `Read correctly. G = ${g} N·m²/kg².`, bad: (r: string) => `Wrong. r = ${r} m.`, F1: 'F₁₂ (on sphere 1), N', F2: 'F₂₁ (on sphere 2), N', zoom: 'Magnifier', drag: 'Drag the small sphere with the mouse', pb: 'lead', col: { n: 'No.', m1: 'm₁, kg', m2: 'm₂, kg', r: 'r, m', F: 'F, N', G: 'G, N·m²/kg²', ch: 'Check' }, chart: 'Force of attraction against 1/r²', earth: (f: string) => `Compare: the Earth pulls a 1 kg mass with ${f} N`, start: 'Drag the small sphere and read the distance between the centres on the ruler.' },
+      { scene: 'Екі қорғасын шар, олардың тартылыс күштері, күш өлшегіштер және сызғыш', m1: 'Үлкен шар m₁', m2: 'Кіші шар m₂', kg: 'кг', near: 'Жақындату', far: 'Алыстату', r: 'Арақашықтық r', m: 'м', need: 'r мәнін енгізіңіз.', ok: (g: string) => `Дұрыс оқылды. G = ${g} Н·м²/кг².`, bad: (r: string) => `Қате. r = ${r} м.`, F1: 'F₁₂ (1-шарға), Н', F2: 'F₂₁ (2-шарға), Н', zoom: 'Сызғыш (ұлғайтылған): 2-шардың центрі', drag: 'Кіші шарды тінтуірмен жылжытыңыз', pb: 'қорғасын', col: { n: '№', m1: 'm₁, кг', m2: 'm₂, кг', r: 'r, м', F: 'F, Н', G: 'G, Н·м²/кг²', ch: 'Тексеру' }, chart: 'Тартылыс күшінің 1/r² шамасына тәуелділігі', earth: (f: string) => `Салыстыру: Жер ${f} Н күшпен 1 кг жүкті тартады`, start: 'Кіші шарды жылжытып, центрлер арақашықтығын сызғыштан оқыңыз.' },
+      { scene: 'Two lead spheres, their forces of attraction, force meters and a ruler', m1: 'Large sphere m₁', m2: 'Small sphere m₂', kg: 'kg', near: 'Move closer', far: 'Move away', r: 'Distance r', m: 'm', need: 'Enter r.', ok: (g: string) => `Read correctly. G = ${g} N·m²/kg².`, bad: (r: string) => `Wrong. r = ${r} m.`, F1: 'F₁₂ (on sphere 1), N', F2: 'F₂₁ (on sphere 2), N', zoom: 'Ruler (magnified): centre of sphere 2', drag: 'Drag the small sphere with the mouse', pb: 'lead', col: { n: 'No.', m1: 'm₁, kg', m2: 'm₂, kg', r: 'r, m', F: 'F, N', G: 'G, N·m²/kg²', ch: 'Check' }, chart: 'Force of attraction against 1/r²', earth: (f: string) => `Compare: the Earth pulls a 1 kg mass with ${f} N`, start: 'Drag the small sphere and read the distance between the centres on the ruler.' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -106,7 +107,7 @@ export default kit.defineLab({
     const ball = (x: number, R: number, label: string) => {
       kit.circle(ctx, x, CY, R, '#868e96', '#495057', 1.5);
       kit.circle(ctx, x - R * 0.35, CY - R * 0.35, R * 0.25, 'rgba(255,255,255,0.35)', null);
-      kit.txt(ctx, label, x, CY, { size: Math.round(Math.max(10, Math.min(14, R / 3))), color: '#fff', weight: 700 });
+      kit.txt(ctx, label, x, CY + R * 0.55, { size: Math.round(Math.max(10, Math.min(15, R / 3))), color: '#fff', weight: 700 });
       kit.line(ctx, x, CY + R, x, RY + 24, D.red, 1, [3, 3]);
       kit.circle(ctx, x, CY, 2.5, D.red, null);
     };
@@ -119,15 +120,17 @@ export default kit.defineLab({
       kit.txt(ctx, `${S.pb}, ${c.n(m1, 0)} ${S.kg}`, X1, CY - R1 - 12, { size: 11, color: D.mute });
       kit.txt(ctx, `${c.n(m2, 1)} ${S.kg}`, xb, CY + R2 + 14, { size: 11, color: D.mute, bg: 'rgba(255,255,255,0.8)' });
       // equal and opposite forces (arrow length on a logarithmic scale)
-      const L = Math.max(16, 22 * Math.log10(F / 1e-11));
-      kit.arrow(ctx, X1, CY - 6, X1 + Math.min(L, R1 + 30), CY - 6, D.red, 3, 10);
-      kit.arrow(ctx, xb, CY + 6, xb - Math.min(L, R2 + 30), CY + 6, D.ac, 3, 10);
+      const L = Math.max(16, Math.min(22 * Math.log10(F / 1e-11), 96, (xb - X1) / 2 - 4));
+      kit.arrow(ctx, X1, CY - 6, X1 + L, CY - 6, D.red, 3, 10);
+      kit.arrow(ctx, xb, CY + 6, xb - L, CY + 6, D.ac, 3, 10);
+      kit.txt(ctx, 'F₁₂', X1 + L / 2, CY - 20, { size: 12, weight: 700, color: D.red, bg: 'rgba(255,255,255,0.75)' });
+      kit.txt(ctx, 'F₂₁', xb - L / 2, CY + 22, { size: 12, weight: 700, color: D.ac, bg: 'rgba(255,255,255,0.75)' });
       readout(ctx, 20, 14, 220, S.F1, fs(F));
       readout(ctx, 660, 14, 220, S.F2, fs(F));
       kit.txt(ctx, `r ≥ ${c.n(rmin(), 2)} ${S.m}`, 450, 30, { size: 11, color: D.mute });
       kit.txt(ctx, S.drag, 450, 52, { size: 11, color: D.mute });
-      kit.inset(ctx, [xb - 26, RY - 4, 52, 40], [520, 356, 360, 80], () => { ruler(); kit.line(ctx, xb, RY - 4, xb, RY + 24, D.red, 0.6); }, S.zoom);
-      kit.txt(ctx, S.earth(c.n(surfaceG(EARTH.m, EARTH.r), 2)), 20, 400, { size: 11, color: D.mute, align: 'left' });
+      zoomScale(ctx, [560, 374, 320, 58], { value: r, span: 0.12, minor: 0.01, major: 0.1, every: 0.05, fmt: (v) => c.n(v, 2), unit: S.m, label: S.zoom, spot: [xb - 18, RY - 2, 36, 32], min: 0, max: 1, fill: '#f3e3b9', pointer: 'full' });
+      kit.txt(ctx, S.earth(c.n(surfaceG(EARTH.m, EARTH.r), 2)), 20, 404, { size: 11, color: D.mute, align: 'left' });
     });
     c.msg.say(S.start);
   },

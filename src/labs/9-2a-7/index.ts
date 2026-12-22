@@ -1,7 +1,8 @@
 /** 9.2A-7 Weight in a lift: a body on a dial spring balance in a moving lift; read the weight P in each kind of motion and check P = m(g + a); in free fall P = 0. */
 import * as kit from '../../kit';
 import { G, PHASES, weight, overload, phaseAccel } from './physics';
-import { mark, readout, dial, person } from '../_lib/D-mech';
+import { mark, readout, dial, person, plot } from '../_lib/D-mech';
+import { dialFace } from '../_lib/QA-M';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -56,12 +57,14 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Лифт кабинасы: төбеге ілінген циферблатты динамометр мен жүк, адам, лифт шахтасының қабаттары', ph: 'Лифт қозғалысы', a: 'Үдеу модулі a', ms2: 'м/с²', m: 'Жүк массасы', kg: 'кг', P: 'Салмақ P', N: 'Н', need: 'P мәнін енгізіңіз.', ok: 'Дұрыс оқылды!', bad: (p: string) => `Қате. P = ${p} Н.`, zoom: 'Ұлғайтқыш', v: 'Жылдамдық v, м/с', acc: 'Лифт үдеуі a, м/с²', up: 'жоғары +', floor: 'қабат', wl: 'Салмақсыздық!', col: { n: '№', p: 'Қозғалыс', m: 'm, кг', a: 'a, м/с²', P: 'P, Н', th: 'm(g + a), Н', k: 'n = P/mg', ch: 'Тексеру' }, chart: 'Салмақтың лифт үдеуіне тәуелділігі', start: 'Қозғалыс түрін таңдап, динамометрдің көрсетуін оқыңыз.' },
-      { scene: 'A lift cabin: a dial spring balance with a mass hanging from the ceiling, a person, and the floors of the lift shaft', ph: 'Lift motion', a: 'Acceleration size a', ms2: 'm/s²', m: 'Mass', kg: 'kg', P: 'Weight P', N: 'N', need: 'Enter P.', ok: 'Read correctly!', bad: (p: string) => `Wrong. P = ${p} N.`, zoom: 'Magnifier', v: 'Speed v, m/s', acc: 'Lift acceleration a, m/s²', up: 'up +', floor: 'floor', wl: 'Weightlessness!', col: { n: 'No.', p: 'Motion', m: 'm, kg', a: 'a, m/s²', P: 'P, N', th: 'm(g + a), N', k: 'n = P/mg', ch: 'Check' }, chart: 'Weight against the acceleration of the lift', start: 'Choose a kind of motion and read the spring balance.' },
+      { scene: 'Лифт кабинасы: төбеге ілінген циферблатты динамометр мен жүк, адам, лифт шахтасының қабаттары', ph: 'Лифт қозғалысы', a: 'Үдеу модулі a', ms2: 'м/с²', m: 'Жүк массасы', kg: 'кг', P: 'Салмақ P', N: 'Н', need: 'P мәнін енгізіңіз.', ok: 'Дұрыс оқылды!', bad: (p: string) => `Қате. P = ${p} Н.`, zoom: 'Динамометр (ұлғайтылған)', Fel: 'Fсерп', tx: 't, с', py: 'P, Н', v: 'Жылдамдық v, м/с', acc: 'Лифт үдеуі a, м/с²', up: 'жоғары +', floor: 'қабат', wl: 'Салмақсыздық!', col: { n: '№', p: 'Қозғалыс', m: 'm, кг', a: 'a, м/с²', P: 'P, Н', th: 'm(g + a), Н', k: 'n = P/mg', ch: 'Тексеру' }, chart: 'Салмақтың лифт үдеуіне тәуелділігі', start: 'Қозғалыс түрін таңдап, динамометрдің көрсетуін оқыңыз.' },
+      { scene: 'A lift cabin: a dial spring balance with a mass hanging from the ceiling, a person, and the floors of the lift shaft', ph: 'Lift motion', a: 'Acceleration size a', ms2: 'm/s²', m: 'Mass', kg: 'kg', P: 'Weight P', N: 'N', need: 'Enter P.', ok: 'Read correctly!', bad: (p: string) => `Wrong. P = ${p} N.`, zoom: 'Spring balance (magnified)', Fel: 'Fel', tx: 't, s', py: 'P, N', v: 'Speed v, m/s', acc: 'Lift acceleration a, m/s²', up: 'up +', floor: 'floor', wl: 'Weightlessness!', col: { n: 'No.', p: 'Motion', m: 'm, kg', a: 'a, m/s²', P: 'P, N', th: 'm(g + a), N', k: 'n = P/mg', ch: 'Check' }, chart: 'Weight against the acceleration of the lift', start: 'Choose a kind of motion and read the spring balance.' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
     let pi = 0, a0 = 2, m = 3, sp = 0, pos = 0, tt = 0;
+    const hist: [number, number][] = [];
+    let clock = 0;
     const ph = () => PHASES[pi], acc = () => phaseAccel(ph().id, a0);
     const startSpeed = () => (ph().v === 0 ? 0 : ph().a === 0 ? 2 : ph().a * ph().v > 0 ? 0 : 4);
     const pS = c.select<string>({ label: S.ph, options: PHASES.map((p, i) => ({ value: String(i), text: p[c.lang] })), value: '0', onChange: (v) => { pi = Number(v); sp = startSpeed(); tt = 0; pE.clear(); } });
@@ -98,7 +101,7 @@ export default kit.defineLab({
     const face = (P: number) => dial(ctx, DX, DY, DR, P, 60, 1, 10, S.N, (v) => String(v));
     c.loop((dt) => {
       const p = ph(), a = acc(), P = weight(m, a), free = p.id === 'free';
-      tt += dt;
+      tt += dt; clock += dt;
       if (p.v !== 0) {
         sp += Math.abs(a) * dt * (p.a * p.v > 0 || free ? 1 : p.a === 0 ? 0 : -1);
         if (sp > (free ? 12 : 4) || sp < 0) sp = startSpeed();
@@ -125,24 +128,32 @@ export default kit.defineLab({
       const hy = DY + DR + 6, float = free ? 10 * Math.sin(tt * 2) + 14 : 0;
       kit.line(ctx, DX, hy, DX, hy + 8, D.metalDark, 2);
       const by = kit.weight(ctx, DX, hy + 4, `${m} ${S.kg}`, 34, 46);
-      // forces on the mass: gravity down, balance up
-      const fx = DX - 80, my2 = (hy + 12 + by) / 2;
-      kit.arrow(ctx, fx, my2, fx, my2 + m * G * 1.2, D.ac, 2.5, 9);
-      kit.txt(ctx, 'mg', fx - 8, my2 + m * G * 1.2 - 6, { size: 11, color: D.ac, align: 'right', weight: 600 });
-      if (P > 0.2) { kit.arrow(ctx, fx + 14, my2, fx + 14, my2 - P * 1.2, D.red, 2.5, 9); kit.txt(ctx, 'N', fx + 20, my2 - P * 1.2 + 6, { size: 11, color: D.red, align: 'left', weight: 600 }); }
+      // forces on the mass: gravity down from its centre, the balance pulls up at the hook
+      const bc = (hy + 12 + by) / 2;
+      kit.arrow(ctx, DX + 26, bc, DX + 26, bc + m * G * 1.1, D.ac, 2.5, 9);
+      kit.txt(ctx, 'mg', DX + 32, bc + m * G * 1.1 - 4, { size: 12, color: D.ac, align: 'left', weight: 700 });
+      if (P > 0.2) { kit.arrow(ctx, DX - 26, bc, DX - 26, bc - P * 1.1, D.red, 2.5, 9); kit.txt(ctx, S.Fel, DX - 32, bc - P * 1.1 + 8, { size: 12, color: D.red, align: 'right', weight: 700 }); }
       person(ctx, CX0 + CW - 50, CB - float, 118, '#4a6fa5', -1);
-      if (free) kit.txt(ctx, S.wl, CX0 + CW / 2, CB - 160, { size: 15, weight: 700, color: D.red, bg: 'rgba(255,255,255,0.85)' });
-      // magnifier and sensors
-      kit.inset(ctx, [DX - DR - 8, DY - DR - 8, 2 * DR + 16, 2 * DR + 16], [400, 30, 250, 250], () => face(P), S.zoom);
+      if (free) kit.txt(ctx, S.wl, CX0 + 90, CB - 40, { size: 15, weight: 700, color: D.red, bg: 'rgba(255,255,255,0.85)' });
+      kit.box(ctx, DX - DR - 10, DY - DR - 10, 2 * DR + 20, 2 * DR + 20, 'rgba(0,0,0,0)', 'rgba(29,43,216,0.5)', 2);
+      // the same dial, magnified
+      kit.txt(ctx, S.zoom, 525, 22, { size: 11, color: D.mute });
+      dialFace(ctx, 525, 150, 104, P, { max: 60, minor: 1, major: 10, fmt: (q) => String(q), unit: S.N });
+      // sensors
       readout(ctx, 680, 30, 200, S.v, c.n(v, 1));
       readout(ctx, 680, 92, 200, S.acc, c.n(a, 2));
       kit.txt(ctx, `(${S.up})`, 780, 156, { size: 11, color: D.mute });
-      kit.txtWrap(ctx, p[c.lang], 680, 184, 200, { size: 12, weight: 600, align: 'left' });
-      kit.line(ctx, 690, 280, 870, 280, D.rule, 1);
-      if (p.v !== 0) kit.arrow(ctx, 730, 280, 730, 280 - p.v * 40, D.green, 3, 10);
-      kit.txt(ctx, 'v', 744, 280 - p.v * 26, { size: 13, weight: 700, color: D.green, align: 'left' });
-      if (Math.abs(a) > 0.01) kit.arrow(ctx, 820, 280, 820, 280 - Math.sign(a) * Math.min(48, 8 + Math.abs(a) * 4), D.orange, 3, 10);
-      kit.txt(ctx, 'a', 834, 280 - Math.sign(a) * 26, { size: 13, weight: 700, color: D.orange, align: 'left' });
+      kit.txtWrap(ctx, p[c.lang], 680, 182, 200, { size: 13, weight: 600, align: 'left' });
+      kit.line(ctx, 690, 268, 870, 268, D.rule, 1);
+      if (p.v !== 0) kit.arrow(ctx, 730, 268, 730, 268 - p.v * 40, D.green, 3, 10);
+      kit.txt(ctx, 'v', 744, 268 - p.v * 26, { size: 13, weight: 700, color: D.green, align: 'left' });
+      if (Math.abs(a) > 0.01) kit.arrow(ctx, 820, 268, 820, 268 - Math.sign(a) * Math.min(44, 8 + Math.abs(a) * 4), D.orange, 3, 10);
+      kit.txt(ctx, 'a', 834, 268 - Math.sign(a) * 26, { size: 13, weight: 700, color: D.orange, align: 'left' });
+      // the balance reading over the last 12 s
+      hist.push([clock, P]); while (hist.length && hist[0][0] < clock - 12) hist.shift();
+      const t0 = Math.max(0, clock - 12);
+      plot(ctx, { x: 440, y: 330, w: 420, h: 104, xr: [t0, t0 + 12], yr: [0, 60], xStep: 2, yStep: 20, xLabel: S.tx, yLabel: S.py, fmt: (q) => c.n(q, 0), lines: [{ pts: hist, color: D.red, width: 2 }, { pts: [[t0, m * G], [t0 + 12, m * G]], color: D.mute, dash: [4, 4] }] });
+      kit.txt(ctx, 'mg', 866, 434 - (m * G / 60) * 104, { size: 11, color: D.mute, align: 'left' });
     });
     c.msg.say(S.start);
   },

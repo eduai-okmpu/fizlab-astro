@@ -36,3 +36,17 @@ export const units = (code: string): number => timeline(code).reduce((a, p) => a
 export const unitSec = (wpm: number): number => 1.2 / wpm;
 
 export const WORDS = { kk: ['SOS', 'FIZIKA', 'TOLQYN', 'DYBYS', 'RADIO', 'ATOM', 'MAGNIT', 'JARYQ'], en: ['SOS', 'WAVE', 'SOUND', 'RADIO', 'ATOM', 'LIGHT', 'PHONE', 'MAGNET'] };
+
+/** Transmission speed in words per minute from the unit τ (s): v = 1,2 / τ. */
+export const wpmFrom = (tau: number): number => 1.2 / tau;
+
+/** Units τ (s) used by the radio station: 6, 8, 10, 12 and 15 words per minute. */
+export const TAUS = [0.2, 0.15, 0.12, 0.1, 0.08];
+
+/** Start and end (s) of each "on" piece of a message that begins at t0 with unit τ. */
+export function pulses(code: string, t0: number, tau: number): [number, number][] {
+  const out: [number, number][] = [];
+  let p = 0;
+  for (const s of timeline(code)) { if (s.on) out.push([t0 + p * tau, t0 + (p + s.u) * tau]); p += s.u; }
+  return out;
+}
