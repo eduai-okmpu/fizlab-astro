@@ -8,6 +8,7 @@
 import * as T from 'three';
 import { makeParts } from './parts';
 import { addMore } from './more';
+import { contact, dust, finish } from './look';
 
 const PI = Math.PI;
 let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -32,7 +33,7 @@ function envMap(pm, dim) {
   const s = new T.Scene(), geo = new T.SphereGeometry(30, 32, 16), col = [], a = new T.Color('#c3c8ca'), b = new T.Color('#94785f'), p = geo.attributes.position;
   for (let i = 0; i < p.count; i++) { const c = b.clone().lerp(a, T.MathUtils.clamp(p.getY(i) / 24 + .5, 0, 1)); col.push(c.r, c.g, c.b); }
   geo.setAttribute('color', new T.Float32BufferAttribute(col, 3)); s.add(new T.Mesh(geo, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
-  for (const [x, y, z, w, h, c, i] of [[-8, 5, 3, 6, 7, '#fff3df', 9], [7, 6, 4, 3, 5, '#cfe2ff', 2.2], [0, 11, 0, 8, 5, '#fff', 2]]) { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 2, 0); s.add(m); }
+  for (const [x, y, z, w, h, c, i] of [[-8, 6.7, 3, 6, 3.1, '#fff3df', 11], [-8, 3.3, 3, 6, 3.1, '#fff3df', 9], [8, 5, 5, .9, 9, '#e2eeff', 6], [-3, 5, 11, .5, 8, '#fff', 3.5], [0, 11, 0, 8, 5, '#fff', 2.4], [3.5, 3, 10, 3, 9, '#2a2622', 1], [-6, 2, 9, 2, 8, '#2a2622', 1], [0, -5, 0, 26, 26, '#7a4d2c', 1]]) { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 2, 0); s.add(m); }
   return pm.fromScene(s, .015).texture;
 }
 
@@ -41,8 +42,14 @@ function makeBoard(scene, cfg) {
   const w = cfg.w, h = cfg.h, PX = 1500, PY = Math.round(1500 * h / w);
   const tex = canvasTex(PX, PY, () => {});
   const grp = new T.Group(); grp.position.set(cfg.x, cfg.y, -2.82); scene.add(grp);
-  const frame = new T.Mesh(new T.BoxGeometry(w + .2, h + .2, .1), new T.MeshStandardMaterial({ color: '#6f4522', roughness: .5 })); frame.castShadow = true; frame.receiveShadow = true; grp.add(frame);
+  const frame = new T.Mesh(new T.BoxGeometry(w + .2, h + .2, .1), finish(new T.MeshPhysicalMaterial({ color: '#7d4f28', roughness: .48, clearcoat: .4, clearcoatRoughness: .3 }), 'wood')); frame.castShadow = true; frame.receiveShadow = true; grp.add(frame);
   const face = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: tex, toneMapped: false })); face.position.z = .056; grp.add(face);
+  /* chalk ledge with chalk and a sponge */
+  const put = (g, m, x, y, z) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; grp.add(o); return o; }, led = put(new T.BoxGeometry(w * .5, .05, .2), frame.material, w * .12, -h / 2 - .12, .12); void led; put(new T.BoxGeometry(w * .5, .05, .03), frame.material, w * .12, -h / 2 - .085, .215);
+  [['#fbfaf4', -.05], ['#ffd45e', .09], ['#ff9a7c', .2]].forEach(([c, x], i) => { const o = put(new T.CylinderGeometry(.022, .022, .2 - i * .04, 14), new T.MeshStandardMaterial({ color: c, roughness: .95 }), w * .12 + x * 3 - .2, -h / 2 - .072, .13); o.rotation.set(PI / 2, 0, PI / 2 + i * .12); });
+  put(new T.BoxGeometry(.34, .07, .13), new T.MeshStandardMaterial({ color: '#3f6fb0', roughness: 1 }), w * .12 + w * .2 - .1, -h / 2 - .06, .12); put(new T.BoxGeometry(.34, .03, .13), new T.MeshStandardMaterial({ color: '#d9b36a', roughness: .8 }), w * .12 + w * .2 - .1, -h / 2 - .01, .12);
+  /* slate with old chalk marks, painted once */
+  const slate = document.createElement('canvas'); slate.width = PX; slate.height = PY; { const g = slate.getContext('2d'), q = g.createRadialGradient(PX * .35, PY * .2, 60, PX * .5, PY * .5, PX * .75); q.addColorStop(0, '#1d5446'); q.addColorStop(1, '#123a31'); g.fillStyle = q; g.fillRect(0, 0, PX, PY); let sd = 77; const R = () => (sd = sd * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 26; i++) { g.save(); g.translate(R() * PX, R() * PY); g.rotate(-.25 + R() * .3); const L = 200 + R() * 520, H = 24 + R() * 60, b = g.createLinearGradient(0, -H, 0, H); b.addColorStop(0, 'rgba(230,245,238,0)'); b.addColorStop(.5, `rgba(230,245,238,${.012 + R() * .022})`); b.addColorStop(1, 'rgba(230,245,238,0)'); g.fillStyle = b; g.fillRect(-L / 2, -H, L, H * 2); g.restore(); } for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(235,248,242,${R() * .06})`; g.fillRect(R() * PX, R() * PY, 1 + R() * 3, 1 + R() * 2); } }
   let last = '', wait = 0;
   const F = '"Golos Text",system-ui,sans-serif';
   const fit = (g, s, x, y, size, max, weight = 700, align = 'left') => { g.textAlign = align; g.font = `${weight} ${size}px ${F}`; const m = g.measureText(s).width; if (m > max) g.font = `${weight} ${Math.max(18, size * max / m)}px ${F}`; g.fillText(s, x, y); };
@@ -53,7 +60,7 @@ function makeBoard(scene, cfg) {
       wait -= dt; if (wait > 0) return;
       const key = JSON.stringify(rows) + (graph ? JSON.stringify([graph.x, graph.y, graph.dots, graph.key ?? graph.lines.map((l) => l.pts?.length)]) : '');
       if (key === last) return; last = key; wait = .1;
-      const g = tex.g; g.fillStyle = '#17443a'; g.fillRect(0, 0, PX, PY);
+      const g = tex.g; g.drawImage(slate, 0, 0);
       const gw = graph ? PX * .4 : 0, W = PX - gw - 70, n = rows.length, cols = n > 3 ? 2 : 1, R = Math.ceil(n / cols), rh = (PY - 50) / R;
       const one = cols === 1 && R > 1, mw = W / cols - 46; let vs = one ? Math.min(rh * .72, 150) : Math.min(rh * .6, 165), ls = one ? Math.min(rh * .42, 74) : Math.min(rh * .27, 60);
       const room = one ? mw * .42 : mw; g.font = `700 ${vs}px ${F}`; vs *= Math.max(.66, Math.min(1, ...rows.map((q) => room / g.measureText(q[1]).width))); g.font = `500 ${ls}px ${F}`; ls *= Math.min(1, ...rows.map((q) => (one ? mw * .56 : mw) / g.measureText(q[0]).width));
@@ -102,19 +109,19 @@ export async function createRoom(host, build, get, env) {
   const inv = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), fr = new T.Group(); fr.position.copy(sun.position).lerp(sun.target.position, .3); fr.lookAt(sun.target.position); scene.add(fr);
   for (const [x, y, w, h] of [[0, 9.6, 40, 9.4], [0, -9.6, 40, 9.4], [-10.4, 0, 14, 40], [10.4, 0, 14, 40], [0, .75, 8, .2], [-1.6, 0, .2, 10], [1.3, 0, .2, 10]]) { const m = new T.Mesh(new T.BoxGeometry(w, h, .1), inv); m.position.set(x, y, 0); m.castShadow = true; fr.add(m); }
   const map = woodTex(false), bump = woodTex(true);
-  const table = k.box(17, .34, 6.2, new T.MeshPhysicalMaterial({ map, bumpMap: bump, bumpScale: 1.2, roughness: .42, clearcoat: .35, clearcoatRoughness: .28 }), 0, -.17, .5, scene, .07); table.castShadow = false;
+  const table = k.box(17, .34, 6.2, new T.MeshPhysicalMaterial({ map, bumpMap: bump, bumpScale: 1.2, roughness: .42, clearcoat: .35, clearcoatRoughness: .28 }), 0, -.177, .5, scene, .07); table.castShadow = false; table.layers.disable(1);
   const pl = canvasTex(512, 512, (g) => { g.fillStyle = '#888'; g.fillRect(0, 0, 512, 512); seed = 9; for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${rnd() > .5 ? '255,255,255' : '0,0,0'},.05)`; g.beginPath(); g.ellipse(rnd() * 512, rnd() * 512, 4 + rnd() * 22, 2 + rnd() * 7, rnd() * 3, 0, 7); g.fill(); } }, false); pl.wrapS = pl.wrapT = T.RepeatWrapping; pl.repeat.set(7, 5);
   const wall = new T.Mesh(new T.PlaneGeometry(50, 28), new T.MeshStandardMaterial({ color: dim ? '#8d877c' : '#d8d0c1', roughness: .95, bumpMap: pl, bumpScale: 2.2 })); wall.position.set(0, 4, -2.9); wall.receiveShadow = true; scene.add(wall);
   /* on a phone the board grows upwards so the numbers can be read at a glance */
   if ((host.clientWidth || 600) < 620) {
     if (cfg.board.y === 3.95) { cfg.board = { x: 0, y: 4.75 - 3.4 * (Math.tan(cfg.pitch) - .141), w: 8.3, h: 3.5 }; cfg.w = 9.1; cfg.h = 8.6; cfg.y = 2.75; }
-    else { const b = cfg.board, w = Math.min(6.1, b.w * 1.15); cfg.board = { ...b, x: b.x - (w - b.w) * .3, w, h: b.h * 1.25, y: b.y + b.h * .1 }; }
+    else { const b = cfg.board, w = Math.min(6.1, b.w * 1.15); cfg.board = { ...b, x: b.x + (w - b.w) * .1, w, h: b.h * 1.25, y: b.y + b.h * .1 }; }
   } else if (cfg.board.y === 3.95) cfg.board = { ...cfg.board, y: 3.95 - 3.4 * (Math.tan(cfg.pitch) - .141) }; // seen from above, the wall slides up
-  const board = makeBoard(scene, cfg.board);
+  const board = makeBoard(scene, cfg.board), small = (host.clientWidth || 600) < 620, soft = contact(renderer, scene, { size: small ? 256 : 512, opacity: dim ? .5 : .62 }), motes = dust(scene, dim); let turn = 0, every = small ? 3 : 2;
 
   /* camera */
   const cs = { yaw: cfg.yaw - .4, pitch: cfg.pitch + .06, x: cfg.x, y: cfg.y, h: cfg.h * .85, w: cfg.w * .85 }, cg = { yaw: cfg.yaw, pitch: cfg.pitch };
-  let W = 1, H = 1, dpr = Math.min(1.75, devicePixelRatio || 1), close = false, upp = .01, dead = false, vis = true, thumb = false;
+  let W = 1, H = 1, dpr = Math.min(2, devicePixelRatio || 1), close = false, upp = .01, dead = false, vis = true, thumb = false;
   const ray = new T.Raycaster(), v2 = new T.Vector2();
   const size = () => { W = host.clientWidth || 600; H = host.clientHeight || 400; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); };
   function camera(dt) {
@@ -132,15 +139,15 @@ export async function createRoom(host, build, get, env) {
   const noScroll = (e) => { const t = e.touches[0]; if (hit(t)) e.preventDefault(); }; cv.addEventListener('touchstart', noScroll, { passive: false });
 
   let last = performance.now(), sum = 0, cnt = 0, time = 0;
-  const tick = (dt) => { time += dt; k.time = time; const r = update(dt, time); if (test && window.__k3) window.__k3.out = r; if (r) board.show(r.rows, r.graph, dt); camera(dt); };
-  const frame = (now) => { if (dead) return; const raw = (now - last) / 1000; last = now; if (!vis || cv.clientWidth === 0) return; tick(Math.min(.05, Math.max(.001, raw))); renderer.render(scene, cam); if (raw < .5) { sum += raw; if (++cnt === 40) { if (sum / 40 > .027 && dpr > .7) { dpr = Math.max(.7, dpr * .82); size(); } sum = cnt = 0; } } };
+  const tick = (dt) => { time += dt; k.time = time; const r = update(dt, time); if (test && window.__k3) window.__k3.out = r; if (r) board.show(r.rows, r.graph, dt); motes(time); camera(dt); if (turn++ % every === 0) soft.update(); };
+  const frame = (now) => { if (dead) return; const raw = (now - last) / 1000; last = now; if (!vis || cv.clientWidth === 0) return; tick(Math.min(.05, Math.max(.001, raw))); renderer.render(scene, cam); if (raw < .5) { sum += raw; if (++cnt === 40) { if (sum / 40 > .027 && dpr > .7) { dpr = Math.max(.7, dpr * .82); every = Math.min(12, every * 2); size(); } sum = cnt = 0; } } };
   const ro = new ResizeObserver(() => { size(); if (test) renderer.render(scene, cam); }); ro.observe(host);
   const io = new IntersectionObserver((e) => { vis = e[0].isIntersecting; }); io.observe(host);
   size(); if (still || test) { Object.assign(cs, cfg, cg); }
-  if (test) window.__k3 = { get, w: cfg.near.w, h: cfg.near.h, x: cfg.near.x, step(n, o = {}) { thumb = !!o.thumb; if (o.view) Object.assign(cfg.near, o.view); board.grp.visible = !thumb; if (thumb) { cg.yaw = cs.yaw = cfg.near.yaw ?? -.3; cg.pitch = cs.pitch = cfg.near.pitch ?? .2; Object.assign(cs, { x: cfg.near.x, y: cfg.near.y, h: cfg.near.h, w: cfg.near.w }); } for (let i = 0; i < n; i++) tick(1 / 30); size(); camera(0); renderer.render(scene, cam); return renderer.info.render.triangles; } };
+  if (test) window.__k3 = { get, w: cfg.near.w, h: cfg.near.h, x: cfg.near.x, step(n, o = {}) { thumb = !!o.thumb; if (o.view) Object.assign(cfg.near, o.view); board.grp.visible = !thumb; if (thumb) { cg.yaw = cs.yaw = cfg.near.yaw ?? -.3; cg.pitch = cs.pitch = cfg.near.pitch ?? .2; Object.assign(cs, { x: cfg.near.x, y: cfg.near.y, h: cfg.near.h, w: cfg.near.w }); } every = 1e9; turn = 1; for (let i = 0; i < n; i++) tick(1 / 30); size(); camera(0); soft.update(); renderer.render(scene, cam); return renderer.info.render.triangles; } };
   else renderer.setAnimationLoop(frame);
   return {
     zoom(on) { close = on; },
-    destroy() { dead = true; renderer.setAnimationLoop(null); ro.disconnect(); io.disconnect(); scene.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material].flat()) { m?.map?.dispose(); m?.dispose?.(); } }); pm.dispose(); renderer.dispose(); cv.remove(); },
+    destroy() { dead = true; renderer.setAnimationLoop(null); ro.disconnect(); io.disconnect(); scene.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material].flat()) { m?.map?.dispose(); m?.dispose?.(); } }); pm.dispose(); soft.dispose(); renderer.dispose(); cv.remove(); },
   };
 }
