@@ -109,6 +109,7 @@ export default kit.defineLab({
       kit.box(ctx, x - w / 2, -8 - h, w, h, color, D.line, 3);
       ctx.save(); ctx.translate(x, -8 - h / 2); ctx.rotate(-ang); kit.txt(ctx, label, 0, 0, { size: 12, weight: 700, color: '#fff' }); ctx.restore();
     };
+    c.view3d(() => ({ mode, left: left(), d1, m2, d2, ang, free }));
     c.loop((dt) => {
       const target = free ? dir() * LIM : 0;
       if (free && dir() !== 0) { om += Math.sign(target - ang) * 1.6 * dt; ang += om * dt; if ((dir() > 0 && ang >= target) || (dir() < 0 && ang <= target)) { ang = target; om = 0; } }

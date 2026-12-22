@@ -132,6 +132,7 @@ export default kit.defineLab({
       if (pts[grab].x !== nx || pts[grab].y !== ny) { pts[grab].x = nx; pts[grab].y = ny; clear(); }
     });
 
+    c.view3d(() => ({ q1, q2, mode, pts, E: Emag(), dir: Edir() }));
     c.loop(() => {
       st.begin();
       I.grid(ctx, GX, GY, NX * PX, NY * PX, PX, { major: 5, label: (i) => String(i) });

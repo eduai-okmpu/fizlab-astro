@@ -113,6 +113,7 @@ export default kit.defineLab({
       probe.x = kit.clamp(x, PL + 10, PR - 10); probe.y = kit.clamp(y, TOP + 20, BOT - 20);
     });
 
+    c.view3d(() => ({ mat: mat(), k, probe, E: reading(), U: U(), box: [SX1, SX2, TOP, BOT] }));
     c.loop((_, t) => {
       st.begin();
       const m = mat(), cond = !Number.isFinite(m.eps), sTop = slabTop();

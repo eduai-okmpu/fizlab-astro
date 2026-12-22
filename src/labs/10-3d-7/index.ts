@@ -118,6 +118,7 @@ export default kit.defineLab({
     const chG = c.chart({ title: S.chG, xLabel: c.t('U, В', 'U, V'), yLabel: c.t('I, мкА', 'I, µA'), x: [0, 400], y: [0, 40], autoY: true, legend: true });
 
     const parts = Array.from({ length: 40 }, (_, i) => ({ x: (i * 53) % 230, y: (i * 37) % 80, s: 0.7 + ((i * 13) % 10) / 15 }));
+    c.view3d(() => ({ dev, hl, il, U, now: now() }));
     c.loop((dt) => {
       const r = now(), rg = RANGES[ri];
       const f = dev === 'vac' ? r.I / 0.02 : Math.min((r.I * 1e6) / 30, 1);

@@ -95,6 +95,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('I, А', 'I, A'), yLabel: c.t('F, мН', 'F, mN'), x: [0, 5], y: [0, 20], autoY: true, legend: true });
     const series = LS.map((x, i) => chart.add({ name: `L = ${c.n(x * 100, 0)} ${c.t('см', 'cm')}`, color: COLS[i], points: [], dots: true }));
 
+    c.view3d(() => ({ mag: mag(), L: L(), I, dir, dm: shown() }));
     c.loop((dt) => {
       const F = ampere(mag().B, I, L()) * dir;
       shownF += (F - shownF) * Math.min(1, dt * 6);

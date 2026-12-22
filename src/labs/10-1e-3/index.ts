@@ -105,6 +105,7 @@ export default kit.defineLab({
     chart.draw();
 
     const PX0 = 450, PY0 = 430, PW = 410, PH = 190;
+    c.view3d(() => ({ earth, mf, u, t, running, v: vNow(), tb: tb() }));
     c.loop((dt, T) => {
       if (running) {
         t += dt * TS;

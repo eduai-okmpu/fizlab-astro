@@ -109,6 +109,7 @@ export default kit.defineLab({
       ctx.stroke(); ctx.restore();
       kit.circle(ctx, X(r), y0 - kit.clamp(f(r), lo, hi) * k, 5, color, '#fff', 1.5);
     };
+    c.view3d(() => ({ A: A(), r, eps: eps(), U: U(r), F: F(r), Uf: U }));
     c.loop((dt) => {
       if (free) {
         const m = A().mass * AMU, n = 40, h = (dt * TS) / n;

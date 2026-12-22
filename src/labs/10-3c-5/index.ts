@@ -96,6 +96,7 @@ export default kit.defineLab({
     ]);
 
     const paths: B.Pt[][] = [[[240, 330], [70, 330], [70, 70], [240, 70]], [[240, 330], [410, 330], [410, 70], [240, 70]], [[240, 70], [240, 330]]];
+    c.view3d(() => ({ E1, E2, R1, R2, R3, cur: cur() }));
     c.loop((dt) => {
       const s = cur(), I = [s.I1, s.I2, s.I3];
       st.begin();

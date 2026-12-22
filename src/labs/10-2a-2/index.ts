@@ -99,6 +99,7 @@ export default kit.defineLab({
     chart.draw();
     restart();
 
+    c.view3d(() => ({ T, g: GASES[gi], ps: gas.ps, gas, vMax: vMax(), acc }));
     c.loop((dt) => {
       gas.step(Math.min(dt, 0.03), true);
       age += dt;

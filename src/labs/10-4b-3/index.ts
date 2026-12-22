@@ -115,6 +115,7 @@ export default kit.defineLab({
       if (ev) scopeTrace(ctx, SC, curve, '#2b8a3e', true);
     };
 
+    c.view3d(() => ({ coil: coil(), R: R(), closed, ev, tEv, I: coilI() }));
     c.loop((dt) => {
       if (ev) tEv += dt;
       const Im = EMF / R(), i2 = coilI(), i1 = ev === 'on' ? Im : ev === 'off' ? -i2 : 0;

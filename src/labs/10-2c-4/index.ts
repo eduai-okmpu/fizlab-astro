@@ -110,6 +110,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: `V, ${Lu}`, yLabel: `p, ${kPa}`, x: [0, 8], y: [0, 300], autoY: true, legend: true });
     const series = PROCS.map((_, i) => chart.add({ name: S.names[i], color: COLS[i], points: [], dots: true }));
 
+    c.view3d(() => ({ o: { ...o }, V, p: p() }));
     c.loop((_dt, T) => {
       st.begin();
       Vs += (V - Vs) * 0.15;

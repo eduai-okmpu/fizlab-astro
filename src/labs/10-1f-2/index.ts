@@ -113,6 +113,7 @@ export default kit.defineLab({
       // the scale counts from the pipe axis, so it starts at the top of the pipe (4 cm)
       kit.scale(ctx, { x: x + 9, y: AX - 4 * PXH, from: 4, to: 70, px: PXH, minor: 1, major: 10, vertical: true, side: 1, tick: 7, size: 9 });
     };
+    c.view3d(() => ({ Q, d2, v1: v1(), v2: v2(), h1: h1(), h2: h2() }));
     c.loop((dt) => {
       const target = [h1(), h2(), h1()];
       shown.forEach((v, i) => (shown[i] = v + (target[i] - v) * Math.min(1, dt * 3)));

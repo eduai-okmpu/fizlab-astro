@@ -116,6 +116,7 @@ export default kit.defineLab({
       }
     };
 
+    c.view3d(() => ({ city: city(), N: N(), I, dir, a: alpha() }));
     c.loop((dt) => {
       [ang, w] = needleStep(ang, w, (alpha() * Math.PI) / 180, dt, 26, 2.2);
       st.begin();

@@ -100,6 +100,7 @@ export default kit.defineLab({
     chart.draw();
 
     const dyn = (bx: number, by: number, k = 1) => springBalance(ctx, bx + 9, by, 0, Fb(), { max: 1, minor: 0.02, major: 0.2, len: 160, fmt: (v) => c.n(v, 1), unit: S.N, k });
+    c.view3d(() => ({ m, R, phi, tm, state, T: T(), F: Fb() }));
     c.loop((dt) => {
       if (state === 'run') {
         tm += dt * FAST; phi += (2 * Math.PI * dt * FAST) / T();

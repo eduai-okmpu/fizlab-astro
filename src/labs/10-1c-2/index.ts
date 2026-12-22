@@ -112,6 +112,7 @@ export default kit.defineLab({
       }
       kit.circle(ctx, x, y, 2.5, D.ink, null);
     };
+    c.view3d(() => ({ b: b(), ang, s, x, v, tg, tm, state }));
     c.loop((dt) => {
       const a = accel(ang, b().k), end = (L - 14 - S0 - 2 * RB) / PX;
       if (state === 'run') {

@@ -99,6 +99,7 @@ export default kit.defineLab({
     chart.draw();
     reset();
 
+    c.view3d(() => ({ k: k(), m, x, s, v, state, dt0 }));
     c.loop((dt) => {
       if (state === 'run') {
         for (let i = 0; i < 10; i++) {

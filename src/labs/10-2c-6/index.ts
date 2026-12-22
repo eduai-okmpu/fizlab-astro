@@ -102,6 +102,7 @@ export default kit.defineLab({
     // refrigerant flow: compressor → condenser (top) → expansion valve → evaporator (bottom) → compressor
     const path: B.Pt[] = [[LOOP.x2, LOOP.y2], [LOOP.x2, LOOP.y1], [LOOP.x1, LOOP.y1], [LOOP.x1, LOOP.y2], [LOOP.x2, LOOP.y2]];
 
+    c.view3d(() => ({ mode, t1, t2, time, running, E: E() }));
     c.loop((_dt, T) => {
       st.begin();
       const pump = mode === 'pump';

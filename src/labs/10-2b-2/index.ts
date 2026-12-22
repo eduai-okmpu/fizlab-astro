@@ -149,6 +149,7 @@ export default kit.defineLab({
       kit.txt(ctx, mm, x + w - 22, y + 14, { size: 11, color: D.mute });
     };
 
+    c.view3d(() => ({ t1, t2, d, stage, l: l(), Ta }));
     c.loop((dt) => {
       const target = stage ? kelvin(t2) : kelvin(t1);
       Ta = target + (Ta - target) * Math.exp(-dt / 2.5);

@@ -112,6 +112,7 @@ export default kit.defineLab({
     chart.draw();
     refill();
 
+    c.view3d(() => ({ g: GASES[gi], V, m, T: T(), p: p(), tNow }));
     c.loop((dt) => {
       const before = T();
       tNow = tSet + (tNow - tSet) * Math.exp(-dt / 1.5);

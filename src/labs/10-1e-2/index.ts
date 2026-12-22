@@ -115,6 +115,7 @@ export default kit.defineLab({
       if (label) kit.txt(ctx, label, (from[0] + to[0]) / 2 + side * nx * 13, (from[1] + to[1]) / 2 + side * ny * 13, { size: 12, color: col, weight: 600 });
       return to;
     };
+    c.view3d(() => ({ m1, m2, p1, p2, w1, w2, v1, b, e, running }));
     c.loop((dt) => {
       if (running) {
         for (let i = 0; i < 8; i++) {

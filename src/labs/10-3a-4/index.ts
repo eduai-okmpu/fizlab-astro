@@ -118,6 +118,7 @@ export default kit.defineLab({
       changed();
     });
 
+    c.view3d(() => ({ shape, ch, sf, Phi: Phi(), qIn: qIn() }));
     c.loop(() => {
       st.begin();
       I.grid(ctx, GX, GY, NX * PX, NY * PX, PX, { major: 5, label: (i) => String(i) });

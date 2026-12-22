@@ -98,6 +98,7 @@ export default kit.defineLab({
     };
     chart.draw();
 
+    c.view3d(() => ({ L: L(), d, v, Re: Re(), kind: kind() }));
     c.loop((dt, T) => {
       const re = Re(), k = kind(), mix = kit.clamp((re - RE_LAM) / (RE_TURB - RE_LAM), 0, 1), turb = re >= RE_TURB;
       const vis = 50 + 260 * Math.min(1, v); // px/s of the mean flow on screen

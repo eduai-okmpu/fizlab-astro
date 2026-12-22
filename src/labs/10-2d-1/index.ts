@@ -106,6 +106,7 @@ export default kit.defineLab({
     });
     st.canvas.addEventListener('pointerleave', () => { hover = -1; });
 
+    c.view3d(() => ({ t, phi, td, Tc, blowing, pi }));
     c.loop((dt, T) => {
       Tc += blowing ? -0.35 * dt : (t - Tc) * Math.min(1, dt * 0.08);
       Tc = Math.max(TH.min + 0.5, Tc);

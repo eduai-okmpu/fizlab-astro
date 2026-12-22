@@ -97,6 +97,7 @@ export default kit.defineLab({
     const big = { max: 6, minor: 0.1, major: 1, len: 180, fmt: (v: number) => c.n(v, 0), unit: S.N };
     const d3 = (k = 1) => springBalance(ctx, RC[0] - 34, RC[1], Math.PI, resultant(sh[0], sh[1], sh[2]), { ...big, k });
     const thread = (p: [number, number], q: [number, number]) => kit.line(ctx, ...p, ...q, D.ink, 1.3);
+    c.view3d(() => ({ F1, F2, al, R: R() }));
     c.loop((dt) => {
       const k = Math.min(1, dt * 5);
       sh = [sh[0] + (F1 - sh[0]) * k, sh[1] + (F2 - sh[1]) * k, sh[2] + (al - sh[2]) * k];

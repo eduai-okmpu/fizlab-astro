@@ -142,6 +142,7 @@ export default kit.defineLab({
     };
 
     let said = false;
+    c.view3d(() => ({ tube: tube(), d, state, t, vt: vt(), T, i: iAt }));
     c.loop((dt) => {
       if (state === 'run') { t += dt; if (fallen(t, vt()) >= STOP) state = 'done'; }
       if (state === 'done' && !said) { said = true; c.msg.say(S.done); }

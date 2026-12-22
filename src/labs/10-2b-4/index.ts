@@ -100,6 +100,7 @@ export default kit.defineLab({
     chart.draw();
     const tho = () => ({ x: 268, top: 110, bottom: 320, t: Tw, min: -10, max: 110, minor: 1, major: 10 });
 
+    c.view3d(() => ({ Tw, Tg, p: shown, target }));
     c.loop((dt) => {
       Tw = target + (Tw - target) * Math.exp(-dt / 3);
       Tg = Tw + (Tg - Tw) * Math.exp(-dt / 1.5);

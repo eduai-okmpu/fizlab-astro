@@ -101,6 +101,7 @@ export default kit.defineLab({
     const dots = chart.add({ name: '', color: D.red, points: [], dots: true });
     chart.draw();
 
+    c.view3d(() => ({ L: L(), r: r(), y, tf, t1, t2, v: vT() }));
     c.loop((dt) => {
       watch.tick(dt);
       if (y >= 0) {

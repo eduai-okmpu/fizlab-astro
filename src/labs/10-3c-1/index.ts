@@ -103,6 +103,7 @@ export default kit.defineLab({
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('U, В', 'U, V'), yLabel: c.t('I, А', 'I, A'), x: [0, 6], y: [0, 0.6], legend: true });
 
+    c.view3d(() => ({ R: RX[ri], ri, k, closed, U: U(), I: I() }));
     c.loop((dt) => {
       shownI += (I() - shownI) * Math.min(1, dt * 6); shownU += (U() - shownU) * Math.min(1, dt * 6);
       phase += I() * 150 * dt;

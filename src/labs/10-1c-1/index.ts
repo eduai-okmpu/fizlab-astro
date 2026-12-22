@@ -119,6 +119,7 @@ export default kit.defineLab({
       force(ctx, base[0] - 18 * u[0], base[1] - 18 * u[1], -u[0] * K * fr, -u[1] * K * fr, D.orange, S.fr, { size: 12, off: 20 });
       kit.txt(ctx, moving ? 'F = μN' : 'F ≤ μ₀N', x + w - 10, y + h - 13, { size: 12, align: 'right', color: D.orange, weight: 600 });
     };
+    c.view3d(() => ({ b: b(), ang, s, x, v, tg, tm, state }));
     c.loop((dt) => {
       const a = accel(ang, b().mu, b().mus), end = (L - 14 - S0 - BW) / PX;
       if (state === 'run') {

@@ -104,6 +104,7 @@ export default kit.defineLab({
     const ions: [number, number][] = [];
     for (let i = 0; i < 12; i++) for (let j = 0; j < 3; j++) ions.push([LX + 40 + i * 52, LY + 40 + j * 36]);
     const el = Array.from({ length: 16 }, (_, i) => ({ x: LX + 10 + ((i * 97) % (LW - 20)), y: LY + 26 + ((i * 41) % (LH - 40)), vy: 0 }));
+    c.view3d(() => ({ sid, T, R: R(), U: Uuv() }));
     c.loop((dt) => {
       time += dt;
       const s = sample(sid), r = R(), sc = r === 0, amp = 5 * Math.sqrt(T / 300), range = RANGES[rg];

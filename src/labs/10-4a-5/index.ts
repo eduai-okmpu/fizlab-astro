@@ -114,6 +114,7 @@ export default kit.defineLab({
       pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
     };
 
+    c.view3d(() => ({ U, I, dir, r: r(), B: B() }));
     c.loop((dt) => {
       ph += dt * 1.2;
       st.begin();

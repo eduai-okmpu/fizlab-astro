@@ -112,6 +112,7 @@ export default kit.defineLab({
       poly(q, '#c5cad3');
       return q;
     };
+    c.view3d(() => ({ S: Scm, d: dmm, diel, C: Cpf() }));
     c.loop((dt) => {
       shown += (Cpf() - shown) * Math.min(1, dt * 5);
       const aT = Math.sqrt(Scm) * 14; sh += (aT - sh) * Math.min(1, dt * 6);

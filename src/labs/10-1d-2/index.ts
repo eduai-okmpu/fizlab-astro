@@ -188,6 +188,7 @@ export default kit.defineLab({
       void T;
       kit.circle(ctx, g.X((th * 180) / Math.PI), g.Y(G * comHeight(b, h, th)), 7, D.red, '#fff', 2);
     };
+    c.view3d(() => ({ cs: cs(), q, v, mode, th, free, blk: blk() }));
     c.loop((dt) => {
       if (mode === 1) { st.begin(); blockScene(dt); return; }
       if (pushed && !off) {

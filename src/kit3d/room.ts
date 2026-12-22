@@ -7,6 +7,7 @@
  */
 import * as T from 'three';
 import { makeParts } from './parts';
+import { addMore } from './more';
 
 const PI = Math.PI;
 let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -87,11 +88,11 @@ export async function createRoom(host, build, get, env) {
   const pm = new T.PMREMGenerator(renderer), scene = new T.Scene(), cam = new T.PerspectiveCamera(27, 1, .5, 90);
   const cfg = { w: 9.7, h: 5.7, x: 0, y: 2.2, yaw: -.16, pitch: .14, dim: false, board: { x: 0, y: 3.95, w: 7.6, h: 1.9 }, near: { x: 0, y: 1.35, h: 3.1, w: 5.2 } };
 
-  const k = makeParts(T, scene, canvasTex); Object.assign(k, { T, scene, cam, canvasTex, cfg, ...env, drags: [] });
+  const k = makeParts(T, scene, canvasTex); Object.assign(k, { T, scene, cam, canvasTex, cfg, ...env, drags: [] }); addMore(k, T);
   k.setup = (o) => { Object.assign(cfg, o); };
   /** Make a mesh draggable: fn gets the pointer moved in room units. */
   k.drag = (mesh, start, move, end) => { k.drags.push({ mesh, start, move, end }); };
-  const update = build(k, get);
+  const update = build(k, get); scene.traverse((o: any) => { if (o.material?.userData?.first) o.renderOrder = -1; });
 
   /* light: sun through the window, softer when the lab needs a dark room */
   const dim = cfg.dim; scene.background = new T.Color(dim ? '#4a4640' : '#d9d3c8'); scene.environment = envMap(pm, dim); scene.environmentIntensity = dim ? .34 : .95; renderer.toneMappingExposure = dim ? 1.05 : 1.2;
@@ -131,12 +132,12 @@ export async function createRoom(host, build, get, env) {
   const noScroll = (e) => { const t = e.touches[0]; if (hit(t)) e.preventDefault(); }; cv.addEventListener('touchstart', noScroll, { passive: false });
 
   let last = performance.now(), sum = 0, cnt = 0, time = 0;
-  const tick = (dt) => { time += dt; k.time = time; const r = update(dt, time); if (r) board.show(r.rows, r.graph, dt); camera(dt); };
+  const tick = (dt) => { time += dt; k.time = time; const r = update(dt, time); if (test && window.__k3) window.__k3.out = r; if (r) board.show(r.rows, r.graph, dt); camera(dt); };
   const frame = (now) => { if (dead) return; const raw = (now - last) / 1000; last = now; if (!vis || cv.clientWidth === 0) return; tick(Math.min(.05, Math.max(.001, raw))); renderer.render(scene, cam); if (raw < .5) { sum += raw; if (++cnt === 40) { if (sum / 40 > .027 && dpr > .7) { dpr = Math.max(.7, dpr * .82); size(); } sum = cnt = 0; } } };
   const ro = new ResizeObserver(() => { size(); if (test) renderer.render(scene, cam); }); ro.observe(host);
   const io = new IntersectionObserver((e) => { vis = e[0].isIntersecting; }); io.observe(host);
   size(); if (still || test) { Object.assign(cs, cfg, cg); }
-  if (test) window.__k3 = { w: cfg.near.w, step(n, o = {}) { thumb = !!o.thumb; if (o.view) Object.assign(cfg.near, o.view); board.grp.visible = !thumb; if (thumb) { cg.yaw = cs.yaw = cfg.near.yaw ?? -.3; cg.pitch = cs.pitch = cfg.near.pitch ?? .2; Object.assign(cs, { x: cfg.near.x, y: cfg.near.y, h: cfg.near.h, w: cfg.near.w }); } for (let i = 0; i < n; i++) tick(1 / 30); size(); camera(0); renderer.render(scene, cam); return renderer.info.render.triangles; } };
+  if (test) window.__k3 = { get, w: cfg.near.w, h: cfg.near.h, x: cfg.near.x, step(n, o = {}) { thumb = !!o.thumb; if (o.view) Object.assign(cfg.near, o.view); board.grp.visible = !thumb; if (thumb) { cg.yaw = cs.yaw = cfg.near.yaw ?? -.3; cg.pitch = cs.pitch = cfg.near.pitch ?? .2; Object.assign(cs, { x: cfg.near.x, y: cfg.near.y, h: cfg.near.h, w: cfg.near.w }); } for (let i = 0; i < n; i++) tick(1 / 30); size(); camera(0); renderer.render(scene, cam); return renderer.info.render.triangles; } };
   else renderer.setAnimationLoop(frame);
   return {
     zoom(on) { close = on; },

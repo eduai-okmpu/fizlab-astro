@@ -126,6 +126,7 @@ export default kit.defineLab({
       ctx.translate(ox - 12, dd / 2); ctx.rotate(-ang); kit.txt(ctx, 'd', 0, 0, { size: 14, weight: 700, color: D.ac, bg: 'rgba(255,255,255,0.85)' });
       ctx.restore();
     };
+    c.view3d(() => ({ b: b(), d: d(), T: T(), tm, state }));
     c.loop((dt) => {
       if (state === 'run') { tm += dt * FAST; if (tm >= N * T()) { tm = tRead(); state = 'done'; } }
       st.begin();

@@ -124,6 +124,7 @@ export default kit.defineLab({
     chart.draw();
 
     const turnsDrawn = (N: number) => 3 + 2 * Math.round(Math.log2(N / 100));
+    c.view3d(() => ({ N1, N2, U1, RL, U2: U2now() }));
     c.loop((_dt, t) => {
       const U2 = U2now(), rg = RANGES[ri], I1 = current1(U1, N1, N2, RL), I2 = current2(U1, N1, N2, RL);
       st.begin();

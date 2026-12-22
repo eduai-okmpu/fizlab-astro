@@ -109,6 +109,7 @@ export default kit.defineLab({
 
     const loopPath: B.Pt[] = [[200, 100], [350, 100], [350, 230], [60, 230], [60, 60], [150, 60]];
     const disPath: B.Pt[] = [[350, 230], [350, 100], [200, 100], [150, 140], [120, 140], [120, 230], [350, 230]];
+    c.view3d(() => ({ R, C, mode, t, U, T: T() }));
     c.loop((dt) => {
       if (mode !== 'idle' && !paused) {
         t += dt; U = uAt(t, U0, Uend(), T());

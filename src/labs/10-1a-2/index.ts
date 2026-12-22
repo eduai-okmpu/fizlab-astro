@@ -111,6 +111,7 @@ export default kit.defineLab({
       kit.line(ctx, x0, RY - hgt, x0, RY + 2, D.ink, 1); kit.line(ctx, x0 + len * PXMM, RY - hgt, x0 + len * PXMM, RY + 2, D.ink, 1);
       return x0;
     };
+    c.view3d(() => ({ blk: blk(), ei, e: edges(), mass: mass() }));
     c.loop(() => {
       st.begin();
       // the block in perspective with its edges named

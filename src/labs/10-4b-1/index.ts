@@ -103,6 +103,7 @@ export default kit.defineLab({
     const series = NS.map((n, i) => chart.add({ name: `N₂ = ${n}`, color: COLS[i], points: [], dots: true }));
 
     const mvPic = () => dial(ctx, MV, eNow * 1e3, RNG, { letter: S.mV, unit: S.mV, lang: c.lang });
+    c.view3d(() => ({ N2: NS[ni], I, e: eNow, rate }));
     c.loop((dt) => {
       let dIdt = 0;
       if (target !== null && dt > 0) {

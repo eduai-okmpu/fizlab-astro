@@ -113,6 +113,7 @@ export default kit.defineLab({
     chart.draw();
     choose('T');
 
+    c.view3d(() => ({ proc, ...now() }));
     c.loop((dt) => {
       const T1 = Tset + (Tg - Tset) * Math.exp(-dt / 1.2);
       gas.scale(Math.sqrt(T1 / Tg)); Tg = T1;

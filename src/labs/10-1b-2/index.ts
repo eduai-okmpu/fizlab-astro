@@ -121,6 +121,7 @@ export default kit.defineLab({
       if (old.length > 5) old.shift();
     };
     const ball = (x: number, y: number) => { kit.circle(ctx, x, y, BR, '#f08c00', '#a85d00', 1.2); kit.circle(ctx, x - 2, y - 2, 1.6, 'rgba(255,255,255,0.8)', null); };
+    c.view3d(() => ({ v0, ang, air, tm, flight, landed }));
     c.loop((dt) => {
       if (flight && !landed) { tm += dt * 1.2; if (tm >= flight.time) { tm = flight.time; landed = true; keep(); c.msg.say(S.read); } }
       st.begin();

@@ -107,6 +107,7 @@ export default kit.defineLab({
     chart.draw();
     restart();
 
+    c.view3d(() => ({ g: GASES[gi], N, V, T, ps: gas.ps, gas, p: pMeas() }));
     c.loop((dt) => {
       const h = Math.min(dt, 0.03), before = gas.hits;
       gas.step(h, false);

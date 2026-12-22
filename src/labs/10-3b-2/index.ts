@@ -105,6 +105,7 @@ export default kit.defineLab({
       B.meterSym(ctx, x1 + 8, y, x2 - 8, y, letter);
       B.node(ctx, x1, yTo); B.node(ctx, x2, yTo);
     };
+    c.view3d(() => ({ conn, C1, C2, U, pos, u1, u2 }));
     c.loop((dt) => {
       const [t1, t2] = pos === 'supply' ? voltages(conn, C1, C2, U) : [0, 0];
       u1 += (t1 - u1) * Math.min(1, dt * 4); u2 += (t2 - u2) * Math.min(1, dt * 4);

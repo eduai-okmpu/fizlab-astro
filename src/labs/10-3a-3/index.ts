@@ -113,6 +113,7 @@ export default kit.defineLab({
       P.x = nx; P.y = ny; eP.clear();
     });
 
+    c.view3d(() => ({ cfg, P, phi: phi(), ch: CHARGES[cfg] }));
     c.loop(() => {
       st.begin();
       I.grid(ctx, GX, GY, NX * PX, NY * PX, PX, { major: 5, label: (i) => String(i) });

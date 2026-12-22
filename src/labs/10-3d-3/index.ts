@@ -108,6 +108,7 @@ export default kit.defineLab({
     ]);
     const chart = c.chart({ title: S.chart, xLabel: 't, °C', yLabel: 'R/R₁', x: [20, 90], y: [0, 1.4], legend: true });
 
+    c.view3d(() => ({ sen, T, set, R: shown() }));
     c.loop((dt) => {
       T = approach(T, set, dt); time += dt;
       const heating = set - T > 0.3;

@@ -173,6 +173,7 @@ export default kit.defineLab({
       tag(ctx, S.slow, 30, 460, D.mute, 11);
     };
 
+    c.view3d(() => ({ mode, comm, n, U, w, th, ai, e: emfNow() }));
     c.loop((dt) => {
       if (mode === 'gen') th += (2 * Math.PI * n * dt) / SLOW;
       else {

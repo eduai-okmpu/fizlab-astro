@@ -91,6 +91,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('t, с', 't, s'), yLabel: 'T, °C', x: [0, 1200], y: [0, 100], legend: true });
     const series = SUBSTANCES.map((x, i) => chart.add({ name: x[c.lang], color: ['#2f6fdf', '#0b7285', '#d9822b', '#5c6370'][i], points: [], dots: true }));
 
+    c.view3d(() => ({ sub: sub(), Hq, t, run, T: Tnow() }));
     c.loop((dt, Tt) => {
       if (run) {
         let left = dt * SPEED;

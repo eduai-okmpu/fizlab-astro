@@ -101,6 +101,7 @@ export default kit.defineLab({
         ctx.fillStyle = `rgba(${color[0]},${color[1]},${color[2]},${Math.min(0.92, g)})`; ctx.fillRect(x, SY + 10, 2, SH - 20);
       }
     };
+    c.view3d(() => ({ T, n, hot, dose, ang, sh: shape() }));
     c.loop((dt) => {
       if (hot) { dose = Math.min(1, dose + dt * 0.25); if (n === 0) ref = Math.min(1, ref + dt * 0.25); }
       ang += 2 * Math.PI * (n / 25) * dt;

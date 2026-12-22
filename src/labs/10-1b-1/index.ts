@@ -93,6 +93,7 @@ export default kit.defineLab({
     const meas = chart.add({ name: S.meas, color: '#2f6fdf', points: [], dots: true });
     chart.draw();
 
+    c.view3d(() => ({ ang, s, x, v, tg, tm, state }));
     c.loop((dt) => {
       const a = accel(ang), end = (L - S0 - 20) / PX;
       if (state === 'run') {

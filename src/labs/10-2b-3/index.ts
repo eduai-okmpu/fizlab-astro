@@ -103,6 +103,7 @@ export default kit.defineLab({
     const px = SL / SMAX;
     E.drag(st, (x, y) => Math.abs(y - SY) < 40 && x > SX + V * px + SL - 5 && x < SX + V * px + SL + 35, (x) => { setV((x - SX - SL - 15) / px); vS.set(V, true); });
 
+    c.view3d(() => ({ V, T, p: shown }));
     c.loop((dt) => {
       T = relax(T, T0, dt);
       const p = pressure(V, T);

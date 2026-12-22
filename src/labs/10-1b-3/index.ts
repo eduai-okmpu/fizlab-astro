@@ -122,6 +122,7 @@ export default kit.defineLab({
       kit.line(ctx, 144, y, xb, y, D.red, 1, [4, 3]);
       kit.line(ctx, xb, y, xb, FLOOR, D.red, 1, [4, 3]);
     };
+    c.view3d(() => ({ v0, kf: k, tm, run, done }));
     c.loop((dt) => {
       if (run) { tm += dt * SLOW; if (tm >= TF) { tm = TF; run = false; done = true; c.msg.say(S.fall(c.n(TF, 2))); } }
       st.begin();

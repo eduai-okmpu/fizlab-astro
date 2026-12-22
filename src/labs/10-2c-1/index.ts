@@ -104,6 +104,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('t, с', 't, s'), yLabel: 'T, °C', x: [0, 600], y: [0, 100], legend: true });
     series.forEach((s) => chart.add(s));
 
+    c.view3d(() => ({ met: METALS[mi], U, I: I(), t, run, T: Tnow() }));
     c.loop((dt, Tt) => {
       if (run) { t = Math.min(TMAX, t + dt * SPEED); if (t >= TMAX || Tnow() >= 99) { run = false; heatB.textContent = S.heat; c.msg.say(S.done); } }
       st.begin();

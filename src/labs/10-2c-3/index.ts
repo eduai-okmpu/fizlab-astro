@@ -108,6 +108,7 @@ export default kit.defineLab({
     chart.add({ name: S.theo, color: D.mute, points: [], dash: [5, 4] });
     chart.draw();
 
+    c.view3d(() => ({ proc: proc(), E, f, done }));
     c.loop((_dt, T) => {
       st.begin();
       const s = after(proc(), E * f), heating = f > 0 && f < 1 && proc() !== 'Q', adi = proc() === 'Q';

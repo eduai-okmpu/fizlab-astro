@@ -102,6 +102,7 @@ export default kit.defineLab({
     chart.add({ name: '3R', color: D.mute, points: [[0, 3 * R], [220, 3 * R]], dash: [6, 4] });
     const dots = chart.add({ name: c.t('өлшеу', 'measured'), color: D.red, points: [], dots: true });
 
+    c.view3d(() => ({ met: m(), t1, theta, Tw, p, dropped }));
     c.loop((dt, T) => {
       if (dropped && p >= 1) Tw += (theta - Tw) * Math.min(1, dt * 0.9);
       if (dropped && p >= 1 && Math.abs(Tw - theta) < 0.02 && Tw !== theta) { Tw = theta; c.msg.say(c.t('Температура орнықты. θ мәнін оқыңыз.', 'The temperature is steady. Read θ.')); }

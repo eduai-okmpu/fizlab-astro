@@ -100,6 +100,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('N, Н', 'N, N'), yLabel: c.t('F, Н', 'F, N'), x: [0, 4.5], y: [0, 2.5], legend: true });
 
     const dyn = (hx: number, F: number, k = 1) => springBalance(ctx, hx, BY - 16, 0, F, { max: 4, minor: 0.1, major: 1, len: 200, fmt: (v) => c.n(v, 0), unit: S.N, k });
+    c.view3d(() => ({ sf: sf(), fi, add, x, state, Nf: Nf(), F: reading().F }));
     c.loop((dt) => {
       const r0 = reading();
       if (state === 'pull') {

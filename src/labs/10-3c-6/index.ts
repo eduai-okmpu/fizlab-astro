@@ -108,6 +108,7 @@ export default kit.defineLab({
     const ref = chart.add({ name: '', color: '#9aa0ab', points: [], dash: [5, 4] });
     chart.add(pts);
 
+    c.view3d(() => ({ R, m, U, on, t, T, I: Ion() }));
     c.loop((dt) => {
       if (on) {
         t += dt * SPEED; T = tempLoss(I(), R, t, m / 1000);

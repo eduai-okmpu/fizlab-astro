@@ -100,6 +100,7 @@ export default kit.defineLab({
     const dots = chart.add({ name: S.meas, color: D.red, points: [], dots: true });
     chart.draw();
 
+    c.view3d(() => ({ cy: { ...cy }, s, done }));
     c.loop((_dt, T) => {
       st.begin();
       const v = corners(cy), stage = Math.min(3, Math.floor(s)), p = at(cy, Math.min(s, 3.9999));

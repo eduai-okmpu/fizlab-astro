@@ -97,6 +97,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('r, м', 'r, m'), yLabel: c.t('L, кг·м²/с', 'L, kg·m²/s'), x: [0, 0.9], y: [0, 15], legend: false });
     const pts = chart.add({ name: '', color: '#2f6fdf', points: [], dots: true });
 
+    c.view3d(() => ({ w: w(), r, rr, L, phi, w0 }));
     c.loop((dt) => {
       const prev = rr;
       rr += kit.clamp(r - rr, -0.6 * dt, 0.6 * dt);

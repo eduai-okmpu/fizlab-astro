@@ -107,6 +107,7 @@ export default kit.defineLab({
       }
     };
 
+    c.view3d(() => ({ smp: smp(), B, dm: dmNow(), kind: K(), over: over() }));
     c.loop((dt) => {
       const k = K(), target = k === 'ferro' && B > 0 ? 14 : 0;
       drop += (target - drop) * Math.min(1, dt * 8);

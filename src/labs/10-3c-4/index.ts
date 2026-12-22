@@ -113,6 +113,7 @@ export default kit.defineLab({
     st.canvas.addEventListener('pointermove', (e) => { if (!drag) return; const [x] = st.point(e); lS.set(Math.round((x - X0) / PX)); });
     st.canvas.addEventListener('pointerup', () => { drag = false; });
 
+    c.view3d(() => ({ mat, d, L, Us, closed, I: I(), U: U() }));
     c.loop((dt) => {
       shownI += (I() - shownI) * Math.min(1, dt * 6); shownU += (U() - shownU) * Math.min(1, dt * 6);
       phase += I() * 150 * dt;

@@ -126,6 +126,7 @@ export default kit.defineLab({
       }
       kit.txt(ctx, `${m} ${S.g}`, X + 34, bot + 30 + n * 5, { size: 12, align: 'left', weight: 600 });
     };
+    c.view3d(() => ({ cord: cord(), m, dl: dl() }));
     c.loop((dt) => {
       shown += (dl() - shown) * Math.min(1, dt * 4);
       st.begin();

@@ -101,6 +101,7 @@ export default kit.defineLab({
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('База тогы, мкА', 'Base current, µA'), yLabel: c.t('Коллектор тогы, мА', 'Collector current, mA'), x: [0, 50], y: [0, 10], legend: true });
 
+    c.view3d(() => ({ beta: beta(), U, Ib: Ib(), Ic: Ic() }));
     c.loop((dt) => {
       const ib = Ib(), ic = Ic(), md = mode(U, beta());
       sIb += (ib - sIb) * Math.min(1, dt * 6); sIc += (ic - sIc) * Math.min(1, dt * 6);

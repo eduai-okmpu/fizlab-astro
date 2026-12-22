@@ -91,6 +91,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('V, л', 'V, L'), yLabel: c.t('p, кПа', 'p, kPa'), x: [0, 3], y: [0, 50], legend: true });
     const series = TEMPS.map((x, i) => chart.add({ name: `${x} °C`, color: ['#2f6fdf', '#0b7285', '#d9822b', '#d64535'][i], points: [], dots: true }));
 
+    c.view3d(() => ({ t, V, p: p() }));
     c.loop((dt, T) => {
       shown += (p() - shown) * Math.min(1, dt * 6);
       st.begin();

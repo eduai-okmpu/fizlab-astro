@@ -101,6 +101,7 @@ export default kit.defineLab({
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('U, В', 'U, V'), yLabel: c.t('I, мА', 'I, mA'), x: [-6, 6], y: [-300, 300], legend: true });
 
+    c.view3d(() => ({ el, fwd, closed, U: Us(), I: ImA() }));
     c.loop((dt) => {
       const sa = sA(el), sv = sV(el, fwd);
       const Ia = Math.abs(ImA());

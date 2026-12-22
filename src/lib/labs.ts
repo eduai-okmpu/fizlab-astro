@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n';
 
 /** Labs that open in the 3D room (src/scenes). */
-export const is3d = (id: string) => id.startsWith('11-') || id === '7-6-1';
+export const is3d = (id: string) => /^1[01]-/.test(id) || id === '7-6-1';
 export type Lab = CollectionEntry<'labs'>;
 export const GRADES = [7, 8, 9, 10, 11] as const;
 export const TYPE_ORDER = ['lab', 'practical', 'virtual', 'research'] as const;

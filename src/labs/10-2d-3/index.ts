@@ -117,6 +117,7 @@ export default kit.defineLab({
         ctx.strokeRect(x - w / 2 - 2, TTOP, w + 4, TBOT - TTOP);
       });
     };
+    c.view3d(() => ({ L: L(), ti, h: RADII.map((_, i) => hmm(i)) }));
     c.loop(() => {
       st.begin();
       scene(); ruler();

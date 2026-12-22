@@ -114,6 +114,7 @@ export default kit.defineLab({
     const holes = Array.from({ length: 26 }, () => ({ x: rnd(X0 + 8, JX - 60), y: rnd(YT + 10, YB - 10) }));
     const elecs = Array.from({ length: 26 }, () => ({ x: rnd(JX + 60, X1 - 8), y: rnd(YT + 10, YB - 10) }));
 
+    c.view3d(() => ({ m, mode, E, Ud: Ud(), Id: Id() }));
     c.loop((dt) => {
       const U = Ud(), I = Id(), sc = SC[mode], wpx = Math.min(110, (26 * widthM(m, U)) / W0), f = kit.clamp(I / 0.02, 0, 1);
       shA += (readI() - shA) * Math.min(1, dt * 6); shV += (readU() - shV) * Math.min(1, dt * 6);

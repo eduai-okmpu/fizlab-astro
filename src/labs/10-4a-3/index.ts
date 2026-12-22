@@ -105,6 +105,7 @@ export default kit.defineLab({
     });
 
     const meterPic = () => dialMeter(ctx, MX, MY, MR, shown, { max: rng().max, minor: rng().minor, major: rng().major, unit: S.mT, lang: c.lang, digits: 0 });
+    c.view3d(() => ({ mag: mag(), z, B: Bm() }));
     c.loop((dt) => {
       shown += (Bm() - shown) * Math.min(1, dt * 6);
       st.begin();

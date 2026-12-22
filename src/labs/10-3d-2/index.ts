@@ -127,6 +127,7 @@ export default kit.defineLab({
         ctx.fillRect(x - 7 - th, y0, th, bottom - y0); ctx.fillRect(x + 7, y0, th, bottom - y0);
       }
     };
+    c.view3d(() => ({ k, state, t, m1, dm, I: Ion() }));
     c.loop((dt) => {
       if (state === 'run') { t += dt * SPEED; dm = deposit(I(), t); }
       shownI += (Ion() - shownI) * Math.min(1, dt * 6); phase += Ion() * 90 * dt;

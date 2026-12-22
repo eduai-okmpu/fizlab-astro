@@ -118,6 +118,7 @@ export default kit.defineLab({
       kit.txt(ctx, `${m} ${S.g}`, XL, y - 15, { size: 11, weight: 600 });
       kit.line(ctx, XR + 2, y, XL - 20, y, D.red, 1.5);
     };
+    c.view3d(() => ({ C, m, U, state, u, U0, h: hNow }));
     c.loop((dt) => {
       if (state === 'charged') u += (U0 - u) * Math.min(1, dt * 6);
       if (state === 'run') {

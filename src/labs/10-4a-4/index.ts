@@ -119,6 +119,7 @@ export default kit.defineLab({
       ctx.strokeStyle = '#333'; ctx.lineWidth = 2; ctx.beginPath();
       ctx.moveTo(tx + 210, y); ctx.bezierCurveTo(tx + 250, y, MX - 40, MY + 90, MX - 30, MY + 31); ctx.stroke();
     };
+    c.view3d(() => ({ mode, dir, I, r, x, B: B() }));
     c.loop((dt) => {
       shown += (B() - shown) * Math.min(1, dt * 6);
       st.begin();

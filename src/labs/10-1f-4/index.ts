@@ -111,6 +111,7 @@ export default kit.defineLab({
       return y;
     };
     const parts = lines.flatMap((y0) => Array.from({ length: 7 }, (_, i) => ({ y0, x: TX0 + 40 + (i * (TX1 - TX0 - 40)) / 7 })));
+    c.view3d(() => ({ v, alpha, F: F() }));
     c.loop((dt, T) => {
       shown += (F() - shown) * Math.min(1, dt * 3);
       phase += dt;

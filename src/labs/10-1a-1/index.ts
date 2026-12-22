@@ -110,6 +110,7 @@ export default kit.defineLab({
     };
     redraw();
 
+    c.view3d(() => ({ l, tm, run, done, reading, T: period(l) }));
     c.loop((dt) => {
       if (run) { tm += dt * FAST; if (tm >= reading) { tm = reading; run = false; done = true; } }
       st.begin();

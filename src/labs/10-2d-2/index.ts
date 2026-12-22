@@ -104,6 +104,7 @@ export default kit.defineLab({
       kit.scale(ctx, { x: BX + 12, y: B0, from: 0, to: VMAX, px: PXML, minor: 0.1, major: 1, vertical: true, down: true, side: 1, tick: 9, size: 10 });
       ctx.strokeStyle = D.glass; ctx.lineWidth = 2; ctx.strokeRect(BX - 12, B0 - 20, 24, TAP - B0 + 20);
     };
+    c.view3d(() => ({ L: L(), n, ph, open, V: reading() }));
     c.loop((dt) => {
       if (open && reading() < VMAX - 0.2) {
         ph += dt * RATE;

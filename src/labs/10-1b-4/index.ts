@@ -96,6 +96,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('r, м', 'r, m'), yLabel: c.t('v, м/с', 'v, m/s'), x: [0, 0.16], y: [0, 1.4], legend: true });
 
     const crossedFlash = (a: number) => a < 0.25;
+    c.view3d(() => ({ si, ri, phi, state, tm, turns, T: Ttrue() }));
     c.loop((dt) => {
       const T = Ttrue(), dphi = (2 * Math.PI * dt) / T, prev = phi;
       phi += dphi;

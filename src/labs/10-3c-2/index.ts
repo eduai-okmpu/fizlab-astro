@@ -101,6 +101,7 @@ export default kit.defineLab({
     ]);
 
     const seg = (on: boolean, x1: number, y1: number, x2: number, y2: number, l: string) => (on ? B.meterSym(ctx, x1, y1, x2, y2, l) : B.wire(ctx, [[x1, y1], [x2, y2]]));
+    c.view3d(() => ({ R1, R2, R3, closed, ap, vp, a: aVal(), v: vVal(), sol: sol() }));
     c.loop((dt) => {
       const s = sol();
       shownI += (aVal() - shownI) * Math.min(1, dt * 6); shownU += (vVal() - shownU) * Math.min(1, dt * 6);

@@ -243,6 +243,7 @@ export default kit.defineLab({
       ctx.restore();
     };
 
+    c.view3d(() => ({ mode, mix: MIXES[xi], Ef, B2, xs: xs(), P: P(), B, U, f: fSet(), fr: fRes(), nH: nH(), Ib }));
     c.loop((dt) => {
       ph += dt;
       Ib += (8 * rel - Ib) * Math.min(1, dt * 6);

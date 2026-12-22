@@ -105,6 +105,7 @@ export default kit.defineLab({
         if (mm % 10 === 0) kit.txt(ctx, String(mm / 10), x, RY + 23, { size: 10 });
       }
     };
+    c.view3d(() => ({ med: MEDIA[mi], q1, q2, r, F: F() }));
     c.loop(() => {
       st.begin();
       const m = MEDIA[mi], X2 = x2(), f = F();
