@@ -98,8 +98,21 @@ export async function createRoom(host, build, get, env) {
   const k = makeParts(T, scene, canvasTex); Object.assign(k, { T, scene, cam, canvasTex, cfg, ...env, drags: [] }); addMore(k, T);
   k.setup = (o) => { Object.assign(cfg, o); };
   /** Make a mesh draggable: fn gets the pointer moved in room units. */
-  k.drag = (mesh, start, move, end) => { k.drags.push({ mesh, start, move, end }); };
-  const update = build(k, get); scene.traverse((o: any) => { if (o.material?.userData?.first) o.renderOrder = -1; });
+  k.drag = (mesh, start, move, end, off) => { k.drags.push({ mesh, start, move, end, ring: true, off }); };
+  /** Calls fn when a mesh is tapped or clicked. */
+  k.tap = (mesh, fn, o = {}) => { k.drags.push({ mesh, start: fn, tap: true, ...o }); };
+  /**
+   * Hands a drag over to the lab's own drawing: at() is where the part is on the drawing (its units),
+   * map([dx, dy, dz]) turns a move in the room into a move on the drawing. The part slides in the
+   * plane y = level (z = level with axis 'z'), or simply follows the screen (axis 's').
+   */
+  k.pull = (mesh, at, map, o = {}) => {
+    let p = [0, 0]; const c = env.drawing, send = (type, x, y, e) => { if (!c) return; c.setPointerCapture = () => {}; c.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerId: e?.pointerId ?? 1, bubbles: true })); delete c.setPointerCapture; };
+    k.drags.push({ mesh, axis: o.axis ?? 'y', start: (e) => { p = at().slice(); send('pointerdown', p[0], p[1], e); }, move: (m, e) => { const q = map(m); p.l = [p[0] + q[0], p[1] + q[1]]; send('pointermove', ...p.l, e); }, end: (e) => { const q = p.l ?? p; send('pointerup', q[0], q[1], e); }, ring: true, ...o, level: () => (typeof o.level === 'function' ? o.level() : o.level ?? .3) });
+  };
+  /** Presses a point of the lab's drawing (its units). */
+  k.press = (x, y) => { const c = env.drawing; if (c) for (const t of ['pointerdown', 'pointerup', 'click']) { c.setPointerCapture = () => {}; c.dispatchEvent(new (t === 'click' ? MouseEvent : PointerEvent)(t, { clientX: x, clientY: y, bubbles: true })); delete c.setPointerCapture; } };
+  const update = build(k, get); scene.traverse((o: any) => { if (o.material?.userData?.first) o.renderOrder = -1; if (o.material?.transparent && o.material.opacity === 0) { o.layers.disable(1); o.castShadow = o.receiveShadow = false; } });
 
   /* light: sun through the window, softer when the lab needs a dark room */
   const dim = cfg.dim; scene.background = new T.Color(dim ? '#4a4640' : '#d9d3c8'); scene.environment = envMap(pm, dim); scene.environmentIntensity = dim ? .34 : .95; renderer.toneMappingExposure = dim ? 1.05 : 1.2;
@@ -125,29 +138,75 @@ export async function createRoom(host, build, get, env) {
   const ray = new T.Raycaster(), v2 = new T.Vector2();
   const size = () => { W = host.clientWidth || 600; H = host.clientHeight || 400; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); };
   function camera(dt) {
-    const a = close || thumb ? cfg.near : cfg, q = 1 - Math.exp(-dt * 3.4); for (const n of ['x', 'y', 'h', 'w']) cs[n] += (a[n] - cs[n]) * q;
+    const a = close || thumb ? cfg.near : cfg, q = 1 - Math.exp(-dt * (ptr.size ? 14 : 5)), z = thumb ? 1 : u.z, g = { x: a.x + (thumb ? 0 : u.x), y: a.y + (thumb ? 0 : u.y), h: a.h / z, w: a.w / z }; for (const n of ['x', 'y', 'h', 'w']) cs[n] += (g[n] - cs[n]) * q;
     cs.yaw += (cg.yaw - cs.yaw) * q; cs.pitch += (cg.pitch - cs.pitch) * q;
     const tn = Math.tan(cam.fov * PI / 360), d = Math.max(cs.h / (2 * tn), cs.w / (2 * tn * W / H)); upp = 2 * d * tn / H;
     cam.position.set(cs.x + Math.sin(cs.yaw) * Math.cos(cs.pitch) * d, cs.y + Math.sin(cs.pitch) * d, Math.cos(cs.yaw) * Math.cos(cs.pitch) * d); cam.lookAt(cs.x, cs.y, 0);
     cam.aspect = W / H; cam.near = Math.max(.3, d - 12); cam.far = d + 40; cam.updateProjectionMatrix();
   }
-  let dr = null;
-  const hit = (e) => { if (!k.drags.length) return null; const r = cv.getBoundingClientRect(); v2.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(v2, cam); for (const d of k.drags) if (ray.intersectObject(d.mesh, true).length) return d; return null; };
-  cv.onpointerdown = (e) => { const d = hit(e); if (d) { d.start?.(); cv.setPointerCapture(e.pointerId); } dr = { d, x: e.clientX, y: e.clientY, yaw: cg.yaw, p: cg.pitch }; };
-  cv.onpointermove = (e) => { if (!dr) { cv.style.cursor = hit(e) ? 'grab' : ''; return; } const dx = e.clientX - dr.x, dy = e.clientY - dr.y; if (dr.d) dr.d.move(dx * upp, -dy * upp); else { cg.yaw = T.MathUtils.clamp(dr.yaw - dx * .006, -1, 1); if (e.pointerType === 'mouse') cg.pitch = T.MathUtils.clamp(dr.p + dy * .004, .03, .8); } };
-  cv.onpointerup = cv.onpointercancel = () => { dr?.d?.end?.(); dr = null; };
-  const noScroll = (e) => { const t = e.touches[0]; if (hit(t)) e.preventDefault(); }; cv.addEventListener('touchstart', noScroll, { passive: false });
+  /* what the visitor does with the picture: turn, tilt, pinch, move, double-tap, or take hold of a part */
+  const u = { z: 1, x: 0, y: 0 }, C01 = T.MathUtils.clamp, ptr = new Map(); let dr = null, pin = null, lastTap = 0, tapAt = [0, 0];
+  const home = () => { Object.assign(cg, { yaw: cfg.yaw, pitch: cfg.pitch }); Object.assign(u, { z: 1, x: 0, y: 0 }); close = false; env.onView?.(false); };
+  const bound = () => { u.z = C01(u.z, .75, 4.5); const m = cfg.w / 2; u.x = C01(u.x, -m, m); u.y = C01(u.y, -cfg.h / 2, cfg.h / 2); };
+  const cast = (x, y) => { const r = cv.getBoundingClientRect(); v2.set((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2); ray.setFromCamera(v2, cam); };
+  const shown = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+  const at1 = (x, y) => { cast(x, y); let best = null, bd = 1e9; for (const d of k.drags) { if (!shown(d.mesh)) continue; const q = ray.intersectObject(d.mesh, true)[0]; if (q && q.distance < bd) { bd = q.distance; best = d; } } return best; };
+  /** Where a part's ring sits. */
+  const spot = (d, v) => { d.mesh.getWorldPosition(v); const o = typeof d.off === 'function' ? d.off() : d.off; if (o) { v.x += o[0]; v.y += o[1]; v.z += o[2]; } return v; };
+  const sv = new T.Vector3(), byRing = (x, y, R) => { const r = cv.getBoundingClientRect(); let best = null, bd = R; for (const d of k.drags) { if (!d.ring || !shown(d.mesh) || (d.tap && !d.keep && d.on && !d.on())) continue; spot(d, sv).project(cam); const q = Math.hypot(r.left + (sv.x + 1) / 2 * r.width - x, r.top + (1 - sv.y) / 2 * r.height - y); if (q < bd) { bd = q; best = d; } } return best; };
+  /** The part under the pointer; a fingertip also finds small parts next to it. */
+  const hit = (e) => { if (!k.drags.length) return null; const d = at1(e.clientX, e.clientY); const mouse = (e.pointerType ?? 'touch') === 'mouse', near = d ?? byRing(e.clientX, e.clientY, mouse ? 14 : 28); if (near || mouse) return near; for (const R of [12, 22]) for (let i = 0; i < 8; i++) { const q = at1(e.clientX + Math.cos(i * PI / 4) * R, e.clientY + Math.sin(i * PI / 4) * R); if (q) return q; } return null; };
+  const pl3 = new T.Plane(), p3 = new T.Vector3();
+  /** Where the pointer meets the plane a part slides in. */
+  const onPlane = (e, d) => { cast(e.clientX, e.clientY); pl3.setComponents(0, d.axis === 'z' ? 0 : 1, d.axis === 'z' ? 1 : 0, -d.level()); return ray.ray.intersectPlane(pl3, p3) ? [p3.x, p3.y, p3.z] : null; };
+  const two = () => { const [a, b] = [...ptr.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+  cv.onpointerdown = (e) => {
+    ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { cv.setPointerCapture(e.pointerId); } catch { /* synthetic */ }
+    if (ptr.size === 2) { dr?.d?.end?.(); dr = null; const q = two(); pin = { ...q, z: u.z, ux: u.x, uy: u.y }; return; }
+    if (ptr.size > 2) return;
+    const d = hit(e); dr = { d, x: e.clientX, y: e.clientY, yaw: cg.yaw, p: cg.pitch, moved: false, t: performance.now() };
+    if (d && !d.tap) { d.used = true; env.buzz?.(); if (d.level && d.axis !== 's') dr.p0 = onPlane(e, d); d.start?.(e); cv.classList.add('is-held'); }
+  };
+  cv.onpointermove = (e) => {
+    if (ptr.has(e.pointerId)) ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pin && ptr.size >= 2) { const q = two(); u.z = pin.z * q.d / pin.d; bound(); u.x = pin.ux - (q.x - pin.x) * upp; u.y = pin.uy + (q.y - pin.y) * upp; bound(); return; }
+    if (!dr) { if (!ptr.size && e.pointerType === 'mouse') cv.style.cursor = hit(e) ? 'grab' : ''; return; }
+    const dx = e.clientX - dr.x, dy = e.clientY - dr.y; if (Math.hypot(dx, dy) > 8) dr.moved = true;
+    if (dr.d) e.stopPropagation(); // some drawings listen on the window for the real pointer
+    if (dr.d && !dr.d.tap) { if (dr.d.axis === 's') dr.d.move([dx * upp, -dy * upp, 0], e); else if (dr.d.level) { const q = onPlane(e, dr.d); if (q && dr.p0) dr.d.move(q.map((v, i) => v - dr.p0[i]), e); } else dr.d.move(dx * upp, -dy * upp); return; }
+    const s = e.pointerType === 'mouse' ? .006 : .0052; cg.yaw = C01(dr.yaw - dx * s, -1, 1); cg.pitch = C01(dr.p + dy * s * .7, .03, .8);
+  };
+  const up = (e) => {
+    ptr.delete(e.pointerId); cv.classList.remove('is-held'); if (ptr.size < 2) pin = null;
+    const q = dr; dr = null; if (!q) return; if (q.d) e.stopPropagation();
+    if (q.d && !q.d.tap) { q.d.end?.(e); return; }
+    if (e.type === 'pointercancel' || q.moved) return;
+    if (q.d) { q.d.used = true; env.buzz?.(); q.d.start?.(e); return; }
+    const now = performance.now(); if (now - lastTap < 340 && Math.hypot(e.clientX - tapAt[0], e.clientY - tapAt[1]) < 30) { lastTap = 0; if (close || u.z > 1.2) home(); else { close = true; env.onView?.(true); } } else { lastTap = now; tapAt = [e.clientX, e.clientY]; }
+  };
+  cv.onpointerup = cv.onpointercancel = up;
+  /* a vertical swipe still scrolls the page; two fingers or a finger on a part never do */
+  const noScroll = (e) => { if (e.touches.length > 1) { e.preventDefault(); return; } const d = hit(e.touches[0]); if (d && !d.tap) e.preventDefault(); }, noMove = (e) => { if (e.touches.length > 1 || (dr?.d && !dr.d.tap)) e.preventDefault(); };
+  cv.addEventListener('touchstart', noScroll, { passive: false }); cv.addEventListener('touchmove', noMove, { passive: false });
+  cv.addEventListener('wheel', (e) => { if (!e.ctrlKey && !document.fullscreenElement && !host.closest('.is-full')) return; e.preventDefault(); u.z *= Math.exp(-e.deltaY * .0016); bound(); }, { passive: false });
+  cv.tabIndex = 0; cv.onkeydown = (e) => { const f = { ArrowLeft: () => { cg.yaw = C01(cg.yaw - .12, -1, 1); }, ArrowRight: () => { cg.yaw = C01(cg.yaw + .12, -1, 1); }, ArrowUp: () => { cg.pitch = C01(cg.pitch + .08, .03, .8); }, ArrowDown: () => { cg.pitch = C01(cg.pitch - .08, .03, .8); }, '+': () => { u.z *= 1.2; bound(); }, '=': () => { u.z *= 1.2; bound(); }, '-': () => { u.z /= 1.2; bound(); }, '0': home }[e.key]; if (f && !e.ctrlKey && !e.metaKey) { e.preventDefault(); f(); } };
+  /* a breathing ring marks the parts that can be moved, until one has been */
+  const rt = canvasTex(128, 128, (g) => { g.lineWidth = 13; g.strokeStyle = 'rgba(10,50,40,.8)'; g.beginPath(); g.arc(64, 64, 48, 0, 7); g.stroke(); g.lineWidth = 5; g.strokeStyle = '#fff'; g.beginPath(); g.arc(64, 64, 48, 0, 7); g.stroke(); }), rings = k.drags.filter((d) => d.ring).map((d) => { const o = new T.Sprite(new T.SpriteMaterial({ map: rt, transparent: true, depthTest: false, toneMapped: false })); o.renderOrder = 50; scene.add(o); return { d, o }; });
+  const pulse = (t) => { const any = k.drags.some((d) => d.used && d.ring && !d.keep); for (const { d, o } of rings) { o.visible = !thumb && shown(d.mesh) && (d.keep || !any) && (d.on ? d.on() : true); if (!o.visible) continue; spot(d, o.position); const q = d.keep ? 0 : (Math.sin(t * 3.2) + 1) / 2; o.scale.setScalar(upp * (d.keep ? 36 : 40 + q * 14)); o.material.opacity = .95 - q * .45; } };
 
   let last = performance.now(), sum = 0, cnt = 0, time = 0;
-  const tick = (dt) => { time += dt; k.time = time; const r = update(dt, time); if (test && window.__k3) window.__k3.out = r; if (r) board.show(r.rows, r.graph, dt); motes(time); camera(dt); if (turn++ % every === 0) soft.update(); };
+  const tick = (dt) => { time += dt; k.time = time; const r = update(dt, time); if (test && window.__k3) window.__k3.out = r; if (r) board.show(r.rows, r.graph, dt); motes(time); camera(dt); pulse(time); if (turn++ % every === 0) soft.update(); };
   const frame = (now) => { if (dead) return; const raw = (now - last) / 1000; last = now; if (!vis || cv.clientWidth === 0) return; tick(Math.min(.05, Math.max(.001, raw))); renderer.render(scene, cam); if (raw < .5) { sum += raw; if (++cnt === 40) { if (sum / 40 > .027 && dpr > .7) { dpr = Math.max(.7, dpr * .82); every = Math.min(12, every * 2); size(); } sum = cnt = 0; } } };
-  const ro = new ResizeObserver(() => { size(); if (test) renderer.render(scene, cam); }); ro.observe(host);
+  const ro = new ResizeObserver(() => { size(); camera(0); renderer.render(scene, cam); }); ro.observe(host);
   const io = new IntersectionObserver((e) => { vis = e[0].isIntersecting; }); io.observe(host);
   size(); if (still || test) { Object.assign(cs, cfg, cg); }
-  if (test) window.__k3 = { get, w: cfg.near.w, h: cfg.near.h, x: cfg.near.x, step(n, o = {}) { thumb = !!o.thumb; if (o.view) Object.assign(cfg.near, o.view); board.grp.visible = !thumb; if (thumb) { cg.yaw = cs.yaw = cfg.near.yaw ?? -.3; cg.pitch = cs.pitch = cfg.near.pitch ?? .2; Object.assign(cs, { x: cfg.near.x, y: cfg.near.y, h: cfg.near.h, w: cfg.near.w }); } every = 1e9; turn = 1; for (let i = 0; i < n; i++) tick(1 / 30); size(); camera(0); soft.update(); renderer.render(scene, cam); return renderer.info.render.triangles; } };
+  if (test) window.__k3 = { get, spot: (i) => { const v = spot(k.drags[i], new T.Vector3()).project(cam), r = cv.getBoundingClientRect(); return [r.x + (v.x + 1) / 2 * r.width, r.y + (1 - v.y) / 2 * r.height]; }, cs, cg, u, k, cam, w: cfg.near.w, h: cfg.near.h, x: cfg.near.x, step(n, o = {}) { thumb = !!o.thumb; if (o.view) Object.assign(cfg.near, o.view); board.grp.visible = !thumb; if (thumb) { cg.yaw = cs.yaw = cfg.near.yaw ?? -.3; cg.pitch = cs.pitch = cfg.near.pitch ?? .2; Object.assign(cs, { x: cfg.near.x, y: cfg.near.y, h: cfg.near.h, w: cfg.near.w }); } every = 1e9; turn = 1; for (let i = 0; i < n; i++) tick(1 / 30); size(); camera(0); soft.update(); renderer.render(scene, cam); return renderer.info.render.triangles; } };
   else renderer.setAnimationLoop(frame);
   return {
-    zoom(on) { close = on; },
+    zoom(on) { close = on; Object.assign(u, { z: 1, x: 0, y: 0 }); },
+    home,
+    /** True when some part of the scene can be moved or tapped. */
+    parts: k.drags.length > 0,
     destroy() { dead = true; renderer.setAnimationLoop(null); ro.disconnect(); io.disconnect(); scene.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material].flat()) { m?.map?.dispose(); m?.dispose?.(); } }); pm.dispose(); soft.dispose(); renderer.dispose(); cv.remove(); },
   };
 }

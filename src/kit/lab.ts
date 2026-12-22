@@ -13,6 +13,9 @@ import { slider, select, button, status, type Slider, type Select } from './cont
 import { resultsTable, type Column } from './table';
 import { lineChart } from './chart';
 import { startLoop } from './loop';
+import { S as Snd, armSound, onSound, setSound, soundOn } from './sound';
+import { labSounds } from './soundtrack';
+import { buzz, forHand, isTouch, onDevice, watchDevice } from './device';
 import type { Lang, LabModule, MountOptions } from './types';
 
 /** The written part of a lab. Strings may hold $…$ formulas (see math.ts). */
@@ -31,7 +34,8 @@ const WORDS = {
     copy: 'Excel-ге көшіру', copied: 'Көшірілді', clear: 'Тазалау', copyFail: 'Көшіру болмады: кестені белгілеп, Ctrl+C басыңыз',
     chart: 'График', concl: 'Қорытынды және сұрақтар', yours: 'Қорытындыңыз', placeholder: 'Өлшеулерден не байқадыңыз? Қорытындыңызды осында жазыңыз. Ол осы браузерде сақталады.',
     record: 'Кестеге жазу', reset: 'Қайта бастау', start: 'Бастау', stop: 'Тоқтату',
-    full: 'Толық экран', v3: '3D зертхана', v2: 'Сызба мен шкалалар', near: 'Жақындату', far: 'Жалпы көрініс', exitFull: 'Толық экраннан шығу', rotate: 'Суретті үлкейту үшін телефонды көлденеңінен ұстаңыз.',
+    full: 'Толық экран', v3: '3D зертхана', v2: 'Сызба мен шкалалар', near: 'Жақындату', far: 'Жалпы көрініс', home: 'Бастапқы көрініс', sndOn: 'Дыбыс қосулы', sndOff: 'Дыбыс өшірулі',
+    tipTouch: 'Бір саусақпен бұрыңыз. Екі саусақпен үлкейтіңіз. Екі рет түртсеңіз, жақындайды.', tipMouse: 'Тінтуірмен бұрыңыз. Ctrl + дөңгелек үлкейтеді. Екі рет бассаңыз, жақындайды.', tipParts: 'Шеңбері бар бөлікті ұстап жылжытуға болады.', tipOk: 'Түсінікті', exitFull: 'Толық экраннан шығу', rotate: 'Суретті үлкейту үшін телефонды көлденеңінен ұстаңыз.',
   },
   en: {
     aim: 'Aim', equipment: 'Equipment', theory: 'Theory in brief', steps: 'Procedure',
@@ -39,10 +43,11 @@ const WORDS = {
     copy: 'Copy for Excel', copied: 'Copied', clear: 'Clear', copyFail: 'Copy failed: select the table and press Ctrl+C',
     chart: 'Graph', concl: 'Conclusion and questions', yours: 'Your conclusion', placeholder: 'What did your measurements show? Write your conclusion here. It is saved in this browser.',
     record: 'Record in the table', reset: 'Start again', start: 'Start', stop: 'Stop',
-    full: 'Full screen', v3: '3D lab', v2: 'Diagram and scales', near: 'Closer', far: 'Whole room', exitFull: 'Exit full screen', rotate: 'Turn your phone sideways for a bigger picture.',
+    full: 'Full screen', v3: '3D lab', v2: 'Diagram and scales', near: 'Closer', far: 'Whole room', home: 'Reset the view', sndOn: 'Sound is on', sndOff: 'Sound is off',
+    tipTouch: 'Turn it with one finger. Pinch with two to zoom. Double-tap to move closer.', tipMouse: 'Drag to turn it. Ctrl + wheel zooms. Double-click to move closer.', tipParts: 'Parts marked with a ring can be moved.', tipOk: 'Got it', exitFull: 'Exit full screen', rotate: 'Turn your phone sideways for a bigger picture.',
   },
 } as const;
-export type Words = (typeof WORDS)['en'];
+export type Words = { readonly [K in keyof (typeof WORDS)['en']]: string };
 
 export interface Ctx {
   lang: Lang;
@@ -77,7 +82,8 @@ export interface Ctx {
   result(values: Record<string, number | string>): void;
 }
 
-function sheetEl(s: Sheet, w: Words): HTMLElement {
+function sheetEl(s0: Sheet, w: Words): HTMLElement {
+  const s: Sheet = { ...s0, steps: s0.steps.map(forHand) };
   const list = (items: string[], ordered = false) => {
     const l = h(ordered ? 'ol' : 'ul');
     for (const it of items) { const li = h('li'); li.append(rich(it)); l.append(li); }
@@ -142,30 +148,88 @@ function fullscreen(el: HTMLElement, w: Words) {
   };
 }
 
+const ICON = {
+  near: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6M10.5 7.5v6"/>',
+  far: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/>',
+  home: '<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5V8h4.5"/>',
+  full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  exit: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
+  on: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>',
+  off: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/>',
+} as const;
+const icon = (b: HTMLElement, id: keyof typeof ICON, label: string) => { b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id]}</svg>`; b.setAttribute('aria-label', label); b.title = label; };
+
+/** The speaker button; the choice is remembered. */
+function soundButton(w: Words): { el: HTMLElement; destroy: () => void } {
+  const el = button('', () => { setSound(!soundOn()); if (soundOn()) setTimeout(() => Snd.good(.7), 60); }, 'k3-snd');
+  const paint = () => { icon(el, soundOn() ? 'on' : 'off', soundOn() ? w.sndOn : w.sndOff); el.classList.toggle('is-muted', !soundOn()); };
+  paint(); return { el, destroy: onSound(paint) };
+}
+
 /** The 3D room above the drawing, with a switch between the two. Without WebGL only the drawing is shown. */
-function mount3d(work: HTMLElement, w: Words, slug: string, lang: Lang, get: () => Record<string, unknown>): () => void {
+function mount3d(work: HTMLElement, w: Words, slug: string, lang: Lang, get: () => Record<string, unknown>, full: HTMLButtonElement): () => void {
   const drawing = work.querySelector<HTMLElement>('.kit-canvas');
   if (!drawing) return () => {};
   const host = h('div', { class: 'k3' }), wait = h('div', { class: 'k3-wait' });
-  let room: { zoom(on: boolean): void; destroy(): void } | null = null, gone = false, on3d = true, close = false;
-  const show = (v: boolean) => { on3d = v; host.hidden = !v; drawing.hidden = v; a.setAttribute('aria-pressed', String(v)); b.setAttribute('aria-pressed', String(!v)); z.hidden = !v; };
+  let room: { zoom(on: boolean): void; home(): void; destroy(): void; parts: boolean } | null = null, gone = false, on3d = true, close = false;
+  const show = (v: boolean) => { on3d = v; host.hidden = !v; if (!v) work.querySelector('.k3-tip')?.remove(); drawing.hidden = v; a.setAttribute('aria-pressed', String(v)); b.setAttribute('aria-pressed', String(!v)); };
   const a = button(w.v3, () => show(true), 'tab'), b = button(w.v2, () => show(false), 'tab');
-  const z = button(w.near, () => { close = !close; room?.zoom(close); z.textContent = close ? w.far : w.near; }, 'tab');
-  const bar = h('div', { class: 'k3-bar' }, h('div', { class: 'k3-tabs' }, a, b), z);
+  const paint = () => { icon(z, close ? 'far' : 'near', close ? w.far : w.near); };
+  const z = button('', () => { close = !close; room?.zoom(close); paint(); }, 'k3-round'), r0 = button('', () => { room?.home(); }, 'k3-round'), f0 = button('', () => full.click(), 'k3-round k3-full');
+  paint(); icon(r0, 'home', w.home);
+  const paintFull = () => { const on = !!document.fullscreenElement || work.classList.contains('is-full'); icon(f0, on ? 'exit' : 'full', on ? w.exitFull : w.full); };
+  paintFull(); const mo = new MutationObserver(paintFull); mo.observe(full, { attributes: true });
+  const snd = soundButton(w), tabs = h('div', { class: 'k3-tabs' }, a, b), bar = h('div', { class: 'k3-bar' }, tabs, snd.el), ctl = h('div', { class: 'k3-ctl' }, z, r0, f0);
   drawing.before(bar, host); host.append(wait); show(on3d);
-  const fail = () => { bar.remove(); host.remove(); drawing.hidden = false; };
+  const fail = () => { tabs.remove(); host.remove(); drawing.hidden = false; };
+  /** How to handle the model, in the words of the device in hand; shown until it is dismissed once. */
+  const tip = () => {
+    let seen = ''; try { seen = localStorage.getItem('fl-tip') ?? ''; } catch { /* private mode */ }
+    const mode = () => (isTouch() ? 't' : 'm'); if (seen.includes(mode()) || new URLSearchParams(location.search).has('still')) return;
+    const p = h('p'), el = h('div', { class: 'k3-tip' }, p, button(w.tipOk, () => done(), 'pri'));
+    const say = () => { p.textContent = `${isTouch() ? w.tipTouch : w.tipMouse}${room?.parts ? ` ${w.tipParts}` : ''}`; };
+    const off = onDevice(say); const done = () => { off(); el.remove(); try { localStorage.setItem('fl-tip', seen + mode()); } catch { /* ignore */ } };
+    say(); host.after(el); host.addEventListener('pointerup', () => setTimeout(done, 1200), { once: true });
+  };
+  /* the switch on the 3D table presses the lab's own button */
+const swBtn = () => {
+    const all = [...work.querySelectorAll<HTMLButtonElement>('.kit-panel .kit-btn')].filter((q) => !q.disabled && /switch$|^(close|open)$|^кілтті (тұйық|қос|аж|ағ)|^(тұйықтау|ажырату|қосу|ағыту)$/i.test(q.textContent ?? ''));
+    return all.length > 1 ? all.find((q) => (get().closed ? /open|аж|ағ/i : /close|тұй|қос/i).test(q.textContent ?? '')) ?? all[0] : all[0];
+  };
   import('../scenes').then(async (m) => {
     const build = await m.sceneFor(slug);
     if (gone) return;
     if (!build) { fail(); return; }
     const { createRoom } = await import('../kit3d/room');
     if (gone) return;
-    const r = await createRoom(host, build, get, { lang, label: drawing.getAttribute('aria-label') ?? '', t: (kk: string, en: string) => (lang === 'kk' ? kk : en), n: (v: number, d = 1) => num(v, d, lang) });
+    const r = await createRoom(host, build, get, { drawing, buzz, toggle: () => swBtn()?.click(), canToggle: () => !!swBtn(), onView: (v: boolean) => { close = v; paint(); }, lang, label: drawing.getAttribute('aria-label') ?? '', t: (kk: string, en: string) => (lang === 'kk' ? kk : en), n: (v: number, d = 1) => num(v, d, lang) });
     wait.remove();
     if (gone) { r.destroy(); return; }
-    room = r;
+    room = r; host.append(ctl); tip();
   }).catch((e) => { console.error(e); fail(); });
-  return () => { gone = true; room?.destroy(); };
+  return () => { gone = true; snd.destroy(); mo.disconnect(); room?.destroy(); };
+}
+
+/** Sounds of the page itself: presses, choices, a record in the table, a right or a wrong answer. */
+function pageSounds(root: HTMLElement, w: Words): void {
+  const verdict = () => [...root.querySelectorAll('.kit-status,.kit-ok,.kit-bad')].map((e) => `${e.className}|${e.textContent}`);
+  const GOOD = /^\s*(✓|Дұрыс|Тамаша|Жарайсың|Correct|Right|Well done|Great|Exactly)/i, BAD = /^\s*(✗|Қате|Алшақ|Бұрыс|Wrong|Misread|Too |Not quite|Incorrect)/i;
+  root.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.kit-btn'); if (!b || b.classList.contains('k3-snd') || b.classList.contains('kit-step')) return;
+    const was = verdict(), text = b.textContent ?? '';
+    buzz(text === w.record ? 14 : 8);
+    setTimeout(() => {
+      const now = verdict().filter((q) => !was.includes(q)), txt = now.map((q) => q.slice(q.indexOf('|') + 1));
+      if (now.some((q) => q.startsWith('kit-ok|')) || txt.some((q) => GOOD.test(q))) Snd.good();
+      else if (now.some((q) => q.startsWith('kit-bad|')) || txt.some((q) => BAD.test(q))) Snd.bad();
+      else if (text === w.record || /жазу|record/i.test(text)) Snd.write();
+      else if (b.classList.contains('pri')) Snd.start();
+      else Snd.tap();
+    }, 0);
+  }, true);
+  root.addEventListener('change', (e) => { const t = e.target as HTMLElement; if (t.tagName === 'SELECT' || (t as HTMLInputElement).type === 'checkbox') Snd.choose(); });
+  root.addEventListener('kit-tick', (e) => { const t = e.target as HTMLInputElement; buzz(5); Snd.slide(1, (Number(t.value) - Number(t.min)) / ((Number(t.max) - Number(t.min)) || 1)); });
+  root.addEventListener('input', (e) => { const t = e.target as HTMLInputElement; if (t.type === 'range') Snd.slide(.9, (Number(t.value) - Number(t.min)) / ((Number(t.max) - Number(t.min)) || 1)); });
 }
 
 export function defineLab(def: { sheet: Record<Lang, Sheet>; mount(c: Ctx): void }): LabModule {
@@ -177,9 +241,11 @@ export function defineLab(def: { sheet: Record<Lang, Sheet>; mount(c: Ctx): void
       const w: Words = WORDS[lang];
       const sheet = def.sheet[lang];
       alive = true; cleanups = [];
+      watchDevice(); armSound();
       el.classList.add('is-live');
       const root = h('div', { class: 'kit-lab' });
       el.replaceChildren(root);
+      pageSounds(root, w);
       const paper = sheetEl(sheet, w);
       const work = h('section', { class: 'kit-work' });
       const full = fullscreen(work, w);
@@ -232,7 +298,7 @@ export function defineLab(def: { sheet: Record<Lang, Sheet>; mount(c: Ctx): void
           return { el: p, set(t) { p.replaceChildren(typeof t === 'string' ? rich(t) : t); } };
         },
         loop(fn) { cleanups.push(startLoop(fn)); },
-        view3d(get) { cleanups.push(mount3d(work, w, el.dataset.slug ?? '', lang, get)); },
+        view3d(get) { cleanups.push(mount3d(work, w, el.dataset.slug ?? '', lang, get, full.btn)); cleanups.push(labSounds(el.dataset.slug ?? '', get, work)); },
         onDestroy(fn) { cleanups.push(fn); },
         alive: () => alive,
         result(values) { opts.onResult?.({ values }); },

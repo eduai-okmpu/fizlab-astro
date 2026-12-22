@@ -22,7 +22,7 @@ export default {
     k.box(.7, .3, .6, k.m.black, -1.8, .15, -.3); for (const q of [-.16, .16]) k.cyl(.1, .06, k.m.steel, -1.8 + q, .32, -.3);
     const b = k.beam('#5aa0ff', .012); for (let i = -5; i <= 5; i++) k.box(i % 5 ? .16 : .3, .012, .02, k.m.white, -2.65, Y0 + i * .16, -.3, null, 0);
     k.box(.03, 1.8, .03, k.m.white, -2.75, Y0, -.3, null, 0); const zero = k.box(1.1, .012, .012, k.m.red, -2.2, Y0, -.3, null, 0);
-    k.drag(H.g, () => { gx = get().x; }, (_, dy) => get().hold(gx + dy / .16), () => get().drop());
+    k.drag(H.g, () => { gx = get().x; }, (_, dy) => get().hold(gx + dy / .16), () => get().drop(), () => [0, Y0 + get().x * .16 - .2, .45]);
     return () => {
       const s = get(); H.place(Y0 + s.x * .16, s.m); b.put([-1.8, .34, -.3], [-1.8, Y0 + s.x * .16 - Math.round(s.m * 10) * .22, -.3], null, .5);
       const T = A1.period(s.m, s.k), on = s.run && s.x0;
@@ -41,7 +41,7 @@ export default {
     const R = k.group(-1.35, 0, 0); k.lathe([[0, 0], [.33, 0], [.33, 1.1], [.3, 1.1], [.3, .05], [0, .05]], k.glassMat(), 0, 0, 0, R); k.cyl(.29, .5, wM, 0, .3, 0, R); k.torus(.36, .03, k.m.steel, 0, .8, 0, R).rotation.x = PI / 2; k.cyl(.06, 5, k.m.steel, -.85 + .0, 2.5, -.5); const hold = k.cyl(.035, .6, k.m.steel, -.32, .8, -.25, null, 'x');
     const hose = k.tube([[X, yb, 0], [X, .5, .3], [-1.9, .3, .4], [-1.35, 1, 0]], .06, k.m.rubber, null, 40), wave = k.tube([[X, 1, .1], [X, 2, .1], [X, 3, .1]], .022, k.glow('#ffb02e', 1.2), null, 90);
     k.device(1.2, .2, 1.8, 1.1, k.t('Дыбыс генераторы', 'Tone generator')); const dev = k.device(1.2, .2, 1.8, 1.1, k.t('Дыбыс генераторы', 'Tone generator'));
-    k.drag(R, () => { L0 = get().L; }, (_, dy) => get().setL(L0 - dy / U));
+    k.drag(R, () => { L0 = get().L; }, (_, dy) => get().setL(L0 - dy / U), undefined, [0, .55, .3]);
     return (dt, t) => {
       const s = get(), yw = y0 - s.L * U, h = yw - yb; wt.scale.y = h; wt.position.y = yb + h / 2; R.position.y = max(.0, yw - .55); hold.position.y = R.position.y + .8; hold.position.x = -1.1; dev.set(`${s.f} ${k.t('Гц', 'Hz')}`);
       hose.set([[X, yb - .1, 0], [X + .3, .3, .3], [-1.75, .25 + R.position.y * .4, .45], [-1.35, R.position.y, 0]]);

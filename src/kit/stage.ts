@@ -49,6 +49,7 @@ export function createStage(parent: HTMLElement, w: number, h: number, label: st
     },
     point(e) {
       const r = canvas.getBoundingClientRect();
+      if (!r.width) return [e.clientX, e.clientY]; // hidden behind the 3D room, which speaks in logical units
       return [((e.clientX - r.left) / (r.width || 1)) * w, ((e.clientY - r.top) / (r.height || 1)) * h];
     },
     destroy() { ro.disconnect(); canvas.remove(); },

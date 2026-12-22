@@ -56,7 +56,7 @@ export const plate = (k, pts, u, d, mat, p) => { const s = new k.T.Shape(); pts.
 /** Uneven stone of radius about r. */
 export const rock = (k, r, c, seed = 1, p) => { const g = new k.T.IcosahedronGeometry(1, 3), a = g.attributes.position; for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i), q = 1 + .13 * sin(x * 3 + seed * 2.1) + .1 * sin(y * 4.3 + seed) + .09 * sin(z * 5 + seed * 3) + .03 * sin(x * 13 + y * 11 + z * 9); a.setXYZ(i, x * q * r * 1.12, y * q * r * .86, z * q * r); } g.computeVertexNormals(); const m = new k.T.Mesh(g, k.col(c, .9)); m.castShadow = m.receiveShadow = true; (p ?? k.scene).add(m); return m; };
 /** Hidden pads that call fn(i) when tapped. */
-export const tap = (k, mesh, fn) => k.drag(mesh, () => fn(), () => {}, () => {});
+export const tap = (k, mesh, fn) => k.tap(mesh, () => fn());
 /** Weight with a neck, base at y = 0. */
 export const weightPiece = (k, r, h, p) => { const g = k.group(0, 0, 0, p); k.cyl(r, h, k.m.brass, 0, h / 2, 0, g); k.cyl(r * .3, h * .3, k.m.brass, 0, h * 1.12, 0, g); k.sph(r * .45, k.m.brass, 0, h * 1.36, 0, g); return g; };
 export const FONT = FF, fmtNum = num;

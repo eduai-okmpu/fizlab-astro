@@ -3,6 +3,7 @@
  * and waves): a stopwatch, an LCD readout, an oscilloscope screen, a dial
  * gauge, a cart on an air track and a horizontal spring balance.
  */
+import { soundOn } from '../../kit/sound';
 import * as kit from '../../kit';
 
 type C2 = CanvasRenderingContext2D;
@@ -169,6 +170,7 @@ export class Tone {
   private gain: GainNode | null = null;
   /** Start (or retune) the tone at f Hz and level 0…1. */
   set(f: number, level: number) {
+    if (!soundOn()) { this.off(); return; }
     try {
       const AC = (globalThis as unknown as { AudioContext?: typeof AudioContext }).AudioContext;
       if (!AC) return;

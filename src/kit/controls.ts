@@ -1,5 +1,6 @@
 import { h, newId } from './dom';
 import { num, clamp } from './format';
+import { forHand } from './device';
 import type { Lang } from './types';
 
 export interface Slider {
@@ -21,9 +22,21 @@ export function slider(o: {
   const digits = o.digits ?? (o.step < 1 ? 1 : 0);
   const range = h('input', { type: 'range', id, min: o.min, max: o.max, step: o.step, value: o.value });
   const box = h('input', { type: 'text', inputmode: 'decimal', class: 'kit-num', 'aria-label': o.label, value: num(o.value, digits, o.lang) });
-  const el = h('div', { class: 'kit-field' },
+  /* one step at a time under a finger; holding it down runs on */
+  const stepper = (text: string, dir: 1 | -1) => {
+    const b = h('button', { type: 'button', class: 'kit-step', tabindex: '-1', 'aria-label': `${o.label} ${text}`, text });
+    let timer = 0, n = 0; const go = () => { const was = api.value; api.set(api.value + dir * o.step * (n > 45 ? 10 : n > 18 ? 4 : 1)); n++; if (api.value !== was) range.dispatchEvent(new Event('kit-tick', { bubbles: true })); };
+    const stop = () => { clearTimeout(timer); timer = 0; };
+    b.addEventListener('pointerdown', (e) => { if (range.disabled || e.button) return; n = 0; held = false; const run = () => { held = true; go(); timer = window.setTimeout(run, 70); }; timer = window.setTimeout(run, 420); });
+    let held = false;
+    b.addEventListener('click', () => { stop(); if (!held && !range.disabled) { n = 0; go(); } held = false; });
+    for (const e of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(e, stop);
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+    return b;
+  };
+  const el = h('div', { class: 'kit-field kit-has-slider' },
     h('label', { for: id }, o.label),
-    h('div', { class: 'kit-slider' }, range, h('span', { class: 'kit-boxwrap' }, box, h('span', { class: 'kit-unit' }, o.unit))),
+    h('div', { class: 'kit-slider' }, stepper('−', -1), range, stepper('+', 1), h('span', { class: 'kit-boxwrap' }, box, h('span', { class: 'kit-unit' }, o.unit))),
   );
   const api: Slider = {
     el, value: o.value,
@@ -77,5 +90,5 @@ export function button(text: string, onClick: () => void, cls = ''): HTMLButtonE
 /** A polite live region: screen readers hear short status lines. */
 export function status(): { el: HTMLElement; say(text: string): void } {
   const el = h('p', { class: 'kit-status', role: 'status', 'aria-live': 'polite' });
-  return { el, say(text) { el.textContent = text; } };
+  return { el, say(text) { el.textContent = forHand(text); } };
 }
