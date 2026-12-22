@@ -12,7 +12,7 @@ export const COL = {
   table: '#d9dbe1', sky: '#eef3fb', grass: '#cfe3c3', sand: '#ead9b0',
 } as const;
 
-export const FONT = (size = 13, weight = 400) => `${weight} ${size}px Inter, system-ui, sans-serif`;
+export const FONT = (size = 13, weight = 400) => `${weight} ${size}px "Golos Text", system-ui, sans-serif`;
 
 export function txt(c: C2, s: string, x: number, y: number, o: {
   size?: number; weight?: number; color?: string; align?: CanvasTextAlign; base?: CanvasTextBaseline; bg?: string;

@@ -94,6 +94,7 @@ export default kit.defineLab({
     const series = VANES.map((v, i) => chart.add({ name: c.t(i ? 'айна' : 'қара', i ? 'mirror' : 'black'), color: i ? '#1d2bd8' : '#14110f', points: [], dots: true }));
 
     const scaleAt = () => kit.scale(ctx, { x: CX - 150 * PXMM, y: SY, from: -150, to: 150, px: PXMM, minor: 1, major: 50, side: -1, tick: 12, size: 11, fmt: (v) => c.n(v, 0) });
+    c.view3d(() => ({ P, phi, vi }));
     c.loop((dt, T) => {
       // damped swing of the balance (period 4 s)
       const w0 = (2 * Math.PI) / 4;

@@ -106,6 +106,7 @@ export default kit.defineLab({
     const els: El[] = [];
     const flashes: { x: number; y: number; t: number }[] = [];
     let acc = 0;
+    c.view3d(() => ({ U, g: g() }));
     c.loop((dt, T) => {
       const gas = g(), I = current(U, gas);
       shown += (I - shown) * Math.min(1, dt * 8);

@@ -122,6 +122,7 @@ export default kit.defineLab({
       kit.txt(ctx, `${c.n(val, i === 3 ? 3 : 2)}c`, BX + Math.min(val, 2.05) * 180 + 6, y + 4, { size: 12, align: 'left', weight: 600 });
     };
 
+    c.view3d(() => ({ v, up, T, run, done, u: u(), t1, t2 }));
     c.loop((dt) => {
       st.begin();
       const ur = u(), tf = flightTime(GATES, ur), k = Math.max(1, (G2 - FIRE + 80) / PX / ur / 3);

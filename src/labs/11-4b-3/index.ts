@@ -101,6 +101,7 @@ export default kit.defineLab({
     const dots = chart.add({ name: '', color: '#2f6fdf', points: [], dots: true });
     chart.draw();
 
+    c.view3d(() => ({ pi, t, pl: pl() }));
     c.loop((dt) => {
       const p = pl(), outer = p.a > 2, ext = outer ? 31.5 : 1.75, k = OR / ext;
       const step = (dt * p.T) / 8, a0 = ang(pi);

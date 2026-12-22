@@ -103,6 +103,7 @@ export default kit.defineLab({
     const theo = Object.fromEntries(ELEMENTS.map((q) => [q, chart.add({ name: '', color: COLORS[q], points: [], dash: [5, 4] })])) as Record<Element, kit.Series>;
     const pts = Object.fromEntries(ELEMENTS.map((q, i) => [q, chart.add({ name: S.els[i], color: COLORS[q], points: [], dots: true })])) as Record<Element, kit.Series>;
 
+    c.view3d(() => ({ f, el, I: Inow() }));
     c.loop((dt, t) => {
       const I = Inow(), rg = RANGES[ri], shown = Math.min(I, rg.max * 1.05), phi = phase(el, f);
       sw += (BR[el] - sw) * Math.min(1, dt * 8);

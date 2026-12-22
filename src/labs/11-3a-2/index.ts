@@ -98,6 +98,7 @@ export default kit.defineLab({
     const line = chart.add({ name: c.t('түзу', 'line'), color: '#9aa1ad', points: [], dash: [6, 4] });
 
     const niceStep = (span: number) => { const raw = span / 5, p = 10 ** Math.floor(Math.log10(raw)), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
+    c.view3d(() => ({ T }));
     c.loop((dt, time) => {
       const P = detectorPower(T), rg = rangeFor(P);
       shown += (P - shown) * Math.min(1, dt * 4);

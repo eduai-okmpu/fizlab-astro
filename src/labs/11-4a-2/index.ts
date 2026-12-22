@@ -158,6 +158,7 @@ export default kit.defineLab({
       return y;
     };
 
+    c.view3d(() => ({ mode, Eg, share, B, EkP, t }));
     c.loop((dt) => {
       t += dt;
       st.begin();

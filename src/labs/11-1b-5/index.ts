@@ -100,6 +100,7 @@ export default kit.defineLab({
     chart.add({ name: c.t('U = U_m/√2', 'U = U_m/√2'), color: '#adb5bd', points: [[0, 0], [16, rms(16)]], dash: [5, 4] });
     const pts = chart.add({ name: c.t('тәжірибе', 'experiment'), color: '#2f6fdf', points: [], dots: true });
 
+    c.view3d(() => ({ Um, Udc }));
     c.loop((dt, t) => {
       const Pac = meanPower(Um), Pdc = dcPower(Udc), b = balance(Um, Udc);
       needle += (b - needle) * Math.min(1, dt * 5);

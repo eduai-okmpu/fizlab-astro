@@ -114,6 +114,7 @@ export default kit.defineLab({
       move: (_, x) => { cursor = Math.max(0, Math.min(1, (x - PX) / PW)); },
       drop: () => {},
     });
+    c.view3d(() => ({ smp: smp(), busy, meas, C: isC() }));
     c.loop((dt, T) => {
       const x = smp(), C = isC(), g = axes();
       if (busy >= 0) { busy += dt; if (busy >= 2.5) { busy = -1; c.msg.say(''); } }

@@ -45,10 +45,10 @@ export function lcd(c: C2, x: number, y: number, w: number, text: string, captio
   c.fillStyle = '#e9ecf1'; c.strokeStyle = '#3d4048'; c.lineWidth = 1.5;
   c.beginPath(); c.roundRect(x - 6, y - 6, w + 12, h + 12 + (caption ? 16 : 0), 6); c.fill(); c.stroke();
   c.fillStyle = '#1f2a1f'; c.beginPath(); c.roundRect(x, y, w, h, 4); c.fill();
-  c.font = `700 ${size}px Inter, system-ui, sans-serif`; c.textAlign = 'right'; c.textBaseline = 'middle';
+  c.font = `700 ${size}px "Golos Text", system-ui, sans-serif`; c.textAlign = 'right'; c.textBaseline = 'middle';
   c.fillStyle = o.color ?? '#8ef58e'; c.fillText(text, x + w - 8, y + h / 2);
   if (caption) {
-    c.font = '400 11px Inter, system-ui, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#62656f';
+    c.font = '400 11px "Golos Text", system-ui, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#62656f';
     c.fillText(caption, x + w / 2, y + h + 12);
   }
 }

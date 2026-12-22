@@ -108,6 +108,7 @@ export default kit.defineLab({
       drop: () => {},
     });
 
+    c.view3d(() => ({ th, ti }));
     c.loop((dt, T) => {
       const a = (th * Math.PI) / 180, dx = TX + RD * Math.cos(a), dy = TY - RD * Math.sin(a);
       const phi = (recoilAngle(th) * Math.PI) / 180;

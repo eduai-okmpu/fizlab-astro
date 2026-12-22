@@ -137,6 +137,7 @@ export default kit.defineLab({
       return { Ax, Ay, Cx, Cy };
     };
 
+    c.view3d(() => ({ a, n: n(), R }));
     c.loop(() => {
       st.begin();
       const p = scene();

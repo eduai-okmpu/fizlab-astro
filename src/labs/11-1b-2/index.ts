@@ -112,6 +112,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: 'N₂', yLabel: c.t('U₂, В', 'U₂, V'), x: [0, 850], y: [0, 35], legend: true });
     const pts = CORES.map((_, i) => chart.add({ name: S.cores[i], color: COLORS[i], points: [], dots: true }));
 
+    c.view3d(() => ({ N1, N2, U1, U2: U2now(), yoke, ci }));
     c.loop((dt, t) => {
       const U2 = U2now(), rg = RANGES[ri], I1 = noLoadCurrent(U1, N1, k().lm);
       yoke += ((ci === 1 ? 1 : 0) - yoke) * Math.min(1, dt * 4);

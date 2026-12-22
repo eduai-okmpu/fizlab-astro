@@ -168,6 +168,7 @@ export default kit.defineLab({
       kit.txt(ctx, '2nt = (k + ½)λ', GX, 456, { size: 13, align: 'left', color: D.mute });
     };
 
+    c.view3d(() => ({ mode, nm: nm(), R: R(), k, age }));
     c.loop(() => {
       st.begin();
       if (mode === 'rings') rings(); else soap();

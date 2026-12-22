@@ -99,6 +99,7 @@ export default kit.defineLab({
       xP = y > 240 ? kit.clamp((x - X0) / PXMM - HALF, -HALF, HALF) : kit.clamp(((y - AY) / ((SY1 - SY0) / 2)) * HALF, -HALF, HALF);
     });
 
+    c.view3d(() => ({ nm: nm(), d, L, xP, si }));
     c.loop((_, t) => {
       st.begin();
       const lam = nm(), q = nmRgb(lam), col = nmColor(lam), gap = 16 + d * 30;

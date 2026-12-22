@@ -167,6 +167,7 @@ export default kit.defineLab({
       return [q[0] + out.d2[0] * (R - 6), q[1] + out.d2[1] * (R - 6)] as P;
     };
 
+    c.view3d(() => ({ n: nD(), A, a, white }));
     c.loop(() => {
       st.begin();
       const x = scene();

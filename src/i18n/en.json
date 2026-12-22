@@ -1,7 +1,7 @@
 {
   "title": "Physics lab",
   "kick": "Grades 7–11",
-  "lead": "Every lab work, practical work, virtual experiment and research project for grades 7 to 11, arranged by curriculum module.",
+  "lead": "Run the experiment yourself: move the apparatus, read the instruments, draw the conclusion.",
   "q": "Lab or module title",
   "all": "All",
   "allGrades": "All grades",
@@ -66,5 +66,9 @@
       "Research project",
       "Research"
     ]
-  }
+  },
+  "go": "Choose a grade",
+  "found": "{n} labs found",
+  "v3": "3D",
+  "other": "All kinds"
 }

@@ -117,6 +117,7 @@ export default kit.defineLab({
       } else N.spectrumStrip(ctx, { x: SX, y: SY, w: SW, h: SH, lam0: LAM0, lam1: LAM1, color: F.wavelengthColor, lines: GASES[g!], width: 1.3 });
     };
     const scale = (major: number, size: number) => kit.scale(ctx, { x: SX, y: SY + SH, from: LAM0, to: LAM1, px: SW / (LAM1 - LAM0), minor: 5, major, side: -1, tick: 10, size, color: '#14110f' });
+    c.view3d(() => ({ src, unk, cross }));
     c.loop((dt, T) => {
       const g = gas(), colr = src === 'unk' ? '#e4dfee' : TUBE[src === 'abs' ? 'lamp' : g ?? 'lamp'];
       st.begin();

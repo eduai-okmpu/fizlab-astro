@@ -140,6 +140,7 @@ export default kit.defineLab({
       drop: (k) => { const s = rSel.el.querySelector('select'); if (s) s.value = String(k); },
     });
 
+    c.view3d(() => ({ mi, T, ev, count, ri }));
     c.loop((dt) => {
       clock += dt;
       const m = MEAS[ev.mi], grow = Math.min(1, (clock - ev.t0) / 0.6);

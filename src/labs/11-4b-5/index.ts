@@ -126,6 +126,7 @@ export default kit.defineLab({
       return { X, Y };
     };
 
+    c.view3d(() => ({ exo: exo() }));
     c.loop((_, time) => {
       const x = exo(), ax = axes(), rnd = F.rng(xi * 97 + 5);
       st.begin();

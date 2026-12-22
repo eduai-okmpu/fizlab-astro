@@ -100,6 +100,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: 'n', yLabel: c.t('ν, Гц', 'f, Hz'), x: [0, 7], y: [0, 150], legend: true });
     const pts = LOADS.map((q, i) => chart.add({ name: `${Math.round(q * 1000)} ${L.u('g', c.lang)}`, color: COLORS[i], points: [], dots: true }));
 
+    c.view3d(() => ({ L: Ls, F: F(), f, v: v(), mi }));
     c.loop((dt, t) => {
       const Lp = Ls * PXM, XE = X0 + Lp, amp = (x: number) => Math.min(46, profile(x, f, Ls, v()) * PXA);
       shown += (gain(f, Ls, v()) - shown) * Math.min(1, dt * 4);

@@ -147,6 +147,7 @@ export default kit.defineLab({
       kit.line(ctx, x, MY + 4, x, MY - 13, D.red, 1.4 / k);
     };
 
+    c.view3d(() => ({ star: star(), si, lam }));
     c.loop(() => {
       const s = star(), sp = span();
       st.begin();

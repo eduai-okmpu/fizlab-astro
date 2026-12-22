@@ -127,6 +127,7 @@ export default kit.defineLab({
       kit.txt(ctx, text, x + 90, 34, { size: 19, weight: 700, color: '#8ef58e', align: 'right' });
     };
 
+    c.view3d(() => ({ P: P(), p, phase, fuel }));
     c.loop((dt, t) => {
       st.begin();
       if (phase === 'react') { p += dt / 1.6; if (p >= 1) { p = 1; phase = 'done'; } }

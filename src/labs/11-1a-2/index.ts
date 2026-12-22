@@ -129,6 +129,7 @@ export default kit.defineLab({
       kit.line(ctx, X + TW / 2, TOP, X + TW / 2, yOf(TUBE * 100), D.glass, 2);
     };
 
+    c.view3d(() => ({ L: Lw, f, v: v(), g: g(), sound, setL: (q: number) => { Lw = kit.clamp(Math.round(q * 10) / 10, 5, TUBE * 100 - 5); } }));
     c.loop((dt, time) => {
       const gg = g(), dB = level(gg);
       shown += (dB - shown) * Math.min(1, dt * 6);

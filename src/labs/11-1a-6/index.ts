@@ -122,6 +122,7 @@ export default kit.defineLab({
       kit.txt(ctx, `${c.n(MSDIV, 1)} ${L.u('ms', c.lang)}/${L.u('div', c.lang)}`, s.x + s.w, s.y + s.h + 14, { size: 11, align: 'right', color: '#e8e9ee' });
     };
 
+    c.view3d(() => ({ f0, vs, xs }));
     c.loop((dt, t) => {
       const vv = (vs / V_SOUND) * CV;
       xs += vv * dt;

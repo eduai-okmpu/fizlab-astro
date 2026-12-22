@@ -118,6 +118,7 @@ export default kit.defineLab({
     const stop = () => { drag = false; };
     st.canvas.addEventListener('pointerup', stop); st.canvas.addEventListener('pointerleave', stop);
 
+    c.view3d(() => ({ r, th, sc, I: Inow() }));
     c.loop((_dt, t) => {
       const I = Inow(), rg = RANGES[ri], shown = Math.min(I, rg.max * 1.05), p = rx();
       st.begin();

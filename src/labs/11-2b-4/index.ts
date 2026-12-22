@@ -188,6 +188,7 @@ export default kit.defineLab({
       kit.txt(ctx, S.down, VX, VY + VR + 36, { size: 12, color: D.mute });
     };
 
+    c.view3d(() => ({ kind, f1: f1(), f2: f2() }));
     c.loop(() => { st.begin(); diagram(); view(); });
     c.msg.say(c.t('Үлкейген шкаланың бір бөлігіне салыстыру шкаласының неше бөлігі сәйкес келетінін санаңыз.', 'Count how many comparison-scale divisions one magnified division covers.'));
   },

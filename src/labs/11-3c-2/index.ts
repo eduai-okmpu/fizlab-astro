@@ -99,6 +99,7 @@ export default kit.defineLab({
     const pts = chart.add({ name: '', color: D.red, points: [], dots: true });
     chart.draw();
 
+    c.view3d(() => ({ nu: nu(), ni }));
     c.loop((dt) => {
       const x = nu(), N = x.A - x.Z, dm = massDefect(x.Z, x.A, x.M);
       const target = Math.min(0.12, (dm / (x.Z * M_H + N * M_N)) * 12);

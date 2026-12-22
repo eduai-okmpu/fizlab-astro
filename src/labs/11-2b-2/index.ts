@@ -180,6 +180,7 @@ export default kit.defineLab({
       kit.txt(ctx, `${S.core}: n₁ = ${c.n(f().n1, 2)}, ${S.clad}: n₂ = ${c.n(f().n2, 2)}`, 20, 356, { size: 12, align: 'left', color: D.mute });
     };
 
+    c.view3d(() => ({ mode, f: f(), a, shape, th, rb }));
     c.loop(() => { st.begin(); if (mode === 'crit') part1(); else part2(); });
     c.msg.say(c.t('Лазерді жылжытып, қабыққа өткен сәуле жоғалатын шекті бұрышты табыңыз.', 'Move the laser and find the critical angle at which the ray into the cladding disappears.'));
   },

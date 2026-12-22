@@ -1,0 +1,12 @@
+/** Which 3D scene belongs to which lab. Every file holds the scenes of a few modules and loads only when needed. */
+type Scene = (k: any, get: () => any) => (dt: number, t: number) => unknown;
+const files: [RegExp, () => Promise<{ default: Record<string, Scene> }>][] = [
+  [/^11-1a/, () => import('./waves') as any], [/^11-1[bc]/, () => import('./current') as any],
+  [/^11-2[ab]/, () => import('./optics') as any], [/^11-(2c|3a|3b)/, () => import('./quantum') as any],
+  [/^11-(3c|4a)/, () => import('./nuclear') as any], [/^11-4b/, () => import('./space') as any],
+  [/^7-6-1$/, () => import('./archimedes') as any],
+];
+export async function sceneFor(slug: string): Promise<Scene | undefined> {
+  const f = files.find(([re]) => re.test(slug));
+  return f ? (await f[1]()).default[slug] : undefined;
+}

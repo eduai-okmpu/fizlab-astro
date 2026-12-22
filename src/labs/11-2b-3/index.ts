@@ -125,6 +125,7 @@ export default kit.defineLab({
     const RAYS = c.t(['1 — оске параллель сәуле', '2 — оптикалық центр арқылы', '3 — алдыңғы фокус арқылы'], ['1 — parallel to the axis', '2 — through the optical centre', '3 — through the front focus']);
     const zoomPick = (x: number) => () => { bench(ctx, X0, BY, 100, PX); pointer(x); };
 
+    c.view3d(() => ({ F: F(), L: L - CAND, Sx: Sx - CAND }));
     c.loop((_, t) => {
       st.begin();
       const xc = xOf(CAND), xl = xOf(L), xs = xOf(Sx), Fp = F() * PX, d = L - CAND, f = imageDist(d, F()), s = Sx - L;

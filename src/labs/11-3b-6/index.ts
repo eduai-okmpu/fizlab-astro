@@ -112,6 +112,7 @@ export default kit.defineLab({
       const y = yOf(energy(n, L));
       kit.line(ctx, AX + 1, y, x0(), y, D.red, 1.5, [4, 3]);
     };
+    c.view3d(() => ({ L, n, sq, u }));
     c.loop((_, T) => {
       st.begin();
       const g = ax(), a = x0(), b = x1();

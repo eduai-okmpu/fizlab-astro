@@ -151,6 +151,7 @@ export default kit.defineLab({
       mk(tc, `τ = ${c.n(tc, 0)} ${S.us}`, tc < lo || tc > hi ? D.red : D.green, true);
     };
     const box = (x: number, y: number, w: number, t: string) => { kit.box(ctx, x, y, w, 40, '#e9eaee', D.line, 6); kit.txt(ctx, t, x + w / 2, y + 20, { size: 11 }); };
+    c.view3d(() => ({ Uc, Um, fm, ci }));
     c.loop((_dt, t) => {
       const k = `${Uc}|${Um}|${fm}|${ci}`;
       if (k !== key) { key = k; out = detect(Uc, Um, fm * 1000, CAPS[ci]); }

@@ -31,21 +31,13 @@ const cat = catalogueHref(lang);
 <Base lang={lang} title={`${title(lab, lang)} · ${u.title}`} description={`${kind} · ${gradeName} · ${d.module} ${moduleName(lab, lang)}`} altHref={labHref(otherLang(lang), lab.id)}>
   <main class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href={cat}>← {u.back}</a><span>·</span>
-      <a href={`${cat}#grade-${d.grade}`}>{gradeName}</a><span>·</span>
-      <a href={`${cat}#${anchor(d.module)}`}>{d.module} {moduleName(lab, lang)}</a>
+      <a href={`${cat}#grade-${d.grade}`}>{gradeName}</a><span>/</span>
+      <a href={`${cat}#${anchor(d.module)}`}>{moduleName(lab, lang)}</a><span>/</span>
+      <span>{kind}{d.officialNo ? ` ${fmt(u.num, { n: d.officialNo })}` : ''}</span>
     </nav>
     <div class="lab-head">
-      <div class="kind">{kind}{d.officialNo ? ` ${fmt(u.num, { n: d.officialNo })}` : ''} · {gradeName}</div>
       <h1>{title(lab, lang)}</h1>
-      <div class="lab-meta">
-        <dl>
-          <div><dt>{u.dGrade}</dt><dd>{gradeName}</dd></div>
-          <div><dt>{u.dModule}</dt><dd>{d.module} {moduleName(lab, lang)}</dd></div>
-          <div><dt>{u.dType}</dt><dd>{kind}</dd></div>
-        </dl>
-        <button class="btn" id="fav" data-id={lab.id} data-add={u.addFav} data-rem={u.remFav} aria-pressed="false">{u.addFav}</button>
-      </div>
+      <button class="btn" id="fav" data-id={lab.id} data-add={u.addFav} data-rem={u.remFav} aria-pressed="false">{u.addFav}</button>
     </div>
 
     <div class="lab-grid">

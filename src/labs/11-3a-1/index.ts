@@ -111,6 +111,7 @@ export default kit.defineLab({
     type El = { x: number; y: number; v: number };
     const els: El[] = [];
     let acc = 0, shown = 0;
+    c.view3d(() => ({ I: I(), U, nm: lam(), A: A(), inten }));
     c.loop((dt, T) => {
       const i = I();
       shown += (i - shown) * Math.min(1, dt * 8);

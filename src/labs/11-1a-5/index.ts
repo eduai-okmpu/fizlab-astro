@@ -123,6 +123,7 @@ export default kit.defineLab({
     const pB = chartB.add({ name: S.meas, color: '#d9480f', points: [], dots: true });
     chartB.draw();
 
+    c.view3d(() => ({ mode, A1, A2, f1, F2: F2(), dp }));
     c.loop((_dt, t) => {
       const g2 = F2(), span = (10 * tb) / 1000, phi = rad(dp);
       if (hear) { t1.set(400 + f1, 0.3 * A1 / 2); t2.set(400 + g2, 0.3 * A2 / 2); }

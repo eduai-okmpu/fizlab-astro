@@ -103,6 +103,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('ν, Гц', 'f, Hz'), yLabel: c.t('I, мА', 'I, mA'), x: [0, 2500], y: [0, 110], legend: true });
 
     const sub = (a: string, b: string, x: number, y: number) => { kit.txt(ctx, a, x, y, { size: 15, weight: 600, align: 'left' }); kit.txt(ctx, b, x + 11, y + 5, { size: 11, weight: 600, align: 'left' }); };
+    c.view3d(() => ({ f, C: Cf(), R, I: Inow() }));
     c.loop((_dt, t) => {
       const I = Inow(), rg = RANGES[ri], shown = Math.min(I, rg.max * 1.05);
       st.begin();

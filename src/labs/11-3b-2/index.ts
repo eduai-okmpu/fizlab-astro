@@ -124,6 +124,7 @@ export default kit.defineLab({
       ctx.fillStyle = `rgba(${rgb},${0.55 + 0.45 * I})`; ctx.fillRect(x - 1.5, EP.y - EP.r, 3, 2 * EP.r);
     };
     const rgbOf = (nm: number) => lineCol(nm).replace(/^rgba\(|,[\d.]+\)$/g, '');
+    c.view3d(() => ({ tel: tel() }));
     c.loop((dt) => {
       phase += dt;
       const th = tel(), cur = lineAt(th, FOV);

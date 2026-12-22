@@ -103,6 +103,7 @@ export default kit.defineLab({
     const withGrid = chart.add({ name: c.t('тор бар', 'with grid'), color: '#d9822b', points: [], dots: true });
 
     const gx = 330;
+    c.view3d(() => ({ phi, grid, beta, I: Inow() }));
     c.loop((dt, t) => {
       const I = Inow(), rg = RANGES[ri], shown = Math.min(I, rg.max * 1.05), fd = field(grid, beta);
       shownPhi += (phi - shownPhi) * Math.min(1, dt * 6);

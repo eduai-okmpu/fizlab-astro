@@ -241,7 +241,7 @@ export default kit.defineLab({
         ctx.fillStyle = rgb(liqRGB(v.liq, v.t), 0.85); ctx.fill();
       }
       // scale marks (1, 2, 3 L)
-      ctx.strokeStyle = '#9a9da6'; ctx.lineWidth = 1; ctx.fillStyle = '#62656f'; ctx.font = '11px Inter, system-ui, sans-serif';
+      ctx.strokeStyle = '#9a9da6'; ctx.lineWidth = 1; ctx.fillStyle = '#62656f'; ctx.font = '11px "Golos Text", system-ui, sans-serif';
       for (let l = 1; l <= 3; l++) {
         const a = f([-BW / 2, -l * PX]), b = f([-BW / 2 + 14, -l * PX]);
         ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
@@ -292,7 +292,7 @@ export default kit.defineLab({
     const draw = (T: number) => {
       stage.begin();
       ctx.fillStyle = '#d9dbe1'; ctx.fillRect(0, TABLE, W, 4);
-      ctx.font = '14px Inter, system-ui, sans-serif'; ctx.fillStyle = '#62656f'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.font = '14px "Golos Text", system-ui, sans-serif'; ctx.fillStyle = '#62656f'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       ctx.fillText(S.hot, REST.hot.x, TABLE + 14); ctx.fillText(S.cal, CAL.x, TABLE + 14); ctx.fillText(S.cold, REST.cold.x, TABLE + 14);
       ctx.fillText(`${S.time}: ${n1(time)} ${kit.unit('s', lang)}`, CAL.x, TABLE + 38);
       drawPlate(T); drawCal(); drawSteam(T);

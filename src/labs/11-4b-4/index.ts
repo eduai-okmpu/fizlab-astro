@@ -116,6 +116,7 @@ export default kit.defineLab({
       }
     };
 
+    c.view3d(() => ({ gi, gal: gal() }));
     c.loop((_, time) => {
       const g = gal(), lk = observed(LAMBDA_K, g.v), lh = observed(LAMBDA_H, g.v);
       st.begin();

@@ -135,6 +135,7 @@ export default kit.defineLab({
 
     const theo = new Map<string, kit.Series>();
     let swing = 0;
+    c.view3d(() => ({ U, l, Sx }));
     c.loop((dt) => {
       const q = now(), rg = RANGES[ri], shown = Math.min(q.I, rg.max * 1.05);
       swing += dt * 2 * Math.PI * 0.8;

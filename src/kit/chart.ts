@@ -30,7 +30,7 @@ export function lineChart(parent: HTMLElement, o: {
     const W = st.w - pad.l - pad.r, H = st.h - pad.t - pad.b;
     const X = (x: number) => pad.l + ((x - x0) / (x1 - x0 || 1)) * W;
     const Y = (y: number) => pad.t + (1 - (y - y0) / (y1 - y0 || 1)) * H;
-    c.font = '12px Inter, system-ui, sans-serif';
+    c.font = '12px "Golos Text", system-ui, sans-serif';
     c.lineWidth = 1;
     const sx = niceStep(x1 - x0), sy = niceStep(y1 - y0);
     c.fillStyle = '#62656f'; c.strokeStyle = '#e3e4e9';

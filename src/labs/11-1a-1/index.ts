@@ -120,6 +120,7 @@ export default kit.defineLab({
       return false;
     }, (_px, py) => { hold = kit.clamp(-(py - YEQ - loadH() / 2) / PXC, -5, 5); }, () => { const a = hold ?? 0; hold = null; start(a); });
 
+    c.view3d(() => ({ x: x(), k: k(), m, x0, run, ts, hold: (v: number) => { run = false; hold = kit.clamp(v, -5, 5); }, drop: () => { const a = hold ?? 0; hold = null; start(a); } }));
     c.loop((dt) => {
       if (run) ts += dt;
       const xx = x(), top = YEQ - xx * PXC, v = run ? velocity(x0, m, k(), ts) : 0;

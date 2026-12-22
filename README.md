@@ -24,6 +24,9 @@ To add a lab, add one `.md` file to `src/content/labs/`; the catalogue and its p
 Интерактивті бөлік қосу: `src/labs/<slug>/index.ts` файлында `mount(el, { lang, onResult })` және `destroy()` функцияларын жазып, `src/labs/registry.ts` ішіне бір жол қосыңыз (`src/kit/types.ts` қараңыз).
 To add an interactive part, write `src/labs/<slug>/index.ts` that exports `mount` and `destroy` (see `src/kit/types.ts`) and register it in `src/labs/registry.ts`. It loads only on that lab's page.
 
+3D зертхана: `src/kit3d/` — ортақ бөлме, қабырғадағы табло және құралдар (three.js); `src/scenes/` — әр жұмыстың 3D көрінісі. Жұмыс `c.view3d(() => ({ ... }))` арқылы күйін береді. Карточка суреттері `public/thumbs/<slug>.webp`.
+3D lab: `src/kit3d/` holds the shared room, the wall board and the instruments; `src/scenes/` holds one scene per lab. A lab passes its state with `c.view3d(() => ({ ... }))`. Card pictures are `public/thumbs/<slug>.webp`.
+
 ## Командалар / Commands
 
 | Команда | Не істейді |

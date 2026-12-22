@@ -170,6 +170,7 @@ export default kit.defineLab({
       return tail + lp;
     };
 
+    c.view3d(() => ({ part, b, T, run }));
     c.loop((dt) => { st.begin(); if (part === 'time') timePart(dt); else { lenStep(dt); lenDraw(true); } });
     c.msg.say(c.t('Жылдамдықты орнатып, «Кемені ұшыру» батырмасын басыңыз.', 'Set the speed and press "Launch the ship".'));
   },

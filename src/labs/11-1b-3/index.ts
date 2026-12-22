@@ -119,6 +119,7 @@ export default kit.defineLab({
       kit.arrow(ctx, CX + 20 * Math.cos(pa), CY + 20 * Math.sin(pa), CX + (R + 24) * Math.cos(pa), CY + (R + 24) * Math.sin(pa), D.red, 2, 8);
     };
 
+    c.view3d(() => ({ ang: shownAng, C: C(), L: Lh(), li }));
     c.loop((dt, t) => {
       shownAng += (ang - shownAng) * Math.min(1, dt * 6);
       const T = thomson(Lh(), C()) * 1e6, span = 10 * tb;

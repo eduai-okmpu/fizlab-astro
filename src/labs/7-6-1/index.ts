@@ -87,6 +87,7 @@ export default kit.defineLab({
     const series = LIQUIDS.map((x) => chart.add({ name: x[c.lang], color: ['#2f6fdf', '#0b7285', '#d9a400', '#868e96'][LIQUIDS.indexOf(x)], points: [], dots: true }));
 
     const range = () => (b().rho > 5000 ? { max: 10, minor: 0.1, major: 1 } : { max: 4, minor: 0.05, major: 0.5 });
+    c.view3d(() => ({ frac, V: b().V, id: b().id, liq: l().id, rho: l().rho, max: range().max, Pa: weightInAir(b().V, b().rho), Pl: (q: number) => weightInLiquid(b().V, b().rho, l().rho, b().V * q) }));
     c.loop((dt) => {
       shown += (reading() - shown) * Math.min(1, dt * 5);
       out += (Vsub() - out) * Math.min(1, dt * 2);

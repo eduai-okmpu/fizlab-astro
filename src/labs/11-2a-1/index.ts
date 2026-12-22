@@ -175,6 +175,7 @@ export default kit.defineLab({
       }
     };
 
+    c.view3d(() => ({ mode, nm: nm(), d, a, phi, colourAt, HALF }));
     c.loop((_, t) => {
       st.begin();
       schematic(t);

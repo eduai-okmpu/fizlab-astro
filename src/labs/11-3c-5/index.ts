@@ -107,6 +107,7 @@ export default kit.defineLab({
     chart.draw();
 
     const kMeter = () => F.meter(ctx, { x: MX, y: MY, w: MW, value: kEff(shown), min: 0.94, max: 1.06, minor: 0.002, major: 0.02, unit: 'k', fmt: (v) => c.n(v, 2) });
+    c.view3d(() => ({ h: shown, P }));
     c.loop((dt) => {
       clock += dt;
       shown += (h - shown) * Math.min(1, dt * 3);

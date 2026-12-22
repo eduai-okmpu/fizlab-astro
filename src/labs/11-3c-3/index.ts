@@ -124,6 +124,7 @@ export default kit.defineLab({
       return out;
     }
 
+    c.view3d(() => ({ src, U, cnt, counting, track }));
     c.loop((dt, Tt) => {
       const R0 = src ? 40 : 0.4, rate = geigerRate(U, R0);
       if (counting >= 0) {

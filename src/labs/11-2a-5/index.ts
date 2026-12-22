@@ -131,6 +131,7 @@ export default kit.defineLab({
     };
     const pic = () => meter(ctx, MA, shown, SCALE, { letter: 'µA', unit: S.uA, lang: c.lang, title: '' });
 
+    c.view3d(() => ({ mode, phi, th, I: reading(), i0: i0() }));
     c.loop((dt) => {
       shown += (reading() - shown) * Math.min(1, dt * 6);
       st.begin();

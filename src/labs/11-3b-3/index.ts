@@ -104,6 +104,7 @@ export default kit.defineLab({
       ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.fillRect(SCX - SCR * PXMM, SCY + 2, 2 * SCR * PXMM, 18);
       kit.scale(ctx, { x: SCX - SCR * PXMM, y: SCY + 2, from: -SCR, to: SCR, px: PXMM, minor: 1, major: 10, side: -1, tick: 9, size: 9, fmt: (v) => c.n(Math.abs(v), 0), color: '#14110f' });
     };
+    c.view3d(() => ({ U }));
     c.loop((dt, T) => {
       const rr = ringRadius(U * 1000, D_PLANES[ri]) * PXMM;
       st.begin();

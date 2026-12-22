@@ -133,6 +133,7 @@ export default kit.defineLab({
       }
     };
 
+    c.view3d(() => ({ nm: nm(), N: N(), L, k, x: trueX(), li, HALF: HALF * 10 }));
     c.loop((_, t) => {
       st.begin();
       const gy = SCR + L * PX, sp = spots();

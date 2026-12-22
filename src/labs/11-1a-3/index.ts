@@ -113,6 +113,7 @@ export default kit.defineLab({
       if (run) L.plotFn(ctx, P, (t) => displacement(A0, K, m, b(), t), COLORS[mi] === '#868e96' ? '#495057' : COLORS[mi], 1.8, 0, Math.min(ts, TMAX), 800);
     };
 
+    c.view3d(() => ({ m, ts, run, b: b(), i: mi, med: med() }));
     c.loop((dt) => {
       if (run) ts += dt;
       const x = run ? displacement(A0, K, m, b(), ts) : A0, top = YEQ - x * PXC;

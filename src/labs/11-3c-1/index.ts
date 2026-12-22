@@ -123,6 +123,7 @@ export default kit.defineLab({
     const lnPts = chart2.add({ name: '', color: D.red, points: [], dots: true });
     reset();
 
+    c.view3d(() => ({ state, N: alive(), t, N0, iso: iso() }));
     c.loop((dt) => {
       const T = iso().T, stp = iso().step;
       if (run) {

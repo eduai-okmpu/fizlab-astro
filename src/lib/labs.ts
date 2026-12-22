@@ -1,6 +1,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n';
 
+/** Labs that open in the 3D room (src/scenes). */
+export const is3d = (id: string) => id.startsWith('11-') || id === '7-6-1';
 export type Lab = CollectionEntry<'labs'>;
 export const GRADES = [7, 8, 9, 10, 11] as const;
 export const TYPE_ORDER = ['lab', 'practical', 'virtual', 'research'] as const;
@@ -39,6 +41,7 @@ export const toClient = (l: Lab) => ({
   n: l.data.officialNo ?? 0,
   r: l.data.status !== 'planned',
   u: l.data.prototypeUrl ?? '',
+  d3: is3d(l.id),
 });
 export type ClientLab = ReturnType<typeof toClient>;
 

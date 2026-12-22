@@ -104,6 +104,7 @@ export default kit.defineLab({
     const far = chart.add({ name: S.plFar, color: D.ac, points: [], dots: true });
     chart.draw();
 
+    c.view3d(() => ({ cep: cep(), tc }));
     c.loop((dt) => {
       const x = cep(), ax = timeAxis(x.P), { top, bot } = yAxis();
       tc = Math.min(ax.span, tc + (dt * ax.span) / 9);

@@ -280,6 +280,7 @@ export default kit.defineLab({
       S.card.forEach((s, i) => kit.txt(ctx, s, 626, 344 + i * 27, { size: 13, align: 'left', color: i < 3 ? D.ink : D.mute }));
     };
 
+    c.view3d(() => ({ part, ei, built, active, tracks: () => tracksOf(eventGeom(ei)), px: [PX0, PY0, PPC] }));
     c.loop((dt, time) => {
       flash = Math.max(0, flash - dt);
       st.begin();

@@ -106,6 +106,7 @@ export default kit.defineLab({
     const ph: { x: number; y: number; vx: number; vy: number; t: number }[] = [];
     const atoms = Array.from({ length: 70 }, (_, i) => ({ x: 130 + (i % 14) * 23 + (Math.floor(i / 14) % 2) * 11, y: RY - 18 + Math.floor(i / 14) * 9, r: Math.random() }));
     const meter = (v: number) => { const g = rng(); F.meter(ctx, { x: MX, y: MY, w: MW, value: v, max: g.max, minor: g.minor, major: g.major, unit: S.mW, fmt: (x) => c.n(x, 0) }); };
+    c.view3d(() => ({ m: m(), R: R(), P }));
     c.loop((dt, T) => {
       const Pout = output(m(), R(), P), inv = inversion(m(), R(), P), lasing = Pout > 0;
       shown += (Pout * 1000 - shown) * Math.min(1, dt * 5);

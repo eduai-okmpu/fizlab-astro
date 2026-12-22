@@ -96,6 +96,7 @@ export default kit.defineLab({
     const pts = chart.add({ name: c.t('өлшеу', 'measured'), color: '#2f6fdf', points: [], dots: true });
 
     const at = (tg: Target) => { const b = (tg.bearing * Math.PI) / 180, r = (R * tg.s) / (KM * 1000); return { x: CX + r * Math.sin(b), y: CY - r * Math.cos(b), b }; };
+    c.view3d(() => ({ targets, k, beam }));
     c.loop((dt, t) => {
       const tg = targets[k], goal = (tg.bearing * Math.PI) / 180;
       let d = goal - aim; d = Math.atan2(Math.sin(d), Math.cos(d));

@@ -31,7 +31,7 @@ const WORDS = {
     copy: 'Excel-ге көшіру', copied: 'Көшірілді', clear: 'Тазалау', copyFail: 'Көшіру болмады: кестені белгілеп, Ctrl+C басыңыз',
     chart: 'График', concl: 'Қорытынды және сұрақтар', yours: 'Қорытындыңыз', placeholder: 'Өлшеулерден не байқадыңыз? Қорытындыңызды осында жазыңыз. Ол осы браузерде сақталады.',
     record: 'Кестеге жазу', reset: 'Қайта бастау', start: 'Бастау', stop: 'Тоқтату',
-    full: 'Толық экран', exitFull: 'Толық экраннан шығу', rotate: 'Суретті үлкейту үшін телефонды көлденеңінен ұстаңыз.',
+    full: 'Толық экран', v3: '3D зертхана', v2: 'Сызба мен шкалалар', near: 'Жақындату', far: 'Жалпы көрініс', exitFull: 'Толық экраннан шығу', rotate: 'Суретті үлкейту үшін телефонды көлденеңінен ұстаңыз.',
   },
   en: {
     aim: 'Aim', equipment: 'Equipment', theory: 'Theory in brief', steps: 'Procedure',
@@ -39,7 +39,7 @@ const WORDS = {
     copy: 'Copy for Excel', copied: 'Copied', clear: 'Clear', copyFail: 'Copy failed: select the table and press Ctrl+C',
     chart: 'Graph', concl: 'Conclusion and questions', yours: 'Your conclusion', placeholder: 'What did your measurements show? Write your conclusion here. It is saved in this browser.',
     record: 'Record in the table', reset: 'Start again', start: 'Start', stop: 'Stop',
-    full: 'Full screen', exitFull: 'Exit full screen', rotate: 'Turn your phone sideways for a bigger picture.',
+    full: 'Full screen', v3: '3D lab', v2: 'Diagram and scales', near: 'Closer', far: 'Whole room', exitFull: 'Exit full screen', rotate: 'Turn your phone sideways for a bigger picture.',
   },
 } as const;
 export type Words = (typeof WORDS)['en'];
@@ -70,6 +70,8 @@ export interface Ctx {
   /** A short line under a control, e.g. a computed value. */
   note(text?: string): { el: HTMLElement; set(text: string | Node): void };
   loop(fn: (dt: number, t: number) => void): void;
+  /** Shows the lab's 3D scene (src/scenes) driven by the state this returns; the drawing stays one tap away. */
+  view3d(get: () => Record<string, unknown>): void;
   onDestroy(fn: () => void): void;
   alive(): boolean;
   result(values: Record<string, number | string>): void;
@@ -140,6 +142,32 @@ function fullscreen(el: HTMLElement, w: Words) {
   };
 }
 
+/** The 3D room above the drawing, with a switch between the two. Without WebGL only the drawing is shown. */
+function mount3d(work: HTMLElement, w: Words, slug: string, lang: Lang, get: () => Record<string, unknown>): () => void {
+  const drawing = work.querySelector<HTMLElement>('.kit-canvas');
+  if (!drawing) return () => {};
+  const host = h('div', { class: 'k3' }), wait = h('div', { class: 'k3-wait' });
+  let room: { zoom(on: boolean): void; destroy(): void } | null = null, gone = false, on3d = true, close = false;
+  const show = (v: boolean) => { on3d = v; host.hidden = !v; drawing.hidden = v; a.setAttribute('aria-pressed', String(v)); b.setAttribute('aria-pressed', String(!v)); z.hidden = !v; };
+  const a = button(w.v3, () => show(true), 'tab'), b = button(w.v2, () => show(false), 'tab');
+  const z = button(w.near, () => { close = !close; room?.zoom(close); z.textContent = close ? w.far : w.near; }, 'tab');
+  const bar = h('div', { class: 'k3-bar' }, h('div', { class: 'k3-tabs' }, a, b), z);
+  drawing.before(bar, host); host.append(wait); show(on3d);
+  const fail = () => { bar.remove(); host.remove(); drawing.hidden = false; };
+  import('../scenes').then(async (m) => {
+    const build = await m.sceneFor(slug);
+    if (gone) return;
+    if (!build) { fail(); return; }
+    const { createRoom } = await import('../kit3d/room');
+    if (gone) return;
+    const r = await createRoom(host, build, get, { lang, label: drawing.getAttribute('aria-label') ?? '', t: (kk: string, en: string) => (lang === 'kk' ? kk : en), n: (v: number, d = 1) => num(v, d, lang) });
+    wait.remove();
+    if (gone) { r.destroy(); return; }
+    room = r;
+  }).catch((e) => { console.error(e); fail(); });
+  return () => { gone = true; room?.destroy(); };
+}
+
 export function defineLab(def: { sheet: Record<Lang, Sheet>; mount(c: Ctx): void }): LabModule {
   let cleanups: (() => void)[] = [];
   let alive = false;
@@ -152,12 +180,12 @@ export function defineLab(def: { sheet: Record<Lang, Sheet>; mount(c: Ctx): void
       el.classList.add('is-live');
       const root = h('div', { class: 'kit-lab' });
       el.replaceChildren(root);
-      root.append(sheetEl(sheet, w));
+      const paper = sheetEl(sheet, w);
       const work = h('section', { class: 'kit-work' });
       const full = fullscreen(work, w);
       work.append(h('div', { class: 'kit-work-top' }, h('h3', { class: 'kit-work-h', text: w.work }), full.btn), full.hint);
       cleanups.push(full.destroy);
-      root.append(work);
+      root.append(work, paper);
       const msg = status();
       const c: Ctx = {
         lang, w, root, work, msg,
@@ -204,6 +232,7 @@ export function defineLab(def: { sheet: Record<Lang, Sheet>; mount(c: Ctx): void
           return { el: p, set(t) { p.replaceChildren(typeof t === 'string' ? rich(t) : t); } };
         },
         loop(fn) { cleanups.push(startLoop(fn)); },
+        view3d(get) { cleanups.push(mount3d(work, w, el.dataset.slug ?? '', lang, get)); },
         onDestroy(fn) { cleanups.push(fn); },
         alive: () => alive,
         result(values) { opts.onResult?.({ values }); },
