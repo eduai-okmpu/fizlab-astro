@@ -15,3 +15,12 @@ export const magnification = (d: number, f: number): number => f / d;
 
 /** Radius of the blur spot on a screen s cm from the lens, when the sharp image is at f cm. */
 export const blur = (s: number, f: number, a = APERTURE): number => (a * Math.abs(s - f)) / f;
+
+/** Whether a screen at s cm shows a sharp image formed at f cm (within max(0.5 cm, 2.5 % of f)). */
+export const sharpAt = (f: number | null, s: number): boolean => f !== null && f > 0 && Math.abs(s - f) <= Math.max(0.5, 0.025 * f) + 1e-9;
+
+/** Focal length of the "unknown lens", cm: a whole number 12 … 22. */
+export const randomF = (r = Math.random()): number => 12 + Math.floor(r * 11);
+
+/** Focal length from d and f, cm, allowing a distant object (d = Infinity gives F = f). */
+export const focalAny = (d: number, f: number): number => (Number.isFinite(d) ? focalFrom(d, f) : f);

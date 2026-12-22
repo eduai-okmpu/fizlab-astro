@@ -1,6 +1,9 @@
 /** 8.5-10 Efficiency of an immersion heater: heat water in a calorimeter, read U, I, t and the temperatures, find η = Q/A. */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
+import { meterPairZ } from '../_lib/QA-J';
+import { zoom } from '../_lib/QA-A';
+import { timerBox } from '../_lib/QA-K';
 import { heaterI, heatStep, usefulHeat, work, efficiency } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -57,8 +60,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Калориметрдегі суды қыздыратын электр қыздырғыш, термометр, амперметр, вольтметр және секундомер', m: 'Су массасы m', kg: 'кг', Us: 'Ток көзінің кернеуі', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', fresh: 'Жаңа су құю', fast: 'Жылдамдату ×10', slow: 'Қалыпты жылдамдық', U: 'Вольтметр U', I: 'Амперметр I', T1: 'Бастапқы температура T₁', T2: 'Соңғы температура T₂', zoom: 'Ұлғайтқыш', need: 'Суды қыздырып, кілтті ажыратыңыз және төрт көрсетуді енгізіңіз.', ok: 'Дұрыс!', bad: (s: string) => `Қате. Дұрыс мәндер: ${s}.`, col: { n: '№', m: 'm, кг', U: 'U, В', I: 'I, А', t: 't, с', T: 'T₁ → T₂, °C', Q: 'Q, Дж', A: 'A, Дж', e: 'η, %', ch: 'Тексеру' }, chart: 'Судың температурасының уақытқа тәуелділігі', cal: 'Калориметр', heater: 'Қыздырғыш' },
-      { scene: 'An immersion heater warming water in a calorimeter, with a thermometer, an ammeter, a voltmeter and a stopwatch', m: 'Mass of water m', kg: 'kg', Us: 'Supply voltage', on: 'Close the switch', off: 'Open the switch', fresh: 'Pour in fresh water', fast: 'Speed up ×10', slow: 'Normal speed', U: 'Voltmeter U', I: 'Ammeter I', T1: 'Starting temperature T₁', T2: 'Final temperature T₂', zoom: 'Magnifier', need: 'Heat the water, open the switch and enter all four readings.', ok: 'Correct!', bad: (s: string) => `Wrong. The right values are ${s}.`, col: { n: 'No.', m: 'm, kg', U: 'U, V', I: 'I, A', t: 't, s', T: 'T₁ → T₂, °C', Q: 'Q, J', A: 'A, J', e: 'η, %', ch: 'Check' }, chart: 'Temperature of the water against time', cal: 'Calorimeter', heater: 'Heater' },
+      { scene: 'Калориметрдегі суды қыздыратын электр қыздырғыш, термометр, амперметр, вольтметр және секундомер', m: 'Су массасы m', kg: 'кг', Us: 'Ток көзінің кернеуі', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', fresh: 'Жаңа су құю', fast: 'Жылдамдату ×10', slow: 'Қалыпты жылдамдық', U: 'Вольтметр U', I: 'Амперметр I', T1: 'Бастапқы температура T₁', T2: 'Соңғы температура T₂', zoom: 'Ұлғайтқыш', need: 'Суды қыздырып, кілтті ажыратыңыз және төрт көрсетуді енгізіңіз.', ok: 'Дұрыс!', bad: (s: string) => `Қате. Дұрыс мәндер: ${s}.`, col: { n: '№', m: 'm, кг', U: 'U, В', I: 'I, А', t: 't, с', T: 'T₁ → T₂, °C', Q: 'Q, Дж', A: 'A, Дж', e: 'η, %', ch: 'Тексеру' }, chart: 'Судың температурасының уақытқа тәуелділігі', cal: 'Калориметр', heater: 'Қыздырғыш', tzoom: 'Термометр (ұлғайтылған)', sw: 'Секундомер' },
+      { scene: 'An immersion heater warming water in a calorimeter, with a thermometer, an ammeter, a voltmeter and a stopwatch', m: 'Mass of water m', kg: 'kg', Us: 'Supply voltage', on: 'Close the switch', off: 'Open the switch', fresh: 'Pour in fresh water', fast: 'Speed up ×10', slow: 'Normal speed', U: 'Voltmeter U', I: 'Ammeter I', T1: 'Starting temperature T₁', T2: 'Final temperature T₂', zoom: 'Magnifier', need: 'Heat the water, open the switch and enter all four readings.', ok: 'Correct!', bad: (s: string) => `Wrong. The right values are ${s}.`, col: { n: 'No.', m: 'm, kg', U: 'U, V', I: 'I, A', t: 't, s', T: 'T₁ → T₂, °C', Q: 'Q, J', A: 'A, J', e: 'η, %', ch: 'Check' }, chart: 'Temperature of the water against time', cal: 'Calorimeter', heater: 'Heater', tzoom: 'Thermometer (close-up)', sw: 'Stopwatch' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -143,9 +146,9 @@ export default kit.defineLab({
       if (closed) for (let i = 0; i < 8; i++) { const y = 380 - ((phase * 6 + i * 23) % Math.max(10, 380 - level())); kit.circle(ctx, 170 + ((i * 37) % 50), y, 2.2, 'rgba(255,255,255,0.9)', 'rgba(92,149,200,0.8)', 1); }
       thermo();
       // meters, thermometer magnifier, stopwatch
-      B.meterPair(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
-      kit.inset(ctx, [TX - 22, tY(T) - 18, 44, 36], [452, 290, 210, 160], thermo, S.zoom);
-      B.stopwatch(ctx, 780, 370, t, c.lang, closed);
+      meterPairZ(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
+      zoom(ctx, [TX - 30, tY(T) - 30, 84, 60], [452, 306, 210, 150], thermo, S.tzoom);
+      timerBox(ctx, 690, 330, 190, S.sw, c.n(t, 1), c.t('с', 's'), closed);
     });
     c.msg.say(c.t('Суды құйып, бастапқы температураны оқыңыз, сосын кілтті тұйықтаңыз.', 'Pour in the water, read the starting temperature, then close the switch.'));
   },

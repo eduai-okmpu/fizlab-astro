@@ -1,6 +1,7 @@
 /** 8.5-6 Resistance of equal wires of different materials: measure R = U/I and find the resistivity. */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
+import { meterPairZ } from '../_lib/QA-J';
 import { MATERIALS, L, D as DIAM, area, resistance, current, resistivity } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -50,8 +51,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Тақтадағы бес сым, тізбек сұлбасы, амперметр және вольтметр', wire: 'Сым', E: 'Ток көзінің кернеуі', aR: 'Амперметр шегі', vR: 'Вольтметр шегі', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', I: 'Амперметр көрсетуі I', U: 'Вольтметр көрсетуі U', zoom: 'Ұлғайтқыш', over: 'Тілше шкаладан шығып кетті! Өлшеу шегін үлкейтіңіз немесе кернеуді азайтыңыз.', need: 'Кілтті тұйықтап, екі көрсетуді де енгізіңіз.', ok: 'Дұрыс!', bad: (u: string, i: string) => `Қате. U = ${u} В, I = ${i} А.`, col: { n: '№', m: 'Материал', I: 'I, А', U: 'U, В', R: 'R = U/I, Ом', rho: 'ρ = RS/l, Ом·мм²/м', ref: 'ρ (кестеден)', ch: 'Тексеру' }, chart: 'Сым кедергісінің меншікті кедергіге тәуелділігі', board: 'l = 1 м, d = 0,2 мм' },
-      { scene: 'Five wires on a board, the circuit diagram, an ammeter and a voltmeter', wire: 'Wire', E: 'Supply voltage', aR: 'Ammeter range', vR: 'Voltmeter range', on: 'Close the switch', off: 'Open the switch', I: 'Ammeter reading I', U: 'Voltmeter reading U', zoom: 'Magnifier', over: 'The needle is off the scale! Choose a larger range or lower the voltage.', need: 'Close the switch and enter both readings.', ok: 'Correct!', bad: (u: string, i: string) => `Wrong. U = ${u} V, I = ${i} A.`, col: { n: 'No.', m: 'Material', I: 'I, A', U: 'U, V', R: 'R = U/I, Ω', rho: 'ρ = RS/l, Ω·mm²/m', ref: 'ρ (reference)', ch: 'Check' }, chart: 'Resistance of the wire against resistivity', board: 'l = 1 m, d = 0.2 mm' },
+      { scene: 'Тақтадағы бес сым, тізбек сұлбасы, амперметр және вольтметр', wire: 'Сым', E: 'Ток көзінің кернеуі', aR: 'Амперметр шегі', vR: 'Вольтметр шегі', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', I: 'Амперметр көрсетуі I', U: 'Вольтметр көрсетуі U', zoom: 'Ұлғайтқыш', over: 'Тілше шкаладан шығып кетті! Өлшеу шегін үлкейтіңіз немесе кернеуді азайтыңыз.', need: 'Кілтті тұйықтап, екі көрсетуді де енгізіңіз.', ok: 'Дұрыс!', bad: (u: string, i: string) => `Қате. U = ${u} В, I = ${i} А.`, col: { n: '№', m: 'Материал', I: 'I, А', U: 'U, В', R: 'R = U/I, Ом', rho: 'ρ = RS/l, Ом·мм²/м', ref: 'ρ (кестеден)', ch: 'Тексеру' }, chart: 'Сым кедергісінің меншікті кедергіге тәуелділігі', board: 'Әр сым: l = 1 м, d = 0,2 мм;  ρ — Ом·мм²/м' },
+      { scene: 'Five wires on a board, the circuit diagram, an ammeter and a voltmeter', wire: 'Wire', E: 'Supply voltage', aR: 'Ammeter range', vR: 'Voltmeter range', on: 'Close the switch', off: 'Open the switch', I: 'Ammeter reading I', U: 'Voltmeter reading U', zoom: 'Magnifier', over: 'The needle is off the scale! Choose a larger range or lower the voltage.', need: 'Close the switch and enter both readings.', ok: 'Correct!', bad: (u: string, i: string) => `Wrong. U = ${u} V, I = ${i} A.`, col: { n: 'No.', m: 'Material', I: 'I, A', U: 'U, V', R: 'R = U/I, Ω', rho: 'ρ = RS/l, Ω·mm²/m', ref: 'ρ (reference)', ch: 'Check' }, chart: 'Resistance of the wire against resistivity', board: 'Each wire: l = 1 m, d = 0.2 mm;  ρ in Ω·mm²/m' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -109,12 +110,13 @@ export default kit.defineLab({
       B.wire(ctx, [[320, 130], [400, 130], [400, 160]]); B.wire(ctx, [[400, 220], [400, 250], [320, 250]]);
       B.meterSym(ctx, 400, 160, 400, 220, 'V');
       B.node(ctx, 320, 130); B.node(ctx, 320, 250);
-      B.meterPair(ctx, c.lang, shownI, sA(), shownU, sV(), { zoom: S.zoom });
+      meterPairZ(ctx, c.lang, shownI, sA(), shownU, sV(), { zoom: S.zoom });
       // the board with five wires
       kit.box(ctx, 14, 326, W - 28, 122, '#e8d3a8', D.woodDark, 6);
       MATERIALS.forEach((m, i) => {
         const y = 346 + i * 20, on = i === mi;
         kit.line(ctx, 160, y, 800, y, m.color, on ? 3.5 : 2.5);
+        if (on && closed) B.flow(ctx, [[160, y], [800, y]], phase, 'rgba(214,69,53,0.85)', 30);
         kit.circle(ctx, 160, y, 5, on ? D.red : '#c9ccd3', D.ink, 1.2); kit.circle(ctx, 800, y, 5, on ? D.ink : '#c9ccd3', D.ink, 1.2);
         kit.txt(ctx, m[c.lang], 146, y, { size: 12, align: 'right', weight: on ? 700 : 400 });
         kit.txt(ctx, `ρ = ${c.n(m.rho, 3)}`, 814, y, { size: 11, align: 'left', color: D.mute });

@@ -1,167 +1,219 @@
-/** 8.7-8 The eye and the camera: both form a real image; the eye changes its optical power, the camera moves its lens. */
+/** 8.7-8 The eye and the camera: focus a camera and read the lens-to-sensor distance on its scale; find the near and far points of a normal, a short-sighted and a long-sighted eye on a ruler. */
 import * as kit from '../../kit';
-import { EYES, D_RELAX, AMPL, CAM_F, eyePower, imageMm, cameraMm, range, glassesFor, pupil } from './physics';
+import { EYES, CAM_F, eyePower, imageMm, cameraMm, range, ringToV, focalMm, blurMm, eyeBlur, SHARP_MM } from './physics';
 import { ray, lens } from '../_lib/C-optics';
+import { infoCard } from '../_lib/QA-G';
+import { zoomAt, frame, blurred, pointer, withinHalf } from '../_lib/QA-S';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
-    aim: 'Көз бен фотоаппараттың оптикалық жүйелерін салыстыру: екеуінде де нақты кескін қалай алынатынын және әр түрлі қашықтықтағы заттың анық кескіні қалай алынатынын анықтау.',
-    equipment: ['Көздің оптикалық моделі', 'Фотоаппарат моделі (объектив $F = 50$ мм)', 'Әр түрлі қашықтықтағы зат (әріп кестесі)', 'Көзілдірік линзалары'],
+    aim: 'Көз бен фотоаппараттың оптикалық жүйелерін салыстыру: фотоаппаратты әр түрлі қашықтықтағы затқа фокустап, объектив пен матрицаның арақашықтығын өлшеу; қалыпты, алыстан көрмейтін және жақыннан көрмейтін көздің ең жақын және ең алыс анық көру нүктелерін анықтау.',
+    equipment: ['Фотоаппарат моделі (объектив $F = 50$ мм, фокустау шкаласы)', 'Көздің оптикалық моделі', 'Әріптер кестесі, сызғыш'],
     theory: [
-      'Көз де, фотоаппарат та жинағыш линза арқылы заттың нақты, кішірейген, төңкерілген кескінін алады. Көзде кескін торқабықта, фотоаппаратта — матрицада (фотопленкада) пайда болады.',
-      'Жұқа линза формуласы: $$1/F = 1/d + 1/f$$ Затқа дейінгі қашықтық $d$ өзгергенде анық кескін алу үшін не $F$-ті, не $f$-ті өзгерту керек.',
-      'Көзде линзадан торқабыққа дейінгі қашықтық тұрақты (шамамен $17$ мм), сондықтан көз бұлшықеттері көз бұршағының қисықтығын, яғни оптикалық күшін $D = 1/F$ өзгертеді. Бұл аккомодация деп аталады. Фотоаппаратта объективтің фокус аралығы тұрақты, ал объектив матрицаға қатысты жылжиды.',
-      'Көздің қарашығы мен фотоаппараттың диафрагмасы түсетін жарық мөлшерін реттейді. Алыстан көрмейтін көзге шашыратқыш ($D < 0$), жақыннан көрмейтін көзге жинағыш ($D > 0$) көзілдірік керек.',
+      'Көз де, фотоаппарат та жинағыш линза арқылы заттың нақты, кішірейген, төңкерілген кескінін алады. Көзде кескін торқабықта, фотоаппаратта матрицада пайда болады. Жұқа линза формуласы: $$1/F = 1/d + 1/f$$',
+      'Фотоаппаратта объективтің фокус аралығы $F$ тұрақты. Зат жақындағанда кескін алыстайды, сондықтан фокустағанда объектив матрицадан алыстатылады: $$f = {dF}/{d - F}$$',
+      'Көзде көз бұршағынан торқабыққа дейінгі қашықтық тұрақты (шамамен $17$ мм). Жақын затқа қарағанда көз бұлшықеттері бұршақты дөңестеп, оның оптикалық күшін $D = 1/F$ арттырады. Бұл аккомодация. Бұршақ ең дөңес болғанда анық көрінетін нүкте — жақын нүкте, бұршақ ең жалпақ болғанда — алыс нүкте.',
+      'Алыстан көрмейтін көзде (миопия) алыс нүкте жақын, оны шашыратқыш көзілдірік түзетеді: $D = -1/d_"алыс"$. Жақыннан көрмейтін көзде (гиперметропия) жақын нүкте алыс, оны жинағыш көзілдірік түзетеді: $D = 4 - 1/d_"жақын"$ (кітапты $25$ см-ден оқу үшін, қашықтықтар метрмен).',
     ],
     steps: [
-      'Қалыпты көзді таңдап, затқа дейінгі қашықтықты $∞$-тен $0,2$ м-ге дейін өзгертіңіз. Көз бұршағының қалыңдығы мен оптикалық күшінің өзгерісін бақылаңыз.',
-      'Сол қашықтықтарда фотоаппаратты фокустаңыз: объективті сырғытпамен жылжытып, матрицадағы кескін анық болатын орынды табыңыз. Әр жағдайды кестеге жазыңыз.',
-      'Миопия мен гиперметропияны таңдаңыз. Қай қашықтықтарда кескін анық емес? Сәйкес көзілдірікті таңдап, кескіннің анық болғанын тексеріңіз.',
-      'Жарықтандыруды өзгертіп, қарашық пен диафрагманың өзгерісін бақылаңыз.',
+      'Фотоаппарат. Затқа дейінгі қашықтықты таңдаңыз. Фокустау сақинасын бұрап, «Матрицадағы кескін» терезесінде кескінді анық етіңіз.',
+      'Фокустау шкаласынан (ұлғайтқышпен) объектив пен матрица арасындағы қашықтықты $f$ $0{,}1$ мм дәлдікпен оқып, енгізіңіз де, «Фотоаппарат: жазу» батырмасын басыңыз. Кестеде $F = {df}/{d + f}$ есептеледі. Барлық қашықтықтар үшін қайталаңыз.',
+      'Көз. Көздің түрін таңдаңыз. Әріптер кестесін көзге жақындатып, торқабықтағы кескін бұлдырай бастайтын орынды табыңыз: бұл жақын нүкте. Сызғыштан оның қашықтығын оқыңыз.',
+      'Кестені көзден алыстатып, кескін тағы бұлдырай ма, тексеріңіз: бұлдыраса, бұл алыс нүкте. $100$ см-ге дейін бұлдырамаса, алыс нүктенің өрісін бос қалдырыңыз ($∞$). «Көз: жазу» батырмасын басыңыз. Үш көз үшін де қайталаңыз.',
     ],
     questions: [
-      'Көз бен фотоаппараттың қандай бөліктері бір-біріне сәйкес келеді?',
-      'Көз жақын затқа қарағанда анық кескінді қалай алады? Фотоаппарат ше?',
-      'Миопияда кескін торқабықтың қай жерінде пайда болады? Оны қандай линза түзетеді?',
-      'Неге күңгірт жарықта кескіннің анықтық тереңдігі азаяды?',
+      'Сіздің өлшеулеріңізде зат жақындаған сайын объектив пен матрицаның арақашықтығы қалай өзгерді? Кестедегі $F$ мәндері тұрақты ма?',
+      'Фотоаппарат пен көз жақын затқа қалай фокусталады? Олардың айырмашылығы неде?',
+      'Үш көздің жақын және алыс нүктелерін салыстырыңыз. Миопияда және гиперметропияда қандай көзілдірік керек (кестедегі мәндер)?',
+      'Көз бен фотоаппараттың қандай бөліктері бір-біріне сәйкес келеді (объектив, диафрагма, матрица)?',
     ],
   },
   en: {
-    aim: 'To compare the optical systems of the eye and the camera: how both form a real image, and how each gets a sharp image of objects at different distances.',
-    equipment: ['An optical model of the eye', 'A camera model (lens $F = 50$ mm)', 'An object (a letter chart) at different distances', 'Spectacle lenses'],
+    aim: 'To compare the optical systems of the eye and the camera: to focus a camera on objects at different distances and measure the distance between the lens and the sensor; to find the nearest and the farthest points of clear vision of a normal, a short-sighted and a long-sighted eye.',
+    equipment: ['A camera model (lens $F = 50$ mm, focusing scale)', 'An optical model of the eye', 'A letter chart, a ruler'],
     theory: [
-      'Both the eye and the camera use a converging lens to form a real, reduced, upside-down image of an object. In the eye the image falls on the retina, in a camera on the sensor (or film).',
-      'The thin lens formula: $$1/F = 1/d + 1/f$$ When the object distance $d$ changes, either $F$ or $f$ must change to keep the image sharp.',
-      'In the eye the distance from the lens to the retina is fixed (about $17$ mm), so the eye muscles change the curvature of the lens, that is its optical power $D = 1/F$. This is called accommodation. In a camera the focal length of the lens is fixed and the lens moves relative to the sensor.',
-      'The pupil of the eye and the aperture of the camera control how much light gets in. A short-sighted eye needs diverging glasses ($D < 0$), a long-sighted eye converging glasses ($D > 0$).',
+      'Both the eye and the camera use a converging lens to form a real, reduced, upside-down image of an object. In the eye the image falls on the retina, in a camera on the sensor. The thin lens formula: $$1/F = 1/d + 1/f$$',
+      'In a camera the focal length $F$ of the lens is fixed. As the object comes closer, the image moves further back, so to focus, the lens is moved away from the sensor: $$f = {dF}/{d - F}$$',
+      'In the eye the distance from the lens to the retina is fixed (about $17$ mm). To look at a near object the eye muscles make the lens rounder and raise its optical power $D = 1/F$. This is accommodation. The point seen sharply with the roundest lens is the near point; with the flattest lens, the far point.',
+      'A short-sighted eye (myopia) has a near far point; diverging glasses correct it: $D = -1/d_"far"$. A long-sighted eye (hyperopia) has a distant near point; converging glasses correct it: $D = 4 - 1/d_"near"$ (to read a book at $25$ cm, distances in metres).',
     ],
     steps: [
-      'Choose the normal eye and change the object distance from $∞$ to $0.2$ m. Watch the thickness of the lens and its optical power change.',
-      'At the same distances focus the camera: move the lens with the slider until the image on the sensor is sharp. Record each case.',
-      'Choose myopia and hyperopia. At which distances is the image blurred? Choose the right glasses and check that the image becomes sharp.',
-      'Change the light level and watch the pupil and the aperture change.',
+      'Camera. Choose the object distance. Turn the focusing ring until the "Image on the sensor" window is sharp.',
+      'On the focusing scale (use the magnifier) read the distance $f$ between the lens and the sensor to $0.1$ mm, enter it and press "Camera: record". The table works out $F = {df}/{d + f}$. Repeat for all the distances.',
+      'Eye. Choose the kind of eye. Move the letter chart towards the eye and find where the image on the retina starts to blur: this is the near point. Read its distance on the ruler.',
+      'Move the chart away from the eye and check whether the image blurs again: if it does, that is the far point. If it stays sharp up to $100$ cm, leave the far point box empty ($∞$). Press "Eye: record". Repeat for all three eyes.',
     ],
     questions: [
-      'Which parts of the eye and of the camera match each other?',
-      'How does the eye get a sharp image of a near object? How does a camera?',
-      'Where does the image form in a short-sighted eye? Which lens corrects it?',
-      'Why is the depth of field smaller in dim light?',
+      'In your measurements, how did the distance between the lens and the sensor change as the object came closer? Are the values of $F$ in the table constant?',
+      'How do a camera and an eye focus on a near object? What is the difference?',
+      'Compare the near and far points of the three eyes. Which glasses are needed for myopia and for hyperopia (values in the table)?',
+      'Which parts of the eye and of the camera match each other (lens, aperture, sensor)?',
     ],
   },
 };
 
-const W = 900, H = 500, EX = 470, EY = 125, ME = 9, SX = 700, CY = 375, MC = 4;
-const DISTS = [Infinity, 5, 2, 1, 0.5, 0.25, 0.2];
-const COLS = ['#2f6fdf', '#d64535', '#2b8a3e'];
+const W = 900, H = 460, AY = 200, EF = 610, PXC = 4.6, MMK = 7.5, XS = 862, CK = 4, SX = 120, SPX = 20, RY = 330, AP = 17.9;
+const DIST = [0.25, 0.3, 0.4, 0.5, 0.75, 1, 2, 5, Infinity];
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Көздің қимасы және фотоаппарат: заттан келген сәулелер, торқабықтағы және матрицадағы кескін', eye: 'Көз', gl: 'Көзілдірік', none: 'Жоқ', div: 'шашыратқыш', conv: 'жинағыш', d: 'Затқа дейінгі қашықтық', m: 'м', light: 'Жарықтандыру', v: 'Объектив–матрица қашықтығы', mm: 'мм', dpt: 'дптр', auto: 'Автофокус', retina: 'Торқабықтағы кескін', sensor: 'Матрицадағы кескін', camera: 'Фотоаппарат', lensE: 'көз бұршағы', ret: 'торқабық', mat: 'матрица', sharp: 'анық', blurry: 'бұлдыр', eyeT: (p: string) => `Көз: бұршақ–торқабық тұрақты, оптикалық күш ${p} дптр (өзгереді)`, camT: (v: string) => `Фотоаппарат: F = 50 мм (тұрақты), объектив–матрица ${v} мм (өзгереді)`, rangeT: (a: string, b: string) => `Анық көру аймағы: ${a} … ${b}`, ok: 'Жазылды.', col: { n: '№', e: 'Көз', g: 'Көзілдірік, дптр', d: 'd, м', P: 'Көз күші, дптр', es: 'Көз', v: 'v, мм', cs: 'Фотоаппарат' }, chart: 'Көздің оптикалық күшінің 1/d-ға тәуелділігі' },
-      { scene: 'A section of the eye and a camera: rays from the object, the image on the retina and on the sensor', eye: 'Eye', gl: 'Glasses', none: 'None', div: 'diverging', conv: 'converging', d: 'Object distance', m: 'm', light: 'Light level', v: 'Lens to sensor distance', mm: 'mm', dpt: 'D', auto: 'Autofocus', retina: 'Image on the retina', sensor: 'Image on the sensor', camera: 'Camera', lensE: 'eye lens', ret: 'retina', mat: 'sensor', sharp: 'sharp', blurry: 'blurred', eyeT: (p: string) => `Eye: lens to retina fixed, optical power ${p} dioptres (changes)`, camT: (v: string) => `Camera: F = 50 mm (fixed), lens to sensor ${v} mm (changes)`, rangeT: (a: string, b: string) => `Sharp vision from ${a} to ${b}`, ok: 'Recorded.', col: { n: 'No.', e: 'Eye', g: 'Glasses, D', d: 'd, m', P: 'Eye power, D', es: 'Eye', v: 'v, mm', cs: 'Camera' }, chart: 'Optical power of the eye against 1/d' },
+      { scene: 'Фотоаппарат немесе көз моделі, әріптер кестесі, фокустау шкаласы не сызғыш және кескін', cam: 'Фотоаппарат', eye: 'Көз', d: 'Затқа дейінгі қашықтық d', ring: 'Фокустау сақинасы', f: 'Объектив–матрица f', recC: 'Фотоаппарат: жазу', type: 'Көздің түрі', pos: 'Әріптер кестесі көзден', nearE: 'Жақын нүкте', farE: 'Алыс нүкте (∞ болса — бос)', recE: 'Көз: жазу', m: 'м', inf: '∞ (өте алыс)', sens: 'Матрицадағы кескін', ret: 'Торқабықтағы кескін', scale: 'Фокустау шкаласы, мм', ruler: 'Сызғыш, см', zoom: 'Ұлғайтқыш', lensP: (p: string) => `Көздің оптикалық күші ${p} дптр`, camF: `Объектив F = ${CAM_F} мм`, retina: 'торқабық', sensor: 'матрица', chart: 'әріптер кестесі', sharp: 'анық', blur: 'бұлдыр', needF: 'f қашықтығын миллиметрмен жазыңыз.', blurry: 'Кескін бұлдыр. Алдымен фокустаңыз.', okC: (F: string) => `Дұрыс! F = ${F} мм.`, badC: (v: string) => `Алшақ. Шкала бойынша f ≈ ${v} мм.`, needN: 'Жақын нүктені сантиметрмен жазыңыз.', okE: 'Дұрыс табылды!', badE: (n: string, f: string) => `Алшақ. Жақын нүкте ≈ ${n} см, алыс нүкте ≈ ${f}.`, colC: { n: '№', d: 'd, м', f: 'f, мм', F: 'F, мм', ch: 'Тексеру' }, colE: { n: '№', e: 'Көз', nr: 'Жақын нүкте, см', fr: 'Алыс нүкте, см', A: 'Аккомодация, дптр', g: 'Көзілдірік, дптр', ch: 'Тексеру' }, chartT: 'Фотоаппарат: объектив–матрица қашықтығының затқа дейінгі қашықтыққа тәуелділігі', ax: ['d, м', 'f, мм'], tC: 'Фотоаппарат кестесі', tE: 'Көз кестесі' },
+      { scene: 'A camera or an eye model, a letter chart, a focusing scale or a ruler, and the image', cam: 'Camera', eye: 'Eye', d: 'Object distance d', ring: 'Focusing ring', f: 'Lens to sensor f', recC: 'Camera: record', type: 'Kind of eye', pos: 'Letter chart from the eye', nearE: 'Near point', farE: 'Far point (empty if ∞)', recE: 'Eye: record', m: 'm', inf: '∞ (very far)', sens: 'Image on the sensor', ret: 'Image on the retina', scale: 'Focusing scale, mm', ruler: 'Ruler, cm', zoom: 'Magnifier', lensP: (p: string) => `Optical power of the eye ${p} D`, camF: `Lens F = ${CAM_F} mm`, retina: 'retina', sensor: 'sensor', chart: 'letter chart', sharp: 'sharp', blur: 'blurred', needF: 'Enter the distance f in millimetres.', blurry: 'The image is blurred. Focus first.', okC: (F: string) => `Correct! F = ${F} mm.`, badC: (v: string) => `Too far off. On the scale f ≈ ${v} mm.`, needN: 'Enter the near point in centimetres.', okE: 'Found correctly!', badE: (n: string, f: string) => `Too far off. Near point ≈ ${n} cm, far point ≈ ${f}.`, colC: { n: 'No.', d: 'd, m', f: 'f, mm', F: 'F, mm', ch: 'Check' }, colE: { n: 'No.', e: 'Eye', nr: 'Near point, cm', fr: 'Far point, cm', A: 'Accommodation, D', g: 'Glasses, D', ch: 'Check' }, chartT: 'Camera: lens-to-sensor distance against the object distance', ax: ['d, m', 'f, mm'], tC: 'Camera table', tE: 'Eye table' },
     );
+    const cm = c.t('см', 'cm'), mm = c.t('мм', 'mm');
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
-    let ei = 0, gi = 0, di = 0, light = 0.5, cam = 50, Pshown = D_RELAX;
-    const dist = () => DISTS[di], v = () => EYES[ei].v;
-    const GL = [0, glassesFor(EYES[1].v), glassesFor(EYES[2].v)];
-    const glasses = () => GL[gi];
-    const dTxt = (d: number) => (Number.isFinite(d) ? `${c.n(d, d < 1 ? 2 : 0)} ${S.m}` : '∞');
-    const eS = c.select<string>({ label: S.eye, options: EYES.map((x, i) => ({ value: String(i), text: x[c.lang] })), value: '0', onChange: (val) => { ei = Number(val); } });
-    const gS = c.select<string>({ label: S.gl, options: GL.map((g, i) => ({ value: String(i), text: i === 0 ? S.none : `${g > 0 ? '+' : ''}${c.n(g, 1)} ${S.dpt} (${g > 0 ? S.conv : S.div})` })), value: '0', onChange: (val) => { gi = Number(val); } });
-    const dS = c.select<string>({ label: S.d, options: DISTS.map((d, i) => ({ value: String(i), text: dTxt(d) })), value: '0', onChange: (val) => { di = Number(val); } });
-    const lS = c.slider({ label: S.light, unit: '%', min: 0, max: 100, step: 5, value: 50, onInput: (val) => { light = val / 100; } });
-    const vS = c.slider({ label: S.v, unit: S.mm, min: 50, max: 70, step: 0.1, value: cam, digits: 1, onInput: (val) => { cam = val; } });
-    const autoB = c.button(S.auto, () => { const a = cam, b = Math.round(cameraMm(dist()) * 10) / 10; kit.tween(700, (p) => vS.set(a + (b - a) * p)); });
-    const eyeImg = () => imageMm(dist(), eyePower(dist(), v(), glasses()));
-    const eyeSharp = () => Math.abs(eyeImg() - v()) < 0.06, camSharp = () => Math.abs(cam - cameraMm(dist())) < 0.15;
-    type Row = { e: number; g: number; d: number; P: number; es: boolean; v: number; cs: boolean };
-    const recB = c.button(c.w.record, () => {
-      const P = eyePower(dist(), v(), glasses()) - glasses();
-      table.add({ e: ei, g: glasses(), d: dist(), P, es: eyeSharp(), v: cam, cs: camSharp() });
-      series[ei].points.push([Number.isFinite(dist()) ? 1 / dist() : 0, P]); series[ei].points.sort((p, q) => p[0] - q[0]); chart.draw();
-      c.msg.say(S.ok);
-      c.result({ eye: EYES[ei].id, glasses_D: Number(glasses().toFixed(2)), d_m: Number.isFinite(dist()) ? dist() : 'inf', eyePower_D: Number(P.toFixed(2)), camera_mm: cam });
+    let mode: 'cam' | 'eye' = 'cam', di = 3, ringP = 20, ei = 0, pos = 40;
+    const dM = () => DIST[di], v = () => ringToV(ringP), vt = () => cameraMm(dM());
+    const fmtD = (d: number) => (Number.isFinite(d) ? c.n(d, 2) : '∞');
+    const camBlur = () => blurMm(AP, vt(), v());
+    const eyeV = () => EYES[ei].v;
+    const truth = (): [number, number] => { const [far, near] = range(eyeV()); return [near * 100, far * 100]; };
+    const dS = c.select<string>({ label: S.d, options: DIST.map((d, i) => ({ value: String(i), text: Number.isFinite(d) ? `${c.n(d, 2)} ${S.m}` : S.inf })), value: String(di), onChange: (x) => { di = Number(x); mode = 'cam'; fE.clear(); } });
+    const rS = c.slider({ label: S.ring, unit: '%', min: 0, max: 100, step: 0.5, value: ringP, digits: 1, onInput: (x) => { ringP = x; mode = 'cam'; fE.clear(); } });
+    const fE = c.entry({ label: S.f, unit: mm });
+    const eS = c.select<string>({ label: S.type, options: EYES.map((e, i) => ({ value: String(i), text: e[c.lang] })), value: '0', onChange: (x) => { ei = Number(x); mode = 'eye'; } });
+    const pS = c.slider({ label: S.pos, unit: cm, min: 10, max: 100, step: 0.5, value: pos, digits: 1, onInput: (x) => { pos = x; mode = 'eye'; } });
+    const nE = c.entry({ label: S.nearE, unit: cm }), farE = c.entry({ label: S.farE, unit: cm });
+    type RowC = { d: number; f: number; ok: boolean };
+    type RowE = { e: number; near: number; far: number; ok: boolean };
+    const recC = c.button(S.recC, () => {
+      mode = 'cam';
+      const f = fE.read();
+      if (f === null || f <= 0) { c.msg.say(S.needF); return; }
+      const sharp = camBlur() <= 0.03, ok = sharp && withinHalf(f, v(), 0.1);
+      tC.add({ d: dM(), f, ok });
+      if (Number.isFinite(dM())) { pts.points.push([dM(), f]); pts.points.sort((a, b) => a[0] - b[0]); }
+      chart.draw();
+      c.msg.say(!sharp ? S.blurry : ok ? S.okC(c.n(focalMm(dM(), f), 1)) : S.badC(c.n(v(), 2)));
+      c.result({ d_m: Number.isFinite(dM()) ? dM() : 'inf', f_mm: f, F_mm: Number(focalMm(dM(), f).toFixed(2)) });
     }, 'pri');
-    c.panel(c.group('', eS.el, gS.el, dS.el, lS.el), c.group('', vS.el, c.acts(autoB, recB)));
-    const table = c.table<Row>([
-      { head: S.col.n, cell: (_, i) => String(i + 1) },
-      { head: S.col.e, cell: (r) => EYES[r.e][c.lang] },
-      { head: S.col.g, cell: (r) => (r.g ? c.n(r.g, 1) : '0') },
-      { head: S.col.d, cell: (r) => (Number.isFinite(r.d) ? c.n(r.d, 2) : '∞') },
-      { head: S.col.P, cell: (r) => c.n(r.P, 1) },
-      { head: S.col.es, cell: (r) => (r.es ? '✓' : '✗') },
-      { head: S.col.v, cell: (r) => c.n(r.v, 1) },
-      { head: S.col.cs, cell: (r) => (r.cs ? '✓' : '✗') },
-    ]);
-    const chart = c.chart({ title: S.chart, xLabel: c.t('1/d, м⁻¹', '1/d, m⁻¹'), yLabel: c.t('D, дптр', 'D, dioptres'), x: [0, 5], y: [57, 64], legend: true });
-    const series = EYES.map((x, i) => chart.add({ name: x[c.lang], color: COLS[i], points: [], dots: true }));
+    const recE = c.button(S.recE, () => {
+      mode = 'eye';
+      const near = nE.read(), far = farE.read() ?? Infinity;
+      if (near === null || near <= 0) { c.msg.say(S.needN); return; }
+      const [tn, tf] = truth();
+      const okF = Number.isFinite(tf) ? Math.abs(far - tf) <= 1 + 1e-9 : !Number.isFinite(far);
+      const ok = Math.abs(near - tn) <= 1 + 1e-9 && okF;
+      tE.add({ e: ei, near, far, ok });
+      c.msg.say(ok ? S.okE : S.badE(c.n(tn, 0), Number.isFinite(tf) ? `${c.n(tf, 0)} ${cm}` : '∞'));
+      c.result({ eye: EYES[ei].id, near_cm: near, far_cm: Number.isFinite(far) ? far : 'inf' });
+    }, 'pri');
+    c.panel(c.group(S.cam, dS.el, rS.el, fE.el, c.acts(recC)), c.group(S.eye, eS.el, pS.el, nE.el, farE.el, c.acts(recE)));
+    const tC = c.table<RowC>([
+      { head: S.colC.n, cell: (_, i) => String(i + 1) },
+      { head: S.colC.d, cell: (r) => fmtD(r.d) },
+      { head: S.colC.f, cell: (r) => c.n(r.f, 1) },
+      { head: S.colC.F, cell: (r) => c.n(focalMm(r.d, r.f), 1) },
+      { head: S.colC.ch, cell: (r) => (r.ok ? '✓' : '✗') },
+    ], S.tC);
+    const chart = c.chart({ title: S.chartT, xLabel: S.ax[0], yLabel: S.ax[1], x: [0, 5], y: [49, 64] });
+    const pts = chart.add({ name: '', color: D.ac, points: [], dots: true });
+    const glasses = (r: RowE) => (EYES[r.e].id === 'myopia' && Number.isFinite(r.far) ? -100 / r.far : EYES[r.e].id === 'hyper' ? 4 - 100 / r.near : 0);
+    const tE = c.table<RowE>([
+      { head: S.colE.n, cell: (_, i) => String(i + 1) },
+      { head: S.colE.e, cell: (r) => EYES[r.e][c.lang] },
+      { head: S.colE.nr, cell: (r) => c.n(r.near, 1) },
+      { head: S.colE.fr, cell: (r) => (Number.isFinite(r.far) ? c.n(r.far, 1) : '∞') },
+      { head: S.colE.A, cell: (r) => c.n(100 / r.near - (Number.isFinite(r.far) ? 100 / r.far : 0), 1) },
+      { head: S.colE.g, cell: (r) => c.n(glasses(r), 1) },
+      { head: S.colE.ch, cell: (r) => (r.ok ? '✓' : '✗') },
+    ], S.tE);
 
-    /** A letter "E" turned upside down (images are inverted), blurred by drawing it many times around a circle of radius b. */
-    const letter = (x: number, y: number, b: number) => {
-      const n = b < 0.6 ? 1 : 16;
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2;
-        ctx.save(); ctx.globalAlpha = n > 1 ? Math.max(0.08, 1.8 / n) : 1;
-        ctx.translate(x + (n > 1 ? Math.cos(a) * b : 0), y + (n > 1 ? Math.sin(a) * b : 0)); ctx.rotate(Math.PI);
-        kit.txt(ctx, 'E', 0, 0, { size: 46, weight: 700 }); ctx.restore();
-      }
+    const ROWS = c.t(['Ш Б', 'М Н К', 'Ы М Б Ш'], ['E F', 'T O Z', 'L P E D']);
+    /** A letter chart: three rows of letters, centred at (x, y), k = size; turned upside down when flip. */
+    const letters = (x: number, y: number, k: number, flip: boolean, alpha = 1) => {
+      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); if (flip) ctx.rotate(Math.PI); ctx.scale(k, k);
+      kit.txt(ctx, ROWS[0], 0, -16, { size: 22, weight: 700 }); kit.txt(ctx, ROWS[1], 0, 8, { size: 14, weight: 700 }); kit.txt(ctx, ROWS[2], 0, 24, { size: 9, weight: 700 });
+      ctx.restore();
     };
-    const view = (x: number, y: number, title: string, b: number) => {
-      kit.box(ctx, x, y, 130, 120, '#fff', D.line, 4);
-      kit.txt(ctx, title, x + 65, y - 10, { size: 11, color: D.mute });
-      ctx.save(); ctx.beginPath(); ctx.rect(x + 2, y + 2, 126, 116); ctx.clip(); letter(x + 65, y + 62, b); ctx.restore();
-      kit.txt(ctx, b < 0.6 ? S.sharp : S.blurry, x + 65, y + 134, { size: 12, color: b < 0.6 ? D.green : D.red, weight: 600 });
-    };
-    /** Light from the object (at the left) gathered by an opening ±a at lens x, meeting at fx, cut off at the screen sx. */
-    const cone = (lx: number, y: number, a: number, fx: number, sx: number) => {
-      const src = Number.isFinite(dist()) ? lx - Math.min(300, 60 + 55 * Math.log2(dist() / 0.2)) : null;
-      for (const s of [-1, 1]) {
-        if (src === null) ray(ctx, lx - 300, y + s * a, lx, y + s * a, { color: '#e8a10c', w: 1.4 });
-        else ray(ctx, src, y, lx, y + s * a, { color: '#e8a10c', w: 1.4 });
-        const k = Math.min(1, (sx - lx) / (fx - lx));
-        ray(ctx, lx, y + s * a, lx + (fx - lx) * k, y + s * a * (1 - k), { color: '#e8a10c', w: 1.4, mid: false });
-        if (k < 1) kit.line(ctx, sx, y + s * a * (1 - k), fx, y, '#e8a10c', 1, [3, 3]);
+    const chartCard = (x: number) => { kit.box(ctx, x - 26, AY - 40, 52, 80, '#fff', D.line, 3); letters(x, AY, 0.62, false); };
+    const camScale = (k = 1) => {
+      kit.box(ctx, SX - 10, RY, 13 * SPX + 20, 30, '#f2f3f6', D.line, 3);
+      for (let i = 0; i <= 130; i++) {
+        const X = SX + (i / 10) * SPX, L = i % 10 === 0 ? 12 : i % 5 === 0 ? 8 : 4.5;
+        kit.line(ctx, X, RY, X, RY + L, D.ink, (i % 10 === 0 ? 1 : 0.6) / Math.max(1, k * 0.6));
+        if (i % 10 === 0) kit.txt(ctx, String(50 + i / 10), X, RY + 21, { size: k > 1 ? 5 : 10 });
       }
-      if (src !== null) kit.circle(ctx, src, y, 4, D.ink, null);
-      kit.txt(ctx, `d = ${dTxt(dist())}`, src ?? lx - 300, y - 40, { size: 12, align: 'left', color: D.mute });
+      pointer(ctx, SX + (v() - 50) * SPX, RY);
+    };
+    const eyeRuler = (k = 1) => {
+      kit.box(ctx, EF - 100 * PXC - 10, RY, 100 * PXC + 20, 30, '#f3e3b9', D.woodDark, 2);
+      for (let i = 0; i <= 100; i++) {
+        const X = EF - i * PXC, L = i % 10 === 0 ? 12 : i % 5 === 0 ? 8 : 4.5;
+        kit.line(ctx, X, RY, X, RY + L, D.ink, (i % 10 === 0 ? 1 : 0.6) / Math.max(1, k * 0.6));
+        if (i % 10 === 0) kit.txt(ctx, String(i), X, RY + 21, { size: k > 1 ? 5 : 10 });
+      }
+      pointer(ctx, EF - pos * PXC, RY);
     };
 
-    c.loop((dt) => {
-      const Pt = eyePower(dist(), v(), glasses()) - glasses();
-      Pshown += (Pt - Pshown) * Math.min(1, dt * 4);
+    const drawCam = () => {
+      const xl = XS - v() * CK, xi = xl + vt() * CK, ox = 200;
+      chartCard(ox);
+      kit.txt(ctx, Number.isFinite(dM()) ? `d = ${c.n(dM(), 2)} ${S.m}` : 'd = ∞', ox, AY + 56, { size: 12, weight: 600 });
+      kit.line(ctx, ox + 34, AY, XS + 10, AY, D.mute, 1, [8, 5]);
+      for (const s of [-1, 0, 1]) {
+        const ya = AY + s * 24, yi = AY + 10;
+        ray(ctx, ox + 26, AY - 30, xl, ya, { color: '#e8a10c', w: 1.4, mid: s === 0 });
+        const xe = Math.min(XS, xi);
+        ray(ctx, xl, ya, xe, ya + ((yi - ya) * (xe - xl)) / (xi - xl), { color: '#e8a10c', w: 1.4, mid: false });
+        if (xi < XS) ray(ctx, xi, yi, XS, yi + ((yi - ya) * (XS - xi)) / (xi - xl), { color: '#e8a10c', w: 1.4, mid: false });
+      }
+      kit.box(ctx, 676, AY - 66, 204, 132, 'rgba(61,64,72,0.16)', D.ink, 8);
+      kit.box(ctx, xl - 14, AY - 40, 676 - xl + 14, 80, 'rgba(61,64,72,0.12)', D.line, 3);
+      lens(ctx, xl, AY, 34, 'conv');
+      kit.box(ctx, XS - 3, AY - 44, 6, 88, D.green, null, 1);
+      kit.txt(ctx, S.sensor, XS - 4, AY + 56, { size: 11, color: D.mute, align: 'right' });
+    };
+    const drawEye = () => {
+      const P = eyePower(pos / 100, eyeV()), i = imageMm(pos / 100, P), xr = 820, xl = xr - eyeV() * MMK, ox = EF - pos * PXC;
+      chartCard(ox);
+      const front = xl - 22, rx = (xr - front) / 2;
+      ctx.fillStyle = '#f3f7fd'; ctx.strokeStyle = D.line; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(front + rx, AY, rx, 84, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = D.red; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(front + rx, AY, rx, 84, 0, -1.1, 1.1); ctx.stroke();
+      kit.line(ctx, ox + 30, AY, xr, AY, D.mute, 1, [8, 5]);
+      const xi = xl + i * MMK, yi = AY + Math.min(30, (i * 50) / pos / 10 * MMK);
+      for (const s of [-1, 0, 1]) {
+        const ya = AY + s * 15;
+        ray(ctx, ox + 26, AY - 30, xl, ya, { color: '#e8a10c', w: 1.4, mid: s === 0 });
+        const xe = Math.min(xr - 4, xi);
+        ray(ctx, xl, ya, xe, ya + ((yi - ya) * (xe - xl)) / (xi - xl), { color: '#e8a10c', w: 1.4, mid: false });
+        if (xi < xr - 4) ray(ctx, xi, yi, xr - 4, yi + ((yi - ya) * (xr - 4 - xi)) / (xi - xl), { color: '#e8a10c', w: 1.4, mid: false });
+      }
+      kit.box(ctx, xl - 8, AY - 46, 5, 30, '#6b4f3a', null, 1); kit.box(ctx, xl - 8, AY + 16, 5, 30, '#6b4f3a', null, 1);
+      const th = 7 + (P - 1000 / 17) * 2.2;
+      ctx.fillStyle = 'rgba(170,205,240,0.75)'; ctx.strokeStyle = '#4b7fb8'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.ellipse(xl, AY, th, 30, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      kit.txt(ctx, S.retina, xr + 6, AY - 70, { size: 11, color: D.red, align: 'left' });
+      return P;
+    };
+
+    c.loop((_, t) => {
       st.begin();
-      // the eye
-      const R = EX + v() * ME, p = pupil(light), img = imageMm(dist(), Pshown + glasses());
-      ctx.fillStyle = 'rgba(240,246,252,0.9)'; ctx.strokeStyle = D.line; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.ellipse(EX + (v() * ME) / 2 - 10, EY, (v() * ME) / 2 + 10, 100, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(EX + (v() * ME) / 2 - 10, EY, (v() * ME) / 2 + 8, 97, 0, -0.9, 0.9); ctx.stroke();
-      kit.txt(ctx, S.ret, R + 40, EY - 84, { size: 11, color: '#c0392b' });
-      if (glasses()) lens(ctx, EX - 42, EY, 46, glasses() > 0 ? 'conv' : 'div');
-      cone(EX, EY, (p / 2) * ME, EX + img * ME, R);
-      const acc = kit.clamp((Pshown - D_RELAX) / AMPL, 0, 1.6);
-      ctx.fillStyle = 'rgba(170,205,240,0.7)'; ctx.strokeStyle = '#4b7fb8'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.ellipse(EX, EY, 9 + 7 * acc, 40, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      for (const s of [-1, 1]) kit.box(ctx, EX - 16, s < 0 ? EY - 50 : EY + (p / 2) * ME, 6, 50 - (p / 2) * ME, '#5b3a1e', null, 1);
-      kit.txt(ctx, S.lensE, EX, EY - 62, { size: 11, color: D.mute });
-      kit.txt(ctx, S.eyeT(c.n(Pshown, 1)), 20, 238, { size: 12, align: 'left' });
-      const [far, nr] = range(v());
-      kit.txt(ctx, S.rangeT(dTxt(nr), dTxt(far)), 20, 20, { size: 12, align: 'left', color: D.mute });
-      view(752, 28, S.retina, Math.min(22, ((p * Math.abs(img - v())) / img) * 40));
-      // the camera
-      const lx = SX - cam * MC, A = CAM_F / (2 + 14 * light), fx = lx + cameraMm(dist()) * MC;
-      kit.box(ctx, SX - 300, CY - 62, 320, 124, '#3d4048', D.ink, 8);
-      ctx.fillStyle = '#f4f5f7'; ctx.fillRect(SX - 292, CY - 54, 304, 108);
-      kit.box(ctx, SX - 4, CY - 46, 8, 92, '#2c6e49', null, 1);
-      kit.txt(ctx, S.mat, SX, CY + 56, { size: 11, color: D.mute });
-      cone(lx, CY, (A / 2) * MC, fx, SX);
-      lens(ctx, lx, CY, 40, 'conv');
-      for (const s of [-1, 1]) kit.box(ctx, lx - 10, s < 0 ? CY - 52 : CY + (A / 2) * MC, 4, 52 - (A / 2) * MC, '#222', null, 0);
-      kit.txt(ctx, `${S.camera}, f/${c.n(2 + 14 * light, 1)}`, SX - 150, CY - 74, { size: 12, weight: 600 });
-      kit.txt(ctx, S.camT(c.n(cam, 1)), 20, H - 10, { size: 12, align: 'left' });
-      view(752, 300, S.sensor, Math.min(22, ((A * Math.abs(cam - cameraMm(dist()))) / cameraMm(dist())) * 25));
+      let blurPx: number, P = 0;
+      if (mode === 'cam') { drawCam(); camScale(); blurPx = Math.min(30, camBlur() * 40); }
+      else { P = drawEye(); eyeRuler(); blurPx = Math.min(30, eyeBlur(pos / 100, eyeV()) * 500); }
+      // the image on the sensor / retina, upside down
+      const vx = 20, vy = 26, vw = 200, vh = 124, sharp = mode === 'cam' ? camBlur() <= 0.03 : eyeBlur(pos / 100, eyeV()) <= SHARP_MM;
+      frame(ctx, vx, vy, vw, vh, '', '#fffdf6');
+      ctx.save(); ctx.beginPath(); ctx.rect(vx + 2, vy + 2, vw - 4, vh - 4); ctx.clip();
+      blurred(blurPx, (dx, dy, al) => letters(vx + vw / 2 + dx, vy + vh / 2 + dy, 1.5, true, al));
+      ctx.restore();
+      kit.txt(ctx, mode === 'cam' ? S.sens : S.ret, vx + 2, vy - 10, { size: 11, align: 'left', color: D.mute });
+      kit.txt(ctx, sharp ? S.sharp : S.blur, vx + vw / 2, vy + vh + 14, { size: 12, weight: 600, color: sharp ? D.green : D.red });
+      if (mode === 'cam') {
+        infoCard(ctx, 620, 14, 262, [[S.cam, D.ink, true], S.camF], { size: 13, gap: 22 });
+        kit.txt(ctx, S.scale, SX - 10, RY - 12, { size: 11, align: 'left', color: D.mute });
+        zoomAt(ctx, SX + (v() - 50) * SPX, RY + 9, 4, [440, 312, 300, 128], camScale, S.zoom);
+      } else {
+        infoCard(ctx, 620, 14, 262, [[EYES[ei][c.lang], D.ink, true], S.lensP(c.n(P, 1))], { size: 12, gap: 22 });
+        kit.txt(ctx, S.ruler, EF - 100 * PXC - 10, RY - 12, { size: 11, align: 'left', color: D.mute });
+        zoomAt(ctx, EF - pos * PXC, RY + 9, 3, [636, 312, 246, 96], eyeRuler, S.zoom);
+      }
     });
-    c.msg.say(c.t('Қашықтықты өзгертіп, көз бұршағының қалай өзгеретінін бақылаңыз, сосын фотоаппаратты фокустаңыз.', 'Change the distance and watch the eye lens change, then focus the camera.'));
+    c.msg.say(c.t('Фокустау сақинасын бұрап, кескінді анық етіңіз, сосын шкаладан f-ті оқыңыз.', 'Turn the focusing ring to make the image sharp, then read f on the scale.'));
   },
 });

@@ -1,4 +1,4 @@
-/** 8.7-1 Refraction of light in a glass plate: n = sin α / sin β. */
+/** 8.7-1 Refraction of light from air into glass (a semicircular block on an optical disc): n = sin α / sin β. */
 export const RAD = Math.PI / 180;
 
 /** Glass plates: refractive index n (yellow light). */
@@ -23,3 +23,6 @@ export function shift(d: number, a: number, n: number): number {
   const b = (refraction(a, 1, n) ?? 0) * RAD;
   return (d * Math.sin(a * RAD - b)) / Math.cos(b);
 }
+
+/** Refractive index of the "unknown glass" for one lesson: 1.46 … 1.66 in steps of 0.02. */
+export const unknownN = (r = Math.random()): number => Math.round((1.46 + 0.02 * Math.floor(r * 11)) * 100) / 100;

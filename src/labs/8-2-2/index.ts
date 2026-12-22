@@ -1,6 +1,7 @@
 /** 8.2-2 Heating curve: read the thermometer every 30 s while ice (or naphthalene) is heated, melts and boils. */
 import * as kit from '../../kit';
 import * as A from '../_lib/A-heat';
+import { thermoLoupe, thermoSpot, withinHalf, mark } from '../_lib/QA-P';
 import { SUBSTANCES, stateAfter } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -76,7 +77,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = eT.read();
       if (a === null || !held) { c.msg.say(S.need); return; }
-      const truth = state().t, ok = A.readOk(a, truth, set().minor);
+      const truth = state().t, ok = withinHalf(a, truth, set().minor);
       table.add({ tau, t: a, ph: state().phase, ok });
       dots.points.push([tau, a]); chart.draw();
       c.result({ substance: sub().id, tau_s: tau, t_C: a, ok: ok ? 1 : 0 });
@@ -90,7 +91,7 @@ export default kit.defineLab({
       { head: S.col.tau, cell: (r) => c.n(r.tau, 0) },
       { head: S.col.t, cell: (r) => c.n(r.t, 0) },
       { head: S.col.s, cell: (r) => S.state[r.ph] },
-      { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
+      { head: S.col.ch, cell: (r) => mark(r.ok) },
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('τ, с', 'τ, s'), yLabel: 't, °C', x: [0, 600], y: [-30, 110] });
     const dots = chart.add({ name: '', color: D.ac, points: [], dots: true });
@@ -113,21 +114,25 @@ export default kit.defineLab({
       const liqCol = si === 0 ? A.waterColor(s.t, 0.7) : 'rgba(240,226,170,0.8)';
       A.beaker(ctx, bx, bb, 150, 170, liq, liqCol);
       const solidCol = si === 0 ? 'rgba(225,240,252,0.95)' : '#f3f1ea', edge = si === 0 ? '#8fb7d9' : '#b9b3a2';
-      const nChunks = Math.round(18 * s.solid);
+      // lumps of the solid: ice floats on its meltwater, naphthalene lies on the bottom
+      const nChunks = Math.round(28 * s.solid), base = si === 0 ? bb - liq + 6 : bb - 2;
       for (let i = 0; i < nChunks; i++) {
-        const cx = bx - 60 + ((i * 41) % 120), cy = bb - liq - 10 - Math.floor(i / 6) * 14 - (i % 3) * 3;
-        kit.box(ctx, cx - 8, Math.max(bb - 166, cy - 7), 16, 14, solidCol, edge, 3);
+        const row = Math.floor(i / 7), col = i % 7;
+        const cx = bx - 62 + col * 19 + (row % 2) * 8, cy = base - 8 - row * 13;
+        const w = 15 + ((i * 7) % 5), h = 12 + ((i * 3) % 4);
+        kit.box(ctx, cx - w / 2, Math.max(bb - 166, cy - h / 2), w, h, solidCol, edge, 4);
       }
       if (s.phase === 'boiling') { A.bubbles(ctx, bx - 65, bx + 65, bb - liq, bb - 4, T, 0.8); A.steam(ctx, bx, bb - 180, T, 0.9, 80); }
       const r = sub().range;
       const tho = { x: bx + 40, top: 70, bottom: 330, t: Tth, min: r[0], max: r[1], minor: set().minor, major: set().major };
       A.thermometer(ctx, tho);
-      A.thermoZoom(ctx, tho, [470, 30, 230, 150], S.zoom);
-      A.stopwatch(ctx, 790, 110, 70, tau, S.s);
-      kit.txt(ctx, `τ = ${c.n(tau, 0)} ${S.s}`, 790, 214, { size: 15, weight: 600 });
-      kit.txt(ctx, `${sub()[c.lang]}: m = ${c.n(set().m, 2)} ${S.kg}`, 600, 260, { size: 13, align: 'left' });
-      kit.txt(ctx, `${S.P} = ${set().P} ${S.W}`, 600, 284, { size: 13, align: 'left', color: D.mute });
-      kit.txt(ctx, S.state[s.phase], 600, 316, { size: 15, weight: 600, align: 'left', color: s.phase === 'melting' || s.phase === 'boiling' ? D.orange : D.ac });
+      thermoLoupe(ctx, [470, 40, 180, 170], { t: Tth, minor: set().minor, major: set().major, every: 5, span: 16, fmt: (v) => c.n(v, 0), label: S.zoom, unit: '°C', min: r[0], max: r[1], spot: thermoSpot(tho) });
+      A.stopwatch(ctx, 780, 124, 78, tau, S.s);
+      kit.txt(ctx, c.t('Секундомер', 'Stopwatch'), 780, 228, { size: 12, color: kit.COL.mute });
+      kit.box(ctx, 470, 262, 400, 92, '#fbfcfd', D.rule, 6);
+      kit.txt(ctx, `${sub()[c.lang]}: m = ${c.n(set().m, 2)} ${S.kg}`, 486, 284, { size: 13, align: 'left' });
+      kit.txt(ctx, `${S.P} = ${set().P} ${S.W}`, 486, 308, { size: 13, align: 'left', color: D.mute });
+      kit.txt(ctx, `${c.t('Байқау', 'You see')}: ${S.state[s.phase]}`, 486, 334, { size: 14, weight: 600, align: 'left', color: s.phase === 'melting' || s.phase === 'boiling' ? D.orange : D.ac });
     });
     reset();
   },

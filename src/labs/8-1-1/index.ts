@@ -7,6 +7,8 @@
 import * as kit from '../../kit';
 import { LIQUIDS, liquid, massKg, mixTemperature, heat, heatStep, relax, type LiquidId, type Portion } from './physics';
 import { STR, SHEET } from './strings';
+import * as A from '../_lib/A-heat';
+import { thermoLoupe, thermoSpot, withinHalf, mark } from '../_lib/QA-P';
 
 /* ---------- scene geometry (logical px) ---------- */
 const W = 900, H = 470;
@@ -18,6 +20,16 @@ const PLATE = 360;          // hot plate top
 const REST = { hot: { x: 160, y: PLATE }, cold: { x: 740, y: TABLE } };
 const CAL = { x: 450, y: TABLE };
 const ROOM_T = 20;
+const DIV = 1;              // °C per division of the thermometers
+/** The three thermometers: in the hot beaker, in the calorimeter, in the cold beaker. */
+const TH = {
+  hot: { x: REST.hot.x + 32, top: 150, bottom: 328 },
+  cal: { x: CAL.x, top: 150, bottom: 342 },
+  cold: { x: REST.cold.x + 30, top: 172, bottom: 350 },
+};
+const LOUPE: Record<'hot' | 'cal' | 'cold', [number, number, number, number]> = {
+  hot: [117, 18, 150, 92], cal: [375, 18, 150, 92], cold: [695, 18, 150, 92],
+};
 
 type Side = 'hot' | 'cold';
 interface Vessel { side: Side; liq: LiquidId; V: number; t: number; poured: boolean; pose: { px: number; py: number; a: number } | null }
@@ -90,10 +102,14 @@ export default kit.defineLab({
     ch.group.append(c.acts(heatB, ch.pourB));
     cc.group.append(c.acts(cc.pourB));
     const resetB = c.button(S.reset, () => reset(), 'ghost');
-    c.panel(ch.group, cc.group, c.acts(resetB));
+    const panel = c.panel(ch.group, cc.group, c.acts(resetB));
 
-    /* ---------- results and chart ---------- */
-    type Row = { l1: LiquidId; V1: number; t1: number; l2: LiquidId; V2: number; t2: number; th: number; Q1: number; Q2: number };
+    /* ---------- readings, results and charts ---------- */
+    const e1 = c.entry({ label: S.r1, unit: '°C' }), e2 = c.entry({ label: S.r2, unit: '°C' }), eT = c.entry({ label: S.rT, unit: '°C' });
+    const recB = c.button(c.w.record, () => record(), 'pri');
+    const readG = c.group(S.readings, e1.el, e2.el, eT.el, c.acts(recB));
+    panel.append(readG);
+    type Row = { l1: LiquidId; V1: number; t1: number; l2: LiquidId; V2: number; t2: number; th: number; Q1: number; Q2: number; ok: boolean };
     const kJ = (q: number) => c.n(q / 1000, 1);
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
@@ -101,9 +117,32 @@ export default kit.defineLab({
       { head: S.col.l2, cell: (r) => lname(r.l2) }, { head: S.col.V2, cell: (r) => n1(r.V2) }, { head: S.col.t2, cell: (r) => n1(r.t2) },
       { head: S.col.th, cell: (r) => n1(r.th) },
       { head: S.col.q1, cell: (r) => kJ(r.Q1) }, { head: S.col.q2, cell: (r) => kJ(r.Q2) },
+      { head: S.col.d, cell: (r) => (r.Q1 > 0 ? c.n((100 * Math.abs(r.Q1 - r.Q2)) / r.Q1, 0) : '—') },
+      { head: S.col.ch, cell: (r) => mark(r.ok) },
     ]);
     const chart = c.chart({ title: S.chart, xLabel: S.chartX, yLabel: S.chartY, x: [0, 20], y: [0, 100], autoX: true });
     const line = chart.add({ name: 'θ', color: '#1d2bd8', points: [] });
+    const qChart = c.chart({ title: S.qChart, xLabel: S.qX, yLabel: S.qY, x: [0, 50], y: [0, 50], autoX: true, autoY: true, legend: true });
+    const eqLine = qChart.add({ name: S.qEq, color: '#62656f', points: [[0, 0], [50, 50]], dash: [5, 4] });
+    const qDots = qChart.add({ name: S.qDots, color: '#d64535', points: [], dots: true });
+    let read = { t1: ROOM_T, t2: ROOM_T };
+
+    function record() {
+      const a = e1.read(), b = e2.read(), d = eT.read();
+      if (!done) { msg.say(S.notYet); return; }
+      if (a === null || b === null || d === null) { msg.say(S.needAll); return; }
+      const h = cal.parts.find((x) => x.side === 'hot')!, k = cal.parts.find((x) => x.side === 'cold')!;
+      const th = mixTemperature(cal.parts);
+      const ok1 = withinHalf(a, read.t1, DIV), ok2 = withinHalf(b, read.t2, DIV), ok3 = withinHalf(d, th, DIV);
+      const Q1 = heat(h.c, h.m, a - d), Q2 = heat(k.c, k.m, d - b);
+      table.add({ l1: h.liq, V1: h.V, t1: a, l2: k.liq, V2: k.V, t2: b, th: d, Q1, Q2, ok: ok1 && ok2 && ok3 });
+      qDots.points.push([Q1 / 1000, Q2 / 1000]);
+      const top = Math.max(...qDots.points.flat(), 1) * 1.1;
+      eqLine.points[1] = [top, top]; qChart.draw();
+      c.result({ liquid1: h.liq, V1_L: h.V, t1_C: a, liquid2: k.liq, V2_L: k.V, t2_C: b, theta_C: d, Q1_J: Math.round(Q1), Q2_J: Math.round(Q2) });
+      const bad = [ok1 ? '' : `t₁ = ${n1(read.t1)} °C`, ok2 ? '' : `t₂ = ${n1(read.t2)} °C`, ok3 ? '' : `θ = ${n1(th)} °C`].filter(Boolean);
+      msg.say(bad.length ? S.misread(bad.join(', ')) : `${S.allOk} ${S.again}`);
+    }
 
     /* ---------- behaviour ---------- */
     function sync() {
@@ -132,6 +171,7 @@ export default kit.defineLab({
       if (!c.alive()) return;
       await kit.tween(ms(350), (q) => { p.a = dir * (20 + 45 * q); });
       const V0 = v.V, l = liquid(v.liq), c0 = cal.V;
+      if (v === hot) read.t1 = v.t; else read.t2 = v.t;
       cal.parts.push({ c: l.c, m: massKg(V0, l), t: v.t, V: V0, liq: v.liq, side: v.side });
       if (!chartOn) { chartOn = true; chartT = 0; line.points.length = 0; }
       streamFrom = v;
@@ -151,34 +191,33 @@ export default kit.defineLab({
         v.poured = false; v.pose = null; v.V = k.vS.value; v.liq = k.lS.value; v.t = Math.min(k.tS.value, liquid(v.liq).bp);
       }
       cal.V = 0; cal.T = ROOM_T; cal.parts.length = 0;
-      chart.clear();
+      read = { t1: hot.t, t2: cold.t };
+      e1.clear(); e2.clear(); eT.clear();
+      line.points.length = 0; chart.draw();
       msg.say(S.ready);
       sync();
     }
 
     function finish() {
-      const h = cal.parts.find((x) => x.side === 'hot')!, k = cal.parts.find((x) => x.side === 'cold')!;
-      const th = mixTemperature(cal.parts);
-      cal.T = th; done = true;
-      line.points.push([chartT, th]); chartOn = false; chart.draw();
-      const Q1 = heat(h.c, h.m, h.t - th), Q2 = heat(k.c, k.m, th - k.t);
-      table.add({ l1: h.liq, V1: h.V, t1: h.t, l2: k.liq, V2: k.V, t2: k.t, th, Q1, Q2 });
-      c.result({ liquid1: h.liq, V1_L: h.V, t1_C: h.t, liquid2: k.liq, V2_L: k.V, t2_C: k.t, theta_C: Number(th.toFixed(2)), Q1_J: Math.round(Q1), Q2_J: Math.round(Q2) });
-      msg.say(`${S.eq(n1(th))} ${S.again}`);
+      cal.T = mixTemperature(cal.parts); done = true;
+      line.points.push([chartT, cal.T]); chartOn = false; chart.draw();
+      msg.say(S.steady);
     }
 
     /* ---------- drawing ---------- */
     const ctx = stage.ctx;
-    const thermo = (x: number, top: number, bot: number, T: number, label: string, labelY?: number) => {
-      const span = bot - top, Y = (t: number) => bot - (kit.clamp(t, 0, 100) / 100) * span;
-      ctx.lineWidth = 1.4; ctx.strokeStyle = '#8a8d97'; ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.roundRect(x - 5, top - 8, 10, span + 14, 5); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.arc(x, bot + 12, 9, 0, Math.PI * 2); ctx.fillStyle = '#d64535'; ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#d64535'; ctx.fillRect(x - 2.5, Y(T), 5, bot + 6 - Y(T));
-      ctx.strokeStyle = '#8a8d97'; ctx.lineWidth = 1;
-      for (let t = 0; t <= 100; t += 10) { const y = Y(t); ctx.beginPath(); ctx.moveTo(x + 5, y); ctx.lineTo(x + (t % 50 ? 9 : 12), y); ctx.stroke(); }
-      ctx.fillStyle = '#14110f'; ctx.font = '600 14px Inter, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-      ctx.fillText(`${label} = ${n1(T)} °C`, x, labelY ?? top - 12);
+    const fmt0 = (v: number) => c.n(v, 0);
+    const thermo = (k: 'hot' | 'cal' | 'cold', T: number, name: string) => {
+      const o = { ...TH[k], t: T, min: 0, max: 100, minor: DIV, major: 10, label: name };
+      A.thermometer(ctx, o);
+      thermoLoupe(ctx, LOUPE[k], { t: T, minor: DIV, major: 10, every: 5, span: 12, fmt: fmt0, label: `${S.zoom}: ${name}`, unit: '°C', min: 0, max: 100, spot: thermoSpot(o) });
+    };
+    /** A laboratory stand on the table at x0 whose clamp holds a thermometer at (tx, y). */
+    const clampStand = (x0: number, tx: number, y: number) => {
+      kit.box(ctx, x0 - 22, TABLE - 7, 44, 7, '#9aa1ad', '#6f7580', 2);
+      kit.line(ctx, x0, TABLE - 7, x0, y - 22, '#6f7580', 5);
+      kit.line(ctx, x0, y, tx + (tx < x0 ? 8 : -8), y, '#6f7580', 4);
+      kit.box(ctx, tx - 9, y - 5, 18, 10, '#b9bec7', '#6f7580', 3);
     };
     const beakerPath = (pts: Pt[], lip: number) => {
       // open-top glass: left lip, walls, bottom, right lip
@@ -255,14 +294,14 @@ export default kit.defineLab({
       ctx.fillStyle = '#d9dbe1'; ctx.fillRect(0, TABLE, W, 4);
       ctx.font = '14px Inter, system-ui, sans-serif'; ctx.fillStyle = '#62656f'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       ctx.fillText(S.hot, REST.hot.x, TABLE + 14); ctx.fillText(S.cal, CAL.x, TABLE + 14); ctx.fillText(S.cold, REST.cold.x, TABLE + 14);
-      ctx.fillText(`${S.time}: ${n1(time)} ${kit.unit('s', lang)}`, CAL.x, TABLE + 56);
+      ctx.fillText(`${S.time}: ${n1(time)} ${kit.unit('s', lang)}`, CAL.x, TABLE + 38);
       drawPlate(T); drawCal(); drawSteam(T);
-      thermo(REST.hot.x + 92, 210, 348, hot.t, 't₁');
-      thermo(REST.cold.x - 92, 232, 370, cold.t, 't₂');
-      thermo(CAL.x, 150, 350, cal.T, 'θ', TABLE + 52);
+      // resting beakers, then the thermometers dipping into them, then a beaker in the air
+      for (const v of [hot, cold]) if (!v.poured && !v.pose) drawBeaker(v);
+      clampStand(270, TH.hot.x, TH.hot.top - 10); clampStand(832, TH.cold.x, TH.cold.top - 10);
+      thermo('hot', hot.t, 't₁'); thermo('cal', cal.T, 'θ'); thermo('cold', cold.t, 't₂');
       drawStream();
-      // a beaker in the air is drawn last, over everything
-      for (const v of [hot, cold].sort((a, b) => Number(!!a.pose) - Number(!!b.pose))) if (!v.poured || v.pose) drawBeaker(v);
+      for (const v of [hot, cold]) if (v.pose) drawBeaker(v);
     };
 
     /* ---------- loop ---------- */

@@ -1,6 +1,7 @@
 /** 8.5-8 A slide rheostat controls the current in a circuit: read the ammeter and voltmeter at several slider positions. */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
+import { meterPairZ, miniPlot } from '../_lib/QA-J';
 import { RHEO_MAX, R_LOAD, rheoR, current, loadVoltage } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -55,8 +56,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Ток көзі, кілт, реостат, резистор, амперметр және вольтметрі бар тізбек және реостаттың суреті', k: 'Жүгірткінің орны', pct: '%', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', U: 'Вольтметр көрсетуі U', I: 'Амперметр көрсетуі I', zoom: 'Ұлғайтқыш', ohm: 'Ом', need: 'Кілтті тұйықтап, екі көрсетуді енгізіңіз.', ok: 'Дұрыс!', bad: (u: string, i: string) => `Қате. U = ${u} В, I = ${i} А.`, col: { n: '№', Rr: 'Rр, Ом', U: 'U, В', I: 'I, А', R: 'R = U/I, Ом', ch: 'Тексеру' }, chart: 'Ток күшінің реостат кедергісіне тәуелділігі', rheo: 'Реостат', pic: (r: string) => `Реостаттың тізбектегі бөлігі: ${r} Ом`, drag: 'Жүгірткіні сүйреңіз', src: '4,5 В' },
-      { scene: 'A circuit with a supply, a switch, a rheostat, a resistor, an ammeter and a voltmeter, and a picture of the rheostat', k: 'Slider position', pct: '%', on: 'Close the switch', off: 'Open the switch', U: 'Voltmeter reading U', I: 'Ammeter reading I', zoom: 'Magnifier', ohm: 'Ω', need: 'Close the switch and enter both readings.', ok: 'Correct!', bad: (u: string, i: string) => `Wrong. U = ${u} V, I = ${i} A.`, col: { n: 'No.', Rr: 'Rrh, Ω', U: 'U, V', I: 'I, A', R: 'R = U/I, Ω', ch: 'Check' }, chart: 'Current against rheostat resistance', rheo: 'Rheostat', pic: (r: string) => `Part of the rheostat in the circuit: ${r} Ω`, drag: 'Drag the slider', src: '4.5 V' },
+      { scene: 'Ток көзі, кілт, реостат, резистор, амперметр және вольтметрі бар тізбек және реостаттың суреті', k: 'Жүгірткінің орны', pct: '%', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', U: 'Вольтметр көрсетуі U', I: 'Амперметр көрсетуі I', zoom: 'Ұлғайтқыш', ohm: 'Ом', need: 'Кілтті тұйықтап, екі көрсетуді енгізіңіз.', ok: 'Дұрыс!', bad: (u: string, i: string) => `Қате. U = ${u} В, I = ${i} А.`, col: { n: '№', Rr: 'Rр, Ом', U: 'U, В', I: 'I, А', R: 'R = U/I, Ом', ch: 'Тексеру' }, chart: 'Ток күшінің реостат кедергісіне тәуелділігі', rheo: 'Реостат', pic: (r: string) => `Реостаттың тізбектегі бөлігі: ${r} Ом`, drag: 'Жүгірткіні сүйреңіз', src: '4,5 В', yours: 'Сіздің өлшеулеріңіз' },
+      { scene: 'A circuit with a supply, a switch, a rheostat, a resistor, an ammeter and a voltmeter, and a picture of the rheostat', k: 'Slider position', pct: '%', on: 'Close the switch', off: 'Open the switch', U: 'Voltmeter reading U', I: 'Ammeter reading I', zoom: 'Magnifier', ohm: 'Ω', need: 'Close the switch and enter both readings.', ok: 'Correct!', bad: (u: string, i: string) => `Wrong. U = ${u} V, I = ${i} A.`, col: { n: 'No.', Rr: 'Rrh, Ω', U: 'U, V', I: 'I, A', R: 'R = U/I, Ω', ch: 'Check' }, chart: 'Current against rheostat resistance', rheo: 'Rheostat', pic: (r: string) => `Part of the rheostat in the circuit: ${r} Ω`, drag: 'Drag the slider', src: '4.5 V', yours: 'Your measurements' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -119,7 +120,8 @@ export default kit.defineLab({
       // picture of the rheostat
       B.rheostatPic(ctx, PX, PY, PW, k, S.pic(c.n(Rr(), 1)));
       kit.txt(ctx, S.drag, PX + PW / 2, PY - 46, { size: 11, color: D.mute });
-      B.meterPair(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
+      meterPairZ(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
+      miniPlot(ctx, { x: 504, y: 318, w: 366, h: 82, xr: [0, 30], yr: [0, 0.5], xStep: 5, yStep: 0.1, dy: 1, xLabel: c.t('Rр, Ом', 'Rrh, Ω'), yLabel: c.t('I, А', 'I, A'), lang: c.lang, title: S.yours, sets: [{ pts: dots.points as [number, number][], color: '#2f6fdf' }] });
     });
     c.msg.say(c.t('Кілтті тұйықтап, реостаттың жүгірткісін жылжытыңыз.', 'Close the switch and move the rheostat slider.'));
   },

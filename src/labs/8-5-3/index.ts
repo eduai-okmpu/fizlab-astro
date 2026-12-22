@@ -1,6 +1,8 @@
 /** 8.5-3 Series connection: the same current everywhere, voltages add up, resistances add up. */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
+import * as J from '../_lib/QA-J';
+import { lines } from '../_lib/QA-Q';
 import { R1S, R2S, current, drop } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -21,6 +23,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     questions: [
       'Амперметрдің орнын ауыстырғанда оның көрсетуі өзгерді ме? Неге?',
       '$U_1 + U_2$ қосындысы жалпы кернеуге тең болды ма?',
+      'Кестеңіз бойынша жалпы кедергіні $R = U/I$ тауып, оны $R_1 + R_2$ қосындысымен салыстырыңыз.',
       'Тізбектегі бір шам күйіп кетсе, екіншісі неге сөнеді?',
     ],
   },
@@ -41,6 +44,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     questions: [
       'Did the ammeter reading change when you moved the ammeter? Why?',
       'Was $U_1 + U_2$ equal to the total voltage?',
+      'From your table find the total resistance $R = U/I$ and compare it with $R_1 + R_2$.',
       'Why does the second lamp go out when one lamp in a series circuit burns out?',
     ],
   },
@@ -56,8 +60,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Тізбектей жалғанған екі резистордың сұлбасы, амперметр және вольтметр', R1: 'Резистор R₁', R2: 'Резистор R₂', a: 'Амперметрдің орны', as: { a1: 'R₁-ге дейін', a2: 'R₁ мен R₂ арасында', a3: 'R₂-ден кейін' }, v: 'Вольтметр қосылған', vs: { v1: 'R₁ ұштарына', v2: 'R₂ ұштарына', v12: 'екеуінің ұштарына' }, on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', I: 'Амперметр көрсетуі I', U: 'Вольтметр көрсетуі U', zoom: 'Ұлғайтқыш', ohm: 'Ом', need: 'Кілтті тұйықтап, екі көрсетуді де енгізіңіз.', ok: 'Дұрыс!', bad: (i: string, u: string) => `Қате. I = ${i} А, U = ${u} В.`, col: { n: '№', R: 'R₁; R₂, Ом', a: 'Амперметр', v: 'Вольтметр', I: 'I, А', U: 'U, В', r: 'U/I, Ом', ch: 'Тексеру' } },
-      { scene: 'Diagram of two resistors in series with an ammeter and a voltmeter', R1: 'Resistor R₁', R2: 'Resistor R₂', a: 'Ammeter position', as: { a1: 'before R₁', a2: 'between R₁ and R₂', a3: 'after R₂' }, v: 'Voltmeter across', vs: { v1: 'R₁', v2: 'R₂', v12: 'both resistors' }, on: 'Close the switch', off: 'Open the switch', I: 'Ammeter reading I', U: 'Voltmeter reading U', zoom: 'Magnifier', ohm: 'Ω', need: 'Close the switch and enter both readings.', ok: 'Correct!', bad: (i: string, u: string) => `Wrong. I = ${i} A, U = ${u} V.`, col: { n: 'No.', R: 'R₁; R₂, Ω', a: 'Ammeter', v: 'Voltmeter', I: 'I, A', U: 'U, V', r: 'U/I, Ω', ch: 'Check' } },
+      { scene: 'Тізбектей жалғанған екі резистордың сұлбасы, амперметр және вольтметр', R1: 'Резистор R₁', R2: 'Резистор R₂', a: 'Амперметрдің орны', as: { a1: 'R₁-ге дейін', a2: 'R₁ мен R₂ арасында', a3: 'R₂-ден кейін' }, v: 'Вольтметр қосылған', vs: { v1: 'R₁ ұштарына', v2: 'R₂ ұштарына', v12: 'екеуінің ұштарына' }, on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', I: 'Амперметр көрсетуі I', U: 'Вольтметр көрсетуі U', zoom: 'Ұлғайтқыш', ohm: 'Ом', need: 'Кілтті тұйықтап, екі көрсетуді де енгізіңіз.', ok: 'Дұрыс!', bad: (i: string, u: string) => `Қате. I = ${i} А, U = ${u} В.`, V: 'В', allI: 'Амперметр үш жерде', col: { n: '№', R: 'R₁; R₂, Ом', a: 'Амперметр', v: 'Вольтметр', I: 'I, А', U: 'U, В', r: 'U/I, Ом', ch: 'Тексеру' } },
+      { scene: 'Diagram of two resistors in series with an ammeter and a voltmeter', R1: 'Resistor R₁', R2: 'Resistor R₂', a: 'Ammeter position', as: { a1: 'before R₁', a2: 'between R₁ and R₂', a3: 'after R₂' }, v: 'Voltmeter across', vs: { v1: 'R₁', v2: 'R₂', v12: 'both resistors' }, on: 'Close the switch', off: 'Open the switch', I: 'Ammeter reading I', U: 'Voltmeter reading U', zoom: 'Magnifier', ohm: 'Ω', need: 'Close the switch and enter both readings.', ok: 'Correct!', bad: (i: string, u: string) => `Wrong. I = ${i} A, U = ${u} V.`, V: 'V', allI: 'Ammeter in three places', col: { n: 'No.', R: 'R₁; R₂, Ω', a: 'Ammeter', v: 'Voltmeter', I: 'I, A', U: 'U, V', r: 'U/I, Ω', ch: 'Check' } },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -78,10 +82,21 @@ export default kit.defineLab({
       if (i === null || u === null || !closed) { c.msg.say(S.need); return; }
       const ok = B.readOk(i, I(), SA.minor) && B.readOk(u, U(), SV.minor);
       table.add({ R1: R1(), R2: R2(), a: ap, v: vp, I: i, U: u, ok });
+      summary();
       c.msg.say(ok ? S.ok : S.bad(c.n(kit.toDivision(I(), SA.minor), 2), c.n(kit.toDivision(U(), SV.minor), 1)));
       c.result({ R1: R1(), R2: R2(), ammeter: ap, voltmeter: vp, I: i, U: u });
     }, 'pri');
-    c.panel(c.group('', r1S.el, r2S.el, aS.el, vS.el, c.acts(keyB)), c.group('', iE.el, uE.el, c.acts(recB)));
+    const sum = c.note('');
+    const summary = () => {
+      const rows = table.rows.filter((r) => r.R1 === R1() && r.R2 === R2()), last = (v: VPos) => [...rows].reverse().find((r) => r.v === v);
+      const a = last('v1'), b = last('v2'), t = last('v12'), out: string[] = [];
+      if (a && b && t) out.push(`$U_1 + U_2 = ${c.n(a.U + b.U, 1)}$ ${S.V}, $U = ${c.n(t.U, 1)}$ ${S.V}`);
+      if (t && t.I > 0) out.push(`$R = U/I = ${c.n(t.U / t.I, 1)}$ ${S.ohm}, $R_1 + R_2 = ${R1() + R2()}$ ${S.ohm}`);
+      const Is = new Set(rows.map((r) => r.a));
+      if (Is.size === 3) out.push(`${S.allI}: ${(['a1', 'a2', 'a3'] as APos[]).map((p) => c.n([...rows].reverse().find((r) => r.a === p)!.I, 2)).join('; ')} ${c.t('А', 'A')}`);
+      sum.set(lines(out));
+    };
+    c.panel(c.group('', r1S.el, r2S.el, aS.el, vS.el, c.acts(keyB)), c.group('', iE.el, uE.el, c.acts(recB), sum.el));
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
       { head: S.col.R, cell: (r) => `${r.R1}; ${r.R2}` },
@@ -115,7 +130,7 @@ export default kit.defineLab({
       B.wire(ctx, [[xa, 340], [xa, 395], [xm + 28, 395]]); B.wire(ctx, [[xm - 28, 395], [xb, 395], [xb, 340]]);
       B.meterSym(ctx, xm + 28, 395, xm - 28, 395, 'V');
       B.node(ctx, xa, 340); B.node(ctx, xb, 340);
-      B.meterPair(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
+      J.meterPairZ(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
       kit.txt(ctx, `R₁ = ${R1()} ${S.ohm}    R₂ = ${R2()} ${S.ohm}`, 667, 300, { size: 15, weight: 600 });
       kit.txt(ctx, `${S.a}: ${S.as[ap]}`, 667, 330, { size: 13, color: D.mute });
       kit.txt(ctx, `${S.v}: ${S.vs[vp]}`, 667, 352, { size: 13, color: D.mute });

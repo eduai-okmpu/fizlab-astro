@@ -1,6 +1,7 @@
 /** 8.1-8 Temperature scales: read a Celsius thermometer and convert to kelvin and degrees Fahrenheit. */
 import * as kit from '../../kit';
 import * as A from '../_lib/A-heat';
+import { thermoLoupe, thermoSpot, withinHalf, mark } from '../_lib/QA-P';
 import { SAMPLES, toKelvin, toFahrenheit } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -52,7 +53,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 
 const W = 900, H = 470, TOP = 80, BOT = 380;
 const PX = (BOT - TOP) / 150; // px per °C
-const TC = { x: 110, min: -40, max: 110, minor: 2, major: 10 };
+const TC = { x: 110, min: -40, max: 110, minor: 1, major: 10 };
 const TK = { x: 250, min: 230, max: 380, minor: 2, major: 10 };
 const TF = { x: 390, min: -40, max: 230, minor: 5, major: 20 };
 
@@ -75,7 +76,7 @@ export default kit.defineLab({
       if (a === null || b === null || f === null) { c.msg.say(S.need); return; }
       if (Math.abs(t - sample().t) > 0.05) { c.msg.say(S.wait); return; }
       const T0 = sample().t;
-      const ok = A.readOk(a, T0, TC.minor) && Math.abs(b - toKelvin(T0)) <= 1.5 && Math.abs(f - toFahrenheit(T0)) <= 2;
+      const ok = withinHalf(a, T0, TC.minor) && Math.abs(b - toKelvin(T0)) <= 1.5 && Math.abs(f - toFahrenheit(T0)) <= 2;
       table.add({ s: si, t: a, T: b, F: f, ok });
       sK.points.push([a, b]); sF.points.push([a, f]); chart.draw();
       open = true;
@@ -89,14 +90,14 @@ export default kit.defineLab({
       { head: S.col.t, cell: (r) => c.n(r.t, 0) },
       { head: S.col.T, cell: (r) => c.n(r.T, 0) },
       { head: S.col.F, cell: (r) => c.n(r.F, 0) },
-      { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
+      { head: S.col.ch, cell: (r) => mark(r.ok) },
     ]);
     const chart = c.chart({ title: S.chart, xLabel: 't, °C', yLabel: c.t('T, К; tF, °F', 'T, K; tF, °F'), x: [-40, 110], y: [-50, 400], legend: true });
     const sK = chart.add({ name: S.serK, color: D.ac, points: [], dots: true });
     const sF = chart.add({ name: S.serF, color: D.orange, points: [], dots: true });
 
     const cover = (x: number) => {
-      kit.box(ctx, x - 16, TOP - 20, 72, BOT - TOP + 34, 'rgba(236,238,243,0.96)', D.mute, 6);
+      kit.box(ctx, x - 16, TOP - 12, 72, BOT - TOP + 26, 'rgba(236,238,243,0.96)', D.mute, 6);
       kit.txt(ctx, '?', x + 20, (TOP + BOT) / 2 - 12, { size: 34, weight: 700, color: D.mute });
       kit.txt(ctx, S.hidden, x + 20, (TOP + BOT) / 2 + 22, { size: 12, color: D.mute });
     };
@@ -114,7 +115,7 @@ export default kit.defineLab({
       A.thermometer(ctx, { x: TK.x, top: TOP + 3.15 * PX, bottom: BOT + 3.15 * PX, t: toKelvin(t), ...TK, label: S.K, unit: '' });
       A.thermometer(ctx, { x: TF.x, top: TOP, bottom: BOT, t: toFahrenheit(t), ...TF, label: '°F', unit: '' });
       if (!open) { cover(TK.x); cover(TF.x); }
-      A.thermoZoom(ctx, oC, [520, 30, 340, 150], S.zoom);
+      thermoLoupe(ctx, [560, 40, 220, 150], { t, minor: TC.minor, major: TC.major, every: 5, span: 14, fmt: (v) => c.n(v, 0), label: S.zoom, unit: '°C', min: TC.min, max: TC.max, spot: thermoSpot(oC) });
       // reference points and formulas
       kit.box(ctx, 520, 210, 340, 160, '#fafbfc', D.rule, 6);
       kit.txt(ctx, S.f1, 690, 238, { size: 16, weight: 600, color: D.ac });

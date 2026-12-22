@@ -1,6 +1,7 @@
 /** 8.2-3 Melting point of ice: the temperature of melting ice stays constant; salt lowers it. */
 import * as kit from '../../kit';
 import * as A from '../_lib/A-heat';
+import { thermoLoupe, thermoSpot, withinHalf, mark } from '../_lib/QA-P';
 import { addHeat, airHeat, meltPoint, type Mix } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -82,7 +83,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = eT.read();
       if (a === null || !held) { c.msg.say(S.need); return; }
-      const ok = A.readOk(a, mix.t, TH.minor);
+      const ok = withinHalf(a, mix.t, TH.minor);
       table.add({ salt, plate, tau, t: a, ice: mix.ice * 1000, ok });
       ser.points.push([tau / 60, a]); chart.draw();
       c.result({ salt_g: salt, plate: plate ? 1 : 0, tau_min: tau / 60, t_C: a, ok: ok ? 1 : 0 });
@@ -99,7 +100,7 @@ export default kit.defineLab({
       { head: S.col.tau, cell: (r) => c.n(r.tau / 60, 0) },
       { head: S.col.t, cell: (r) => c.n(r.t, 0) },
       { head: S.col.ice, cell: (r) => c.n(r.ice, 0) },
-      { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
+      { head: S.col.ch, cell: (r) => mark(r.ok) },
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('τ, мин', 'τ, min'), yLabel: 't, °C', x: [0, END / 60], y: [-25, 25], legend: true });
 
@@ -126,13 +127,15 @@ export default kit.defineLab({
       if (salt) for (let i = 0; i < salt * 2 && mix.ice > 0; i++) kit.circle(ctx, bx - 60 + ((i * 29) % 120), bb - 12 - ((i * 17) % Math.max(10, n * 2)), 1.4, '#fff', '#9aa0aa', 0.6);
       const tho = { x: bx + 30, top: 70, bottom: 330, t: Tth, ...TH };
       A.thermometer(ctx, tho);
-      A.thermoZoom(ctx, tho, [430, 30, 230, 150], S.zoom);
+      thermoLoupe(ctx, [440, 40, 190, 170], { t: Tth, minor: TH.minor, major: TH.major, every: 5, span: 16, fmt: (v) => c.n(v, 0), label: S.zoom, unit: '°C', min: TH.min, max: TH.max, spot: thermoSpot(tho) });
       kit.box(ctx, 700, 50, 170, 70, '#22303a', D.line, 8);
       const mm = Math.floor(tau / 60), ss = Math.round(tau % 60);
       kit.txt(ctx, `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`, 785, 86, { size: 32, weight: 600, color: '#7ef2a8' });
-      kit.txt(ctx, `τ = ${c.n(tau / 60, 0)} ${S.min}`, 785, 140, { size: 15, weight: 600 });
-      kit.txt(ctx, `${S.ice}: ${c.n(mix.ice * 1000, 0)} ${S.g}   ${S.water}: ${c.n(mix.water * 1000, 0)} ${S.g}`, 440, 230, { size: 13, align: 'left' });
-      if (salt && mix.ice > 0) kit.txt(ctx, `${S.tm} ≈ ${c.n(meltPoint(mix.salt, mix.water), 1)} °C`, 440, 256, { size: 12, align: 'left', color: D.mute });
+      kit.txt(ctx, c.t('Секундомер (мин : с)', 'Stopwatch (min : s)'), 785, 136, { size: 12, color: D.mute });
+      kit.box(ctx, 440, 262, 430, salt ? 84 : 60, '#fbfcfd', D.rule, 6);
+      kit.txt(ctx, `${S.ice}: ${c.n(mix.ice * 1000, 0)} ${S.g}   ${S.water}: ${c.n(mix.water * 1000, 0)} ${S.g}   ${c.t("тұз", "salt")}: ${salt} ${S.g}`, 456, 284, { size: 13, align: 'left' });
+      kit.txt(ctx, plate ? S.plate : S.air, 456, 308, { size: 12, align: 'left', color: D.mute });
+      if (salt) kit.txt(ctx, `${c.t('Ерітіндіде', 'In the brine')}: ${c.n((100 * mix.salt) / (mix.salt + mix.water), 0)} % ${c.t('тұз', 'salt')}`, 456, 332, { size: 12, align: 'left', color: D.mute });
     });
     reset();
   },

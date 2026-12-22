@@ -1,6 +1,7 @@
 /** 8.2-7 Boiling point and pressure: water under a bell jar boils where its saturated vapour pressure equals the pressure above it. */
 import * as kit from '../../kit';
 import * as A from '../_lib/A-heat';
+import { thermoLoupe, thermoSpot, withinHalf, mark } from '../_lib/QA-P';
 import { satPressure, boilingPoint, PLACES, P_NORMAL } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -73,7 +74,7 @@ export default kit.defineLab({
       if (!boiling() || Math.abs(T - tb()) > 0.05) { c.msg.say(S.notYet); return; }
       const a = eT.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const ok = A.readOk(a, tb(), TH.minor);
+      const ok = withinHalf(a, tb(), TH.minor);
       table.add({ p, t: a, ok });
       meas.points.push([p, a]); meas.points.sort((u, v) => u[0] - v[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(tb(), 1)));
@@ -86,7 +87,7 @@ export default kit.defineLab({
       { head: S.col.p, cell: (r) => c.n(r.p, 0) },
       { head: S.col.t, cell: (r) => c.n(r.t, 0) },
       { head: S.col.p0, cell: (r) => c.n(satPressure(r.t), 1) },
-      { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
+      { head: S.col.ch, cell: (r) => mark(r.ok) },
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('p, кПа', 'p, kPa'), yLabel: c.t('tқ, °C', 'tb, °C'), x: [0, 220], y: [50, 130], legend: true });
     const ref: [number, number][] = [];
@@ -120,7 +121,7 @@ export default kit.defineLab({
       A.steam(ctx, 200, top + 30, time, fizz * 0.8, 70);
       const tho = { x: 225, top: 70, bottom: 320, t: Tth, ...TH };
       A.thermometer(ctx, tho);
-      A.thermoZoom(ctx, tho, [365, 30, 190, 150], S.zoom);
+      thermoLoupe(ctx, [380, 40, 170, 160], { t: Tth, minor: TH.minor, major: TH.major, every: 5, span: 14, fmt: (v) => c.n(v, 0), label: S.zoom, unit: '°C', min: TH.min, max: TH.max, spot: thermoSpot(tho) });
       // pressure gauge
       kit.circle(ctx, GX, GY, GR + 6, '#d0d4db', D.metalDark, 2); kit.circle(ctx, GX, GY, GR, '#fff', D.line, 1.4);
       const ang = (v: number) => Math.PI * (0.75 + 1.5 * (v / PMAX));
@@ -151,7 +152,7 @@ export default kit.defineLab({
       kit.line(ctx, PX, pY(P_NORMAL), tX(100), pY(P_NORMAL), D.mute, 1, [3, 3]);
       kit.line(ctx, PX, pY(p), PX + PW, pY(p), D.red, 1, [5, 4]);
       kit.circle(ctx, tX(T), pY(p), 6, boiling() ? D.orange : D.red, '#fff', 1.5);
-      if (boiling()) kit.txt(ctx, `${S.boiling}: ${c.n(T, 1)} °C`, tX(T) - 10, pY(p) - 16, { size: 12, weight: 600, color: D.orange, align: 'right', bg: 'rgba(255,255,255,0.85)' });
+      if (boiling()) kit.txt(ctx, S.boiling, tX(T) - 10, pY(p) - 16, { size: 12, weight: 600, color: D.orange, align: 'right', bg: 'rgba(255,255,255,0.85)' });
       if (boiling() && Math.abs(T - tB) < 0.05 && fizz > 0.99 && !boilSaid) { boilSaid = true; c.msg.say(S.boil); }
       if (!boiling()) boilSaid = false;
     });

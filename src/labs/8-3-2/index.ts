@@ -1,6 +1,8 @@
 /** 8.3-2 Energy conservation in thermal equilibrium: hot water poured into cold water in a calorimeter, Q given against Q taken. */
 import * as kit from '../../kit';
 import * as A from '../_lib/A-heat';
+import * as J from '../_lib/QA-J';
+import { thermoZ } from '../_lib/QA-Q';
 import { CUPS, C_WATER, finalTemp, balance } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -123,16 +125,17 @@ export default kit.defineLab({
       A.thermometer(ctx, thoH);
       // calorimeter with its thermometer
       A.calorimeter(ctx, 470, FLOOR, 120, 150, lev, A.waterColor(tCal, 0.7), lid);
-      const thoC = { x: 492, top: 110, bottom: 400, t: tCal, ...TH };
+      const thoC = { x: 492, top: 168, bottom: 400, t: tCal, ...TH };
       A.thermometer(ctx, thoC);
       if (!lid && mix > 0 && mix < 1) A.steam(ctx, 470, FLOOR - 160, T, 0.7, 70);
-      A.thermoZoom(ctx, thoH, [620, 28, 120, 150], S.zoomH);
-      A.thermoZoom(ctx, thoC, [762, 28, 120, 150], S.zoomC);
-      kit.txt(ctx, `${S.mh} = ${c.n(mh * 1000, 0)} ${S.g}`, 630, 230, { size: 13, align: 'left' });
-      kit.txt(ctx, `${S.mc} = ${c.n(mc * 1000, 0)} ${S.g}`, 630, 256, { size: 13, align: 'left' });
-      kit.txt(ctx, `${S.capC}: ${c.n(C(), 0)} ${c.t('Дж/°C', 'J/°C')}`, 630, 290, { size: 12, align: 'left', color: D.mute });
-      kit.txt(ctx, `c = ${C_WATER} ${c.t('Дж/(кг·°C)', 'J/(kg·°C)')}`, 630, 312, { size: 12, align: 'left', color: D.mute });
-      kit.txt(ctx, `${S.lid}: ${lid ? S.on : S.off}`, 630, 346, { size: 13, weight: 600, align: 'left', color: lid ? D.green : D.orange });
+      thermoZ(ctx, thoH, [620, 40, 120, 186], S.zoomH);
+      thermoZ(ctx, thoC, [762, 40, 120, 186], S.zoomC);
+      J.panel(ctx, 616, 256, 270, 170);
+      kit.txt(ctx, `${S.mh} = ${c.n(mh * 1000, 0)} ${S.g}`, 630, 282, { size: 13, align: 'left' });
+      kit.txt(ctx, `${S.mc} = ${c.n(mc * 1000, 0)} ${S.g}`, 630, 308, { size: 13, align: 'left' });
+      kit.txt(ctx, `${S.capC}: ${c.n(C(), 0)} ${c.t('Дж/°C', 'J/°C')}`, 630, 342, { size: 12, align: 'left', color: D.mute });
+      kit.txt(ctx, `c = ${C_WATER} ${c.t('Дж/(кг·°C)', 'J/(kg·°C)')}`, 630, 366, { size: 12, align: 'left', color: D.mute });
+      kit.txt(ctx, `${S.lid}: ${lid ? S.on : S.off}`, 630, 402, { size: 13, weight: 600, align: 'left', color: lid ? D.green : D.orange });
     });
     fresh();
   },

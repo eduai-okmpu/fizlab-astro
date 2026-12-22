@@ -1,6 +1,7 @@
 /** 8.5-5 Measure the power of a lamp (P = UI) and the work of the current over a timed interval (A = UIt). */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
+import * as J from '../_lib/QA-J';
 import { RHEO_MAX, LAMP, lampCurrent, lampVoltage, power, work } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -20,6 +21,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     questions: [
       'Шамның кернеуі артқанда оның қуаты және жарықтығы қалай өзгерді?',
       'Шамның қуаты оның паспорттағы мәнімен ($3,5$ В · $0,28$ А) сәйкес келе ме?',
+      'Кестеңіз бойынша шам қылының кедергісін $R = U/I$ есептеңіз. Кернеу артқанда ол қалай өзгерді? Неге?',
       'Электр энергиясы үшін төлемде неге киловатт-сағат қолданылады?',
     ],
   },
@@ -39,6 +41,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     questions: [
       'How did the power and the brightness of the lamp change as its voltage grew?',
       'Does the power of the lamp agree with its rating ($3.5$ V · $0.28$ A)?',
+      'From your table work out the resistance of the filament $R = U/I$. How did it change as the voltage grew? Why?',
       'Why are electricity bills worked out in kilowatt-hours?',
     ],
   },
@@ -51,8 +54,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Шам, реостат, амперметр, вольтметр және секундомері бар тізбек сұлбасы', rh: 'Реостат кедергісі', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', go: 'Секундомерді қосу', halt: 'Секундомерді тоқтату', I: 'Амперметр көрсетуі I', U: 'Вольтметр көрсетуі U', zoom: 'Ұлғайтқыш', ohm: 'Ом', need: 'Кілтті тұйықтап, уақытты өлшеп, секундомерді тоқтатыңыз және екі көрсетуді енгізіңіз.', ok: 'Дұрыс!', bad: (u: string, i: string) => `Қате. U = ${u} В, I = ${i} А.`, col: { n: '№', U: 'U, В', I: 'I, А', t: 't, с', P: 'P = UI, Вт', A: 'A = UIt, Дж', ch: 'Тексеру' }, chart: 'Шам қуатының кернеуге тәуелділігі', lamp: 'Шам', rheo: 'Реостат' },
-      { scene: 'Diagram of a circuit with a lamp, a rheostat, an ammeter, a voltmeter and a stopwatch', rh: 'Rheostat resistance', on: 'Close the switch', off: 'Open the switch', go: 'Start the stopwatch', halt: 'Stop the stopwatch', I: 'Ammeter reading I', U: 'Voltmeter reading U', zoom: 'Magnifier', ohm: 'Ω', need: 'Close the switch, time an interval, stop the stopwatch and enter both readings.', ok: 'Correct!', bad: (u: string, i: string) => `Wrong. U = ${u} V, I = ${i} A.`, col: { n: 'No.', U: 'U, V', I: 'I, A', t: 't, s', P: 'P = UI, W', A: 'A = UIt, J', ch: 'Check' }, chart: 'Power of the lamp against voltage', lamp: 'Lamp', rheo: 'Rheostat' },
+      { scene: 'Шам, реостат, амперметр, вольтметр және секундомері бар тізбек сұлбасы', rh: 'Реостат кедергісі', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', go: 'Секундомерді қосу', halt: 'Секундомерді тоқтату', I: 'Амперметр көрсетуі I', U: 'Вольтметр көрсетуі U', zoom: 'Ұлғайтқыш', ohm: 'Ом', need: 'Кілтті тұйықтап, уақытты өлшеп, секундомерді тоқтатыңыз және екі көрсетуді енгізіңіз.', ok: 'Дұрыс!', bad: (u: string, i: string) => `Қате. U = ${u} В, I = ${i} А.`, col: { n: '№', U: 'U, В', I: 'I, А', R: 'R = U/I, Ом', t: 't, с', P: 'P = UI, Вт', A: 'A = UIt, Дж', ch: 'Тексеру' }, chart: 'Шам қуатының кернеуге тәуелділігі', lamp: 'Шам', rheo: 'Реостат', sw: 'Секундомер' },
+      { scene: 'Diagram of a circuit with a lamp, a rheostat, an ammeter, a voltmeter and a stopwatch', rh: 'Rheostat resistance', on: 'Close the switch', off: 'Open the switch', go: 'Start the stopwatch', halt: 'Stop the stopwatch', I: 'Ammeter reading I', U: 'Voltmeter reading U', zoom: 'Magnifier', ohm: 'Ω', need: 'Close the switch, time an interval, stop the stopwatch and enter both readings.', ok: 'Correct!', bad: (u: string, i: string) => `Wrong. U = ${u} V, I = ${i} A.`, col: { n: 'No.', U: 'U, V', I: 'I, A', R: 'R = U/I, Ω', t: 't, s', P: 'P = UI, W', A: 'A = UIt, J', ch: 'Check' }, chart: 'Power of the lamp against voltage', lamp: 'Lamp', rheo: 'Rheostat', sw: 'Stopwatch' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -69,7 +72,7 @@ export default kit.defineLab({
       if (u === null || i === null || !closed || running || t <= 0) { c.msg.say(S.need); return; }
       const ok = B.readOk(u, U(), SV.minor) && B.readOk(i, I(), SA.minor);
       table.add({ U: u, I: i, t, ok });
-      dots.points.push([u, power(u, i)]); dots.points.sort((p, q) => p[0] - q[0]); chart.draw();
+      dots.points.push([u, power(u, i)]); dots.points.sort((p, q) => p[0] - q[0]); join.points = dots.points; chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(kit.toDivision(U(), SV.minor), 1), c.n(kit.toDivision(I(), SA.minor), 2)));
       c.result({ U: u, I: i, t, P: power(u, i), A: work(u, i, t) });
     }, 'pri');
@@ -79,13 +82,14 @@ export default kit.defineLab({
       { head: S.col.U, cell: (r) => c.n(r.U, 1) },
       { head: S.col.I, cell: (r) => c.n(r.I, 2) },
       { head: S.col.t, cell: (r) => c.n(r.t, 1) },
+      { head: S.col.R, cell: (r) => (r.I > 0 ? c.n(r.U / r.I, 1) : '—') },
       { head: S.col.P, cell: (r) => c.n(power(r.U, r.I), 2) },
       { head: S.col.A, cell: (r) => c.n(work(r.U, r.I, r.t), 1) },
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('U, В', 'U, V'), yLabel: c.t('P, Вт', 'P, W'), x: [0, 5], y: [0, 1.4] });
     const dots = chart.add({ name: '', color: '#2f6fdf', points: [], dots: true });
-    chart.add({ name: '', color: '#2f6fdf', points: Array.from({ length: 26 }, (_, i) => { const u = (i * 4.5) / 25; return [u, power(u, lampCurrent(u))] as [number, number]; }), dash: [5, 4] });
+    const join = chart.add({ name: '', color: '#2f6fdf', points: [], dash: [4, 4] });
     chart.draw();
 
     const loop: B.Pt[] = [[70, 180], [70, 80], [320, 80], [320, 330], [70, 330], [70, 230]];
@@ -107,9 +111,11 @@ export default kit.defineLab({
       B.wire(ctx, [[320, 140], [410, 140], [410, 175]]); B.wire(ctx, [[410, 235], [410, 270], [320, 270]]);
       B.meterSym(ctx, 410, 175, 410, 235, 'V');
       B.node(ctx, 320, 140); B.node(ctx, 320, 270);
-      B.meterPair(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
-      B.bulb(ctx, 560, 410, glow);
-      B.stopwatch(ctx, 760, 360, t, c.lang, running);
+      J.meterPairZ(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
+      B.bulb(ctx, 580, 404, glow);
+      kit.txt(ctx, `${S.lamp}: ${c.n(LAMP.U, 1)} ${c.t('В', 'V')}; ${c.n(LAMP.I, 2)} ${c.t('А', 'A')}`, 580, 422, { size: 11, color: D.mute });
+      B.stopwatch(ctx, 770, 360, t, c.lang, running);
+      kit.txt(ctx, S.sw, 770, 418, { size: 11, color: D.mute });
     });
     c.msg.say(c.t('Кілтті тұйықтап, шамның жарықтығын реостатпен реттеңіз.', 'Close the switch and set the brightness of the lamp with the rheostat.'));
   },

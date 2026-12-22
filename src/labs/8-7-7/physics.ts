@@ -20,3 +20,16 @@ export function props(d: number, F: number): Props | null {
 
 /** Optical power, dioptres. */
 export const power = (Fcm: number): number => 100 / Fcm;
+
+/** Diameter of the light spot, mm, that a parallel beam of diameter d0 (mm) makes on a screen L cm behind a lens of focal length F cm (F < 0: diverging): d0·|1 − L/F|. */
+export const spotD = (d0: number, F: number, L: number): number => d0 * Math.abs(1 - L / F);
+
+/**
+ * Focal length, cm, from a spot of diameter D on a screen L cm behind the lens (beam diameter d0):
+ * F = L/(1 − D/d0) if the rays have not yet crossed (diverging lens, or a converging one before its focus),
+ * F = L/(1 + D/d0) once they have crossed behind the focus.
+ */
+export const focalFromSpot = (d0: number, D: number, L: number, crossed: boolean): number => L / (1 + (crossed ? 1 : -1) * (D / d0));
+
+/** Focal length of the "unknown diverging lens", cm: −12 … −24 in steps of 2. */
+export const randomDiv = (r = Math.random()): number => -(12 + 2 * Math.floor(r * 7));

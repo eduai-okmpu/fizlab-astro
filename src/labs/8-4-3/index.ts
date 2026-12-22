@@ -1,6 +1,7 @@
 /** 8.4-3 Charging by friction and by contact: measure charges in a Faraday cylinder and count the electrons. */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
+import * as J from '../_lib/QA-J';
 import { PAIRS, E, rubCharge, share, pail } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -58,8 +59,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Үйкелетін таяқша мен мата, оқшаулағыш тұғырлардағы үш металл шар, Фарадей цилиндрі және электрометр', pair: 'Таяқша мен мата', put: 'Цилиндрге салу', none: 'Ештеңе', rod: 'Таяқша', cloth: 'Мата', both: 'Таяқша мен мата бірге', A: 'A шары', B: 'B шары', C: 'C шары', rub: 'Үйкеу', reset: 'Таяқша мен матаны зарядсыздандыру', charge: 'A шарын электрофордан зарядтау', touch: 'Түйістіру', touchPair: 'Түйістірілетін шарлар', ground: 'Шарларды жерге қосу', q: 'Электрометр көрсетуі q', zoom: 'Ұлғайтқыш', strokes: (n: number) => `Үйкеу саны: ${n}`, ok: 'Дұрыс!', bad: (v: string) => `Қате. q = ${v} нКл.`, need: 'Цилиндрге дене салып, көрсетуді енгізіңіз.', col: { n: '№', o: 'Дене', q: 'q, нКл', N: 'N = |q|/e, ×10⁹', s: 'Электрондар', ch: 'Тексеру' }, extra: 'артық', lack: 'жетіспейді', zero: '—', meter: 'Электрометр', cyl: 'Фарадей цилиндрі', nC: 'нКл' },
-      { scene: 'A rod and a cloth to rub, three metal spheres on insulating stands, a Faraday cylinder and an electrometer', pair: 'Rod and cloth', put: 'Put into the cylinder', none: 'Nothing', rod: 'The rod', cloth: 'The cloth', both: 'Rod and cloth together', A: 'Sphere A', B: 'Sphere B', C: 'Sphere C', rub: 'Rub', reset: 'Discharge the rod and the cloth', charge: 'Charge sphere A from the electrophorus', touch: 'Let them touch', touchPair: 'Spheres to touch', ground: 'Earth the spheres', q: 'Electrometer reading q', zoom: 'Magnifier', strokes: (n: number) => `Strokes: ${n}`, ok: 'Correct!', bad: (v: string) => `Wrong. q = ${v} nC.`, need: 'Put something into the cylinder and enter the reading.', col: { n: 'No.', o: 'Object', q: 'q, nC', N: 'N = |q|/e, ×10⁹', s: 'Electrons', ch: 'Check' }, extra: 'extra', lack: 'missing', zero: '—', meter: 'Electrometer', cyl: 'Faraday cylinder', nC: 'nC' },
+      { scene: 'Үйкелетін таяқша мен мата, оқшаулағыш тұғырлардағы үш металл шар, Фарадей цилиндрі және электрометр', pair: 'Таяқша мен мата', put: 'Цилиндрге салу', none: 'Ештеңе', rod: 'Таяқша', cloth: 'Мата', both: 'Таяқша мен мата бірге', A: 'A шары', B: 'B шары', C: 'C шары', rub: 'Үйкеу', reset: 'Таяқша мен матаны зарядсыздандыру', charge: 'A шарын электрофордан зарядтау', touch: 'Түйістіру', touchPair: 'Түйістірілетін шарлар', ground: 'Шарларды жерге қосу', q: 'Электрометр көрсетуі q', zoom: 'Ұлғайтқыш', strokes: (n: number) => `Үйкеу саны: ${n}`, ok: 'Дұрыс!', bad: (v: string) => `Қате. q = ${v} нКл.`, need: 'Цилиндрге дене салып, көрсетуді енгізіңіз.', zoomQ: 'Ұлғайтқыш: электрометр', chart: 'Таяқша зарядының үйкеу санына тәуелділігі', col: { k: 'Үйкеу саны', n: '№', o: 'Дене', q: 'q, нКл', N: 'N = |q|/e, ×10⁹', s: 'Электрондар', ch: 'Тексеру' }, extra: 'артық', lack: 'жетіспейді', zero: '—', meter: 'Электрометр', cyl: 'Фарадей цилиндрі', nC: 'нКл' },
+      { scene: 'A rod and a cloth to rub, three metal spheres on insulating stands, a Faraday cylinder and an electrometer', pair: 'Rod and cloth', put: 'Put into the cylinder', none: 'Nothing', rod: 'The rod', cloth: 'The cloth', both: 'Rod and cloth together', A: 'Sphere A', B: 'Sphere B', C: 'Sphere C', rub: 'Rub', reset: 'Discharge the rod and the cloth', charge: 'Charge sphere A from the electrophorus', touch: 'Let them touch', touchPair: 'Spheres to touch', ground: 'Earth the spheres', q: 'Electrometer reading q', zoom: 'Magnifier', strokes: (n: number) => `Strokes: ${n}`, ok: 'Correct!', bad: (v: string) => `Wrong. q = ${v} nC.`, need: 'Put something into the cylinder and enter the reading.', zoomQ: 'Magnifier: electrometer', chart: 'Charge of the rod against the number of strokes', col: { k: 'Strokes', n: 'No.', o: 'Object', q: 'q, nC', N: 'N = |q|/e, ×10⁹', s: 'Electrons', ch: 'Check' }, extra: 'extra', lack: 'missing', zero: '—', meter: 'Electrometer', cyl: 'Faraday cylinder', nC: 'nC' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -79,12 +80,13 @@ export default kit.defineLab({
     const touchB = c.button(S.touch, () => { if (touchT < 0) touchT = 0; qE.clear(); });
     const gB = c.button(S.ground, () => { sph.fill(0); qE.clear(); });
     const qE = c.entry({ label: S.q, unit: S.nC });
-    type Row = { o: Obj; q: number; ok: boolean };
+    type Row = { o: Obj; q: number; ok: boolean; n: number };
     const recB = c.button(c.w.record, () => {
       const x = qE.read();
       if (x === null || obj === 'none') { c.msg.say(S.need); return; }
       const ok = B.readOk(x, reading(), RNG.minor);
-      table.add({ o: obj, q: x, ok });
+      table.add({ o: obj, q: x, ok, n });
+      if (obj === 'rod') { dots.points.push([n, Math.abs(x)]); chart.draw(); }
       c.msg.say(ok ? S.ok : S.bad(c.n(reading(), 0)));
       c.result({ object: obj, q_nC: x, electrons: Math.round(Math.abs(x) * 1e-9 / E) });
     }, 'pri');
@@ -92,11 +94,14 @@ export default kit.defineLab({
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
       { head: S.col.o, cell: (r) => S[r.o] },
+      { head: S.col.k, cell: (r) => (r.o === 'rod' || r.o === 'cloth' || r.o === 'both' ? String(r.n) : '—') },
       { head: S.col.q, cell: (r) => c.n(r.q, 0) },
       { head: S.col.N, cell: (r) => c.n((Math.abs(r.q) * 1e-9) / E / 1e9, 1) },
       { head: S.col.s, cell: (r) => (r.q < 0 ? S.extra : r.q > 0 ? S.lack : S.zero) },
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
     ]);
+    const chart = c.chart({ title: S.chart, xLabel: c.t('үйкеу саны n', 'strokes n'), yLabel: c.t('|q|, нКл', '|q|, nC'), x: [0, 20], y: [0, 60] });
+    const dots = chart.add({ name: '', color: D.ac, points: [], dots: true });
 
     const rodPic = (x: number, y: number, w: number, q: number) => {
       kit.box(ctx, x, y - 10, w, 20, PAIRS[pi].color, D.line, 9);
@@ -139,19 +144,23 @@ export default kit.defineLab({
         kit.txt(ctx, 'ABC'[i], x, H - 12, { size: 13, weight: 700 });
       }
       // Faraday cylinder and electrometer
-      kit.line(ctx, 570, 380, 570, 410, D.ink, 2); B.wire(ctx, [[570, 410], [775, 410], [775, MG.y + MG.h]]);
-      kit.box(ctx, 520, 390, 100, 12, '#e4d9a8', D.woodDark, 2);
-      ctx.fillStyle = '#d7dbe2'; ctx.fillRect(510, 230, 120, 152);
-      ctx.strokeStyle = D.metalDark; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(510, 230); ctx.lineTo(510, 382); ctx.lineTo(630, 382); ctx.lineTo(630, 230); ctx.stroke();
-      kit.txt(ctx, S.cyl, 570, 220, { size: 12, color: D.mute });
+      // Faraday cylinder: an inner metal pail on an insulator inside an earthed shield, joined to the electrometer
+      ctx.strokeStyle = '#9aa1ad'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 3]); ctx.beginPath(); ctx.moveTo(490, 222); ctx.lineTo(490, 412); ctx.lineTo(650, 412); ctx.lineTo(650, 222); ctx.stroke(); ctx.setLineDash([]);
+      B.wire(ctx, [[490, 412], [490, 432]], D.line, 1.5); for (let i = 0; i < 3; i++) kit.line(ctx, 480 + i * 4, 432 + i * 5, 500 - i * 4, 432 + i * 5, D.line, 1.5);
+      kit.box(ctx, 530, 386, 80, 14, '#e4d9a8', D.woodDark, 2);
+      const pg = ctx.createLinearGradient(510, 0, 630, 0); pg.addColorStop(0, '#c3c8d0'); pg.addColorStop(0.5, '#eef0f3'); pg.addColorStop(1, '#b9bec7');
+      ctx.fillStyle = pg; ctx.fillRect(510, 236, 120, 148);
+      ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillRect(518, 236, 104, 140);
+      ctx.strokeStyle = D.metalDark; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(510, 236); ctx.lineTo(510, 384); ctx.lineTo(630, 384); ctx.lineTo(630, 236); ctx.stroke();
+      B.wire(ctx, [[630, 300], [656, 300], [656, 150], [MG.x, 150]], D.line, 1.5); kit.circle(ctx, 630, 300, 3, D.ink, null);
+      kit.txt(ctx, S.cyl, 570, 428, { size: 12, color: D.mute });
       if (obj !== 'none') {
         kit.line(ctx, 570, 150, 570, 300, '#8a7f73', 1);
         if (obj === 'rod' || obj === 'both') rodPic(530, 300, 80, qRod());
         if (obj === 'cloth' || obj === 'both') { kit.box(ctx, 545, obj === 'both' ? 318 : 292, 50, 30, pi === 0 ? '#f3eef9' : '#b08a64', D.line, 8); B.signs(ctx, 570, obj === 'both' ? 333 : 307, 12, -qRod(), 6e-9, 4); }
         if (obj === 'A' || obj === 'B' || obj === 'C') B.chargedBall(ctx, 570, 320, 22, sph['ABC'.indexOf(obj)], 6e-9, '#c9ccd3');
       }
-      B.dial(ctx, MG, shown, RNG, { letter: 'q', unit: S.nC, lang: c.lang, title: S.meter });
-      kit.inset(ctx, B.dialSpot(MG, shown, RNG), [664, 200, 222, 100], () => B.dial(ctx, MG, shown, RNG, { letter: 'q', lang: c.lang }), S.zoom);
+      J.dialZ(ctx, MG, shown, RNG, { letter: 'q', unit: S.nC, lang: c.lang, title: S.meter }, [664, 222, 222, 96], S.zoomQ);
       void t;
     });
     c.msg.say(c.t('Таяқшаны матамен үйкеп, оны Фарадей цилиндріне салыңыз.', 'Rub the rod with the cloth and put it into the Faraday cylinder.'));

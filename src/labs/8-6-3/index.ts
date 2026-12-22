@@ -2,6 +2,8 @@
 import * as kit from '../../kit';
 import { B_EARTH, afterStroke, magnetField, azimuth, step } from './physics';
 import { compass, drawBar, drag } from '../_lib/C-magnet';
+import { zoom } from '../_lib/QA-A';
+import { label } from '../_lib/QA-R';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -15,7 +17,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     steps: [
       'Үйкеу бағытын таңдап, «Инені үйкеу» батырмасын 10–15 рет басыңыз.',
       'Инені тышқанмен бұрып жіберіп, оның тербеліп барып тоқтағанын бақылаңыз.',
-      'Инелердің қай ұшы солтүстікті көрсететінін анықтап, оның азимутын шкаладан оқыңыз. Дайын компаспен салыстырыңыз.',
+      'Иненің қай ұшы солтүстікті көрсететінін анықтаңыз. Иненің бойымен созылған қызыл үзік сызық шкаланы қиып өтетін жерден азимутты ұлғайтқыш арқылы оқыңыз. Дайын компаспен салыстырыңыз.',
       'Шығыс жақтан магнит қойып, қашықтықты өзгертіңіз. Әр жолы азимутты оқып, кестеге жазыңыз.',
     ],
     questions: [
@@ -36,7 +38,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     steps: [
       'Choose the stroking direction and press "Stroke the needle" 10–15 times.',
       'Turn the needle with the mouse, let it go and watch it swing and settle.',
-      'Find which end of the needle points north and read its bearing on the scale. Compare with the ready-made compass.',
+      'Find which end of the needle points north. Read its bearing in the magnifier where the red dashed line along the needle crosses the scale. Compare with the ready-made compass.',
       'Put a magnet on the east side and change its distance. Each time read the bearing and enter it.',
     ],
     questions: [
@@ -48,14 +50,14 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 450, BX = 280, BY = 225, R = 120, PX = 8, L = 180;
+const W = 900, H = 450, BX = 232, BY = 222, R = 110, PX = 7, L = 168;
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Су құйылған ыдыс, тығындағы ине, бұрыш шкаласы, компас және магнит', dir: 'Үйкеу бағыты', dirs: { '1': 'Құлақтан ұшына қарай', '-1': 'Ұшынан құлағына қарай' }, stroke: 'Инені үйкеу', mag: 'Шығыстағы магнит', mags: { off: 'Жоқ', on: 'Бар' }, d: 'Магнитке дейінгі қашықтық', end: 'Солтүстікті көрсететін ұшы', ends: { eye: 'Құлағы', point: 'Ұшы' }, az: 'Азимут', need: 'Ине магниттеліп, тоқтағаннан кейін азимутты жазыңыз.', ok: 'Дұрыс!', bad: (e: string, a: string) => `Қате. Солтүстікті ${e} көрсетеді, азимуты ${a}°.`, strokes: 'Үйкеу саны', ref: 'Компас', col: { n: '№', d: 'Магнит, см', e: 'Ұшы', a: 'Азимут, °', ch: 'Тексеру' }, none: '—', eyeW: 'құлағы', pointW: 'ұшы' },
-      { scene: 'A bowl of water, a needle on a cork, a degree scale, a compass and a magnet', dir: 'Stroking direction', dirs: { '1': 'From the eye to the point', '-1': 'From the point to the eye' }, stroke: 'Stroke the needle', mag: 'Magnet on the east side', mags: { off: 'No', on: 'Yes' }, d: 'Distance to the magnet', end: 'End that points north', ends: { eye: 'The eye', point: 'The point' }, az: 'Bearing', need: 'Magnetise the needle, wait until it stops, then enter the bearing.', ok: 'Correct!', bad: (e: string, a: string) => `Wrong. The ${e} points north, bearing ${a}°.`, strokes: 'Strokes', ref: 'Compass', col: { n: 'No.', d: 'Magnet, cm', e: 'End', a: 'Bearing, °', ch: 'Check' }, none: '—', eyeW: 'eye', pointW: 'point' },
+      { scene: 'Су құйылған ыдыс, тығындағы ине, бұрыш шкаласы, компас және магнит', dir: 'Үйкеу бағыты', dirs: { '1': 'Құлақтан ұшына қарай', '-1': 'Ұшынан құлағына қарай' }, stroke: 'Инені үйкеу', mag: 'Шығыстағы магнит', mags: { off: 'Жоқ', on: 'Бар' }, d: 'Магнитке дейінгі қашықтық', end: 'Солтүстікті көрсететін ұшы', ends: { eye: 'Құлағы', point: 'Ұшы' }, az: 'Азимут', need: 'Ине магниттеліп, тоқтағаннан кейін азимутты жазыңыз.', ok: 'Дұрыс!', bad: (e: string, a: string) => `Қате. Солтүстікті ${e} көрсетеді, азимуты ${a}°.`, strokes: 'Үйкеу саны', ref: 'Компас', zoom: 'Ұлғайтқыш', magn: 'Иненің магниттелуі', side: 'Бүйірден көрініс: судағы тығын', col: { n: '№', d: 'Магнит, см', e: 'Ұшы', a: 'Азимут, °', ch: 'Тексеру' }, none: '—', eyeW: 'құлағы', pointW: 'ұшы' },
+      { scene: 'A bowl of water, a needle on a cork, a degree scale, a compass and a magnet', dir: 'Stroking direction', dirs: { '1': 'From the eye to the point', '-1': 'From the point to the eye' }, stroke: 'Stroke the needle', mag: 'Magnet on the east side', mags: { off: 'No', on: 'Yes' }, d: 'Distance to the magnet', end: 'End that points north', ends: { eye: 'The eye', point: 'The point' }, az: 'Bearing', need: 'Magnetise the needle, wait until it stops, then enter the bearing.', ok: 'Correct!', bad: (e: string, a: string) => `Wrong. The ${e} points north, bearing ${a}°.`, strokes: 'Strokes', ref: 'Compass', zoom: 'Magnifier', magn: 'Magnetisation of the needle', side: 'Side view: the cork on the water', col: { n: 'No.', d: 'Magnet, cm', e: 'End', a: 'Bearing, °', ch: 'Check' }, none: '—', eyeW: 'eye', pointW: 'point' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -67,7 +69,7 @@ export default kit.defineLab({
     const dS = c.select<string>({ label: S.dir, options: ['1', '-1'].map((v) => ({ value: v, text: S.dirs[v as '1'] })), value: '1', onChange: (v) => { dir = v === '1' ? 1 : -1; } });
     const sB = c.button(S.stroke, () => { if (sweep >= 0) return; sweep = 0; sweepDir = dir; });
     const mS = c.select<'off' | 'on'>({ label: S.mag, options: (['off', 'on'] as const).map((v) => ({ value: v, text: S.mags[v] })), value: 'off', onChange: (v) => { mag = v === 'on'; } });
-    const rS = c.slider({ label: S.d, unit: c.t('см', 'cm'), min: 26, max: 45, step: 1, value: d, onInput: (v) => { d = v; } });
+    const rS = c.slider({ label: S.d, unit: c.t('см', 'cm'), min: 28, max: 45, step: 1, value: d, onInput: (v) => { d = v; } });
     const eS = c.select<'eye' | 'point'>({ label: S.end, options: (['eye', 'point'] as const).map((v) => ({ value: v, text: S.ends[v] })), value: 'eye', onChange: () => {} });
     const aE = c.entry({ label: S.az, unit: '°' });
     type Row = { d: number | null; end: 'eye' | 'point'; az: number; ok: boolean };
@@ -92,7 +94,7 @@ export default kit.defineLab({
     const needle = (ang: number, L: number) => {
       ctx.save(); ctx.translate(BX, BY); ctx.rotate(ang);
       ctx.fillStyle = '#7c838f'; ctx.beginPath(); ctx.moveTo(L / 2, -2.5); ctx.lineTo(-L / 2 + 12, -2.5); ctx.lineTo(-L / 2, 0); ctx.lineTo(-L / 2 + 12, 2.5); ctx.lineTo(L / 2, 2.5); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#4b515b'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(L / 2 - 6, 0, 4, 1.6, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#4b515b'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(L / 2 - 7, 0, 5, 1.8, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     };
     c.loop((dt) => {
@@ -100,22 +102,42 @@ export default kit.defineLab({
       const f = field();
       if (!hold) for (let i = 0; i < 4; i++) [a, w] = step(a, w, m, f.B, f.b, dt / 4);
       st.begin();
-      kit.circle(ctx, BX, BY, R + 28, '#f8f8fa', D.line, 1.5);
-      for (let g = 0; g < 360; g += 5) {
-        const t = (g - 90) * Math.PI / 180, L = g % 30 === 0 ? 12 : g % 10 === 0 ? 8 : 5;
-        kit.line(ctx, BX + Math.cos(t) * (R + 28), BY + Math.sin(t) * (R + 28), BX + Math.cos(t) * (R + 28 - L), BY + Math.sin(t) * (R + 28 - L), D.ink, g % 30 ? 0.8 : 1.3);
-        if (g % 30 === 0) kit.txt(ctx, String(g), BX + Math.cos(t) * (R + 40), BY + Math.sin(t) * (R + 40), { size: 11, color: D.mute });
-      }
-      kit.circle(ctx, BX, BY, R, 'rgba(150,196,236,0.55)', D.waterLine, 2);
-      kit.circle(ctx, BX, BY, 22, '#d9b383', '#a27b4e', 1.5);
-      // the eye end points along a: the eye is drawn at +L/2
-      needle(a, L);
+      const ring = () => {
+        kit.circle(ctx, BX, BY, R + 28, '#f8f8fa', D.line, 1.5);
+        for (let g = 0; g < 360; g += 1) {
+          const t = (g - 90) * Math.PI / 180, Lk = g % 30 === 0 ? 13 : g % 10 === 0 ? 9 : g % 5 === 0 ? 6 : 3;
+          kit.line(ctx, BX + Math.cos(t) * (R + 28), BY + Math.sin(t) * (R + 28), BX + Math.cos(t) * (R + 28 - Lk), BY + Math.sin(t) * (R + 28 - Lk), D.ink, g % 10 ? 0.5 : 1.1);
+          if (g % 30 === 0) kit.txt(ctx, String(g), BX + Math.cos(t) * (R + 40), BY + Math.sin(t) * (R + 40), { size: 11, color: D.mute });
+          else if (g % 10 === 0) kit.txt(ctx, String(g), BX + Math.cos(t) * (R + 18), BY + Math.sin(t) * (R + 18), { size: 4, color: D.mute });
+        }
+        kit.circle(ctx, BX, BY, R, 'rgba(150,196,236,0.55)', D.waterLine, 2);
+        kit.circle(ctx, BX, BY, 22, '#d9b383', '#a27b4e', 1.5);
+        // a thin sighting thread laid along the needle shows where its axis meets the scale
+        kit.line(ctx, BX - Math.cos(a) * (R + 27), BY - Math.sin(a) * (R + 27), BX + Math.cos(a) * (R + 27), BY + Math.sin(a) * (R + 27), 'rgba(214,69,53,0.55)', 0.9, [5, 3]);
+        needle(a, L);
+      };
+      ring();
+      if (!hold) { label(ctx, S.eyeW, BX + Math.cos(a) * (L / 2 - 14) + Math.sin(a) * 14, BY + Math.sin(a) * (L / 2 - 14) - Math.cos(a) * 14, { size: 10 }); label(ctx, S.pointW, BX - Math.cos(a) * (L / 2 - 14) + Math.sin(a) * 14, BY - Math.sin(a) * (L / 2 - 14) - Math.cos(a) * 14, { size: 10 }); }
       if (sweep >= 0) { const q = kit.lerp(L / 2, -L / 2, sweepDir > 0 ? sweep : 1 - sweep); drawBar(ctx, BX + Math.cos(a) * q, BY + Math.sin(a) * q - 34, 64, 20, Math.PI / 2); }
-      if (mag) { const mx = BX + d * PX; drawBar(ctx, mx, BY, 64, 22, Math.PI); kit.line(ctx, BX, BY + 185, mx, BY + 185, D.mute, 1, [4, 3]); kit.line(ctx, mx, BY + 14, mx, BY + 190, D.mute, 1, [4, 3]); kit.txt(ctx, `${c.n(d, 0)} ${c.t('см', 'cm')}`, (BX + mx) / 2, BY + 197, { size: 11, color: D.mute }); }
-      kit.txt(ctx, c.t('С', 'N'), BX, BY - R - 60, { size: 14, weight: 700 });
-      compass(ctx, 790, 90, 46, -Math.PI / 2, { lang: c.lang });
-      kit.txt(ctx, S.ref, 790, 152, { size: 12, color: D.mute });
-      kit.txt(ctx, `${S.strokes}: ${strokes}`, 700, 200, { size: 13, align: 'left' });
+      if (mag) { const mx = BX + d * PX; drawBar(ctx, mx, BY, 56, 22, Math.PI); kit.line(ctx, BX, BY + 178, mx, BY + 178, D.mute, 1, [4, 3]); kit.line(ctx, mx, BY + 14, mx, BY + 184, D.mute, 1, [4, 3]); label(ctx, `${c.n(d, 0)} ${c.t('см', 'cm')}`, (BX + mx) / 2, BY + 186); }
+      kit.txt(ctx, c.t('С', 'N'), BX, BY - R - 58, { size: 14, weight: 700 });
+      // magnifier on the scale at the end of the needle nearer to the north
+      const up = Math.sin(a) > 0 ? a + Math.PI : a, rx = BX + Math.cos(up) * (R + 18), ry = BY + Math.sin(up) * (R + 18);
+      zoom(ctx, [rx - 30, ry - 18, 60, 36], [596, 190, 284, 150], ring, S.zoom);
+      // the ready-made compass, the count of strokes and a side view of the floating cork
+      compass(ctx, 660, 82, 46, -Math.PI / 2, { lang: c.lang });
+      kit.txt(ctx, S.ref, 660, 144, { size: 12, color: D.mute });
+      kit.txt(ctx, `${S.strokes}: ${strokes}`, 740, 64, { size: 13, align: 'left' });
+      kit.box(ctx, 740, 84, 130, 10, '#eceef2', D.rule, 4);
+      kit.box(ctx, 740, 84, 130 * Math.min(1, Math.abs(m) / 0.02), 10, D.ac, null, 4);
+      kit.txt(ctx, S.magn, 740, 108, { size: 11, align: 'left', color: D.mute });
+      const sy = 410;
+      ctx.fillStyle = 'rgba(150,196,236,0.6)'; ctx.fillRect(626, sy - 26, 224, 30);
+      ctx.strokeStyle = D.glass; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(616, sy - 46); ctx.lineTo(626, sy + 6); ctx.lineTo(850, sy + 6); ctx.lineTo(860, sy - 46); ctx.stroke();
+      kit.box(ctx, 712, sy - 34, 52, 14, '#d9b383', '#a27b4e', 3);
+      const half = Math.max(6, (L / 2) * 0.55 * Math.abs(Math.cos(a)));
+      kit.line(ctx, 738 - half, sy - 36, 738 + half, sy - 36, '#7c838f', 3);
+      kit.txt(ctx, S.side, 738, sy + 22, { size: 11, color: D.mute });
     });
     c.msg.say(c.t('Алдымен инені магнитпен бірнеше рет үйкеңіз.', 'First stroke the needle with the magnet several times.'));
   },

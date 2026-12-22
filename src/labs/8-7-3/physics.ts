@@ -40,3 +40,9 @@ export function trace(x: number, y: number, dx: number, dy: number, segs: Seg[],
 
 /** Angle by which two mirrors turn a ray in total, degrees: twice the angle between the mirrors. */
 export const turnByTwo = (phi1: number, phi2: number): number => (2 * Math.abs(phi1 - phi2)) % 360;
+
+/** Elevation, degrees, of the ray leaving a periscope (up positive) for a horizontal ray coming in, with mirror tilts p1 (top) and p2 (bottom) to the horizontal: 2(p1 − p2). */
+export const deviation = (p1: number, p2: number): number => 2 * (p1 - p2);
+
+/** Elevation, degrees, of a direction (dx, dy) on the canvas (y down) travelling to the left: up positive. */
+export const elevation = (dx: number, dy: number): number => Math.atan2(-dy, -dx) / RAD;

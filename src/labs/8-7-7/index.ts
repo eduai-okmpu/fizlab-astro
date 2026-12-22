@@ -1,146 +1,161 @@
-/** 8.7-7 Ray paths in converging and diverging lenses: a parallel beam, and the image of an object built with three rays. */
+/** 8.7-7 Ray paths in converging and diverging lenses: a parallel beam through a lens makes a light spot on a screen; its diameter against the distance gives the focal length. */
 import * as kit from '../../kit';
-import { imageDist, magnification, props, power, type Props } from './physics';
-import { ray, lens, objArrow } from '../_lib/C-optics';
+import { spotD, focalFromSpot, randomDiv, power } from './physics';
+import { ray, lens } from '../_lib/C-optics';
 import { drag } from '../_lib/C-magnet';
+import { infoCard } from '../_lib/QA-G';
+import { zoomAt, rail, holder, frame, withinHalf, linFit } from '../_lib/QA-S';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
-    aim: 'Жинағыш және шашыратқыш линзалардағы сәулелер жолын зерттеу және заттың линзадан қашықтығына байланысты кескіннің қасиеттерін анықтау.',
-    equipment: ['Жинағыш және шашыратқыш линзалар', 'Параллель сәулелер шоғын беретін жарық көзі', 'Шам (зат), экран', 'Оптикалық скамья'],
+    aim: 'Жинағыш және шашыратқыш линзалардағы сәулелер жолын зерттеу: параллель шоқтың линзадан кейін қалай жиналатынын немесе шашырайтынын экрандағы жарық дақтың диаметрі арқылы өлшеу және линзалардың фокус аралығын анықтау.',
+    equipment: ['Шкаласы бар оптикалық орындық', 'Параллель жарық шоғын беретін шам және диаметрі $d_0 = 20$ мм тесігі бар диафрагма', 'Жинағыш және шашыратқыш линзалар', 'Миллиметрлік сызғышы бар экран'],
     theory: [
-      'Жинағыш линза оське параллель сәулелерді линзаның артындағы бас фокусқа $F$ жинайды. Шашыратқыш линза оларды шашыратады: шашыраған сәулелердің созындылары линзаның алдындағы жалған фокуста қиылысады. Шашыратқыш линзаның фокус аралығы теріс деп алынады.',
-      'Кескін салу үшін үш сәуле қолданылады: оське параллель сәуле сынғаннан кейін фокус арқылы өтеді (шашыратқышта — созындысы фокус арқылы өтеді); оптикалық центр арқылы өтетін сәуле сынбайды; фокус арқылы өткен сәуле оське параллель шығады.',
-      'Жұқа линза формуласы: $$1/F = 1/d + 1/f$$ Ұлғаю $Γ = f/d$. Оптикалық күш $D = 1/F$; жинағыш линзада $D > 0$, шашыратқышта $D < 0$.',
-      'Жинағыш линза: $d > 2F$ — нақты, төңкерілген, кішірейген; $F < d < 2F$ — нақты, төңкерілген, үлкейген; $d < F$ — жалған, тура, үлкейген. Шашыратқыш линза әрқашан жалған, тура, кішірейген кескін береді.',
+      'Жинағыш линза оське параллель сәулелерді линзаның артындағы бас фокусқа $F$ жинайды, ал фокустан кейін сәулелер қайтадан тарайды. Шашыратқыш линза параллель сәулелерді шашыратады: олардың созындылары линзаның алдындағы жалған фокуста қиылысады. Шашыратқыш линзаның фокус аралығы теріс деп алынады: $F < 0$.',
+      'Линзадан $L$ қашықтықтағы экрандағы дақтың диаметрі $D$ ұқсас үшбұрыштардан табылады. Шашыратқыш линза үшін: $$D/d_0 = {L + |F|}/{|F|}$$ Жинағыш линза үшін фокусқа дейін $D/d_0 = {F - L}/F$, фокустан кейін $D/d_0 = {L - F}/F$. Бұдан $F$-ті есептеуге болады.',
+      'Линзаның оптикалық күші $D = 1/F$ (диоптрия, дптр): жинағыш линзада ол оң, шашыратқышта теріс.',
     ],
     steps: [
-      '«Параллель шоқ» режимінде жинағыш және шашыратқыш линзалардағы сәулелер жолын салыстырыңыз.',
-      '«Зат кескіні» режимін таңдаңыз. Затты сырғытпамен немесе тышқанмен жылжытыңыз: $d > 2F$, $d = 2F$, $F < d < 2F$, $d < F$.',
-      'Әр жағдайда кескіннің түрін, бағытын және өлшемін анықтап, кестеге жазыңыз.',
-      'Шашыратқыш линзамен тәжірибені қайталаңыз. Кескіннің қасиеттері затты жылжытқанда өзгере ме?',
+      'Линзаны таңдаңыз. Экранды сырғытпамен немесе тышқанмен жылжытып, линзадан экранға дейінгі қашықтықты $L$ орнатыңыз.',
+      '«Экран» терезесінде дақтың диаметрін $D$ миллиметрлік сызғыш бойынша оқыңыз: сызғыштың нөлі дақтың центрінде, сондықтан $D$ — дақтың оң жақ шетінің көрсетуінің екі еселенгені. Шетті ұлғайтқыштан қараңыз.',
+      '$D$ мәнін енгізіп, кестеге жазыңыз. Кестеде фокус аралығы $F$ пен оптикалық күш есептеледі.',
+      'Әр линза үшін $L$-ді $2$-ден $40$ см-ге дейін өзгертіп, кемінде бес өлшеу жасаңыз. Графиктен жинағыш линза үшін дақтың ең кіші болатын жерін, шашыратқыш линза үшін түзудің $D = 0$ болатын нүктесін табыңыз.',
     ],
     questions: [
-      'Жинағыш линза нақты кескінді қандай жағдайда береді?',
-      'Неге шашыратқыш линза әрқашан жалған кескін береді?',
-      'Зат жинағыш линзаның фокусында тұрса, не болады?',
-      'Лупа, фотоаппарат, проектор қандай линзаны және заттың қандай орнын пайдаланады?',
+      'Сіздің өлшеулеріңізде жинағыш линзаның дағы экранды алыстатқанда қалай өзгерді? Шашыратқыш линзаныкі ше? Графиктерінің пішіндері неге әр түрлі?',
+      'Жинағыш линзаның графигіндегі ең кіші дақтың орны мен кестеден есептелген $F$ сәйкес келе ме?',
+      'Шашыратқыш линзаның графигін $D = 0$-ге дейін созғанда түзу $L$ осін қай жерде қияды? Бұл нүкте нені білдіреді?',
+      'Белгісіз шашыратқыш линзаның фокус аралығы мен оптикалық күші неге тең болды?',
     ],
   },
   en: {
-    aim: 'To study ray paths in converging and diverging lenses and to find the properties of the image for different distances of the object from the lens.',
-    equipment: ['Converging and diverging lenses', 'A light source giving a parallel beam', 'A candle (object), a screen', 'An optical bench'],
+    aim: 'To study ray paths in converging and diverging lenses: to measure how a parallel beam comes together or spreads out behind a lens from the diameter of the light spot on a screen, and to find the focal lengths of the lenses.',
+    equipment: ['An optical bench with a scale', 'A lamp giving a parallel beam and a stop with a hole of diameter $d_0 = 20$ mm', 'Converging and diverging lenses', 'A screen with a millimetre ruler'],
     theory: [
-      'A converging lens brings rays parallel to the axis together at the principal focus $F$ behind the lens. A diverging lens spreads them out: the extensions of the spread rays meet at a virtual focus in front of the lens. The focal length of a diverging lens is taken as negative.',
-      'Three rays are used to build an image: a ray parallel to the axis passes through the focus after the lens (for a diverging lens its extension does); a ray through the optical centre goes straight on; a ray through the focus leaves parallel to the axis.',
-      'The thin lens formula: $$1/F = 1/d + 1/f$$ The magnification is $Γ = f/d$. The optical power $D = 1/F$; $D > 0$ for a converging lens and $D < 0$ for a diverging one.',
-      'Converging lens: $d > 2F$ — real, inverted, reduced; $F < d < 2F$ — real, inverted, enlarged; $d < F$ — virtual, upright, enlarged. A diverging lens always gives a virtual, upright, reduced image.',
+      'A converging lens brings rays parallel to its axis together at the principal focus $F$ behind the lens; beyond the focus the rays spread out again. A diverging lens spreads parallel rays out: their extensions meet at the virtual focus in front of the lens. The focal length of a diverging lens is taken as negative: $F < 0$.',
+      'The diameter $D$ of the spot on a screen a distance $L$ from the lens follows from similar triangles. For a diverging lens: $$D/d_0 = {L + |F|}/{|F|}$$ For a converging lens, before the focus $D/d_0 = {F - L}/F$, and beyond the focus $D/d_0 = {L - F}/F$. From this $F$ can be worked out.',
+      'The optical power of a lens is $D = 1/F$ (dioptres, D): positive for a converging lens, negative for a diverging one.',
     ],
     steps: [
-      'In "Parallel beam" mode compare the rays in a converging and a diverging lens.',
-      'Choose "Image of an object". Move the object with the slider or the mouse: $d > 2F$, $d = 2F$, $F < d < 2F$, $d < F$.',
-      'Each time decide the kind of image, which way up it is and its size, and record it in the table.',
-      'Repeat with a diverging lens. Do the properties of the image change as you move the object?',
+      'Choose a lens. Move the screen with the slider or the mouse to set the distance $L$ from the lens to the screen.',
+      'In the "Screen" window read the diameter $D$ of the spot on the millimetre ruler: the zero of the ruler is at the centre of the spot, so $D$ is twice the reading at the right edge of the spot. Look at the edge in the magnifier.',
+      'Enter $D$ and record it. The table works out the focal length $F$ and the optical power.',
+      'For each lens change $L$ from $2$ to $40$ cm and make at least five measurements. On the graph find where the spot of the converging lens is smallest, and where the line of the diverging lens reaches $D = 0$.',
     ],
     questions: [
-      'When does a converging lens give a real image?',
-      'Why does a diverging lens always give a virtual image?',
-      'What happens when the object is at the focus of a converging lens?',
-      'Which lens and which object position do a magnifying glass, a camera and a projector use?',
+      'In your measurements, how did the spot of the converging lens change as the screen moved away? And that of the diverging lens? Why are the shapes of their graphs different?',
+      'Does the place of the smallest spot on the graph of the converging lens agree with the $F$ worked out in the table?',
+      'When you extend the line of the diverging lens down to $D = 0$, where does it cut the $L$ axis? What does that point mean?',
+      'What were the focal length and the optical power of the unknown diverging lens?',
     ],
   },
 };
 
-const W = 900, H = 430, LX = 500, AY = 200, K = 6, HO = 36, LH = 125;
-const LENSES = [10, 15, 20, -10, -15, -20];
-type Guess = { real: 'r' | 'v'; up: 'u' | 'i'; size: 'bigger' | 'smaller' | 'equal' };
+const W = 900, H = 460, LX = 232, AY = 196, PXH = 9, VK = 2.4, D0 = 20, RAIL = 410, SH = 132;
+const COLS = ['#2f6fdf', '#1c7ed6', '#0b7285', '#e8590c', '#d9822b', '#c2255c', '#7a4fc2'];
+const KV = 2.1, VX = 616, VY = 30, VW = 274, VH = 230;
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Линза, оның бас осі, фокустары және сәулелер жолы', lens: 'Линза', conv: 'Жинағыш', div: 'Шашыратқыш', mode: 'Режим', modes: { beam: 'Параллель шоқ', obj: 'Зат кескіні' }, d: 'Заттан линзаға дейін d', cm: 'см', dpt: 'дптр', q1: 'Кескін', a1: { r: 'нақты', v: 'жалған' }, q2: 'Бағыты', a2: { u: 'тура', i: 'төңкерілген' }, q3: 'Өлшемі', a3: { bigger: 'үлкейген', smaller: 'кішірейген', equal: 'затқа тең' }, inf: 'Зат фокуста: сынған сәулелер параллель, кескін жоқ.', beamOnly: 'Алдымен «Зат кескіні» режимін таңдаңыз.', ok: 'Дұрыс!', bad: (s: string) => `Қате. Кескін: ${s}.`, far: 'Кескін суреттен тыс', col: { n: '№', F: 'F, см', d: 'd, см', f: 'f, см', G: 'Γ', t: 'Сіздің жауабыңыз', ch: 'Тексеру' } },
-      { scene: 'A lens, its principal axis, its foci and the paths of rays', lens: 'Lens', conv: 'Converging', div: 'Diverging', mode: 'Mode', modes: { beam: 'Parallel beam', obj: 'Image of an object' }, d: 'Object distance d', cm: 'cm', dpt: 'dioptres', q1: 'Image', a1: { r: 'real', v: 'virtual' }, q2: 'Which way up', a2: { u: 'upright', i: 'inverted' }, q3: 'Size', a3: { bigger: 'enlarged', smaller: 'reduced', equal: 'same size' }, inf: 'The object is at the focus: the rays leave parallel, there is no image.', beamOnly: 'First choose "Image of an object".', ok: 'Correct!', bad: (s: string) => `Wrong. The image is ${s}.`, far: 'The image is off the picture', col: { n: 'No.', F: 'F, cm', d: 'd, cm', f: 'f, cm', G: 'Γ', t: 'Your answer', ch: 'Check' } },
+      { scene: 'Параллель жарық шоғы, линза және экран бүйірінен; экрандағы жарық дақ және миллиметрлік сызғыш', lens: 'Линза', conv: 'Жинағыш', div: 'Шашыратқыш', unk: 'Белгісіз шашыратқыш линза', L: 'Линзадан экранға дейін L', D: 'Дақтың диаметрі D', need: 'Дақтың диаметрін D миллиметрмен жазыңыз.', ok: (F: string) => `Дұрыс! Осы өлшеуден F = ${F} см.`, bad: (v: string) => `Алшақ. Сызғыш бойынша D ≈ ${v} мм.`, focus: 'Экран фокуста: дақтың диаметрін өлшеу қиын. Экранды жылжытыңыз.', view: 'Экран (алдынан), сызғыш миллиметрмен', zoom: 'Ұлғайтқыш: дақтың оң жақ шеті', lamp: 'шам', stop: 'диафрагма', scr: 'экран', card: 'Линза', col: { n: '№', l: 'Линза', L: 'L, см', D: 'D, мм', F: 'F, см', P: 'Оптикалық күш, дптр', ch: 'Тексеру' }, chart: 'Дақ диаметрінің экранға дейінгі қашықтыққа тәуелділігі', ax: ['L, см', 'D, мм'] },
+      { scene: 'A parallel beam, a lens and a screen from the side; the light spot on the screen and a millimetre ruler', lens: 'Lens', conv: 'Converging', div: 'Diverging', unk: 'Unknown diverging lens', L: 'Lens to screen L', D: 'Spot diameter D', need: 'Enter the spot diameter D in millimetres.', ok: (F: string) => `Correct! From this reading F = ${F} cm.`, bad: (v: string) => `Too far off. On the ruler D ≈ ${v} mm.`, focus: 'The screen is at the focus: the spot is too small to measure. Move the screen.', view: 'Screen (front view), ruler in millimetres', zoom: 'Magnifier: the right edge of the spot', lamp: 'lamp', stop: 'stop', scr: 'screen', card: 'Lens', col: { n: 'No.', l: 'Lens', L: 'L, cm', D: 'D, mm', F: 'F, cm', P: 'Optical power, D', ch: 'Check' }, chart: 'Spot diameter against the distance to the screen', ax: ['L, cm', 'D, mm'] },
     );
+    const cm = c.t('см', 'cm'), mm = c.t('мм', 'mm');
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
-    let F = 15, mode: 'beam' | 'obj' = 'beam', d = 40;
-    const g: Guess = { real: 'r', up: 'i', size: 'smaller' };
-    const say = (p: Props | Guess) => 'upright' in p
-      ? `${S.a1[p.real ? 'r' : 'v']}, ${S.a2[p.upright ? 'u' : 'i']}, ${S.a3[p.size]}`
-      : `${S.a1[p.real]}, ${S.a2[p.up]}, ${S.a3[p.size]}`;
-    const lS = c.select<string>({ label: S.lens, options: LENSES.map((f) => ({ value: String(f), text: `${f > 0 ? S.conv : S.div}, F = ${c.n(f, 0)} ${S.cm}` })), value: '15', onChange: (v) => { F = Number(v); } });
-    const mS = c.select<'beam' | 'obj'>({ label: S.mode, options: (['beam', 'obj'] as const).map((m) => ({ value: m, text: S.modes[m] })), value: 'beam', onChange: (v) => { mode = v; } });
-    const dS = c.slider({ label: S.d, unit: S.cm, min: 4, max: 60, step: 1, value: d, onInput: (v) => { d = v; if (mode === 'beam') c.msg.say(S.beamOnly); } });
-    const q1 = c.select<'r' | 'v'>({ label: S.q1, options: (['r', 'v'] as const).map((m) => ({ value: m, text: S.a1[m] })), value: 'r', onChange: (v) => { g.real = v; } });
-    const q2 = c.select<'u' | 'i'>({ label: S.q2, options: (['u', 'i'] as const).map((m) => ({ value: m, text: S.a2[m] })), value: 'i', onChange: (v) => { g.up = v; } });
-    const q3 = c.select<'bigger' | 'smaller' | 'equal'>({ label: S.q3, options: (['bigger', 'smaller', 'equal'] as const).map((m) => ({ value: m, text: S.a3[m] })), value: 'smaller', onChange: (v) => { g.size = v; } });
-    type Row = { F: number; d: number; g: Guess; ok: boolean };
+    const FS = [10, 15, 20, -10, -15, -20, randomDiv()];
+    const name = (i: number) => (i === 6 ? S.unk : `${FS[i] > 0 ? S.conv : S.div}, F = ${FS[i] > 0 ? '+' : '−'}${Math.abs(FS[i])} ${cm}`);
+    let li = 1, L = 12;
+    const F = () => FS[li];
+    const lS = c.select<string>({ label: S.lens, options: FS.map((_, i) => ({ value: String(i), text: name(i) })), value: '1', onChange: (v) => { li = Number(v); dE.clear(); } });
+    const LS = c.slider({ label: S.L, unit: cm, min: 2, max: 40, step: 0.5, value: L, digits: 1, onInput: (v) => { L = v; dE.clear(); } });
+    const dE = c.entry({ label: S.D, unit: mm });
+    type Row = { l: number; L: number; D: number; ok: boolean };
+    const Fof = (r: Row) => focalFromSpot(D0, r.D, r.L, FS[r.l] > 0 && r.L > FS[r.l]);
     const recB = c.button(c.w.record, () => {
-      if (mode !== 'obj') { c.msg.say(S.beamOnly); return; }
-      const p = props(d, F);
-      if (!p) { c.msg.say(S.inf); return; }
-      const ok = (p.real ? 'r' : 'v') === g.real && (p.upright ? 'u' : 'i') === g.up && p.size === g.size;
-      table.add({ F, d, g: { ...g }, ok });
-      c.msg.say(ok ? S.ok : S.bad(say(p)));
-      c.result({ F_cm: F, d_cm: d, real: p.real ? 1 : 0, upright: p.upright ? 1 : 0, size: p.size });
+      const d = dE.read(), dt = spotD(D0, F(), L);
+      if (d === null || d < 0) { c.msg.say(S.need); return; }
+      if (dt < 2) { c.msg.say(S.focus); return; }
+      const ok = withinHalf(d, dt, 2);
+      const r = { l: li, L, D: d, ok };
+      table.add(r);
+      dots[li].points.push([L, d]); dots[li].points.sort((p, q) => p[0] - q[0]);
+      const fit = F() < 0 ? linFit(dots[li].points) : null;
+      if (fit && dots[li].points.length > 1) lines[li].points = [[-fit[0] / fit[1], 0], [40, fit[0] + 40 * fit[1]]];
+      chart.draw();
+      c.msg.say(ok ? S.ok(c.n(Fof(r), 1)) : S.bad(c.n(dt, 0)));
+      c.result({ lens: li, L_cm: L, D_mm: d, F_cm: Number(Fof(r).toFixed(2)) });
     }, 'pri');
-    c.panel(c.group('', lS.el, mS.el, dS.el), c.group('', q1.el, q2.el, q3.el, c.acts(recB)));
-    const fOf = (r: Row) => imageDist(r.d, r.F) ?? NaN;
+    c.panel(c.group('', lS.el, LS.el), c.group('', dE.el, c.acts(recB)));
     const table = c.table<Row>([
       { head: S.col.n, cell: (_, i) => String(i + 1) },
-      { head: S.col.F, cell: (r) => c.n(r.F, 0) },
-      { head: S.col.d, cell: (r) => c.n(r.d, 0) },
-      { head: S.col.f, cell: (r) => c.n(fOf(r), 1) },
-      { head: S.col.G, cell: (r) => c.n(Math.abs(magnification(r.d, fOf(r))), 2) },
-      { head: S.col.t, cell: (r) => say(r.g) },
+      { head: S.col.l, cell: (r) => name(r.l) },
+      { head: S.col.L, cell: (r) => c.n(r.L, 1) },
+      { head: S.col.D, cell: (r) => c.n(r.D, 0) },
+      { head: S.col.F, cell: (r) => c.n(Fof(r), 1) },
+      { head: S.col.P, cell: (r) => c.n(power(Fof(r)), 1) },
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
     ]);
-    drag(st, (x, y) => mode === 'obj' && Math.abs(x - (LX - d * K)) < 16 && y > AY - HO - 14 && y < AY + 6, (x) => dS.set((LX - x) / K));
+    const chart = c.chart({ title: S.chart, xLabel: S.ax[0], yLabel: S.ax[1], x: [-25, 40], y: [0, 100], legend: true });
+    const dots = FS.map((_, i) => chart.add({ name: name(i), color: COLS[i], points: [], dots: true }));
+    const lines = FS.map((_, i) => chart.add({ name: '', color: COLS[i], points: [], dash: [6, 4] }));
 
-    /** A ray that meets the lens at height yh (up is +) with slope m leaves with slope m − yh/F (thin lens). */
-    const through = (x0: number, y0: number, yh: number, color: string, I: [number, number] | null) => {
-      const FK = F * K, m = (yh - y0) / (LX - x0), m2 = m - yh / FK, xe = W - 10;
-      ray(ctx, x0, AY - y0, LX, AY - yh, { color });
-      ray(ctx, LX, AY - yh, xe, AY - (yh + m2 * (xe - LX)), { color, mid: false });
-      if (I && I[0] < LX) kit.line(ctx, LX, AY - yh, I[0], I[1], color, 1, [5, 4]);
+    const xs = () => LX + L * PXH;
+    drag(st, (x, y) => Math.abs(x - xs()) < 20 && y > AY - SH - 10 && y < RAIL + 26, (x) => LS.set(kit.clamp(Math.round(((x - LX) / PXH) * 2) / 2, 2, 40)));
+
+    /** The front view of the screen: the spot and a millimetre ruler with its zero at the centre. */
+    const cx = VX + VW / 2, cy = VY + 116, ry = cy;
+    const face = (k = 1) => {
+      ctx.save(); ctx.beginPath(); ctx.rect(VX + 2, VY + 2, VW - 4, VH - 4); ctx.clip();
+      ctx.fillStyle = '#fbfbf8'; ctx.fillRect(VX, VY, VW, VH);
+      const d = Math.max(0.6, spotD(D0, F(), L)), r = (d / 2) * KV, al = Math.min(1, 0.25 + 22 / (d + 6));
+      ctx.fillStyle = `rgba(255,200,70,${al})`; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(220,150,20,0.9)'; ctx.lineWidth = 1 / k; ctx.stroke();
+      kit.box(ctx, VX + 8, ry, VW - 16, 30, 'rgba(255,250,225,0.55)', 'rgba(150,130,70,0.8)', 2);
+      for (let v = -60; v <= 60; v++) {
+        const X = cx + v * KV, L2 = v % 10 === 0 ? 12 : v % 5 === 0 ? 8 : 5;
+        if (X < VX + 10 || X > VX + VW - 10) continue;
+        kit.line(ctx, X, ry, X, ry + L2, D.ink, (v % 10 === 0 ? 1 : 0.6) / Math.max(1, k * 0.6));
+        if (v % 10 === 0) kit.txt(ctx, String(Math.abs(v)), X, ry + 21, { size: k > 1 ? 4 : 9, color: D.ink });
+      }
+      ctx.restore();
     };
 
     c.loop(() => {
       st.begin();
-      const FK = F * K;
-      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, AY + 150); ctx.clip();
-      kit.line(ctx, 10, AY, W - 10, AY, D.mute, 1, [8, 5]);
-      if (mode === 'beam') {
-        for (let h = -100; h <= 100; h += 25) through(10, h, h, '#e8a10c', null);
-        if (F < 0) for (let h = -100; h <= 100; h += 25) if (h) kit.line(ctx, LX, AY - h, LX + FK, AY, '#e8a10c', 1, [4, 4]);
-      } else {
-        const f = imageDist(d, F), xo = LX - d * K;
-        const I = f === null ? null : [LX + f * K, AY - magnification(d, f) * HO] as [number, number];
-        objArrow(ctx, xo, AY, HO, D.ac);
-        through(xo, HO, HO, D.red, I);
-        through(xo, HO, 0, '#7a4fc2', I);
-        if (Math.abs(d - F) > 0.5) { const yh = (-HO * F) / (d - F); if (Math.abs(yh) < LH) through(xo, HO, yh, D.green, I); }
-        if (I) objArrow(ctx, I[0], AY, AY - I[1], f! > 0 ? D.green : D.violet, f! < 0);
-        if (I && (I[0] < 10 || I[0] > W - 10 || Math.abs(I[1] - AY) > 145)) kit.txt(ctx, S.far, 20, 24, { size: 12, align: 'left', color: D.red });
-        if (!I) kit.txt(ctx, S.inf, 20, 24, { size: 12, align: 'left', color: D.red });
+      const X = xs(), Fv = F();
+      rail(ctx, LX, RAIL, 40, PXH, 5);
+      kit.box(ctx, 20, RAIL, LX - 32, 26, '#eceef2', D.line, 3);
+      kit.line(ctx, 18, AY, X + 20, AY, D.mute, 1, [8, 5]);
+      // lamp, stop, lens, screen
+      kit.box(ctx, 22, AY - 32, 44, 64, '#4a4f58', D.ink, 6);
+      kit.circle(ctx, 60, AY, 14, '#fff3bf', '#c88a00');
+      kit.box(ctx, 88, AY - 60, 6, 60 - D0 / 2 * VK, '#3d4048', null, 1); kit.box(ctx, 88, AY + D0 / 2 * VK, 6, 60 - D0 / 2 * VK, '#3d4048', null, 1);
+      kit.txt(ctx, S.lamp, 44, AY - 44, { size: 11, color: D.mute }); kit.txt(ctx, S.stop, 91, AY - 72, { size: 11, color: D.mute });
+      for (const [x, top] of [[44, AY + 32], [91, AY + 60], [LX, AY + 52]] as const) holder(ctx, x, top, RAIL);
+      // rays at five heights of the beam; after the lens y = h·(1 − x/F)
+      ctx.save(); ctx.beginPath(); ctx.rect(0, AY - SH - 6, W, 2 * SH + 12); ctx.clip();
+      for (const h of [-1, -0.5, 0, 0.5, 1]) {
+        const y0 = AY - h * (D0 / 2) * VK, yS = AY - h * (D0 / 2) * VK * (1 - L / Fv);
+        ray(ctx, 72, y0, LX, y0, { color: '#e8a10c', w: 1.5, mid: h !== 0 });
+        ray(ctx, LX, y0, X, yS, { color: '#e8a10c', w: 1.5, mid: false });
+        if (Fv < 0 && h) { const xf = Math.max(100, LX + Fv * PXH), t = (xf - LX) / (Fv * PXH); kit.line(ctx, LX, y0, xf, y0 + (AY - y0) * t, '#e8a10c', 1, [4, 4]); }
       }
       ctx.restore();
-      lens(ctx, LX, AY, LH, F > 0 ? 'conv' : 'div');
-      for (const [x, s] of [[LX - FK, 'F'], [LX + FK, 'F'], [LX - 2 * FK, '2F'], [LX + 2 * FK, '2F']] as const) {
-        kit.circle(ctx, x, AY, 3, D.ink, null); kit.txt(ctx, s, x, AY + 15, { size: 12, weight: 600 });
-      }
-      kit.txt(ctx, `D = ${power(F) > 0 ? '+' : ''}${c.n(power(F), 1)} ${S.dpt}`, LX, AY - LH - 18, { size: 13, weight: 600 });
-      // scale along the axis, zero at the lens
-      const SY = AY + 166;
-      kit.line(ctx, LX - 75 * K, SY, LX + 60 * K, SY, D.line, 1);
-      for (let v = -75; v <= 60; v++) {
-        const X = LX + v * K, L = v % 10 === 0 ? 10 : v % 5 === 0 ? 7 : 4;
-        kit.line(ctx, X, SY, X, SY + L, D.line, 1);
-        if (v % 10 === 0) kit.txt(ctx, String(Math.abs(v)), X, SY + 20, { size: 10, color: D.mute });
-      }
-      kit.txt(ctx, S.cm, LX + 60 * K + 22, SY + 20, { size: 10, color: D.mute });
+      lens(ctx, LX, AY, 50, Fv > 0 ? 'conv' : 'div');
+      holder(ctx, X, AY + SH, RAIL);
+      kit.box(ctx, X - 4, AY - SH, 8, 2 * SH, '#fbfbf8', D.line, 2);
+      kit.txt(ctx, S.scr, X, AY - SH - 10, { size: 11, color: D.mute });
+      infoCard(ctx, 20, 12, 228, [[name(li), D.ink, true], `L = ${c.n(L, 1)} ${cm}`], { title: S.card, size: 13, gap: 21 });
+      // the screen from the front and the magnifier on the edge of the spot
+      face();
+      frame(ctx, VX, VY, VW, VH, '', 'rgba(0,0,0,0)');
+      kit.txt(ctx, S.view, VX + 2, VY - 9, { size: 11, align: 'left', color: D.mute });
+      const r = (Math.max(0.6, spotD(D0, Fv, L)) / 2) * KV;
+      zoomAt(ctx, Math.min(cx + r, VX + VW - 20), ry + 8, 3.4, [VX, VY + VH + 26, VW, 112], face, S.zoom);
     });
-    c.msg.say(c.t('Параллель шоқтың линзадан өтуін бақылаңыз, сосын «Зат кескіні» режиміне ауысыңыз.', 'Watch a parallel beam pass the lens, then switch to "Image of an object".'));
+    c.msg.say(c.t('Экранды жылжытып, дақтың диаметрін миллиметрлік сызғыштан оқыңыз.', 'Move the screen and read the spot diameter on the millimetre ruler.'));
   },
 });

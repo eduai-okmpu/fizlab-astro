@@ -1,8 +1,10 @@
 /** 8.7-10 The law of reflection: a laser ray on a plane mirror at the centre of an optical disc; read the angle of reflection; turn the mirror. */
 import * as kit from '../../kit';
-import { RAD, reflectionAngle, between, rayTurn } from './physics';
+import { RAD, reflectionAngle } from './physics';
 import { ray, laser, disc, mirror } from '../_lib/C-optics';
 import { drag } from '../_lib/C-magnet';
+import { angleArc, infoCard } from '../_lib/QA-G';
+import { zoomAt, withinHalf, linFit } from '../_lib/QA-S';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -15,14 +17,14 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Айнаның бұрылу бұрышын $δ = 0$ етіп қойыңыз. Сырғытпамен немесе лазерді тышқанмен жылжытып, түсу бұрышын $α$ орнатыңыз.',
-      'Шағылған сәуле шайба шкаласын қиятын жерден шағылу бұрышын $β$ ұлғайтқыш арқылы оқып, енгізіңіз және кестеге жазыңыз.',
+      'Шағылған сәуле шайба шкаласын қиятын жерден шағылу бұрышын $β$ ұлғайтқыш арқылы $1°$ дәлдікпен оқып, енгізіңіз және кестеге жазыңыз.',
       'Түсу бұрышын $10°$-тан $80°$-қа дейін өзгертіп, кемінде бес өлшеу жасаңыз. $β(α)$ графигін салыңыз.',
-      'Түсу бұрышын өзгертпей, айнаны $δ$ бұрышқа бұрыңыз. Шайбаның шкаласы бойынша шағылған сәуленің бұрышын оқыңыз. Ол неше градусқа бұрылды?',
+      'Түсу бұрышын өзгертпей, айнаны $δ$ бұрышқа бұрыңыз (қызыл үзік сызық — айнаның жаңа перпендикуляры). Шайбаның шкаласы бойынша (нөлден бастап) шағылған сәуленің бұрышын оқып, кестеге жазыңыз. Кестедегі $β - α$ бағаны сәуленің неше градусқа бұрылғанын көрсетеді. Әр түрлі $δ$ үшін қайталаңыз.',
     ],
     questions: [
-      'Шағылу бұрышы түсу бұрышына тең бе? Графиктен не байқадыңыз?',
+      'Сіздің өлшеулеріңізде шағылу бұрышы түсу бұрышына тең болды ма? $δ = 0$ кезіндегі графиктің көлбеулігі неге тең?',
       'Түсу бұрышы $0°$ болғанда жарық қалай шағылады?',
-      'Айнаны $δ$ бұрышқа бұрғанда шағылған сәуле неге $2δ$-ға бұрылады?',
+      'Кестедегі $β - α$ мәндерін $δ$-мен салыстырыңыз. Айнаны $δ$ бұрышқа бұрғанда шағылған сәуле неге $2δ$-ға бұрылады?',
       'Шағылу заңы қайда қолданылады (перископ, фара, күн электр станциясы)?',
     ],
   },
@@ -36,14 +38,14 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Set the turn of the mirror to $δ = 0$. Set the angle of incidence $α$ with the slider or by dragging the laser.',
-      'Read the angle of reflection $β$ through the magnifier where the reflected ray crosses the scale of the disc. Enter it and record it.',
+      'Read the angle of reflection $β$ to $1°$ through the magnifier where the reflected ray crosses the scale of the disc. Enter it and record it.',
       'Change the angle of incidence from $10°$ to $80°$ and make at least five measurements. Plot $β(α)$.',
-      'Keep the angle of incidence and turn the mirror by $δ$. Read the angle of the reflected ray on the disc scale. By how many degrees did it turn?',
+      'Keep the angle of incidence and turn the mirror by $δ$ (the red dashed line is the new normal of the mirror). Read the angle of the reflected ray on the disc scale (from the zero) and record it. The column $β - α$ in the table shows how many degrees the ray turned. Repeat for different $δ$.',
     ],
     questions: [
-      'Is the angle of reflection equal to the angle of incidence? What does the graph show?',
+      'In your measurements, was the angle of reflection equal to the angle of incidence? What is the slope of the graph for $δ = 0$?',
       'How is light reflected when the angle of incidence is $0°$?',
-      'Why does the reflected ray turn through $2δ$ when the mirror turns through $δ$?',
+      'Compare the values of $β - α$ in your table with $δ$. Why does the reflected ray turn through $2δ$ when the mirror turns through $δ$?',
       'Where is the law of reflection used (periscope, headlamp, solar power station)?',
     ],
   },
@@ -55,8 +57,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Оптикалық шайба центріндегі жазық айнаға түскен лазер сәулесі', a: 'Түсу бұрышы α (шайба бойынша)', dl: 'Айнаның бұрылуы δ', b: 'Шағылған сәуленің бұрышы β', zoom: 'Ұлғайтқыш: β', need: 'Бұрышты β енгізіңіз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. β = ${v}°.`, normal: 'айнаның перпендикуляры', between: 'Сәулелер арасындағы бұрыш', turn: (d: string, t: string) => `Айна ${d}°-қа бұрылды, шағылған сәуле ${t}°-қа бұрылды`, col: { n: '№', a: 'α, °', d: 'δ, °', b: 'β, °', ba: 'β − α, °', ch: 'Тексеру' }, chart: 'Шағылған сәуле бұрышының түсу бұрышына тәуелділігі', s0: 'δ = 0°', s1: 'δ ≠ 0°' },
-      { scene: 'A laser ray falling on a plane mirror at the centre of an optical disc', a: 'Angle of incidence α (on the disc)', dl: 'Turn of the mirror δ', b: 'Angle of the reflected ray β', zoom: 'Magnifier: β', need: 'Enter the angle β.', ok: 'Correct!', bad: (v: string) => `Wrong. β = ${v}°.`, normal: 'normal to the mirror', between: 'Angle between the rays', turn: (d: string, t: string) => `The mirror turned by ${d}°, the reflected ray by ${t}°`, col: { n: 'No.', a: 'α, °', d: 'δ, °', b: 'β, °', ba: 'β − α, °', ch: 'Check' }, chart: 'Angle of the reflected ray against the angle of incidence', s0: 'δ = 0°', s1: 'δ ≠ 0°' },
+      { scene: 'Оптикалық шайба центріндегі жазық айнаға түскен лазер сәулесі', a: 'Түсу бұрышы α (шайба бойынша)', dl: 'Айнаның бұрылуы δ', b: 'Шағылған сәуленің бұрышы β', zoom: 'Ұлғайтқыш: шағылған сәуле', card: 'Өлшеу', read: 'β — шкаладан оқыңыз (нөлден бастап)', need: 'Бұрышты β енгізіңіз.', ok: 'Дұрыс!', bad: (v: string) => `Алшақ. Шкала бойынша β ≈ ${v}°.`, normal: 'айнаның перпендикуляры', col: { n: '№', a: 'α, °', d: 'δ, °', b: 'β, °', ba: 'β − α, °', ch: 'Тексеру' }, chart: 'Шағылған сәуле бұрышының түсу бұрышына тәуелділігі', s0: 'δ = 0°', s1: 'δ ≠ 0°' },
+      { scene: 'A laser ray falling on a plane mirror at the centre of an optical disc', a: 'Angle of incidence α (on the disc)', dl: 'Turn of the mirror δ', b: 'Angle of the reflected ray β', zoom: 'Magnifier: the reflected ray', card: 'Measurement', read: 'β: read it on the scale (from the zero)', need: 'Enter the angle β.', ok: 'Correct!', bad: (v: string) => `Too far off. On the scale β ≈ ${v}°.`, normal: 'normal to the mirror', col: { n: 'No.', a: 'α, °', d: 'δ, °', b: 'β, °', ba: 'β − α, °', ch: 'Check' }, chart: 'Angle of the reflected ray against the angle of incidence', s0: 'δ = 0°', s1: 'δ ≠ 0°' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -70,9 +72,10 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const b = bE.read();
       if (b === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(b - beta()) <= 0.5 + 1e-9;
+      const ok = withinHalf(b, beta(), 1);
       table.add({ a, d: dl, b, ok });
-      (dl === 0 ? s0 : s1).points.push([a, b]); s0.points.sort((p, q) => p[0] - q[0]); chart.draw();
+      (dl === 0 ? s0 : s1).points.push([a, b]); s0.points.sort((p, q) => p[0] - q[0]);
+      const fit = s0.points.length > 1 ? linFit(s0.points) : null; f0.points = fit ? [[0, fit[0]], [90, fit[0] + 90 * fit[1]]] : []; chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(beta(), 0)));
       c.result({ alpha: a, delta: dl, beta: b });
     }, 'pri');
@@ -86,7 +89,7 @@ export default kit.defineLab({
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
     ]);
     const chart = c.chart({ title: S.chart, xLabel: 'α, °', yLabel: 'β, °', x: [0, 90], y: [0, 90], legend: true });
-    chart.add({ name: '', color: '#adb5bd', points: [[0, 0], [90, 90]], dash: [5, 4] });
+    const f0 = chart.add({ name: '', color: D.ac, points: [], dash: [6, 4] });
     const s0 = chart.add({ name: S.s0, color: D.ac, points: [], dots: true });
     const s1 = chart.add({ name: S.s1, color: D.orange, points: [], dots: true });
 
@@ -95,16 +98,16 @@ export default kit.defineLab({
       aS.set(kit.clamp(Math.round(Math.atan2(CX - x, CY - y) / RAD), 0, 80));
     });
 
-    const scene = () => {
-      const ar = a * RAD, br = beta() * RAD, dr = dl * RAD;
+    const scene = (zk = 1) => {
+      const ar = a * RAD, br = beta() * RAD, dr = dl * RAD, w = zk > 1 ? 1.2 : 2.2;
       disc(ctx, CX, CY, R);
       const L = R + 14, mx = Math.cos(dr) * L, my = Math.sin(dr) * L;
       ctx.fillStyle = 'rgba(200,210,222,0.55)'; ctx.beginPath(); ctx.moveTo(CX - mx, CY - my); ctx.lineTo(CX + mx, CY + my); ctx.lineTo(CX + mx - Math.sin(dr) * 16, CY + my + Math.cos(dr) * 16); ctx.lineTo(CX - mx - Math.sin(dr) * 16, CY - my + Math.cos(dr) * 16); ctx.closePath(); ctx.fill();
       mirror(ctx, CX - mx, CY - my, CX + mx, CY + my, -1);
       if (dl) kit.line(ctx, CX, CY, CX + Math.sin(dr) * (R + 14), CY - Math.cos(dr) * (R + 14), D.red, 1.2, [4, 3]);
       const [lx, ly] = laserPos();
-      ray(ctx, lx, ly, CX, CY);
-      ray(ctx, CX, CY, CX + Math.sin(br) * (R + 20), CY - Math.cos(br) * (R + 20));
+      ray(ctx, lx, ly, CX, CY, { w });
+      ray(ctx, CX, CY, CX + Math.sin(br) * (R + 20), CY - Math.cos(br) * (R + 20), { w });
       laser(ctx, lx, ly, Math.atan2(Math.cos(ar), Math.sin(ar)));
     };
 
@@ -113,11 +116,9 @@ export default kit.defineLab({
       scene();
       const br = beta() * RAD, px = CX + Math.sin(br) * (R + 8), py = CY - Math.cos(br) * (R + 8);
       if (dl) kit.txt(ctx, S.normal, CX + Math.sin(dl * RAD) * (R + 30), CY - Math.cos(dl * RAD) * (R + 30) - 4, { size: 11, color: D.red, bg: 'rgba(255,255,255,0.8)' });
-      kit.inset(ctx, [px - 26, py - 18, 52, 36], [590, 24, 290, 200], scene, S.zoom);
-      kit.txt(ctx, `α = ${c.n(a, 0)}°`, 600, 262, { size: 16, align: 'left', weight: 600 });
-      kit.txt(ctx, `δ = ${c.n(dl, 0)}°`, 600, 290, { size: 15, align: 'left' });
-      kit.txt(ctx, `${S.between}: ${c.n(between(a + dl), 0)}°`, 600, 320, { size: 13, align: 'left', color: D.mute });
-      if (dl) kit.txtWrap(ctx, S.turn(c.n(dl, 0), c.n(rayTurn(dl), 0)), 600, 348, 280, { size: 13, align: 'left', color: D.orange });
+      if (!dl && a >= 3) { angleArc(ctx, CX, CY, 46, -Math.PI / 2 - a * RAD, -Math.PI / 2, 'α', D.violet); angleArc(ctx, CX, CY, 46, -Math.PI / 2, -Math.PI / 2 + br, 'β', D.green); }
+      zoomAt(ctx, px, py, 3, [586, 30, 296, 206], scene, S.zoom);
+      infoCard(ctx, 586, 266, 296, [[`α = ${c.n(a, 0)}°`, D.violet, true], [`δ = ${c.n(dl, 0)}°`, dl ? D.red : D.ink], [S.read, D.green]], { title: S.card, size: 14, gap: 26 });
     });
     c.msg.say(c.t('Түсу бұрышын орнатып, шағылған сәуленің бұрышын ұлғайтқыштан оқыңыз.', 'Set the angle of incidence and read the angle of the reflected ray through the magnifier.'));
   },

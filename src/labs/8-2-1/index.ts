@@ -1,6 +1,7 @@
 /** 8.2-1 Specific latent heat of fusion of ice: melting ice at 0 °C in warm water in a calorimeter. */
 import * as kit from '../../kit';
 import * as A from '../_lib/A-heat';
+import { thermoLoupe, thermoSpot, withinHalf, mark, scaleBack } from '../_lib/QA-P';
 import { C_WATER, LAMBDA_ICE, finalTemp, latentHeat } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -51,8 +52,8 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 };
 
 const W = 900, H = 460, FLOOR = 410;
-const CAL = { x: 380, bottom: FLOOR }, BAL = { x: 130, y: 360 };
-const TH = { min: 0, max: 60, minor: 0.5, major: 10 };
+const CAL = { x: 420, bottom: FLOOR }, BAL = { x: 170, y: 360 };
+const TH = { min: 0, max: 60, minor: 0.5, major: 5 };
 
 export default kit.defineLab({
   sheet,
@@ -79,7 +80,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = e1.read(), b = eT.read();
       if (a === null || b === null || phase !== 'done' || Math.abs(Tth - theta()) > 0.05) { c.msg.say(S.need); return; }
-      const ok = A.readOk(a, t1, TH.minor) && A.readOk(b, theta(), TH.minor);
+      const ok = withinHalf(a, t1, TH.minor) && withinHalf(b, theta(), TH.minor);
       table.add({ mw, mi, t1: a, th: b, ok });
       const lam = latentHeat(mw / 1000, a, mi / 1000, b);
       c.msg.say(ok ? S.ok(c.n(lam, 0)) : S.bad(c.n(t1, 1), c.n(theta(), 1)));
@@ -93,7 +94,7 @@ export default kit.defineLab({
       { head: S.col.t1, cell: (r) => c.n(r.t1, 1) },
       { head: S.col.th, cell: (r) => c.n(r.th, 1) },
       { head: S.col.l, cell: (r) => c.n(latentHeat(r.mw / 1000, r.t1, r.mi / 1000, r.th) / 1000, 0) },
-      { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
+      { head: S.col.ch, cell: (r) => mark(r.ok) },
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('τ, с', 'τ, s'), yLabel: 't, °C', x: [0, 60], y: [0, 60], autoX: true });
     const curve = chart.add({ name: '', color: D.ac, points: [] });
@@ -127,6 +128,7 @@ export default kit.defineLab({
       const lvl = (mw + mi * f) * 0.55;
       const inner = A.calorimeter(ctx, CAL.x, CAL.bottom, 140, 190, lvl, A.waterColor(Tth, 0.65));
       const tho = { x: CAL.x + 45, top: 120, bottom: 350, t: Tth, ...TH };
+      scaleBack(ctx, tho);
       A.thermometer(ctx, tho);
       kit.txt(ctx, `${c.t('mс', 'mw')} = ${mw} ${S.g}`, CAL.x, CAL.bottom + 24, { size: 13 });
       // balance with the ice, the ice on its way, or floating
@@ -137,9 +139,10 @@ export default kit.defineLab({
         cubes(kit.lerp(BAL.x, CAL.x - 25, q), kit.lerp(BAL.y - 12, inner.bottom - lvl + 8, q) - Math.sin(q * Math.PI) * 160, 1);
       } else if (f < 1) cubes(CAL.x - 25, inner.bottom - lvl + 8 + Math.sin(T * 2) * 1.5, 1 - f);
       kit.txt(ctx, `${S.ice}`, BAL.x, BAL.y + 72, { size: 12, color: D.mute });
-      A.thermoZoom(ctx, tho, [600, 30, 260, 150], S.zoom);
-      kit.txt(ctx, `c = ${C_WATER} ${c.t('Дж/(кг·°C)', 'J/(kg·°C)')}`, 730, 220, { size: 13 });
-      kit.txt(ctx, `${c.t('λ (кесте)', 'λ (table)')} = ${c.n(LAMBDA_ICE / 1e5, 1)}·10⁵ ${c.t('Дж/кг', 'J/kg')}`, 730, 246, { size: 13, color: D.mute });
+      thermoLoupe(ctx, [640, 40, 200, 170], { t: Tth, minor: TH.minor, major: TH.major, every: 1, span: 7, fmt: (v) => c.n(v, 0), label: S.zoom, unit: '°C', min: TH.min, max: TH.max, spot: thermoSpot(tho) });
+      kit.box(ctx, 640, 250, 200, 76, '#fbfcfd', D.rule, 6);
+      kit.txt(ctx, `c = ${C_WATER} ${c.t('Дж/(кг·°C)', 'J/(kg·°C)')}`, 654, 274, { size: 13, align: 'left' });
+      kit.txt(ctx, `${c.t('λ (кесте)', 'λ (table)')} = ${c.n(LAMBDA_ICE / 1e5, 1)}·10⁵ ${c.t('Дж/кг', 'J/kg')}`, 654, 302, { size: 13, align: 'left', color: D.mute });
     });
     reset();
   },

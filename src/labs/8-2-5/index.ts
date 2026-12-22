@@ -58,17 +58,17 @@ export default kit.defineLab({
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
-    let si = 0, T = 293, ans: Phase = 'solid', clock = 0;
+    let si = 0, T = 293, ans: Phase = 'solid', clock = 0, checked = false;
     const sub = () => SUBSTANCES[si], phase = () => phaseAt(sub(), T);
     const x: number[] = [], y: number[] = [], vx: number[] = [], vy: number[] = [], ph: number[] = [];
     for (let i = 0; i < N; i++) { x[i] = BX + BW / 2 - 66 + (i % 7) * 22; y[i] = BY + BH - R - 1 - Math.floor(i / 7) * 22; vx[i] = vy[i] = 0; ph[i] = Math.random() * 6.3; }
-    const sSel = c.select<string>({ label: S.sub, options: SUBSTANCES.map((s, i) => ({ value: String(i), text: s[c.lang] })), value: '0', onChange: (v) => { si = Number(v); c.msg.say(S.ready); } });
-    const tS = c.slider({ label: S.T, unit: S.K, min: 10, max: 700, step: 1, value: T, onInput: (v) => { T = v; } });
+    const sSel = c.select<string>({ label: S.sub, options: SUBSTANCES.map((s, i) => ({ value: String(i), text: s[c.lang] })), value: '0', onChange: (v) => { si = Number(v); checked = false; c.msg.say(S.ready); } });
+    const tS = c.slider({ label: S.T, unit: S.K, min: 10, max: 700, step: 1, value: T, onInput: (v) => { T = v; checked = false; } });
     const aSel = c.select<Phase>({ label: S.ans, options: PHASES.map((p) => ({ value: p, text: S.ph[p] })), value: 'solid', onChange: (v) => { ans = v; } });
     type Row = { s: number; T: number; a: Phase; p: Phase };
     const recB = c.button(c.w.record, () => {
       const p = phase();
-      table.add({ s: si, T, a: ans, p });
+      table.add({ s: si, T, a: ans, p }); checked = true;
       c.msg.say(p === ans ? S.ok : S.bad(S.ph[p]));
       c.result({ substance: sub().id, T_K: T, answer: ans, state: p, ok: p === ans ? 1 : 0 });
     }, 'pri');
@@ -136,7 +136,8 @@ export default kit.defineLab({
       kit.txt(ctx, `${c.n(T, 0)} ${S.K}`, sx - 14, Y(T), { size: 12, weight: 600, color: D.red, align: 'right', bg: 'rgba(255,255,255,0.85)' });
       kit.txt(ctx, `${S.tb}: ${c.n(s.tb, 1)} ${S.K} (${c.n(s.tb - 273.15, 1)} °C)`, 640, 70, { size: 13, align: 'left' });
       kit.txt(ctx, `${S.tm}: ${c.n(s.tm, 1)} ${S.K} (${c.n(s.tm - 273.15, 1)} °C)`, 640, 94, { size: 13, align: 'left' });
-      kit.txt(ctx, `${S.state}: ${S.ph[p]}`, 640, 170, { size: 20, weight: 600, align: 'left', color: p === 'solid' ? D.ac : p === 'liquid' ? D.green : D.orange });
+      if (checked) kit.txt(ctx, `${S.state}: ${S.ph[p]}`, 640, 170, { size: 20, weight: 600, align: 'left', color: p === 'solid' ? D.ac : p === 'liquid' ? D.green : D.orange });
+      else kit.txt(ctx, `${S.state}: ?`, 640, 170, { size: 20, weight: 600, align: 'left', color: D.mute });
       kit.txt(ctx, S.v, 640, 230, { size: 13, align: 'left', color: D.mute });
       kit.txt(ctx, `v = ${c.n(rmsSpeed(T, s.M), 0)} ${S.ms}`, 640, 256, { size: 18, weight: 600, align: 'left' });
       kit.txt(ctx, `t = ${c.n(T - 273.15, 0)} °C`, 640, 290, { size: 14, align: 'left', color: D.mute });

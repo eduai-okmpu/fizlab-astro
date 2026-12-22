@@ -1,6 +1,9 @@
 /** 8.3-1 Internal energy into mechanical energy: steam shoots a cork out; heated air lifts a loaded piston (Q = ΔU + A). */
 import * as kit from '../../kit';
 import * as A from '../_lib/A-heat';
+import * as J from '../_lib/QA-J';
+import { zoom } from '../_lib/QA-A';
+import { energyBar } from '../_lib/QA-Q';
 import { P0, AREA, CORK, gasPressure, moles, heightAt, gasWork, liftEnergy, deltaU, heatIn, steamPressure, corkSpeed } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -54,8 +57,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Тығынмен жабылған сынауық спирт шамының үстінде; жүкті поршені бар цилиндр, сызғыш, ұлғайтқыш және энергия бағандары', tube: 'Сынауықты қыздыру', again: 'Қайта', load: 'Поршеньдегі жүк', kg: 'кг', heat: 'Газды қыздыру', off: 'Плитканы өшіру', reading: 'Поршень биіктігі h', cm: 'см', zoom: 'Ұлғайтқыш', ready: 'Сынауықты қыздырып көріңіз, сосын поршень астындағы газды қыздырыңыз.', pop: (v: string) => `Тығын ${v} м/с жылдамдықпен ұшты: будың ішкі энергиясы тығынның кинетикалық энергиясына айналды.`, stopFirst: 'Алдымен плитканы өшіріңіз, поршень тоқтасын.', need: 'Поршень биіктігін енгізіңіз.', ok: 'Дұрыс оқылды.', bad: (v: string) => `Қате оқылды: h = ${v} см.`, kPa: 'кПа', J: 'Дж', Ek: 'Тығынның энергиясы', gas: 'газ', col: { n: '№', m: 'm, кг', t: 't, °C', h: 'h, см', dh: 'Δh, см', A: 'A, Дж', E: 'Eп, Дж', U: 'ΔU, Дж', Q: 'Q, Дж', ch: 'Тексеру' }, chart: 'Газдың жұмысы мен жылу мөлшерінің температура өзгерісіне тәуелділігі', bars: { Q: 'Q жылу', U: 'ΔU', A: 'A жұмыс', E: 'Eп жүк' } },
-      { scene: 'A corked test tube over a spirit lamp; a cylinder with a loaded piston, a ruler, a magnifier and energy bars', tube: 'Heat the test tube', again: 'Again', load: 'Load on the piston', kg: 'kg', heat: 'Heat the gas', off: 'Switch the plate off', reading: 'Height of the piston h', cm: 'cm', zoom: 'Magnifier', ready: 'Try heating the test tube, then heat the gas under the piston.', pop: (v: string) => `The cork flew out at ${v} m/s: the internal energy of the steam turned into kinetic energy of the cork.`, stopFirst: 'Switch the plate off first and let the piston stop.', need: 'Type in the height of the piston.', ok: 'Read correctly.', bad: (v: string) => `Misread: h = ${v} cm.`, kPa: 'kPa', J: 'J', Ek: 'Energy of the cork', gas: 'gas', col: { n: 'No.', m: 'm, kg', t: 't, °C', h: 'h, cm', dh: 'Δh, cm', A: 'A, J', E: 'Ep, J', U: 'ΔU, J', Q: 'Q, J', ch: 'Check' }, chart: 'Work of the gas and heat against the change of temperature', bars: { Q: 'Q heat', U: 'ΔU', A: 'A work', E: 'Ep load' } },
+      { scene: 'Тығынмен жабылған сынауық спирт шамының үстінде; жүкті поршені бар цилиндр, сызғыш, ұлғайтқыш және энергия бағандары', tube: 'Сынауықты қыздыру', again: 'Қайта', load: 'Поршеньдегі жүк', kg: 'кг', heat: 'Газды қыздыру', off: 'Плитканы өшіру', reading: 'Поршень биіктігі h', cm: 'см', zoom: 'Ұлғайтқыш', zoomR: 'Ұлғайтқыш: сызғыш', p1: '1. Бу тығынды атқылайды', p2: '2. Қыздырылған газ жүкті көтереді', eTitle: 'Газдың энергия балансы', ready: 'Сынауықты қыздырып көріңіз, сосын поршень астындағы газды қыздырыңыз.', pop: (v: string) => `Тығын ${v} м/с жылдамдықпен ұшты: будың ішкі энергиясы тығынның кинетикалық энергиясына айналды.`, stopFirst: 'Алдымен плитканы өшіріңіз, поршень тоқтасын.', need: 'Поршень биіктігін енгізіңіз.', ok: 'Дұрыс оқылды.', bad: (v: string) => `Қате оқылды: h = ${v} см.`, kPa: 'кПа', J: 'Дж', Ek: 'Тығынның энергиясы', gas: 'газ', col: { n: '№', m: 'm, кг', t: 't, °C', h: 'h, см', dh: 'Δh, см', A: 'A, Дж', E: 'Eп, Дж', U: 'ΔU, Дж', Q: 'Q, Дж', ch: 'Тексеру' }, chart: 'Газдың жұмысы мен жылу мөлшерінің температура өзгерісіне тәуелділігі', bars: { Q: 'Q жылу', U: 'ΔU', A: 'A жұмыс', E: 'Eп жүк' } },
+      { scene: 'A corked test tube over a spirit lamp; a cylinder with a loaded piston, a ruler, a magnifier and energy bars', tube: 'Heat the test tube', again: 'Again', load: 'Load on the piston', kg: 'kg', heat: 'Heat the gas', off: 'Switch the plate off', reading: 'Height of the piston h', cm: 'cm', zoom: 'Magnifier', zoomR: 'Magnifier: ruler', p1: '1. Steam shoots out a cork', p2: '2. Heated gas lifts a load', eTitle: 'Energy balance of the gas', ready: 'Try heating the test tube, then heat the gas under the piston.', pop: (v: string) => `The cork flew out at ${v} m/s: the internal energy of the steam turned into kinetic energy of the cork.`, stopFirst: 'Switch the plate off first and let the piston stop.', need: 'Type in the height of the piston.', ok: 'Read correctly.', bad: (v: string) => `Misread: h = ${v} cm.`, kPa: 'kPa', J: 'J', Ek: 'Energy of the cork', gas: 'gas', col: { n: 'No.', m: 'm, kg', t: 't, °C', h: 'h, cm', dh: 'Δh, cm', A: 'A, J', E: 'Ep, J', U: 'ΔU, J', Q: 'Q, J', ch: 'Check' }, chart: 'Work of the gas and heat against the change of temperature', bars: { Q: 'Q heat', U: 'ΔU', A: 'A work', E: 'Ep load' } },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -111,6 +114,8 @@ export default kit.defineLab({
       if (on) t = Math.min(120, t + dt * 4);
       hShow += (h() - hShow) * Math.min(1, dt * 6); if (Math.abs(h() - hShow) < 1e-4) hShow = h();
       st.begin();
+      J.panel(ctx, 8, 8, 300, FLOOR - 12, S.p1);
+      J.panel(ctx, 318, 8, 574, FLOOR - 12, S.p2);
       kit.box(ctx, 0, FLOOR, W, 6, D.table, null, 0);
       // stand, tube, lamp
       kit.box(ctx, 30, FLOOR - 8, 200, 8, D.metalDark, null, 2); kit.line(ctx, 50, FLOOR - 8, 50, 120, D.metalDark, 5);
@@ -123,14 +128,14 @@ export default kit.defineLab({
       let cx = tx, cy = ttop - 6;
       if (popped >= 0) {
         const s = Math.min(1, (T - popped) / 1.6);
-        cx = tx + 140 * s; cy = ttop - 6 - 626 * s + 942 * s * s;
+        cx = tx + 100 * s; cy = ttop - 6 - 626 * s + 942 * s * s;
         const fog = Math.max(0, 1 - (T - popped) / 3);
         if (fog > 0) for (let i = 0; i < 6; i++) kit.circle(ctx, tx + 12 * Math.sin(i * 2.1), ttop - 14 - i * 9 * (1 - fog * 0.5), 9 + i * 2, `rgba(225,230,238,${0.7 * fog})`, null);
       }
       kit.box(ctx, cx - 11, cy - 10, 22, 22, '#b48a5a', D.woodDark, 3);
-      kit.txt(ctx, `t = ${c.n(tw, 0)} °C`, 205, 260, { size: 13, align: 'left' });
-      kit.txt(ctx, `p = ${c.n((popped >= 0 ? P0 : Math.max(P0, steamPressure(tw))) / 1000, 0)} ${S.kPa}`, 205, 282, { size: 13, align: 'left' });
-      if (popped >= 0) kit.txt(ctx, `${S.Ek}: ${c.n(0.5 * CORK.m * v * v, 2)} ${S.J}`, 205, 304, { size: 12, align: 'left', color: D.orange });
+      kit.txt(ctx, `t = ${c.n(tw, 0)} °C`, 190, 260, { size: 13, align: 'left' });
+      kit.txt(ctx, `p = ${c.n((popped >= 0 ? P0 : Math.max(P0, steamPressure(tw))) / 1000, 0)} ${S.kPa}`, 190, 282, { size: 13, align: 'left' });
+      if (popped >= 0) { kit.txt(ctx, `${S.Ek}:`, 190, 308, { size: 12, align: 'left', color: D.orange }); kit.txt(ctx, `${c.n(0.5 * CORK.m * v * v, 2)} ${S.J}`, 190, 326, { size: 12, weight: 600, align: 'left', color: D.orange }); }
       // cylinder with the gas, piston and load
       A.hotplate(ctx, CX, CB + 4, 130, on, T);
       const gy = CB - hShow * 100 * PXCM;
@@ -145,22 +150,19 @@ export default kit.defineLab({
       kit.scale(ctx, { x: CX - CW / 2 - 10, y: CB, from: 0, to: 15, px: PXCM, minor: 0.1, major: 1, vertical: true, side: -1, tick: 12, size: 10 });
       kit.txt(ctx, S.cm, CX - CW / 2 - 25, CB - 15 * PXCM - 18, { size: 11, color: D.mute });
       kit.line(ctx, CX - CW / 2 - 10, gy, CX - CW / 2, gy, D.red, 1);
-      kit.inset(ctx, [CX - CW / 2 - 44, gy - 24, 80, 48], [640, 40, 240, 144], () => {
+      zoom(ctx, [CX - CW / 2 - 44, gy - 24, 80, 48], [640, 44, 240, 144], () => {
         kit.box(ctx, CX - CW / 2 - 40, gy - 40, 30, 80, '#f3e3b9', null, 0);
         kit.scale(ctx, { x: CX - CW / 2 - 10, y: CB, from: 0, to: 15, px: PXCM, minor: 0.1, major: 1, vertical: true, side: -1, tick: 12, size: 10 });
         ctx.fillStyle = A.waterColor(t, 0.25); ctx.fillRect(CX - CW / 2, gy, CW, 40);
         kit.box(ctx, CX - CW / 2, gy - 14, CW, 14, D.metal, D.metalDark, 2);
-      }, S.zoom);
+      }, S.zoomR);
       kit.txt(ctx, `t = ${c.n(t, 0)} °C`, CX + CW / 2 + 16, CB - 60, { size: 14, weight: 600, align: 'left', bg: '#22303a', color: '#7ef2a8' });
       kit.txt(ctx, `p = ${c.n(p() / 1000, 1)} ${S.kPa}`, CX + CW / 2 + 16, CB - 30, { size: 12, align: 'left' });
       // energy bars Q = ΔU + A, A ⊃ Ep
       const dh = h() - H0, dT = t - T0, bars: [string, number, string][] = [[S.bars.Q, heatIn(n(), dT), D.red], [S.bars.U, deltaU(n(), dT), D.orange], [S.bars.A, gasWork(p(), dh), D.ac], [S.bars.E, liftEnergy(m, dh), D.green]];
-      bars.forEach(([lab, val, col], i) => {
-        const y = 240 + i * 46;
-        kit.txt(ctx, lab, 640, y, { size: 12, align: 'left', color: D.mute });
-        kit.box(ctx, 640, y + 10, Math.max(1, (val / 20) * 230), 14, col, null, 2);
-        kit.txt(ctx, `${c.n(val, 2)} ${S.J}`, 880, y, { size: 12, align: 'right', weight: 600 });
-      });
+      kit.txt(ctx, S.eTitle, 640, 222, { size: 11, color: D.mute, align: 'left' });
+      bars.forEach(([lab, val, col], i) => energyBar(ctx, 640, 248 + i * 34, 112, lab, val, 20, `${c.n(val, 2)} ${S.J}`, col, 70));
+      kit.txt(ctx, 'Q = ΔU + A', 640, 248 + 4 * 34, { size: 12, weight: 600, align: 'left', color: D.ink });
     });
     c.msg.say(S.ready);
   },

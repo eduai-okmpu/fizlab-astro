@@ -1,6 +1,8 @@
 /** 8.3-4 Efficiency of a heat engine: a model engine lifts a load with the heat Q₁; η = mgh/Q₁ against the ideal 1 − T₂/T₁. */
 import * as kit from '../../kit';
 import * as A from '../_lib/A-heat';
+import * as J from '../_lib/QA-J';
+import { zoom } from '../_lib/QA-A';
 import { G, toKelvin, efficiency, idealEfficiency, modelEfficiency, liftWork, heatToCooler, ENGINES } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -54,8 +56,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Жылу қозғалтқышының сұлбасы: қыздырғыш, жұмыстық дене, салқындатқыш; шығыр жүкті көтереді, сызғыш, ұлғайтқыш және джоульметр', t1: 'Қыздырғыш t₁', t2: 'Салқындатқыш t₂', m: 'Жүктің массасы m', kg: 'кг', K: 'К', q: 'Берілетін жылу Q₁', J: 'Дж', go: 'Іске қосу', reading: 'Көтерілу биіктігі h', cm: 'см', zoom: 'Ұлғайтқыш', heater: 'Қыздырғыш', cooler: 'Салқындатқыш', body: 'Жұмыстық дене', meter: 'Джоульметр', ready: 'Температураларды, жүкті және жылуды таңдап, «Іске қосу» батырмасын басыңыз.', running: 'Қозғалтқыш жұмыс істеп тұр...', done: 'Қозғалтқыш тоқтады. Жүктің биіктігін оқыңыз.', first: 'Алдымен қозғалтқышты іске қосып, тоқтағанша күтіңіз.', need: 'Биіктікті енгізіңіз.', ok: (e: string) => `Дұрыс оқылды. η = ${e} %.`, bad: (v: string) => `Қате оқылды: h = ${v} см.`, real: 'Нақты қозғалтқыштардың ПӘК-і', col: { n: '№', t1: 't₁, °C', t2: 't₂, °C', m: 'm, кг', Q: 'Q₁, Дж', h: 'h, см', A: 'A, Дж', Q2: 'Q₂, Дж', e: 'η, %', em: 'ηmax, %', ch: 'Тексеру' }, chart: 'Өлшенген ПӘК пен идеал қозғалтқыштың ПӘК-і', eq: 'η = ηmax', meas: 'өлшеулер' },
-      { scene: 'A heat engine scheme: heater, working body, cooler; a winch lifts a load, a ruler, a magnifier and a joulemeter', t1: 'Heater t₁', t2: 'Cooler t₂', m: 'Mass of the load m', kg: 'kg', K: 'K', q: 'Heat given Q₁', J: 'J', go: 'Run', reading: 'Height risen h', cm: 'cm', zoom: 'Magnifier', heater: 'Heater', cooler: 'Cooler', body: 'Working body', meter: 'Joulemeter', ready: 'Choose the temperatures, the load and the heat, then press "Run".', running: 'The engine is running...', done: 'The engine has stopped. Read the height of the load.', first: 'Run the engine first and wait until it stops.', need: 'Type in the height.', ok: (e: string) => `Read correctly. η = ${e} %.`, bad: (v: string) => `Misread: h = ${v} cm.`, real: 'Efficiency of real engines', col: { n: 'No.', t1: 't₁, °C', t2: 't₂, °C', m: 'm, kg', Q: 'Q₁, J', h: 'h, cm', A: 'A, J', Q2: 'Q₂, J', e: 'η, %', em: 'ηmax, %', ch: 'Check' }, chart: 'Measured efficiency against the ideal engine', eq: 'η = ηmax', meas: 'measurements' },
+      { scene: 'Жылу қозғалтқышының сұлбасы: қыздырғыш, жұмыстық дене, салқындатқыш; шығыр жүкті көтереді, сызғыш, ұлғайтқыш және джоульметр', t1: 'Қыздырғыш t₁', t2: 'Салқындатқыш t₂', m: 'Жүктің массасы m', kg: 'кг', K: 'К', q: 'Берілетін жылу Q₁', J: 'Дж', go: 'Іске қосу', reading: 'Көтерілу биіктігі h', cm: 'см', zoom: 'Ұлғайтқыш', zoomR: 'Ұлғайтқыш: сызғыш', heater: 'Қыздырғыш', cooler: 'Салқындатқыш', body: 'Жұмыстық дене', meter: 'Джоульметр', ready: 'Температураларды, жүкті және жылуды таңдап, «Іске қосу» батырмасын басыңыз.', running: 'Қозғалтқыш жұмыс істеп тұр...', done: 'Қозғалтқыш тоқтады. Жүктің биіктігін оқыңыз.', first: 'Алдымен қозғалтқышты іске қосып, тоқтағанша күтіңіз.', need: 'Биіктікті енгізіңіз.', ok: (e: string) => `Дұрыс оқылды. η = ${e} %.`, bad: (v: string) => `Қате оқылды: h = ${v} см.`, real: 'Нақты қозғалтқыштардың ПӘК-і', col: { n: '№', t1: 't₁, °C', t2: 't₂, °C', m: 'm, кг', Q: 'Q₁, Дж', h: 'h, см', A: 'A, Дж', Q2: 'Q₂, Дж', e: 'η, %', em: 'ηmax, %', ch: 'Тексеру' }, chart: 'Өлшенген ПӘК пен идеал қозғалтқыштың ПӘК-і', eq: 'η = ηmax', meas: 'өлшеулер' },
+      { scene: 'A heat engine scheme: heater, working body, cooler; a winch lifts a load, a ruler, a magnifier and a joulemeter', t1: 'Heater t₁', t2: 'Cooler t₂', m: 'Mass of the load m', kg: 'kg', K: 'K', q: 'Heat given Q₁', J: 'J', go: 'Run', reading: 'Height risen h', cm: 'cm', zoom: 'Magnifier', zoomR: 'Magnifier: ruler', heater: 'Heater', cooler: 'Cooler', body: 'Working body', meter: 'Joulemeter', ready: 'Choose the temperatures, the load and the heat, then press "Run".', running: 'The engine is running...', done: 'The engine has stopped. Read the height of the load.', first: 'Run the engine first and wait until it stops.', need: 'Type in the height.', ok: (e: string) => `Read correctly. η = ${e} %.`, bad: (v: string) => `Misread: h = ${v} cm.`, real: 'Efficiency of real engines', col: { n: 'No.', t1: 't₁, °C', t2: 't₂, °C', m: 'm, kg', Q: 'Q₁, J', h: 'h, cm', A: 'A, J', Q2: 'Q₂, J', e: 'η, %', em: 'ηmax, %', ch: 'Check' }, chart: 'Measured efficiency against the ideal engine', eq: 'η = ηmax', meas: 'measurements' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -110,19 +112,25 @@ export default kit.defineLab({
       kit.txt(ctx, `${S.heater}: T₁ = ${c.n(toKelvin(t1), 0)} ${S.K}`, EX, 64, { size: 13, weight: 600 });
       kit.box(ctx, 40, 372, 240, 56, `rgba(126,186,236,${0.8 - 0.5 * t2 / 60})`, D.ac, 8);
       kit.txt(ctx, `${S.cooler}: T₂ = ${c.n(toKelvin(t2), 0)} ${S.K}`, EX, 400, { size: 13, weight: 600 });
-      kit.line(ctx, EX, 92, EX, EY - 44, D.red, 4 + 14 * (on ? 1 : 0.3));
-      kit.arrow(ctx, EX, EY - 70, EX, EY - 44, D.red, 2, 16);
-      kit.line(ctx, EX, EY + 44, EX, 352, D.ac, 4 + 14 * (1 - e) * (on ? 1 : 0.3));
-      kit.arrow(ctx, EX, 330, EX, 370, D.ac, 2, 16);
-      kit.txt(ctx, 'Q₁', EX + 22, 140, { size: 15, weight: 600, color: D.red, align: 'left' });
-      kit.txt(ctx, 'Q₂', EX + 22, 320, { size: 15, weight: 600, color: D.ac, align: 'left' });
+      // energy flows drawn to scale (width ∝ energy): Q₁ in, A out to the winch, Q₂ to the cooler
+      const k = 1.1, wQ1 = Q1 * k, wA = e * Q1 * k, wQ2 = (1 - e) * Q1 * k, a0 = on ? 0.95 : 0.55;
+      ctx.globalAlpha = a0;
+      kit.box(ctx, EX - wQ1 / 2, 92, wQ1, EY - 44 - 92 - 8, D.red, null, 0);
+      kit.box(ctx, EX - wQ2 / 2, EY + 44, wQ2, 352 - EY - 44 - 14, D.ac, null, 0);
+      kit.box(ctx, EX + 44, EY - wA / 2, DX - 18 - 12 - EX - 44, wA, D.green, null, 0);
+      ctx.globalAlpha = 1;
+      kit.arrow(ctx, EX, EY - 60, EX, EY - 42, D.red, 2, 14);
+      kit.arrow(ctx, EX, 352 - 16, EX, 370, D.ac, 2, 14);
+      kit.arrow(ctx, DX - 32, EY, DX - 18, EY, D.green, 2, 12);
+      kit.txt(ctx, 'Q₁', EX + wQ1 / 2 + 12, 140, { size: 15, weight: 600, color: D.red, align: 'left' });
+      kit.txt(ctx, 'Q₂', EX + wQ2 / 2 + 12, 318, { size: 15, weight: 600, color: D.ac, align: 'left' });
+      kit.txt(ctx, 'A', (EX + DX) / 2, EY - wA / 2 - 11, { size: 15, weight: 600, color: D.green });
       kit.circle(ctx, EX, EY, 44, '#f5f6f8', D.line, 2);
       for (let k = 0; k < 6; k++) { const a = ang + (k * Math.PI) / 3; kit.line(ctx, EX, EY, EX + 40 * Math.cos(a), EY + 40 * Math.sin(a), D.metalDark, 2); }
       kit.txt(ctx, S.body, EX - 56, EY, { size: 11, color: D.mute, align: 'right' });
       // belt to the winch drum, rope over the pulley to the load
       kit.line(ctx, EX, EY - 44, DX, EY - 18, D.line, 1.5); kit.line(ctx, EX, EY + 44, DX, EY + 18, D.line, 1.5);
       kit.circle(ctx, DX, EY, 18, D.metal, D.metalDark, 1.5);
-      kit.txt(ctx, 'A', (EX + DX) / 2, EY - 44, { size: 15, weight: 600, color: D.green });
       kit.line(ctx, 520, 40, 600, 40, D.metalDark, 5); kit.line(ctx, 560, 40, 560, 60, D.metalDark, 3);
       kit.circle(ctx, 560, 60, 12, D.metal, D.metalDark, 1.5);
       kit.line(ctx, DX, EY - 18, 548, 60, D.ink, 1.2); kit.line(ctx, LX, 60, LX, yb - 30, D.ink, 1.2);
@@ -135,19 +143,19 @@ export default kit.defineLab({
       };
       ruler();
       kit.txt(ctx, S.cm, RX + 15, FLOOR - 120 * PXM / 100 - 18, { size: 11, color: D.mute });
-      kit.inset(ctx, [LX + 4, yb - 22, 70, 44], [680, 150, 200, 126], () => { kit.box(ctx, LX - 20, yb - 30, 40, 30, '#b9bec7', D.line, 3); ruler(); }, S.zoom);
+      zoom(ctx, [LX + 4, yb - 26, 70, 52], [680, 160, 200, 148], () => { kit.box(ctx, LX - 20, yb - 30, 40, 30, '#b9bec7', D.line, 3); ruler(); }, S.zoomR);
       // joulemeter and real engines
       kit.box(ctx, 680, 36, 200, 92, '#22303a', D.line, 8);
       kit.txt(ctx, S.meter, 780, 54, { size: 12, color: '#b8c4cc' });
       kit.txt(ctx, `${c.n(q, 1)} ${S.J}`, 780, 92, { size: 28, weight: 600, color: '#7ef2a8' });
       if (on) kit.circle(ctx, 866, 50, 4, '#ff5a3c', null);
-      kit.txt(ctx, `ηmax = ${c.n(idealEfficiency(t1, t2) * 100, 0)} %`, 680, 300, { size: 13, weight: 600, align: 'left' });
-      kit.txt(ctx, S.real, 680, 328, { size: 12, color: D.mute, align: 'left' });
+      kit.txt(ctx, `ηmax = 1 − T₂/T₁ = ${c.n(idealEfficiency(t1, t2) * 100, 0)} %`, 680, 336, { size: 13, weight: 600, align: 'left' });
+      J.panel(ctx, 296, 290, 248, 130, S.real);
       ENGINES.forEach((g, i) => {
-        const y = 350 + i * 22;
-        kit.txt(ctx, g[c.lang], 680, y, { size: 11, align: 'left' });
-        kit.box(ctx, 800, y - 6, g.eta * 1.4, 12, D.orange, null, 2);
-        kit.txt(ctx, `${g.eta} %`, 804 + g.eta * 1.4, y, { size: 11, align: 'left', color: D.mute });
+        const y = 326 + i * 24;
+        kit.txt(ctx, g[c.lang], 306, y, { size: 12, align: 'left' });
+        kit.box(ctx, 430, y - 6, g.eta * 2, 12, D.orange, null, 2);
+        kit.txt(ctx, `${g.eta} %`, 436 + g.eta * 2, y, { size: 11, align: 'left', color: D.mute });
       });
     });
     c.msg.say(S.ready);

@@ -1,6 +1,7 @@
 /** 8.5-9 Ohm's law for a section of a circuit: adjustable supply, resistance box, ammeter with two ranges and a voltmeter. */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
+import { meterPairZ, miniPlot } from '../_lib/QA-J';
 import { BOX, U_MAX, current, resistance } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -59,8 +60,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Реттелетін ток көзі, кедергілер магазині, амперметр және вольтметрі бар тізбек', R: 'Кедергі R', Us: 'Ток көзінің кернеуі', rng: 'Амперметр шегі', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', U: 'Вольтметр көрсетуі U', I: 'Амперметр көрсетуі I', zoom: 'Ұлғайтқыш', ohm: 'Ом', V: 'В', A: 'А', over: 'Ток амперметр шегінен асып кетті! 3 А шегіне ауыстырыңыз.', need: 'Кілтті тұйықтап, екі көрсетуді енгізіңіз.', ok: 'Дұрыс!', bad: (u: string, i: string) => `Қате. U = ${u} В, I = ${i} А.`, col: { n: '№', R: 'R, Ом', U: 'U, В', I: 'I, А', r: 'U/I, Ом', ch: 'Тексеру' }, chart: 'Ток күшінің кернеуге тәуелділігі', supply: 'Ток көзі', box: 'Кедергілер магазині' },
-      { scene: 'A circuit with an adjustable supply, a resistance box, an ammeter and a voltmeter', R: 'Resistance R', Us: 'Supply voltage', rng: 'Ammeter range', on: 'Close the switch', off: 'Open the switch', U: 'Voltmeter reading U', I: 'Ammeter reading I', zoom: 'Magnifier', ohm: 'Ω', V: 'V', A: 'A', over: 'The current is beyond the ammeter range! Switch to the 3 A range.', need: 'Close the switch and enter both readings.', ok: 'Correct!', bad: (u: string, i: string) => `Wrong. U = ${u} V, I = ${i} A.`, col: { n: 'No.', R: 'R, Ω', U: 'U, V', I: 'I, A', r: 'U/I, Ω', ch: 'Check' }, chart: 'Current against voltage', supply: 'Power supply', box: 'Resistance box' },
+      { scene: 'Реттелетін ток көзі, кедергілер магазині, амперметр және вольтметрі бар тізбек', R: 'Кедергі R', Us: 'Ток көзінің кернеуі', rng: 'Амперметр шегі', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', U: 'Вольтметр көрсетуі U', I: 'Амперметр көрсетуі I', zoom: 'Ұлғайтқыш', ohm: 'Ом', V: 'В', A: 'А', over: 'Ток амперметр шегінен асып кетті! 3 А шегіне ауыстырыңыз.', need: 'Кілтті тұйықтап, екі көрсетуді енгізіңіз.', ok: 'Дұрыс!', bad: (u: string, i: string) => `Қате. U = ${u} В, I = ${i} А.`, col: { n: '№', R: 'R, Ом', U: 'U, В', I: 'I, А', r: 'U/I, Ом', ch: 'Тексеру' }, chart: 'Ток күшінің кернеуге тәуелділігі', supply: 'Ток көзі', box: 'Кедергілер магазині', yours: 'Сіздің өлшеулеріңіз' },
+      { scene: 'A circuit with an adjustable supply, a resistance box, an ammeter and a voltmeter', R: 'Resistance R', Us: 'Supply voltage', rng: 'Ammeter range', on: 'Close the switch', off: 'Open the switch', U: 'Voltmeter reading U', I: 'Ammeter reading I', zoom: 'Magnifier', ohm: 'Ω', V: 'V', A: 'A', over: 'The current is beyond the ammeter range! Switch to the 3 A range.', need: 'Close the switch and enter both readings.', ok: 'Correct!', bad: (u: string, i: string) => `Wrong. U = ${u} V, I = ${i} A.`, col: { n: 'No.', R: 'R, Ω', U: 'U, V', I: 'I, A', r: 'U/I, Ω', ch: 'Check' }, chart: 'Current against voltage', supply: 'Power supply', box: 'Resistance box', yours: 'Your measurements' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -128,7 +129,10 @@ export default kit.defineLab({
         kit.circle(ctx, x, 352, 8, on ? '#2f3440' : '#c9ccd3', D.ink, 1.2);
         kit.txt(ctx, String(r), x, 376, { size: 11, weight: on ? 700 : 400, color: on ? D.ink : '#5a4228' });
       });
-      B.meterPair(ctx, c.lang, Math.min(shownI, sA.max * 1.04), sA, shownU, SV, { zoom: S.zoom });
+      meterPairZ(ctx, c.lang, Math.min(shownI, sA.max * 1.04), sA, shownU, SV, { zoom: S.zoom });
+      const yTop = Math.max(0.6, ...[...series.values()].flatMap((q) => q.points.map((p) => p[1])));
+      const yr = yTop > 1.5 ? 3 : yTop > 0.6 ? 1.5 : 0.6;
+      miniPlot(ctx, { x: 504, y: 318, w: 366, h: 82, xr: [0, 6], yr: [0, yr], xStep: 1, yStep: yr / 3, dy: yr === 0.6 ? 1 : 1, xLabel: c.t('U, В', 'U, V'), yLabel: c.t('I, А', 'I, A'), lang: c.lang, title: S.yours, sets: [...series.entries()].map(([r, q]) => ({ pts: q.points.slice(1) as [number, number][], color: COLORS[BOX.indexOf(r)] })) });
       if (I() > sA.max) kit.txt(ctx, '!', 552, 120, { size: 28, weight: 700, color: D.red });
     });
     c.msg.say(c.t('Кедергіні таңдап, кілтті тұйықтаңыз және кернеуді біртіндеп арттырыңыз.', 'Choose a resistance, close the switch and raise the voltage step by step.'));

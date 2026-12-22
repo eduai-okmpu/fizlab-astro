@@ -1,6 +1,8 @@
 /** 8.5-11 How many metres of wire are on the coil? R from U and I, d with a micrometer or by winding turns, L = RS/ρ, checked against N × mean turn length. */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
+import { meterPairZ } from '../_lib/QA-J';
+import { zoom } from '../_lib/QA-A';
 import { COILS, lengthFromR, resistance, outerD, estimate, trueLength } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -177,16 +179,16 @@ export default kit.defineLab({
       B.wire(ctx, [[330, 90], [400, 90], [400, 110]]); B.wire(ctx, [[400, 170], [400, 190], [330, 190]]);
       B.meterSym(ctx, 400, 110, 400, 170, 'V'); B.node(ctx, 330, 90); B.node(ctx, 330, 190);
       spool();
-      B.meterPair(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
+      meterPairZ(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
       // diameter
       const d = k().d;
       if (way === 'mic') {
         micrometer(d);
-        kit.inset(ctx, [600 + d * MK - 22, 376, 50, 48], [780, 300, 100, 96], () => micrometer(d), S.zoom);
+        zoom(ctx, [600 + d * MK - 22, 376, 50, 48], [772, 318, 104, 100], () => micrometer(d), S.zoom);
         kit.txt(ctx, S.mic, 470, 306, { size: 12, align: 'left', color: D.mute });
       } else {
         pencil(d);
-        kit.inset(ctx, [480 + N * d * 9 - 26, 322, 52, 46], [552, 380, 260, 102], () => pencil(d), S.zoom);
+        zoom(ctx, [480 + N * d * 9 - 26, 322, 52, 46], [552, 394, 260, 86], () => pencil(d), S.zoom);
         kit.txt(ctx, `${S.wind}: N = ${N}`, 470, 306, { size: 12, align: 'left', color: D.mute });
       }
     });

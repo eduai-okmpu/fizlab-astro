@@ -1,5 +1,6 @@
 /** 8.1-7 Diffusion of two gases after a partition is lifted, and the Brownian motion of a large particle. */
 import * as kit from '../../kit';
+import { stripChart } from '../_lib/QA-H';
 import { rmsSpeed, modelSpeed, modelFreePath, mixedShare, diffusionRatio } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -48,22 +49,23 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 };
 
 type Mode = 'diff' | 'brown';
-const W = 900, H = 440, BX = 30, BY = 40, BW = 440, BH = 370, MID = BX + BW / 2, N = 240;
+const W = 900, H = 440, BX = 30, BY = 44, BW = 440, BH = 370, MID = BX + BW / 2, N = 240;
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Екі газы бар ыдыс моделі немесе микроскоп астындағы Броун бөлшегі', mode: 'Режим', modes: { diff: 'Диффузия', brown: 'Броун қозғалысы' }, T: 'Температура T', lift: 'Бөгетті алу', reset: 'Қайта бастау', clear: 'Ізді өшіру', mixed: 'Оң жаққа өткен қызыл молекулалар', done: (t: string) => `Араласу уақыты τ = ${t} с жазылды. Басқа температурада қайталаңыз.`, ready: 'Температураны таңдап, бөгетті алыңыз.', brown: 'Үлкен бөлшектің ізін бақылаңыз. Температураны өзгертіп көріңіз.', col: { n: '№', m: 'Режим', T: 'T, К', tau: 'τ, с', r: 'Нәтиже' }, chart: 'Араласу уақытының температураға тәуелділігі', v: 'Азот молекулаларының орташа жылдамдығы', s: 'с', shift: 'Бөлшектің орын ауыстыруы', model: 'модель уақыты', gasA: 'газ 1', gasB: 'газ 2' },
-      { scene: 'A model box with two gases, or a Brownian particle under a microscope', mode: 'Mode', modes: { diff: 'Diffusion', brown: 'Brownian motion' }, T: 'Temperature T', lift: 'Lift the partition', reset: 'Start again', clear: 'Clear the track', mixed: 'Red molecules now on the right', done: (t: string) => `Mixing time τ = ${t} s recorded. Repeat at another temperature.`, ready: 'Choose the temperature and lift the partition.', brown: 'Follow the track of the large particle. Try changing the temperature.', col: { n: 'No.', m: 'Mode', T: 'T, K', tau: 'τ, s', r: 'Result' }, chart: 'Mixing time against temperature', v: 'Average speed of nitrogen molecules', s: 's', shift: 'Displacement of the particle', model: 'model time', gasA: 'gas 1', gasB: 'gas 2' },
+      { scene: 'Екі газы бар ыдыс моделі немесе микроскоп астындағы Броун бөлшегі', mode: 'Режим', modes: { diff: 'Диффузия', brown: 'Броун қозғалысы' }, T: 'Температура T', lift: 'Бөгетті алу', reset: 'Қайта бастау', clear: 'Ізді өшіру', hist: 'Оң жаққа өткен қызыл молекулалар үлесі, %', mixed: 'Оң жаққа өткен қызыл молекулалар', done: (t: string) => `Араласу уақыты τ = ${t} с жазылды. Басқа температурада қайталаңыз.`, ready: 'Температураны таңдап, бөгетті алыңыз.', brown: 'Үлкен бөлшектің ізін бақылаңыз. Температураны өзгертіп көріңіз.', col: { n: '№', m: 'Режим', T: 'T, К', tau: 'τ, с', r: 'Нәтиже' }, chart: 'Араласу уақытының температураға тәуелділігі', v: 'Азот молекулаларының орташа жылдамдығы', s: 'с', shift: 'Бөлшектің орын ауыстыруы', model: 'модель уақыты', gasA: 'газ 1', gasB: 'газ 2' },
+      { scene: 'A model box with two gases, or a Brownian particle under a microscope', mode: 'Mode', modes: { diff: 'Diffusion', brown: 'Brownian motion' }, T: 'Temperature T', lift: 'Lift the partition', reset: 'Start again', clear: 'Clear the track', hist: 'Share of red molecules on the right, %', mixed: 'Red molecules now on the right', done: (t: string) => `Mixing time τ = ${t} s recorded. Repeat at another temperature.`, ready: 'Choose the temperature and lift the partition.', brown: 'Follow the track of the large particle. Try changing the temperature.', col: { n: 'No.', m: 'Mode', T: 'T, K', tau: 'τ, s', r: 'Result' }, chart: 'Mixing time against temperature', v: 'Average speed of nitrogen molecules', s: 's', shift: 'Displacement of the particle', model: 'model time', gasA: 'gas 1', gasB: 'gas 2' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
     let mode: Mode = 'diff', T = 300, open = false, tau = 0, logged = false;
     const xs: number[] = [], ys: number[] = [], ang: number[] = [], red: boolean[] = [];
+    let hist: [number, number][] = [], histT = 0;
     let big = { x: 0, y: 0, vx: 0, vy: 0, x0: 0, y0: 0 }, trail: [number, number][] = [];
     const reset = () => {
-      open = false; tau = 0; logged = false; trail = [];
+      open = false; tau = 0; logged = false; trail = []; hist = [[0, 0]]; histT = 0;
       for (let i = 0; i < N; i++) {
         red[i] = i % 2 === 0;
         xs[i] = mode === 'diff' ? (red[i] ? BX + 6 + Math.random() * (BW / 2 - 12) : MID + 6 + Math.random() * (BW / 2 - 12)) : BX + 6 + Math.random() * (BW - 12);
@@ -108,7 +110,8 @@ export default kit.defineLab({
     c.loop((dt) => {
       walk(mode === 'brown' ? dt * 3 : dt);
       if (mode === 'diff' && open) {
-        tau += dt;
+        tau += dt; histT += dt;
+        if (histT >= 0.2) { histT = 0; hist.push([tau, share() * 100]); }
         if (!logged && share() >= 0.4) {
           logged = true; table.add({ m: 'diff', T, tau, r: `${S.mixed}: 40 %` });
           dots.points.push([T, tau]); chart.draw();
@@ -131,8 +134,8 @@ export default kit.defineLab({
       if (mode === 'diff') {
         if (!open) kit.box(ctx, MID - 3, BY - 4, 6, BH + 8, D.metalDark, null, 1);
         else kit.line(ctx, MID, BY, MID, BY + BH, D.mute, 1, [4, 4]);
-        kit.txt(ctx, S.gasA, BX + BW / 4, BY + 14, { size: 12, color: D.red, bg: 'rgba(255,255,255,0.8)' });
-        kit.txt(ctx, S.gasB, BX + (3 * BW) / 4, BY + 14, { size: 12, color: '#2f6fdf', bg: 'rgba(255,255,255,0.8)' });
+        kit.txt(ctx, S.gasA, BX + BW / 4, BY - 20, { size: 13, weight: 600, color: D.red });
+        kit.txt(ctx, S.gasB, BX + (3 * BW) / 4, BY - 20, { size: 13, weight: 600, color: '#2f6fdf' });
         const f = share();
         kit.txt(ctx, S.mixed, 500, 190, { size: 13, align: 'left' });
         kit.box(ctx, 500, 206, 360, 22, '#f2f3f6', D.line, 4);
@@ -141,7 +144,9 @@ export default kit.defineLab({
         kit.txt(ctx, `${c.n(f * 100, 0)} %`, 680, 217, { size: 13, weight: 600 });
         kit.txt(ctx, '40 %', 500 + 360 * 0.8, 246, { size: 11, color: D.mute });
         kit.txt(ctx, `τ = ${c.n(tau, 1)} ${S.s} (${S.model})`, 500, 276, { size: 14, align: 'left', weight: 600 });
-        kit.txt(ctx, `D / D₃₀₀ ≈ ${c.n(diffusionRatio(T), 2)}`, 500, 302, { size: 13, align: 'left', color: D.mute });
+        kit.txt(ctx, `D / D₃₀₀ ≈ ${c.n(diffusionRatio(T), 2)}`, 500, 300, { size: 13, align: 'left', color: D.mute });
+        const tEnd = Math.max(20, Math.ceil(tau / 10) * 10);
+        stripChart(ctx, 530, 336, 330, 70, hist, { t1: tEnd, y0: 0, y1: 50, ystep: 25, ref: 40, color: D.red, lang: c.lang, title: S.hist, xl: `τ, ${S.s} (0…${c.n(tEnd, 0)})` });
       } else {
         ctx.strokeStyle = 'rgba(29,43,216,0.55)'; ctx.lineWidth = 1.3; ctx.beginPath();
         trail.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();

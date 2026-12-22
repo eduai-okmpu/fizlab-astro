@@ -1,7 +1,9 @@
 /** 8.6-1 Permanent magnets: iron-filing pictures of the field, and a compass that measures the field on the magnet's axis. */
 import * as kit from '../../kit';
 import { B_EARTH, MOMENT, POLE_GAP, axialField, deflection, fieldFromAngle } from './physics';
-import { barPoles, drawBar, drawHorseshoe, filings, drawFilings, compass, drag, fieldAt, type Pole } from '../_lib/C-magnet';
+import { barPoles, drawBar, drawHorseshoe, drawFilings, compass, drag, fieldAt, type Pole } from '../_lib/C-magnet';
+import { filingsDense, label } from '../_lib/QA-R';
+import { miniPlot } from '../_lib/QA-J';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -55,8 +57,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Магнит, темір үгінділері, компас және сызғыш', pic: 'Сурет', pics: { one: 'Бір магнит', attract: 'Әр аттас полюстер', repel: 'Аттас полюстер', horse: 'Таға тәрізді магнит' }, sow: 'Үгінді себу', wipe: 'Үгіндіні алу', a: 'Ауытқу бұрышы α', need: 'Бұрышты жазыңыз.', onAxis: '«Бір магнит» суретінде компасты сызғышқа, 10 см-ден алыс қойыңыз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. α = ${v}°.`, big: 'Компас (ұлғайтылған)', north: 'Солтүстік', earth: 'Жер өрісі', col: { n: '№', r: 'r, см', a: 'α, °', B: 'B = BЖ·tg α, мкТл', ch: 'Тексеру' }, chart: 'Магнит өрісінің осьтегі қашықтыққа тәуелділігі', cm: 'см' },
-      { scene: 'A magnet, iron filings, a compass and a ruler', pic: 'Picture', pics: { one: 'One magnet', attract: 'Unlike poles', repel: 'Like poles', horse: 'Horseshoe magnet' }, sow: 'Sprinkle filings', wipe: 'Remove filings', a: 'Deflection angle α', need: 'Enter the angle.', onAxis: 'In the "One magnet" picture put the compass on the ruler, farther than 10 cm.', ok: 'Correct!', bad: (v: string) => `Wrong. α = ${v}°.`, big: 'Compass (close-up)', north: 'North', earth: 'Earth’s field', col: { n: 'No.', r: 'r, cm', a: 'α, °', B: 'B = BE·tan α, μT', ch: 'Check' }, chart: 'Field on the axis against distance', cm: 'cm' },
+      { scene: 'Магнит, темір үгінділері, компас және сызғыш', pic: 'Сурет', pics: { one: 'Бір магнит', attract: 'Әр аттас полюстер', repel: 'Аттас полюстер', horse: 'Таға тәрізді магнит' }, sow: 'Үгінді себу', wipe: 'Үгіндіні алу', a: 'Ауытқу бұрышы α', need: 'Бұрышты жазыңыз.', onAxis: '«Бір магнит» суретінде компасты сызғышқа, 10 см-ден алыс қойыңыз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. α = ${v}°.`, big: 'Компас (ұлғайтылған)', north: 'Солтүстік', earth: 'Жер өрісі', col: { n: '№', r: 'r, см', a: 'α, °', B: 'B = BЖ·tg α, мкТл', ch: 'Тексеру' }, chart: 'Магнит өрісінің осьтегі қашықтыққа тәуелділігі', cm: 'см', yours: 'Сіздің өлшеулеріңіз' },
+      { scene: 'A magnet, iron filings, a compass and a ruler', pic: 'Picture', pics: { one: 'One magnet', attract: 'Unlike poles', repel: 'Like poles', horse: 'Horseshoe magnet' }, sow: 'Sprinkle filings', wipe: 'Remove filings', a: 'Deflection angle α', need: 'Enter the angle.', onAxis: 'In the "One magnet" picture put the compass on the ruler, farther than 10 cm.', ok: 'Correct!', bad: (v: string) => `Wrong. α = ${v}°.`, big: 'Compass (close-up)', north: 'North', earth: 'Earth’s field', col: { n: 'No.', r: 'r, cm', a: 'α, °', B: 'B = BE·tan α, μT', ch: 'Check' }, chart: 'Field on the axis against distance', cm: 'cm', yours: 'Your measurements' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -69,7 +71,7 @@ export default kit.defineLab({
       else if (pic === 'attract') { m(170, AY, 0); m(410, AY, 0); }
       else if (pic === 'repel') { m(170, AY, 0); m(410, AY, Math.PI); }
       else { const q = (MOMENT / POLE_GAP) * 1.2; poles = [{ x: 242 * TOM, y: 300 * TOM, q }, { x: 358 * TOM, y: 300 * TOM, q: -q }]; }
-      strokes = filings(poles, [20, 20, 590, 440], TOM, 2600, inside);
+      strokes = filingsDense(poles, [20, 20, 590, 440], TOM, 5200, inside);
     };
     const inside = (x: number, y: number) => {
       if (pic === 'horse') { const d = Math.hypot(x - 300, y - 208); return (Math.abs(Math.abs(x - 300) - 58) < 15 && y > 208 && y < 302) || (y <= 208 && d > 43 && d < 73); }
@@ -102,6 +104,7 @@ export default kit.defineLab({
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('r, см', 'r, cm'), yLabel: c.t('B, мкТл', 'B, μT'), x: [8, 28], y: [0, 300], autoY: true });
     const pts = chart.add({ name: '', color: '#2f6fdf', points: [], dots: true });
+    const ymax = () => { const m = Math.max(40, ...pts.points.map((p) => p[1])); return Math.ceil(m / 40) * 40; };
     drag(st, (x, y) => Math.hypot(x - cx, y - cy) < 26, (x, y) => {
       const nx = kit.clamp(x, 40, 600), ny = kit.clamp(y, 40, 440);
       if (inside(nx, ny)) return;
@@ -126,11 +129,12 @@ export default kit.defineLab({
       compass(ctx, cx, cy, 20, needle, { lang: c.lang });
       if (pic === 'one' && cy === AY) kit.txt(ctx, `r = ${c.n(r(), 0)} ${S.cm}`, cx, cy - 32, { size: 12, bg: 'rgba(255,255,255,0.85)' });
       kit.arrow(ctx, 590, 90, 590, 40, D.mute, 2);
-      kit.txt(ctx, S.earth, 582, 104, { size: 11, color: D.mute, align: 'right', bg: 'rgba(255,255,255,0.85)' });
+      label(ctx, S.earth, 582, 104, { align: 'right' });
       kit.txt(ctx, S.big, 765, 24, { size: 12, color: D.mute });
       kit.txt(ctx, S.north, 765, 42, { size: 11, color: D.mute });
       compass(ctx, 765, 150, 95, needle, { dial: true });
-      kit.txt(ctx, `${c.t('BЖ', 'BE')} ≈ ${c.n(B_EARTH * 1e6, 0)} ${c.t('мкТл', 'μT')}`, 765, 272, { size: 12, color: D.mute });
+      kit.txt(ctx, `${c.t('BЖ', 'BE')} ≈ ${c.n(B_EARTH * 1e6, 0)} ${c.t('мкТл', 'μT')}`, 765, 264, { size: 12, color: D.mute });
+      miniPlot(ctx, { x: 690, y: 318, w: 180, h: 110, xr: [8, 28], yr: [0, ymax()], xStep: 4, yStep: ymax() / 4, xLabel: c.t('r, см', 'r, cm'), yLabel: c.t('B, мкТл', 'B, μT'), lang: c.lang, title: S.yours, sets: [{ pts: pts.points as [number, number][], color: '#2f6fdf' }] });
     });
     c.msg.say(c.t('Үгінді себіп, өріс бейнесін қараңыз. Компасты тышқанмен жылжытыңыз.', 'Sprinkle the filings and look at the field. Drag the compass with the mouse.'));
   },

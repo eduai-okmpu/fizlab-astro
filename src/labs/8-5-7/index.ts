@@ -1,6 +1,8 @@
 /** 8.5-7 Power of two different lamps connected in series and in parallel: read U and I, work out P = UI. */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
+import { meterPairZ } from '../_lib/QA-J';
+import { bar } from '../_lib/QA-G';
 import { LAMPS, series, parallel, power, resistance } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -58,12 +60,13 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Екі шам, амперметр, вольтметр және кілті бар тізбек сұлбасы', mode: 'Жалғау', ser: 'Тізбектей', par: 'Параллель', lamp: 'Өлшенетін шам', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', U: 'Вольтметр көрсетуі U', I: 'Амперметр көрсетуі I', zoom: 'Ұлғайтқыш', need: 'Кілтті тұйықтап, екі көрсетуді енгізіңіз.', ok: 'Дұрыс!', bad: (u: string, i: string) => `Қате. U = ${u} В, I = ${i} А.`, col: { n: '№', m: 'Жалғау', l: 'Шам', U: 'U, В', I: 'I, А', P: 'P = UI, Вт', R: 'R = U/I, Ом', ch: 'Тексеру' }, rate: ['6 В; 3 Вт', '6 В; 1,2 Вт'], src: '6 В' },
-      { scene: 'Diagram of a circuit with two lamps, an ammeter, a voltmeter and a switch', mode: 'Connection', ser: 'Series', par: 'Parallel', lamp: 'Lamp to measure', on: 'Close the switch', off: 'Open the switch', U: 'Voltmeter reading U', I: 'Ammeter reading I', zoom: 'Magnifier', need: 'Close the switch and enter both readings.', ok: 'Correct!', bad: (u: string, i: string) => `Wrong. U = ${u} V, I = ${i} A.`, col: { n: 'No.', m: 'Connection', l: 'Lamp', U: 'U, V', I: 'I, A', P: 'P = UI, W', R: 'R = U/I, Ω', ch: 'Check' }, rate: ['6 V, 3 W', '6 V, 1.2 W'], src: '6 V' },
+      { scene: 'Екі шам, амперметр, вольтметр және кілті бар тізбек сұлбасы', mode: 'Жалғау', ser: 'Тізбектей', par: 'Параллель', lamp: 'Өлшенетін шам', on: 'Кілтті тұйықтау', off: 'Кілтті ажырату', U: 'Вольтметр көрсетуі U', I: 'Амперметр көрсетуі I', zoom: 'Ұлғайтқыш', need: 'Кілтті тұйықтап, екі көрсетуді енгізіңіз.', ok: 'Дұрыс!', bad: (u: string, i: string) => `Қате. U = ${u} В, I = ${i} А.`, col: { n: '№', m: 'Жалғау', l: 'Шам', U: 'U, В', I: 'I, А', P: 'P = UI, Вт', R: 'R = U/I, Ом', ch: 'Тексеру' }, rate: ['номиналы 6 В; 3 Вт', 'номиналы 6 В; 1,2 Вт'], src: '6 В', pw: 'P = UI (сіздің өлшеулеріңіз)' },
+      { scene: 'Diagram of a circuit with two lamps, an ammeter, a voltmeter and a switch', mode: 'Connection', ser: 'Series', par: 'Parallel', lamp: 'Lamp to measure', on: 'Close the switch', off: 'Open the switch', U: 'Voltmeter reading U', I: 'Ammeter reading I', zoom: 'Magnifier', need: 'Close the switch and enter both readings.', ok: 'Correct!', bad: (u: string, i: string) => `Wrong. U = ${u} V, I = ${i} A.`, col: { n: 'No.', m: 'Connection', l: 'Lamp', U: 'U, V', I: 'I, A', P: 'P = UI, W', R: 'R = U/I, Ω', ch: 'Check' }, rate: ['rated 6 V, 3 W', 'rated 6 V, 1.2 W'], src: '6 V', pw: 'P = UI (from your readings)' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
     let mode: Mode = 'ser', li = 0, closed = false, shownI = 0, shownU = 0;
+    const last: Record<string, number> = {};
     const ph = [0, 0, 0];
     const state = () => {
       if (!closed) return { U: [0, 0], I: [0, 0] };
@@ -81,6 +84,7 @@ export default kit.defineLab({
       if (u === null || i === null || !closed) { c.msg.say(S.need); return; }
       const ok = B.readOk(u, s.U[li], SV.minor) && B.readOk(i, s.I[li], SA.minor);
       table.add({ m: mode, l: li, U: u, I: i, ok });
+      last[`${mode}${li}`] = power(u, i);
       c.msg.say(ok ? S.ok : S.bad(c.n(kit.toDivision(s.U[li], SV.minor), 1), c.n(kit.toDivision(s.I[li], SA.minor), 2)));
       c.result({ connection: mode, lamp: `L${li + 1}`, U: u, I: i, P: power(u, i) });
     }, 'pri');
@@ -140,10 +144,18 @@ export default kit.defineLab({
       kit.box(ctx, 14, 14, 424, 412, '#fff', D.rule, 8);
       mode === 'ser' ? drawSeries(glow) : drawParallel(glow);
       kit.txt(ctx, mode === 'ser' ? S.ser : S.par, 226, 392, { size: 13, weight: 600, color: D.mute });
-      B.meterPair(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
+      meterPairZ(ctx, c.lang, shownI, SA, shownU, SV, { zoom: S.zoom });
+      // the two lamps, and the power of each found from your own readings in series and in parallel
+      kit.box(ctx, 452, 290, 430, 146, '#fbfcfd', D.rule, 8);
+      kit.txt(ctx, S.pw, 866, 302, { size: 11, align: 'right', color: D.mute });
       for (let k = 0; k < 2; k++) {
-        B.bulb(ctx, 560 + 220 * k, 400, glow[k]);
-        kit.txt(ctx, `L${k + 1}: ${S.rate[k]}`, 560 + 220 * k, 420, { size: 12, color: D.mute });
+        const y0 = 316 + k * 64;
+        ctx.save(); ctx.beginPath(); ctx.rect(453, 291, 428, 144); ctx.clip(); B.bulb(ctx, 488, y0 + 50, glow[k]); ctx.restore();
+        kit.txt(ctx, `L${k + 1}: ${S.rate[k]}`, 530, y0 - 4, { size: 11, align: 'left', color: D.ink });
+        (['ser', 'par'] as Mode[]).forEach((m, j) => {
+          const P = last[`${m}${k}`];
+          bar(ctx, 530, y0 + 8 + j * 22, 346, S[m], P ?? 0, 3.5, P === undefined ? '—' : `${c.n(P, 2)} ${c.t('Вт', 'W')}`, m === 'ser' ? D.orange : D.ac, 84);
+        });
       }
     });
     c.msg.say(c.t('Жалғау тәсілін таңдап, кілтті тұйықтаңыз.', 'Choose the connection and close the switch.'));

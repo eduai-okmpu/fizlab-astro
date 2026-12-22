@@ -19,3 +19,15 @@ export function kind(d: number, F: number): { real: boolean; size: 'bigger' | 's
   const G = magnification(d, f);
   return { real: f > 0, size: Math.abs(G - 1) < 0.02 ? 'equal' : G > 1 ? 'bigger' : 'smaller' };
 }
+
+/** Focal length from the measured object and image distances, cm: F = df/(d + f); with d = Infinity, F = f. */
+export const focalFrom = (d: number, f: number): number => (Number.isFinite(d) ? (d * f) / (d + f) : f);
+
+/** Radius, cm, of the light spot on a screen s cm from the mirror when rays from height a meet at the image point f cm away: a·|s − f|/f. */
+export const spot = (a: number, f: number, s: number): number => (a * Math.abs(s - f)) / f;
+
+/** Whether a screen at s shows a sharp image formed at f (within the depth of focus max(0.5 cm, 2.5 % of f)). */
+export const sharpAt = (f: number | null, s: number): boolean => f !== null && f > 0 && Math.abs(s - f) <= Math.max(0.5, 0.025 * f) + 1e-9;
+
+/** Radius of curvature of the "unknown mirror", cm: an even number 32 … 48. */
+export const randomR = (r = Math.random()): number => 32 + 2 * Math.floor(r * 9);

@@ -1,6 +1,7 @@
 /** 8.4-5 Field lines of point charges; a movable test charge shows E and F, the field meter is read. */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
+import * as J from '../_lib/QA-J';
 import { Q_TEST, field, mag, pointField, trace, type Charge } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -60,8 +61,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Нүктелік зарядтардың күш сызықтары, жылжымалы сынақ заряды және өріс кернеулігін өлшегіш', cfg: 'Зарядтар', p: 'Бір оң заряд', n: 'Бір теріс заряд', pn: 'Оң және теріс заряд', pp: 'Екі оң заряд', Q: 'Заряд модулі |q|', sign: 'Сынақ заряды', plus: 'Оң, +0,1 нКл', minus: 'Теріс, −0,1 нКл', x: 'Сынақ заряды: x', y: 'Сынақ заряды: y', cm: 'см', nC: 'нКл', kNC: 'кН/Кл', E: 'Өлшегіш көрсетуі E', zoom: 'Ұлғайтқыш', meter: 'Кернеулік', near: 'Сынақ зарядын зарядтан кемінде 3 см қашықтыққа қойыңыз.', over: 'Өлшегіш шкаласынан тыс: зарядтан алыстаңыз немесе |q| кемітіңіз.', need: 'Өлшегіш көрсетуін енгізіңіз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. E = ${v} кН/Кл.`, col: { n: '№', c: 'Зарядтар', r: 'r, см', E: 'E, кН/Кл', F: 'F = |q₀|E, мкН', Er: 'E·r², кН·см²/Кл', ch: 'Тексеру' }, chart: 'Кернеуліктің қашықтыққа тәуелділігі', Ev: 'E — кернеулік', Fv: 'F — сынақ зарядына әсер ететін күш', drag: 'Сынақ зарядын сүйреңіз' },
-      { scene: 'Field lines of point charges, a movable test charge and a field strength meter', cfg: 'Charges', p: 'One positive charge', n: 'One negative charge', pn: 'Positive and negative', pp: 'Two positive charges', Q: 'Size of each charge |q|', sign: 'Test charge', plus: 'Positive, +0.1 nC', minus: 'Negative, −0.1 nC', x: 'Test charge: x', y: 'Test charge: y', cm: 'cm', nC: 'nC', kNC: 'kN/C', E: 'Meter reading E', zoom: 'Magnifier', meter: 'Field strength', near: 'Place the test charge at least 3 cm from a charge.', over: 'Off the scale: move away from the charge or make |q| smaller.', need: 'Enter the meter reading.', ok: 'Correct!', bad: (v: string) => `Wrong. E = ${v} kN/C.`, col: { n: 'No.', c: 'Charges', r: 'r, cm', E: 'E, kN/C', F: 'F = |q₀|E, μN', Er: 'E·r², kN·cm²/C', ch: 'Check' }, chart: 'Field strength against distance', Ev: 'E, the field strength', Fv: 'F, the force on the test charge', drag: 'Drag the test charge' },
+      { scene: 'Нүктелік зарядтардың күш сызықтары, жылжымалы сынақ заряды және өріс кернеулігін өлшегіш', cfg: 'Зарядтар', p: 'Бір оң заряд', n: 'Бір теріс заряд', pn: 'Оң және теріс заряд', pp: 'Екі оң заряд', Q: 'Заряд модулі |q|', sign: 'Сынақ заряды', plus: 'Оң, +0,1 нКл', minus: 'Теріс, −0,1 нКл', x: 'Сынақ заряды: x', y: 'Сынақ заряды: y', cm: 'см', nC: 'нКл', kNC: 'кН/Кл', E: 'Өлшегіш көрсетуі E', zoom: 'Ұлғайтқыш', zoomE: 'Ұлғайтқыш: өлшегіш', meter: 'Кернеулік', near: 'Сынақ зарядын зарядтан кемінде 3 см қашықтыққа қойыңыз.', over: 'Өлшегіш шкаласынан тыс: зарядтан алыстаңыз немесе |q| кемітіңіз.', need: 'Өлшегіш көрсетуін енгізіңіз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. E = ${v} кН/Кл.`, col: { n: '№', c: 'Зарядтар', r: 'r, см', E: 'E, кН/Кл', F: 'F = |q₀|E, мкН', Er: 'E·r², кН·см²/Кл', ch: 'Тексеру' }, chart: 'Кернеуліктің қашықтыққа тәуелділігі', Ev: 'E — кернеулік', Fv: 'F — сынақ зарядына әсер ететін күш', drag: 'Сынақ зарядын сүйреңіз' },
+      { scene: 'Field lines of point charges, a movable test charge and a field strength meter', cfg: 'Charges', p: 'One positive charge', n: 'One negative charge', pn: 'Positive and negative', pp: 'Two positive charges', Q: 'Size of each charge |q|', sign: 'Test charge', plus: 'Positive, +0.1 nC', minus: 'Negative, −0.1 nC', x: 'Test charge: x', y: 'Test charge: y', cm: 'cm', nC: 'nC', kNC: 'kN/C', E: 'Meter reading E', zoom: 'Magnifier', zoomE: 'Magnifier: field meter', meter: 'Field strength', near: 'Place the test charge at least 3 cm from a charge.', over: 'Off the scale: move away from the charge or make |q| smaller.', need: 'Enter the meter reading.', ok: 'Correct!', bad: (v: string) => `Wrong. E = ${v} kN/C.`, col: { n: 'No.', c: 'Charges', r: 'r, cm', E: 'E, kN/C', F: 'F = |q₀|E, μN', Er: 'E·r², kN·cm²/C', ch: 'Check' }, chart: 'Field strength against distance', Ev: 'E, the field strength', Fv: 'F, the force on the test charge', drag: 'Drag the test charge' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -158,16 +159,19 @@ export default kit.defineLab({
       kit.txt(ctx, `r = ${c.n(rNear(), 1)} ${S.cm}`, (nx + px) / 2, (ny + py) / 2 - 10, { size: 11, color: D.green, bg: 'rgba(255,255,255,0.85)' });
       if (em > 0) {
         const ux = e[0] / em, uy = -e[1] / em, L = vecLen(em);
+        // E from the charge; F drawn beside it (shifted sideways) so that both stay visible
         kit.arrow(ctx, px, py, px + ux * L, py + uy * L, D.ac, 2.4, 10);
-        kit.arrow(ctx, px, py, px + sgn * ux * L * 0.7, py + sgn * uy * L * 0.7, D.red, 2.4, 10);
+        const ox = -uy * 8, oy = ux * 8;
+        kit.arrow(ctx, px + ox, py + oy, px + ox + sgn * ux * L * 0.75, py + oy + sgn * uy * L * 0.75, D.red, 2.4, 10);
+        kit.txt(ctx, 'E', px + ux * (L + 10) - ox, py + uy * (L + 10) - oy, { size: 12, weight: 700, color: D.ac });
+        kit.txt(ctx, 'F', px + ox * 2 + sgn * ux * (L * 0.75 + 10), py + oy * 2 + sgn * uy * (L * 0.75 + 10), { size: 12, weight: 700, color: D.red });
       }
       kit.circle(ctx, px, py, 7, sgn > 0 ? '#fff4d6' : '#e8ecff', D.ink, 1.5);
       kit.txt(ctx, sgn > 0 ? '+' : '−', px, py + 1, { size: 11, weight: 700 });
       ctx.restore();
       kit.txt(ctx, S.drag, 620, 452, { size: 11, color: D.mute, align: 'right', bg: 'rgba(255,255,255,0.85)' });
       // meter and legend
-      B.dial(ctx, MG, shown, RNG, { letter: 'E', unit: S.kNC, lang: c.lang, title: S.meter });
-      kit.inset(ctx, B.dialSpot(MG, shown, RNG), [664, 200, 222, 96], () => B.dial(ctx, MG, shown, RNG, { letter: 'E', lang: c.lang }), S.zoom);
+      J.dialZ(ctx, MG, shown, RNG, { letter: 'E', unit: S.kNC, lang: c.lang, title: S.meter }, [664, 216, 222, 92], S.zoomE);
       kit.arrow(ctx, 668, 330, 712, 330, D.ac, 2.4, 10); kit.txt(ctx, S.Ev, 720, 330, { size: 12, align: 'left' });
       kit.arrow(ctx, 668, 358, 712, 358, D.red, 2.4, 10); kit.txtWrap(ctx, S.Fv, 720, 358, 166, { size: 12, align: 'left' });
       kit.txt(ctx, `q₀ = ${sgn > 0 ? '+' : '−'}${c.n(0.1, 1)} ${S.nC}`, 668, 410, { size: 12, align: 'left', color: D.mute });

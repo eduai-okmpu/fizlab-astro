@@ -2,7 +2,7 @@
 export const EYES = [
   { id: 'normal', kk: 'Қалыпты көз', en: 'Normal eye', v: 17.0 },
   { id: 'myopia', kk: 'Алыстан көрмейтін көз (миопия)', en: 'Short-sighted eye (myopia)', v: 18.0 },
-  { id: 'hyper', kk: 'Жақыннан көрмейтін көз (гиперметропия)', en: 'Long-sighted eye (hyperopia)', v: 16.0 },
+  { id: 'hyper', kk: 'Жақыннан көрмейтін көз (гиперметропия)', en: 'Long-sighted eye (hyperopia)', v: 16.5 },
 ] as const;
 export const D_RELAX = 1000 / 17; // dioptres, relaxed eye (reduced eye model, lens–retina 17 mm)
 export const AMPL = 4; // dioptres of accommodation (adult)
@@ -35,3 +35,18 @@ export function glassesFor(v: number): number {
 
 /** Pupil diameter, mm, from the light level 0 (dark) … 1 (bright sun). */
 export const pupil = (light: number): number => 8 - 6 * light;
+
+/** Camera lens-to-sensor distance, mm, for a focusing-ring turn p (0 … 100 %): 50 … 62.5 mm. */
+export const ringToV = (p: number): number => CAM_F + (12.5 * p) / 100;
+
+/** Focal length, mm, from an object distance d (metres, Infinity allowed) and the lens-to-sensor distance v (mm): F = dv/(d + v). */
+export const focalMm = (d: number, v: number): number => (Number.isFinite(d) ? (d * 1000 * v) / (d * 1000 + v) : v);
+
+/** Diameter, mm, of the blur spot on a sensor (or retina) at s behind a lens of aperture a (mm) when the sharp image is at i: a·|s − i|/i. */
+export const blurMm = (a: number, i: number, s: number): number => (a * Math.abs(s - i)) / i;
+
+/** Blur spot on the retina, mm, of an eye with lens-to-retina v mm and a pupil p mm looking at an object d metres away (the eye focuses as well as it can). */
+export const eyeBlur = (d: number, v: number, p = 4): number => blurMm(p, imageMm(d, eyePower(d, v)), v);
+
+/** Largest blur spot, mm, that still looks sharp (about one minute of arc on the retina). */
+export const SHARP_MM = 0.006;

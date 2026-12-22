@@ -48,14 +48,15 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
   },
 };
 
-const W = 900, H = 420, RX = 300, RY = 220, CX = 480;
+const W = 900, H = 420, RX = 300, RY = 200, CX = 480;
+const RAND = Array.from({ length: 24 }, (_, i) => (i * 2.39996) % (2 * Math.PI)), RANK = Array.from({ length: 24 }, (_, i) => ((i * 7) % 24 + 0.5) / 24);
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Үстелдегі ине, компас және магнит (жоғарыдан көрініс)', rod: 'Зат', way: 'Үйкеу тәсілі', ways: { one: 'Бір бағытта', both: 'Ары-бері' }, s1: '1 рет үйкеу', s5: '5 рет үйкеу', drop: 'Еденге түсіру', fresh: 'Жаңа зат', a: 'Ауытқу бұрышы α', need: 'Бұрышты жазыңыз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. α = ${v}°.`, n: 'Үйкеу саны', knocks: 'Түсірілді', big: 'Компас (ұлғайтылған)', col: { n: '№', r: 'Зат', w: 'Тәсіл', s: 'Үйкеу саны', k: 'Түсірілді', a: 'α, °', ch: 'Тексеру' }, chart: 'Ауытқу бұрышының үйкеу санына тәуелділігі', north: 'Солтүстік', cm: '5 см' },
-      { scene: 'A needle, a compass and a magnet on a table (view from above)', rod: 'Rod', way: 'Way of stroking', ways: { one: 'In one direction', both: 'Back and forth' }, s1: 'Stroke once', s5: 'Stroke 5 times', drop: 'Drop on the floor', fresh: 'New rod', a: 'Deflection α', need: 'Enter the angle.', ok: 'Correct!', bad: (v: string) => `Wrong. α = ${v}°.`, n: 'Strokes', knocks: 'Dropped', big: 'Compass (close-up)', col: { n: 'No.', r: 'Rod', w: 'Way', s: 'Strokes', k: 'Dropped', a: 'α, °', ch: 'Check' }, chart: 'Deflection against the number of strokes', north: 'North', cm: '5 cm' },
+      { scene: 'Үстелдегі ине, компас және магнит (жоғарыдан көрініс)', rod: 'Зат', way: 'Үйкеу тәсілі', ways: { one: 'Бір бағытта', both: 'Ары-бері' }, s1: '1 рет үйкеу', s5: '5 рет үйкеу', drop: 'Еденге түсіру', fresh: 'Жаңа зат', a: 'Ауытқу бұрышы α', need: 'Бұрышты жазыңыз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. α = ${v}°.`, n: 'Үйкеу саны', knocks: 'Түсірілді', big: 'Компас (ұлғайтылған)', col: { n: '№', r: 'Зат', w: 'Тәсіл', s: 'Үйкеу саны', k: 'Түсірілді', a: 'α, °', ch: 'Тексеру' }, chart: 'Ауытқу бұрышының үйкеу санына тәуелділігі', north: 'Солтүстік', cm: '5 см', dom: 'Заттағы домендер (ұлғайтылған)', noDom: 'Мыста домендер жоқ: ол магниттелмейді' },
+      { scene: 'A needle, a compass and a magnet on a table (view from above)', rod: 'Rod', way: 'Way of stroking', ways: { one: 'In one direction', both: 'Back and forth' }, s1: 'Stroke once', s5: 'Stroke 5 times', drop: 'Drop on the floor', fresh: 'New rod', a: 'Deflection α', need: 'Enter the angle.', ok: 'Correct!', bad: (v: string) => `Wrong. α = ${v}°.`, n: 'Strokes', knocks: 'Dropped', big: 'Compass (close-up)', col: { n: 'No.', r: 'Rod', w: 'Way', s: 'Strokes', k: 'Dropped', a: 'α, °', ch: 'Check' }, chart: 'Deflection against the number of strokes', north: 'North', cm: '5 cm', dom: 'Domains in the rod (close-up)', noDom: 'Copper has no domains: it is not magnetised' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -116,6 +117,16 @@ export default kit.defineLab({
       kit.txt(ctx, S.cm, (RX + CX) / 2, RY + 84, { size: 11, color: D.mute });
       kit.arrow(ctx, 590, 130, 590, 80, D.mute, 2); kit.txt(ctx, S.north, 590, 144, { size: 11, color: D.mute });
       kit.txt(ctx, `${S.n}: ${n}    ${S.knocks}: ${knocks}`, 40, 84, { size: 13, align: 'left' });
+      // a close-up of the domains in the rod: the share lined up follows the kept magnetisation
+      const near = t >= 0, sat = rod().mSat, f = sat > 0 ? kit.clamp(near ? Math.max(Math.abs(m()) / sat, 0.85 * (1 - Math.exp(-(n + 1) / rod().n0))) : Math.abs(m()) / sat, 0, 1) : 0;
+      kit.box(ctx, 40, 300, 330, 78, '#fff', D.rule, 6);
+      kit.txt(ctx, S.dom, 50, 312, { size: 11, align: 'left', color: D.mute });
+      if (sat === 0) kit.txt(ctx, S.noDom, 205, 344, { size: 12, color: D.mute });
+      else for (let i = 0; i < 24; i++) {
+        const gx = 62 + (i % 12) * 25, gy = 334 + Math.floor(i / 12) * 26, lined = RANK[i] < f, ang = lined ? Math.PI : RAND[i];
+        kit.box(ctx, gx - 11, gy - 11, 22, 22, lined ? '#e7ecfb' : '#f5f6f8', D.rule, 2);
+        kit.arrow(ctx, gx - Math.cos(ang) * 8, gy - Math.sin(ang) * 8, gx + Math.cos(ang) * 8, gy + Math.sin(ang) * 8, lined ? D.ac : D.mute, 1.6, 6);
+      }
       kit.txt(ctx, S.big, 765, 30, { size: 12, color: D.mute });
       compass(ctx, 765, 160, 105, needle, { dial: true });
     });

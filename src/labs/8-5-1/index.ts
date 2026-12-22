@@ -1,6 +1,7 @@
 /** 8.5-1 Build a circuit from the diagram by joining terminals with wires, then measure the current and the voltage. */
 import * as kit from '../../kit';
 import * as B from '../_lib/B-circuit';
+import * as J from '../_lib/QA-J';
 import { CELL, operate, checkCircuit, type Terminal, type Wire } from './physics';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
@@ -48,10 +49,11 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 
 const W = 900, H = 500;
 const SA: B.Scale = { max: 0.6, minor: 0.02, major: 0.1 }, SV: B.Scale = { max: 6, minor: 0.2, major: 1 };
-const MA: B.MeterGeo = { x: 480, y: 14, w: 200, h: 160 }, MV: B.MeterGeo = { x: 690, y: 14, w: 200, h: 160 };
+const MA: B.MeterGeo = { x: 330, y: 262, w: 184, h: 156 }, MV: B.MeterGeo = { x: 690, y: 262, w: 184, h: 156 };
+const TY = MA.y + MA.h - 13; // meter terminals
 const TP: Record<Terminal, B.Pt> = {
-  'bat+': [62, 372], 'bat-': [148, 372], key1: [234, 424], key2: [316, 424], lamp1: [405, 436], lamp2: [455, 436],
-  'A+': [504, 161], 'A-': [656, 161], 'V+': [714, 161], 'V-': [866, 161],
+  'bat+': [52, 380], 'bat-': [140, 380], key1: [206, 424], key2: [286, 424], lamp1: [566, 436], lamp2: [626, 436],
+  'A+': [MA.x + 24, TY], 'A-': [MA.x + MA.w - 24, TY], 'V+': [MV.x + 24, TY], 'V-': [MV.x + MV.w - 24, TY],
 };
 const WIRE_COLORS = ['#d64535', '#1d2bd8', '#14110f', '#2f8a4a', '#d9822b', '#7a4fc2'];
 const ANSWER: Wire[] = [['bat+', 'key1'], ['key2', 'A+'], ['A-', 'lamp1'], ['lamp2', 'bat-'], ['V+', 'lamp1'], ['V-', 'lamp2']];
@@ -60,8 +62,8 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Үстелде ток көзі, кілт, шам, амперметр және вольтметр; сол жақ жоғарыда тізбек сұлбасы', cells: 'Ток көзі', cell: (n: number) => `${n} элемент, ${c.n(n * CELL, 1)} В`, key: 'Кілтті тұйықтау', keyOff: 'Кілтті ажырату', undo: 'Соңғы сымды алу', clear: 'Барлық сымды алу', auto: 'Сұлба бойынша жалғау', I: 'Амперметр көрсетуі I', U: 'Вольтметр көрсетуі U', zoom: 'Ұлғайтқыш', diagram: 'Сұлба', ok: 'Дұрыс!', bad: (i: string, u: string) => `Қате. I = ${i} А, U = ${u} В.`, need: 'Тізбекті дұрыс құрастырып, кілтті тұйықтаңыз және екі көрсетуді де енгізіңіз.', st: { ok: 'Тізбек дұрыс құрастырылды.', open: 'Тізбек тұйықталмаған.', short: 'Қысқа тұйықталу! Ток көзінің полюстерін тікелей жалғауға болмайды.', wrong: 'Бұл сұлбадағы тізбек емес. Сымдарды тексеріңіз.', amp: 'Амперметр кері қосылған: «+» қысқышын ток көзінің «+» жағына жалғаңыз.', volt: 'Вольтметр кері қосылған: қысқыштарын ауыстырыңыз.', nov: 'Вольтметрді шамға параллель қосыңыз.' }, pick: 'Екінші қысқышты таңдаңыз.', col: { n: '№', E: 'Ток көзі, В', I: 'I, А', U: 'U, В', ch: 'Тексеру' }, bat: 'Батарея', lampL: 'Шам' },
-      { scene: 'On the bench: a power source, a switch, a lamp, an ammeter and a voltmeter; the circuit diagram at the top left', cells: 'Power source', cell: (n: number) => `${n} cell${n > 1 ? 's' : ''}, ${c.n(n * CELL, 1)} V`, key: 'Close the switch', keyOff: 'Open the switch', undo: 'Remove the last wire', clear: 'Remove all wires', auto: 'Connect as in the diagram', I: 'Ammeter reading I', U: 'Voltmeter reading U', zoom: 'Magnifier', diagram: 'Diagram', ok: 'Correct!', bad: (i: string, u: string) => `Wrong. I = ${i} A, U = ${u} V.`, need: 'Build the circuit correctly, close the switch and enter both readings.', st: { ok: 'The circuit is built correctly.', open: 'The circuit is not closed.', short: 'Short circuit! Never join the terminals of the source directly.', wrong: 'This is not the circuit in the diagram. Check the wires.', amp: 'The ammeter is the wrong way round: join its "+" to the "+" side of the source.', volt: 'The voltmeter is the wrong way round: swap its wires.', nov: 'Connect the voltmeter in parallel with the lamp.' }, pick: 'Now choose the second terminal.', col: { n: 'No.', E: 'Source, V', I: 'I, A', U: 'U, V', ch: 'Check' }, bat: 'Battery', lampL: 'Lamp' },
+      { scene: 'Үстелде ток көзі, кілт, шам, амперметр және вольтметр; сол жақ жоғарыда тізбек сұлбасы', cells: 'Ток көзі', cell: (n: number) => `${n} элемент, ${c.n(n * CELL, 1)} В`, key: 'Кілтті тұйықтау', keyOff: 'Кілтті ажырату', undo: 'Соңғы сымды алу', clear: 'Барлық сымды алу', auto: 'Сұлба бойынша жалғау', I: 'Амперметр көрсетуі I', U: 'Вольтметр көрсетуі U', zoom: 'Ұлғайтқыш', diagram: 'Сұлба', check: 'Тізбекті тексеру', c1: 'Ток көзі, кілт, амперметр, шам — бір тұйық тізбек', c2: 'Амперметрдің «+» қысқышы «+» жақта', c3: 'Вольтметр шамға параллель, «+» қысқышы дұрыс', c4: 'Кілт тұйықталған', ok: 'Дұрыс!', bad: (i: string, u: string) => `Қате. I = ${i} А, U = ${u} В.`, need: 'Тізбекті дұрыс құрастырып, кілтті тұйықтаңыз және екі көрсетуді де енгізіңіз.', st: { ok: 'Тізбек дұрыс құрастырылды.', open: 'Тізбек тұйықталмаған.', short: 'Қысқа тұйықталу! Ток көзінің полюстерін тікелей жалғауға болмайды.', wrong: 'Бұл сұлбадағы тізбек емес. Сымдарды тексеріңіз.', amp: 'Амперметр кері қосылған: «+» қысқышын ток көзінің «+» жағына жалғаңыз.', volt: 'Вольтметр кері қосылған: қысқыштарын ауыстырыңыз.', nov: 'Вольтметрді шамға параллель қосыңыз.' }, pick: 'Екінші қысқышты таңдаңыз.', col: { n: '№', E: 'Ток көзі, В', I: 'I, А', U: 'U, В', ch: 'Тексеру' }, bat: 'Батарея', lampL: 'Шам' },
+      { scene: 'On the bench: a power source, a switch, a lamp, an ammeter and a voltmeter; the circuit diagram at the top left', cells: 'Power source', cell: (n: number) => `${n} cell${n > 1 ? 's' : ''}, ${c.n(n * CELL, 1)} V`, key: 'Close the switch', keyOff: 'Open the switch', undo: 'Remove the last wire', clear: 'Remove all wires', auto: 'Connect as in the diagram', I: 'Ammeter reading I', U: 'Voltmeter reading U', zoom: 'Magnifier', diagram: 'Diagram', check: 'Circuit check', c1: 'Source, switch, ammeter and lamp in one loop', c2: 'Ammeter “+” towards the “+” of the source', c3: 'Voltmeter across the lamp, “+” the right way', c4: 'The switch is closed', ok: 'Correct!', bad: (i: string, u: string) => `Wrong. I = ${i} A, U = ${u} V.`, need: 'Build the circuit correctly, close the switch and enter both readings.', st: { ok: 'The circuit is built correctly.', open: 'The circuit is not closed.', short: 'Short circuit! Never join the terminals of the source directly.', wrong: 'This is not the circuit in the diagram. Check the wires.', amp: 'The ammeter is the wrong way round: join its "+" to the "+" side of the source.', volt: 'The voltmeter is the wrong way round: swap its wires.', nov: 'Connect the voltmeter in parallel with the lamp.' }, pick: 'Now choose the second terminal.', col: { n: 'No.', E: 'Source, V', I: 'I, A', U: 'U, V', ch: 'Check' }, bat: 'Battery', lampL: 'Lamp' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -108,7 +110,7 @@ export default kit.defineLab({
     st.canvas.addEventListener('pointerdown', (e) => {
       const [x, y] = st.point(e);
       const t = (Object.keys(TP) as Terminal[]).find((k) => Math.hypot(TP[k][0] - x, TP[k][1] - y) < 14);
-      if (!t) { if (x > 240 && x < 330 && y > 380 && y < 460) keyB.click(); return; }
+      if (!t) { if (x > 190 && x < 304 && y > 380 && y < 460) keyB.click(); return; }
       if (!sel) { sel = t; c.msg.say(S.pick); return; }
       if (sel !== t) { wires.push([sel, t]); changed(); }
       sel = null;
@@ -127,43 +129,49 @@ export default kit.defineLab({
       B.node(ctx, 230, 75); B.node(ctx, 230, 155);
     };
     const wireDraw = (w: Wire, i: number) => {
-      const [a, b] = [TP[w[0]], TP[w[1]]], mx = (a[0] + b[0]) / 2, my = Math.max(a[1], b[1]) + 46;
-      ctx.strokeStyle = WIRE_COLORS[i % WIRE_COLORS.length]; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(mx, Math.min(my, H - 8), b[0], b[1]); ctx.stroke();
+      // a wire lies on the bench: it sags from one terminal to the other
+      const [a, b] = [TP[w[0]], TP[w[1]]], mx = (a[0] + b[0]) / 2, my = Math.min(H - 10, Math.max(a[1], b[1]) + 30 + 0.12 * Math.abs(b[0] - a[0]));
+      ctx.strokeStyle = WIRE_COLORS[i % WIRE_COLORS.length]; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(mx, my, b[0], b[1]); ctx.stroke();
     };
     c.loop((dt) => {
       shownI += (I() - shownI) * Math.min(1, dt * 6); shownU += (U() - shownU) * Math.min(1, dt * 6);
       st.begin();
       kit.box(ctx, 0, 462, W, 38, D.table, null, 0);
+      wires.forEach(wireDraw); // wires lie on the bench, behind the instruments
       diagram();
       // battery
-      kit.box(ctx, 34, 380, 140, 70, '#3f6fb5', D.ink, 6);
-      kit.txt(ctx, S.bat, 104, 404, { size: 12, color: '#fff', weight: 600 });
-      kit.txt(ctx, `${c.n(n * CELL, 1)} ${c.t('В', 'V')}`, 104, 426, { size: 13, color: '#fff', weight: 600 });
-      kit.txt(ctx, '+', 62, 392, { size: 14, weight: 700, color: '#ffd0c8' }); kit.txt(ctx, '−', 148, 392, { size: 14, weight: 700, color: '#fff' });
+      kit.box(ctx, 24, 388, 144, 66, '#3f6fb5', D.ink, 6);
+      kit.txt(ctx, S.bat, 96, 410, { size: 12, color: '#fff', weight: 600 });
+      kit.txt(ctx, `${c.n(n * CELL, 1)} ${c.t('В', 'V')}`, 96, 432, { size: 13, color: '#fff', weight: 600 });
+      kit.txt(ctx, '+', 52, 398, { size: 14, weight: 700, color: '#ffd0c8' }); kit.txt(ctx, '−', 140, 398, { size: 14, weight: 700, color: '#fff' });
       // switch
-      kit.box(ctx, 220, 432, 110, 26, D.wood, D.woodDark, 4);
-      kit.line(ctx, 234, 420, closed ? 312 : 300, closed ? 420 : 386, D.metalDark, 4);
-      kit.box(ctx, 304, 420, 16, 6, D.metalDark, null, 1);
-      kit.txt(ctx, 'K', 275, 474, { size: 12, color: D.mute });
+      kit.box(ctx, 192, 432, 110, 26, D.wood, D.woodDark, 4);
+      kit.line(ctx, 206, 420, closed ? 284 : 272, closed ? 420 : 386, D.metalDark, 4);
+      kit.box(ctx, 276, 420, 16, 6, D.metalDark, null, 1);
+      kit.txt(ctx, 'K', 247, 474, { size: 12, color: D.mute });
       // lamp
-      kit.box(ctx, 396, 440, 68, 20, D.wood, D.woodDark, 4);
-      B.bulb(ctx, 430, 440, live() ? operate(n).U / 4 : 0);
-      kit.txt(ctx, S.lampL, 430, 474, { size: 12, color: D.mute });
-      // meters and magnifiers
-      B.meter(ctx, MA, shownI, SA, { letter: 'A', unit: c.t('А', 'A'), lang: c.lang });
-      B.meter(ctx, MV, shownU, SV, { letter: 'V', unit: c.t('В', 'V'), lang: c.lang });
-      kit.inset(ctx, B.needleSpot(MA, shownI, SA), [316, 14, 154, 82], () => B.meter(ctx, MA, shownI, SA, { letter: 'A', lang: c.lang }), `${S.zoom}: A`);
-      kit.inset(ctx, B.needleSpot(MV, shownU, SV), [316, 104, 154, 82], () => B.meter(ctx, MV, shownU, SV, { letter: 'V', lang: c.lang }), `${S.zoom}: V`);
+      kit.box(ctx, 556, 440, 80, 20, D.wood, D.woodDark, 4);
+      B.bulb(ctx, 596, 440, live() ? operate(n).U / 4 : 0);
+      kit.txt(ctx, S.lampL, 596, 474, { size: 12, color: D.mute });
+      // meters on the bench and their magnifiers (captions above the boxes)
+      J.meterZ(ctx, MA, shownI, SA, { letter: 'A', unit: c.t('А', 'A'), lang: c.lang }, [318, 32, 190, 84], `${S.zoom}: A`);
+      J.meterZ(ctx, MV, shownU, SV, { letter: 'V', unit: c.t('В', 'V'), lang: c.lang }, [318, 150, 190, 84], `${S.zoom}: V`);
       // terminals and wires
-      wires.forEach(wireDraw);
       for (const k of Object.keys(TP) as Terminal[]) {
         const [x, y] = TP[k];
         kit.circle(ctx, x, y, 6, '#d8b24a', D.ink, 1.5);
         if (k === sel) { ctx.strokeStyle = D.ac; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.stroke(); }
       }
-      const s = status();
-      kit.txtWrap(ctx, s.text, 685, 220, 400, { size: 14, color: s.col, align: 'center', weight: 600 });
+      // what the circuit looks like now
+      const s = status(), v = verdict();
+      J.panel(ctx, 530, 14, 358, 220, S.check);
+      kit.txtWrap(ctx, s.text, 546, 46, 326, { size: 14, color: s.col, align: 'left', weight: 600 });
+      const marks: [boolean, string][] = [[v.state === 'ok', S.c1], [v.state === 'ok' && !v.ampReversed, S.c2], [v.state === 'ok' && v.volt === 1, S.c3], [closed, S.c4]];
+      marks.forEach(([ok, t], i) => {
+        kit.txt(ctx, ok ? '✓' : '○', 552, 100 + i * 30, { size: 15, weight: 700, color: ok ? D.green : D.mute });
+        kit.txt(ctx, t, 572, 100 + i * 30, { size: 12, align: 'left', color: ok ? D.ink : D.mute });
+      });
     });
     c.msg.say(c.t('Қысқыштарды басып, сұлба бойынша тізбекті құрастырыңыз.', 'Click the terminals to build the circuit from the diagram.'));
   },

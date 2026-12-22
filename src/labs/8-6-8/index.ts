@@ -1,7 +1,8 @@
 /** 8.6-8 A DC motor: a coil between magnet poles, a commutator and brushes; speed against voltage. */
 import * as kit from '../../kit';
 import { R, SIDE, step, current, revs } from './physics';
-import { dialMeter } from '../_lib/C-magnet';
+import * as Bc from '../_lib/B-circuit';
+import { meterZ } from '../_lib/QA-J';
 
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
@@ -14,7 +15,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Коллекторы бар қозғалтқышты таңдап, кернеуді $U = 3$ В етіп қойыңыз. Рамканың айналғанын, токтың бағыты мен Ампер күштерін (жоғарыдан көрініс) бақылаңыз.',
-      'Тахометр тілі тұрақталғанда айналу жиілігін $n$ оқып, кестеге жазыңыз.',
+      'Тахометр тілі тұрақталғанда айналу жиілігін $n$ ұлғайтқыш арқылы оқып (бөлік құны $0,1$ айн/с), кестеге жазыңыз.',
       'Кернеуді $1$ В-тан $6$ В-қа дейін өзгертіп, өлшеуді қайталаңыз. Орам саны мен магнитті ауыстырып көріңіз. $n(U)$ графигін салыңыз.',
       '«Сырғанау сақиналары» (коллекторсыз) нұсқасын таңдап, рамканың неге айналмай, тербеліп тоқтайтынын түсіндіріңіз.',
     ],
@@ -35,7 +36,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Choose the motor with a commutator and set $U = 3$ V. Watch the coil turn, the direction of the current and the Ampère forces (view from above).',
-      'When the tachometer needle settles, read the speed $n$ and enter it.',
+      'When the tachometer needle settles, read the speed $n$ in the magnifier (one division is $0.1$ rev/s) and enter it.',
       'Change the voltage from $1$ V to $6$ V and repeat. Try other numbers of turns and another magnet. Plot $n(U)$.',
       'Choose "Slip rings" (no commutator) and explain why the coil only rocks and stops instead of turning.',
     ],
@@ -49,14 +50,15 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
 };
 
 const W = 900, H = 480, AX = 230, TOP = 95, BOT = 255, HW = 60, TX = 560, TY = 150, TR = 58;
+const TACH: Bc.MeterGeo = { x: 700, y: 34, w: 188, h: 150 }, AMM: Bc.MeterGeo = { x: 700, y: 318, w: 188, h: 132 };
 const NS = [50, 100, 200], BS = [0.1, 0.2, 0.4], COLS = ['#2f6fdf', '#2b8a3e', '#d9822b'];
 
 export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Магнит полюстерінің арасындағы рамка, коллектор, щеткалар, ток көзі, тахометр және амперметр', U: 'Кернеу U', N: 'Орам саны N', mag: 'Магнит', mags: ['Әлсіз (0,1 Тл)', 'Орташа (0,2 Тл)', 'Күшті (0,4 Тл)'], kind: 'Қозғалтқыш', kinds: { com: 'Коллекторы бар', ring: 'Сырғанау сақиналары (коллекторсыз)' }, push: 'Рамканы итеру', stop: 'Тоқтату', n: 'Айналу жиілігі n', need: 'Тахометр көрсетуін жазыңыз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. n = ${v} айн/с.`, ring: 'Коллекторсыз рамка айналмайды: тек тербеліп тоқтайды. Тахометр бұл жерде қажет емес.', front: 'Алдынан көрініс', top: 'Жоғарыдан көрініс', tach: 'Тахометр', amm: 'Амперметр', unit: 'айн/с', dead: 'Рамка «өлі нүктеде» тұр: күш моменті нөл. Итеріп жіберіңіз.', col: { n: '№', U: 'U, В', N: 'N', B: 'B, Тл', r: 'n, айн/с', ch: 'Тексеру' }, chart: 'Айналу жиілігінің кернеуге тәуелділігі', V: 'В', A: 'А', Nm: 'Н·м', Nn: 'Н' },
-      { scene: 'A coil between the poles of a magnet, a commutator, brushes, a power supply, a tachometer and an ammeter', U: 'Voltage U', N: 'Number of turns N', mag: 'Magnet', mags: ['Weak (0.1 T)', 'Medium (0.2 T)', 'Strong (0.4 T)'], kind: 'Motor', kinds: { com: 'With a commutator', ring: 'Slip rings (no commutator)' }, push: 'Push the coil', stop: 'Stop', n: 'Speed n', need: 'Enter the tachometer reading.', ok: 'Correct!', bad: (v: string) => `Wrong. n = ${v} rev/s.`, ring: 'Without a commutator the coil does not turn: it only rocks and stops. No need for the tachometer here.', front: 'Front view', top: 'View from above', tach: 'Tachometer', amm: 'Ammeter', unit: 'rev/s', dead: 'The coil is at the dead point: the torque is zero. Give it a push.', col: { n: 'No.', U: 'U, V', N: 'N', B: 'B, T', r: 'n, rev/s', ch: 'Check' }, chart: 'Speed of the motor against the voltage', V: 'V', A: 'A', Nm: 'N·m', Nn: 'N' },
+      { scene: 'Магнит полюстерінің арасындағы рамка, коллектор, щеткалар, ток көзі, тахометр және амперметр', U: 'Кернеу U', N: 'Орам саны N', mag: 'Магнит', mags: ['Әлсіз (0,1 Тл)', 'Орташа (0,2 Тл)', 'Күшті (0,4 Тл)'], kind: 'Қозғалтқыш', kinds: { com: 'Коллекторы бар', ring: 'Сырғанау сақиналары (коллекторсыз)' }, push: 'Рамканы итеру', stop: 'Тоқтату', n: 'Айналу жиілігі n', need: 'Тахометр көрсетуін жазыңыз.', ok: 'Дұрыс!', bad: (v: string) => `Қате. n = ${v} айн/с.`, ring: 'Коллекторсыз рамка айналмайды: тек тербеліп тоқтайды. Тахометр бұл жерде қажет емес.', front: 'Алдынан көрініс', top: 'Жоғарыдан көрініс', tach: 'Тахометр', amm: 'Амперметр', zoom: 'Ұлғайтқыш', unit: 'айн/с', dead: 'Рамка «өлі нүктеде» тұр: күш моменті нөл. Итеріп жіберіңіз.', col: { n: '№', U: 'U, В', N: 'N', B: 'B, Тл', r: 'n, айн/с', ch: 'Тексеру' }, chart: 'Айналу жиілігінің кернеуге тәуелділігі', V: 'В', A: 'А', Nm: 'Н·м', Nn: 'Н' },
+      { scene: 'A coil between the poles of a magnet, a commutator, brushes, a power supply, a tachometer and an ammeter', U: 'Voltage U', N: 'Number of turns N', mag: 'Magnet', mags: ['Weak (0.1 T)', 'Medium (0.2 T)', 'Strong (0.4 T)'], kind: 'Motor', kinds: { com: 'With a commutator', ring: 'Slip rings (no commutator)' }, push: 'Push the coil', stop: 'Stop', n: 'Speed n', need: 'Enter the tachometer reading.', ok: 'Correct!', bad: (v: string) => `Wrong. n = ${v} rev/s.`, ring: 'Without a commutator the coil does not turn: it only rocks and stops. No need for the tachometer here.', front: 'Front view', top: 'View from above', tach: 'Tachometer', amm: 'Ammeter', zoom: 'Magnifier', unit: 'rev/s', dead: 'The coil is at the dead point: the torque is zero. Give it a push.', col: { n: 'No.', U: 'U, V', N: 'N', B: 'B, T', r: 'n, rev/s', ch: 'Check' }, chart: 'Speed of the motor against the voltage', V: 'V', A: 'A', Nm: 'N·m', Nn: 'N' },
     );
     const st = c.stage(W, H, S.scene);
     const ctx = st.ctx, D = kit.COL;
@@ -74,10 +76,10 @@ export default kit.defineLab({
       if (!com) { c.msg.say(S.ring); return; }
       const a = nE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - nShow) <= 0.06;
+      const ok = Bc.readOk(a, nShow, 0.1);
       table.add({ U, N: N(), B: B(), n: a, ok });
       series[ni].points.push([U, a]); series[ni].points.sort((p, q) => p[0] - q[0]); chart.draw();
-      c.msg.say(ok ? S.ok : S.bad(c.n(nShow, 1)));
+      c.msg.say(ok ? S.ok : S.bad(c.n(kit.toDivision(nShow, 0.1), 1)));
       c.result({ U_V: U, turns: N(), B_T: B(), n_rev_s: a });
     }, 'pri');
     c.panel(c.group('', uS.el, nS.el, bS.el, kS.el), c.group('', c.acts(pushB, stopB), nE.el, c.acts(recB)));
@@ -86,7 +88,7 @@ export default kit.defineLab({
       { head: S.col.U, cell: (r) => c.n(r.U, 1) },
       { head: S.col.N, cell: (r) => String(r.N) },
       { head: S.col.B, cell: (r) => c.n(r.B, 1) },
-      { head: S.col.r, cell: (r) => c.n(r.n, 1) },
+      { head: S.col.r, cell: (r) => c.n(r.n, 2) },
       { head: S.col.ch, cell: (r) => (r.ok ? '✓' : '✗') },
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('U, В', 'U, V'), yLabel: c.t('n, айн/с', 'n, rev/s'), x: [0, 6], y: [0, 5], legend: true });
@@ -156,10 +158,10 @@ export default kit.defineLab({
       const sA = com ? Math.sign(Math.cos(th)) || 1 : 1;
       front(sA);
       topView(sA, N() * B() * Math.abs(iNow) * SIDE);
-      dialMeter(ctx, 790, 130, 85, nShow, { max: 5, minor: 0.1, major: 1, unit: S.unit, lang: c.lang, digits: 0 });
-      kit.txt(ctx, S.tach, 790, 172, { size: 12, color: D.mute });
-      dialMeter(ctx, 790, 350, 70, Math.abs(iShow), { max: 2, minor: 0.05, major: 0.5, unit: S.A, lang: c.lang });
-      kit.txt(ctx, `${S.amm}, R = ${c.n(R, 0)} ${c.t('Ом', 'Ω')}`, 790, 392, { size: 12, color: D.mute });
+      meterZ(ctx, TACH, nShow, { max: 5, minor: 0.1, major: 1 }, { letter: 'n', unit: S.unit, lang: c.lang }, [TACH.x, TACH.y + TACH.h + 26, TACH.w, 70], S.zoom);
+      Bc.meter(ctx, AMM, Math.abs(iShow), { max: 2, minor: 0.05, major: 0.5 }, { letter: 'A', unit: S.A, lang: c.lang });
+      kit.txt(ctx, S.tach, TACH.x + TACH.w / 2, TACH.y - 10, { size: 12, color: D.mute }); kit.txt(ctx, S.amm, AMM.x + AMM.w / 2, AMM.y - 10, { size: 12, color: D.mute });
+      kit.txt(ctx, `${c.t('Тізбек кедергісі', 'Circuit resistance')} R = ${c.n(R, 0)} ${c.t('Ом', 'Ω')}`, AMM.x + AMM.w / 2, AMM.y + AMM.h + 16, { size: 11, color: D.mute });
       if (w === 0 && U > 0 && com && Math.abs(Math.cos(th)) < 0.08) kit.txt(ctx, S.dead, 450, 466, { size: 12, color: D.red });
     });
     c.msg.say(c.t('Кернеуді беріп, рамканың айналуын бақылаңыз. Тахометр тілі тұрақталғанда көрсетуін жазыңыз.', 'Set the voltage and watch the coil turn. When the tachometer needle settles, enter its reading.'));
