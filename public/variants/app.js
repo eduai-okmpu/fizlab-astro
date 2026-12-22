@@ -36,7 +36,9 @@ function physics(dt) {
 }
 
 /* ---------- сцена ---------- */
-const renderer = new T.WebGLRenderer({ canvas: $('cv'), antialias: true, powerPreference: 'high-performance' });
+let renderer;
+try { renderer = new T.WebGLRenderer({ canvas: $('cv'), antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { $('hint').textContent = 'Бұл браузерде 3D (WebGL) өшірулі. Chrome немесе Safari-де ашып көріңіз.'; $('sw').hidden = true; $('sw').style.display = 'none'; throw e; }
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
 renderer.toneMapping = T.ACESFilmicToneMapping;
 const pmrem = new T.PMREMGenerator(renderer), cam = new T.PerspectiveCamera(28, 1, .1, 120);
