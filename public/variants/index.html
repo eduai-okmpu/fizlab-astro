@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>FizLab, три 3D-стиля</title>
+<meta name="claude:search" content="Three 3D design directions for a school physics lab site, shown on one live Archimedes experiment: a realistic sunlit lab, a white studio with giant red letters, and a colourful toy diorama. The viewer switches styles, drags a metal cylinder into water, watches it overflow and flies the camera to the scales.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Nunito:wght@600;700;900&family=Unbounded:wght@500;800&display=swap">
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<style>
+:root{color-scheme:light;--ink:#1c1a17;--bg:#d9d3c8;--ac:#1c1a17;--on:#fff;--chip:rgba(255,255,255,.86);--r:8px;--f:"Golos Text";--h:"Golos Text";--hw:700}
+[data-v="1"]{--ink:#121212;--bg:#f1f1f1;--ac:#e0230f;--r:0px;--h:"Unbounded";--hw:800;--chip:#fff}
+[data-v="2"]{--ink:#1d2b5c;--bg:#a9dbff;--ac:#1d2b5c;--r:24px;--f:"Nunito";--h:"Nunito";--hw:900;--chip:#fff}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 var(--f),system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px;border-radius:var(--r);background:var(--chip);padding:0 14px;white-space:nowrap}
+button[aria-pressed=true]{background:var(--ac);color:var(--on)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#fade{position:fixed;inset:0;background:var(--bg);pointer-events:none;transition:opacity .45s}
+.top{position:fixed;left:20px;right:20px;top:16px;pointer-events:none;transition:opacity .4s}
+body:not([data-view=all]) .top{opacity:0}
+h1{margin:0;font:var(--hw) clamp(26px,3.4vw,46px)/1.08 var(--h),system-ui,sans-serif;max-width:12em;text-wrap:balance}
+[data-v="1"] h1{font-size:clamp(20px,2.2vw,30px)}
+#hint{margin:6px 0 0;max-width:30em}
+.ui{position:fixed;left:0;right:0;bottom:0;padding:0 16px 14px;display:grid;gap:8px;pointer-events:none}
+.ui>*{pointer-events:auto}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;justify-content:safe center}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#fff;color:#111;border-radius:14px;padding:4px;width:100%;max-width:520px;margin:4px auto 0;font-family:"Golos Text",sans-serif}
+.sw button{border-radius:10px;background:none;font-weight:600;padding:0 4px;font-size:15px}
+.sw button[aria-pressed=true]{background:#111;color:#fff}
+@media(min-width:900px){.top{left:44px;top:36px}.ui{padding:0 44px 26px}#side{position:fixed;left:44px;bottom:100px;display:grid;gap:8px;justify-items:start}.row{justify-content:flex-start;flex-wrap:wrap;max-width:460px}.sw{margin:0 auto}}
+@media(max-width:899px){#side{display:grid;gap:8px}button{font-size:15px;padding:0 10px}.row{gap:5px}}
+@media(prefers-reduced-motion:reduce){#fade{transition:none}}
+</style></head><body data-v="0" data-view="all">
+<canvas id="cv" tabindex="0" role="slider" aria-label="Денені суға батыру" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas><div id="fade"></div>
+<div class="top"><h1>Архимед заңын зерттеу</h1><p id="hint" aria-live="polite">3D жүктелуде…</p></div>
+<div class="ui"><div id="side"><div class="row" id="liq"></div><div class="row" id="view"></div></div>
+<div class="sw" id="sw" aria-label="Стиль"><button data-i="0">1. Реализм</button><button data-i="1">2. Студия</button><button data-i="2">3. Макет</button></div></div>
+<script type="module" src="./app.js"></script>
+</body></html>
