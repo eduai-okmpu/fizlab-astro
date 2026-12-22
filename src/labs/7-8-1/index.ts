@@ -68,7 +68,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = hE.read();
       if (a === null || (apex < 0 && k() > 0) || (k() === 0 && bounces === 0)) { c.msg.say(S.need); return; }
-      const h1 = bounceHeight(h0, BALLS[bi].k, SURFACES[si].f), ok = Math.abs(a - h1) <= 1;
+      const h1 = bounceHeight(h0, BALLS[bi].k, SURFACES[si].f), ok = Math.abs(a - h1) <= 1 + kit.slack(h1);
       table.add({ b: bi, s: si, h0, h1: a, ok });
       series[bi].points.push([h0, a]); series[bi].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(h1, 0)));

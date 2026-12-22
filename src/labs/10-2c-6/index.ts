@@ -78,7 +78,7 @@ export default kit.defineLab({
       if (time < 1) { c.msg.say(S.first); return; }
       const a = eA.read(), q = eQ.read();
       if (a === null || q === null || a <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - E().A) <= 0.0005 + 1e-9 && Math.abs(q - Qread()) <= 0.0005 + 1e-9, e = q / a;
+      const ok = Math.abs(a - E().A) <= 0.0005 + 1e-9 + kit.slack(E().A) && Math.abs(q - Qread()) <= 0.0005 + 1e-9 + kit.slack(Qread()), e = q / a;
       table.add({ m: mode, t1, t2, A: a, Q: q, e, ok });
       (mode === 'pump' ? sP : sF).points.push([t1 - t2, e]); chart.draw();
       c.msg.say(ok ? S.ok(c.n(e, 2)) : S.bad(c.n(E().A, 3), c.n(Qread(), 3)));

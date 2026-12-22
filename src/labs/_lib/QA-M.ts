@@ -21,7 +21,7 @@ export function tickValues(a: number, b: number, minor: number): number[] {
 }
 
 /** Is the typed reading within half a division of the true value? */
-export const withinHalf = (typed: number, truth: number, division: number): boolean => Math.abs(typed - truth) <= division / 2 + 1e-9;
+export const withinHalf = (typed: number, truth: number, division: number): boolean => Math.abs(typed - truth) <= division / 2 + 1e-9 + ((globalThis as any).fzTol ?? 0) * Math.abs(truth);
 
 /**
  * A magnified window on a linear scale: the box dst shows `span` units of the

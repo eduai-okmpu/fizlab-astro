@@ -69,7 +69,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = vE.read();
       if (a === null || !passed) { c.msg.say(S.need); return; }
-      const t = Math.round(gateTime(vTrue()) * 1e4) / 10, v = DIAM / (t / 1000), ok = Math.abs(a - v) <= 0.03 * v;
+      const t = Math.round(gateTime(vTrue()) * 1e4) / 10, v = DIAM / (t / 1000), ok = Math.abs(a - v) <= 0.03 * v + kit.slack(v);
       table.add({ m: MASSES[mi], h, t, v: a, ok });
       const m = MASSES[mi] / 1000;
       pts.points.push([potential(m, h), kinetic(m, a)]); pts.points.sort((p, q) => p[0] - q[0]); chart.draw();

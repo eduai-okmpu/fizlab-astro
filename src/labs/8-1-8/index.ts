@@ -76,7 +76,7 @@ export default kit.defineLab({
       if (a === null || b === null || f === null) { c.msg.say(S.need); return; }
       if (Math.abs(t - sample().t) > 0.05) { c.msg.say(S.wait); return; }
       const T0 = sample().t;
-      const ok = withinHalf(a, T0, TC.minor) && Math.abs(b - toKelvin(T0)) <= 1.5 && Math.abs(f - toFahrenheit(T0)) <= 2;
+      const ok = withinHalf(a, T0, TC.minor) && Math.abs(b - toKelvin(T0)) <= 1.5 + kit.slack(toKelvin(T0)) && Math.abs(f - toFahrenheit(T0)) <= 2 + kit.slack(toFahrenheit(T0));
       table.add({ s: si, t: a, T: b, F: f, ok });
       sK.points.push([a, b]); sF.points.push([a, f]); chart.draw();
       open = true;

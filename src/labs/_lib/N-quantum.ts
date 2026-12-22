@@ -37,7 +37,7 @@ export function fitOrigin(pts: [number, number][]): number {
 }
 
 /** Whether a reading is within half a scale division of the true value. */
-export const withinHalf = (read: number, truth: number, div: number): boolean => Math.abs(read - truth) <= div / 2 + 1e-9;
+export const withinHalf = (read: number, truth: number, div: number): boolean => Math.abs(read - truth) <= div / 2 + 1e-9 + ((globalThis as any).fzTol ?? 0) * Math.abs(truth);
 
 /** A digital display: dark window with green digits, a caption under it. */
 export function lcd(c: C2, x: number, y: number, w: number, text: string, caption = '', o: { size?: number; h?: number; color?: string } = {}) {

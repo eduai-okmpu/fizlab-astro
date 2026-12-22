@@ -77,7 +77,7 @@ export default kit.defineLab({
       const v = pE.read();
       if (v === null) { c.msg.say(S.need); return; }
       if (!isSteady()) { c.msg.say(S.wait); return; }
-      const to = tOut(), pt = thermalPower(q, T_IN, to) / 1e6, ok = Math.abs(v - pt) <= 0.03 * pt + 0.02;
+      const to = tOut(), pt = thermalPower(q, T_IN, to) / 1e6, ok = Math.abs(v - pt) <= 0.03 * pt + 0.02 + kit.slack(pt);
       table.add({ m: mi, x, q, to, p: v, pt, ok });
       dots.points.push([x * 100, v]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(pt, 2)));

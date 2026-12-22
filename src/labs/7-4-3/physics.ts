@@ -17,4 +17,4 @@ export const apparent = (level: number, eye: number, k: number): number => eye +
 export const parallax = (level: number, eye: number, k: number): number => apparent(level, eye, k) - level;
 
 /** A reading is correct when the eye was level and the reading is within half a division. */
-export const readingOk = (read: number, level: number, c: number): boolean => Math.abs(read - level) <= c / 2 + 1e-9;
+export const readingOk = (read: number, level: number, c: number): boolean => Math.abs(read - level) <= c / 2 + 1e-9 + ((globalThis as any).fzTol ?? 0) * Math.abs(level);

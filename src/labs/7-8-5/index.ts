@@ -91,7 +91,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = eE.read();
       if (a === null || !ran) { c.msg.say(T.need); return; }
-      const e = efficiency(chain().usefulJ, chain().inJ), ok = Math.abs(a - e) <= 1;
+      const e = efficiency(chain().usefulJ, chain().inJ), ok = Math.abs(a - e) <= 1 + kit.slack(e);
       table.add({ c: ci, r: score(chain(), answers), e: a, ok });
       c.msg.say(ok ? T.ok : T.bad(c.n(e, 0)));
       c.result({ chain: chain().key, stagesRight: score(chain(), answers), eta: a });

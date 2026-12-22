@@ -80,7 +80,7 @@ export default kit.defineLab({
       if (tx === null) { c.msg.say(S.none); return; }
       const x = xE.read();
       if (x === null || x <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(x - tx) <= 0.5 + 1e-9, lam = lambdaFrom(x, L * 10, k, N());
+      const ok = Math.abs(x - tx) <= 0.5 + 1e-9 + kit.slack(tx), lam = lambdaFrom(x, L * 10, k, N());
       table.add({ li, N: N(), L: L * 10, k, x, ok });
       series[li].points.push([k * N(), sinFrom(x, L * 10)]); series[li].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok(c.n(lam, 0)) : S.bad(c.n(tx, 1)));

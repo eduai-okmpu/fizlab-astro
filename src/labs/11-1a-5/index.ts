@@ -86,14 +86,14 @@ export default kit.defineLab({
       if (mode === 'phase') {
         me = aE.read(); th = resultant(A1, A2, rad(dp));
         if (me === null || me < 0) { c.msg.say(S.needA); return; }
-        ok = Math.abs(me - th) <= 0.1;
+        ok = Math.abs(me - th) <= 0.1 + kit.slack(th);
         pA.points.push([dp, me]); pA.points.sort((p, q) => p[0] - q[0]);
         cA.points = []; for (let d = 0; d <= 360; d += 5) cA.points.push([d, resultant(A1, A2, rad(d))]);
         chartA.draw();
       } else {
         me = tE.read(); th = beatPeriod(f1, f2);
         if (me === null || me <= 0 || !Number.isFinite(th)) { c.msg.say(S.needT); return; }
-        ok = Math.abs(me - th) <= Math.max(0.02, 0.05 * th);
+        ok = Math.abs(me - th) <= Math.max(0.02, 0.05 * th) + kit.slack(th);
         pB.points.push([Math.abs(f1 - f2), 1 / me]); pB.points.sort((p, q) => p[0] - q[0]);
         chartB.draw();
       }

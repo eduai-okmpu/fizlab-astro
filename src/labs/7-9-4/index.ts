@@ -64,7 +64,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = fE.read();
       if (a === null) { c.msg.say(T.need); return; }
-      const F = holdForce(LOADS[mi], l), ok = Math.abs(a - F) <= Math.max(0.03 * F, 0.03);
+      const F = holdForce(LOADS[mi], l), ok = Math.abs(a - F) <= Math.max(0.03 * F, 0.03) + kit.slack(F);
       table.add({ m: LOADS[mi], l, F: a, ok });
       series[mi].points.push([l / 100, a]); series[mi].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? T.ok : T.bad(c.n(F, 2)));

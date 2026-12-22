@@ -72,7 +72,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = hE.read(), b = vE.read();
       if (a === null || b === null || running || !started) { c.msg.say(S.need); return; }
-      const ht = height(s.x), vt = Math.abs(s.vs), ok = Math.abs(a - ht) <= 0.05 + 1e-9 && Math.abs(b - vt) <= 0.06;
+      const ht = height(s.x), vt = Math.abs(s.vs), ok = Math.abs(a - ht) <= 0.05 + 1e-9 + kit.slack(ht) && Math.abs(b - vt) <= 0.06 + kit.slack(vt);
       table.add({ m, mi, h: a, v: b, ok });
       sEp.points.push([a, potential(m, a)]); sEk.points.push([a, kinetic(m, b)]); sE.points.push([a, potential(m, a) + kinetic(m, b)]);
       for (const q of [sEp, sEk, sE]) q.points.sort((p, r) => p[0] - r[0]);

@@ -1,5 +1,6 @@
 // @ts-nocheck
 /** 10.2 Molecular physics, gases, thermodynamics, liquids and solids. */
+import { as } from '../kit3d/names';
 import * as A1 from '../labs/10-2a-1/physics';
 import * as A2 from '../labs/10-2a-2/physics';
 import * as C3 from '../labs/10-2c-3/physics';
@@ -11,7 +12,7 @@ const { PI, sin, cos, min, max, abs, sqrt } = Math;
 const L_ = (k) => k.t('л', 'L'), KP = (k) => k.t('кПа', 'kPa'), KE = (k) => k.t('К', 'K'), CC = '°C';
 const tri = (x) => { const q = ((x % 2) + 2) % 2; return q < 1 ? q : 2 - q; };
 /** Glass box with molecules taken from the lab's own simulation. */
-const box = (k, x, w, h, d, n, color, y0 = .22) => { const G = k.group(x, y0, 0); k.box(w + .2, .14, d + .2, k.m.dark, 0, -.08, 0, G); const gl = k.box(w, h, d, k.glassMat('#e6f1ee', .05, .5), 0, h / 2, 0, G, .02); for (const a of [-1, 1]) for (const b of [-1, 1]) k.box(.05, h, .05, k.m.steel, a * w / 2, h / 2, b * d / 2, G, 0); const D = k.dots(n, k.std({ color, roughness: .25 }), G, 12); const zs = Array.from({ length: n }, (_, i) => (i * .618) % 1 * 2); return { G, gl, set(ps, W, H, dt, sp = 1) { for (let i = 0; i < n; i++) { const p = ps[i]; if (!p) { D.set(i, 0, -9, 0, 0); continue; } zs[i] += p.vz * dt * .0012 * sp; const v = Math.hypot(p.vx, p.vy, p.vz); D.set(i, (p.x / W - .5) * (w - .1), (1 - p.y / H) * (h - .1) + .05, (tri(zs[i]) - .5) * (d - .12), .05, v ? k.heat(v) : undefined); } D.flush(); } }; };
+const box = as('vessel', (k, x, w, h, d, n, color, y0 = .22) => { const G = k.group(x, y0, 0); k.box(w + .2, .14, d + .2, k.m.dark, 0, -.08, 0, G); const gl = k.box(w, h, d, k.glassMat('#e6f1ee', .05, .5), 0, h / 2, 0, G, .02); for (const a of [-1, 1]) for (const b of [-1, 1]) k.box(.05, h, .05, k.m.steel, a * w / 2, h / 2, b * d / 2, G, 0); const D = k.dots(n, k.std({ color, roughness: .25 }), G, 12); const zs = Array.from({ length: n }, (_, i) => (i * .618) % 1 * 2); return { G, gl, set(ps, W, H, dt, sp = 1) { for (let i = 0; i < n; i++) { const p = ps[i]; if (!p) { D.set(i, 0, -9, 0, 0); continue; } zs[i] += p.vz * dt * .0012 * sp; const v = Math.hypot(p.vx, p.vy, p.vz); D.set(i, (p.x / W - .5) * (w - .1), (1 - p.y / H) * (h - .1) + .05, (tri(zs[i]) - .5) * (d - .12), .05, v ? k.heat(v) : undefined); } D.flush(); } }; });
 const heat = (k) => { const c = new k.T.Color(), a = new k.T.Color('#2f6fdf'), m = new k.T.Color('#e9b23a'), b = new k.T.Color('#e0230f'); let top = 1200; k.heat = (v) => { const q = min(1, v / top); return q < .5 ? c.copy(a).lerp(m, q * 2) : c.copy(m).lerp(b, q * 2 - 1); }; return (v) => { top = v; }; };
 const shot = (k) => k.dots(1, k.m.steel);
 

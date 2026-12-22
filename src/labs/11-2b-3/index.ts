@@ -78,7 +78,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const d = dE.read(), f = fE.read(), dt = L - CAND, ft = Sx - L;
       if (d === null || f === null || d <= 0 || f <= 0) { c.msg.say(S.need); return; }
-      const read = Math.abs(d - dt) <= 0.5 + 1e-9 && Math.abs(f - ft) <= 0.5 + 1e-9, sh = sharp(imageDist(dt, F()), ft);
+      const read = Math.abs(d - dt) <= 0.5 + 1e-9 + kit.slack(dt) && Math.abs(f - ft) <= 0.5 + 1e-9 + kit.slack(ft), sh = sharp(imageDist(dt, F()), ft);
       table.add({ li, d, f, ok: read && sh });
       series[li].points.push([100 / d, 100 / f]); chart.draw();
       c.msg.say(!sh ? S.blurry : read ? S.ok(c.n(focal(d, f), 1)) : S.bad(c.n(dt, 1), c.n(ft, 1)));

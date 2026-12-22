@@ -69,7 +69,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = pE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const p = mmHgAt(h), ok = Math.abs(a - p) <= 3;
+      const p = mmHgAt(h), ok = Math.abs(a - p) <= 3 + kit.slack(p);
       table.add({ h, p: a, ok });
       meas.points.push([h, a]); meas.points.sort((x, y) => x[0] - y[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(p, 0)));

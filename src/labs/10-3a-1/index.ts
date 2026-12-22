@@ -76,7 +76,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = rE.read(), f = fE.read();
       if (a === null || f === null || a <= 0) { c.msg.say(S.need); return; }
-      const Ft = Math.abs(F()), ok = Math.abs(a - r) <= 0.05 + 1e-9 && Math.abs(Math.abs(f) - Ft) <= 0.01 * Ft;
+      const Ft = Math.abs(F()), ok = Math.abs(a - r) <= 0.05 + 1e-9 + kit.slack(r) && Math.abs(Math.abs(f) - Ft) <= 0.01 * Ft;
       table.add({ m: mi, q1, q2, r: a, F: Math.abs(f), ok });
       series[mi].points.push([1e4 / (a * a), Math.abs(f)]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(r, 1), c.n(Ft, sig3(Ft))));

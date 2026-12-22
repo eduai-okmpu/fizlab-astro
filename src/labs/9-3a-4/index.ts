@@ -74,7 +74,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = vE.read();
       if (a === null || !done) { c.msg.say(S.need); return; }
-      const vt = portions(DRY + m, m, u, n) / 1000, ok = Math.abs(a - vt) <= 0.05 + 1e-9;
+      const vt = portions(DRY + m, m, u, n) / 1000, ok = Math.abs(a - vt) <= 0.05 + 1e-9 + kit.slack(vt);
       table.add({ m, u, n, v: a, ok });
       (n === 1 ? s1 : sN).points.push([m / (DRY + m), (a * 1000) / u]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(vt, 2)));

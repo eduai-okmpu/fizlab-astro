@@ -87,7 +87,7 @@ export default kit.defineLab({
       const a = u1E.read(), b = u2E.read();
       if (a === null || b === null) { c.msg.say(S.need); return; }
       if (v1 <= v2) { c.msg.say(S.never); return; }
-      const [t1, t2] = after(kind, m1, v1, m2, v2), ok = Math.abs(a - t1) <= 0.011 && Math.abs(b - t2) <= 0.011;
+      const [t1, t2] = after(kind, m1, v1, m2, v2), ok = Math.abs(a - t1) <= 0.011 + kit.slack(t1) && Math.abs(b - t2) <= 0.011 + kit.slack(t2);
       table.add({ k: kind, m1, m2, v1, v2, a, b, ok });
       c.msg.say(ok ? S.ok : S.bad(c.n(t1, 2), c.n(t2, 2)));
       c.result({ kind, m1, m2, v1, v2, u1: a, u2: b });

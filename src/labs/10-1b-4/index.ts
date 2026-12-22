@@ -73,7 +73,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const t = tE.read();
       if (state !== 'done' || t === null || t <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(t - tRead()) <= 0.006, r = RADII[ri], w = omega(period(t, N));
+      const ok = Math.abs(t - tRead()) <= 0.006 + kit.slack(tRead()), r = RADII[ri], w = omega(period(t, N));
       table.add({ rpm: RPM[si], t, r, ok });
       if (!series.has(si)) series.set(si, chart.add({ name: `${si ? c.n(RPM[si], 0) : '33⅓'} ${S.u}`, color: COLORS[si], points: [], dots: true }));
       const sr = series.get(si)!; sr.points.push([r, speed(w, r)]); sr.points.sort((p, q) => p[0] - q[0]); chart.draw();

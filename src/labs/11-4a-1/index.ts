@@ -92,7 +92,7 @@ export default kit.defineLab({
       const g = eventGeom(ei), dd = DECAYS[hyp];
       const pp = pFromR(rFromSagitta(g.pos.L, sp)), pn = pFromR(rFromSagitta(g.neg.L, sn));
       const m = invMass(dd.mPos, pp, dd.mNeg, pn, (th * Math.PI) / 180);
-      const okR = Math.abs(sp - g.pos.s) <= 0.05 + 1e-9 && Math.abs(sn - g.neg.s) <= 0.05 + 1e-9 && Math.abs(th - g.open) <= 0.6;
+      const okR = Math.abs(sp - g.pos.s) <= 0.05 + 1e-9 + kit.slack(g.pos.s) && Math.abs(sn - g.neg.s) <= 0.05 + 1e-9 + kit.slack(g.neg.s) && Math.abs(th - g.open) <= 0.6 + kit.slack(g.open);
       const okH = hyp === g.e.d;
       table.add({ e: ei, sp, sn, th, pp, pn, m, h: hyp, okR, okH });
       (hyp === 'K' ? kDots : lDots).points.push([ei + 1, m]); chart.draw();

@@ -74,7 +74,7 @@ export default kit.defineLab({
       const l = lE.read();
       if (m === 0) { c.msg.say(S.zero); return; }
       if (l === null) { c.msg.say(S.need); return; }
-      const truth = (L0 + dl()) * 100, ok = Math.abs(l - truth) <= 0.05 + 1e-9;
+      const truth = (L0 + dl()) * 100, ok = Math.abs(l - truth) <= 0.05 + 1e-9 + kit.slack(truth);
       const F = (m / 1000) * G, d = l / 100 - L0, E = young(stress(F, cord().S), strain(d));
       table.add({ c: ci, m, l, ok });
       const sr = series[ci] ??= chart.add({ name: cord()[c.lang], color: ['#2f6fdf', '#2b8a3e', '#c2255c'][ci], points: [], dots: true });

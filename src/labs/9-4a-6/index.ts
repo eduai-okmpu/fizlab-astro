@@ -94,7 +94,7 @@ export default kit.defineLab({
       if (transmission(mode, abs) < 0.05) { c.msg.say(S.stop); return; }
       const { hit } = path(mode, B / 1000);
       if (hit === null) { c.msg.say(S.miss); return; }
-      const t = hit * 100, ok = Math.abs(v - t) <= 0.1;
+      const t = hit * 100, ok = Math.abs(v - t) <= 0.1 + kit.slack(t);
       table.add({ k: mode, B, y: v, ok });
       c.msg.say(ok ? S.ok : Math.abs(Math.abs(v) - Math.abs(t)) <= 0.1 ? S.sign : S.bad(c.n(t, 1)));
       c.result({ kind: mode, B_mT: B, y_cm: v });

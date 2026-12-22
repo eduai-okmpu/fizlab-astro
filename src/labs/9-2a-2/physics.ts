@@ -23,4 +23,4 @@ export const landingSpeed = (v0: number, h: number, g = G): number => Math.sqrt(
 /** Throwing angle (°) for the greatest range from height h: tg α = v₀/√(v₀² + 2gh) (45° when h = 0). */
 export const bestAngle = (v0: number, h: number, g = G): number => Math.atan(v0 / Math.sqrt(v0 * v0 + 2 * g * h)) / rad;
 /** True if a value is within a tolerance of the true value. */
-export const within = (v: number, truth: number, tol: number): boolean => Math.abs(v - truth) <= tol + 1e-9;
+export const within = (v: number, truth: number, tol: number): boolean => Math.abs(v - truth) <= tol + 1e-9 + ((globalThis as any).fzTol ?? 0) * Math.abs(truth);

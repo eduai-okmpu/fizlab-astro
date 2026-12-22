@@ -9,6 +9,8 @@ import * as T from 'three';
 import { makeParts } from './parts';
 import { addMore } from './more';
 import { contact, dust, finish } from './look';
+import { current, during, EXTRA, NAMES, QUIET } from './names';
+import { noisy, noisyText } from '../kit/real';
 
 const PI = Math.PI;
 let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -112,7 +114,21 @@ export async function createRoom(host, build, get, env) {
   };
   /** Presses a point of the lab's drawing (its units). */
   k.press = (x, y) => { const c = env.drawing; if (c) for (const t of ['pointerdown', 'pointerup', 'click']) { c.setPointerCapture = () => {}; c.dispatchEvent(new (t === 'click' ? MouseEvent : PointerEvent)(t, { clientX: x, clientY: y, bubbles: true })); delete c.setPointerCapture; } };
-  const update = build(k, get); scene.traverse((o: any) => { if (o.material?.userData?.first) o.renderOrder = -1; if (o.material?.transparent && o.material.opacity === 0) { o.layers.disable(1); o.castShadow = o.receiveShadow = false; } });
+  /* every part remembers its name while the scene is being built */
+  const BY = { lamp: 'lamp', laser: 'laser', screen: 'screen', lens: 'lens', polaroid: 'polaroid', coil: 'coil', spring: 'spring', resistor: 'resistor', boardPlate: 'base', bulb: 'bulb', nucleus: 'nucleus', planet: 'planet', magnet: 'magnet', beaker: 'beaker', thermo: 'thermo', burner: 'burner', tripod: 'tripod', ruler: 'ruler', ramp: 'ramp', piston: 'piston', plate: 'base', key: 'key', battery: 'battery', rheo: 'rheo', flow: 'flow', stand: 'stand', post: 'stand', rail: 'rail', holder: 'holder', wire: 'wire', beam: 'beam', scope: 'scope', gauge: 'gauge' };
+  for (const n in BY) if (k[n]) { const f = k[n]; k[n] = (...a) => (current() && /^(coil|spring|wire|holder)$/.test(n) ? f(...a) : during(BY[n], () => f(...a))); }
+  { const f = k.dial, g = k.device; k.dial = (...a) => during({ A: 'ammeter', mA: 'ammeter', 'µA': 'galvo', V: 'voltmeter', mV: 'voltmeter' }[a[2]] ?? 'meter', () => f(...a)); k.device = (...a) => during(a[4] ? { n: String(a[4]) } : 'device', () => g(...a));
+    const k0 = k.dial, k1 = k.device; k.dial = (...a) => { const o = k0(...a), set = o.set; if (set) o.set = (v, ...r) => set(env.real?.() ? noisy(v) : v, ...r); return o; };
+    k.device = (...a) => { const o = k1(...a), set = o.set; if (set) o.set = (v, ...r) => set(env.real?.() ? noisyText(String(v), env.given?.()) : v, ...r); return o; }; }
+  k.name = (o, id) => { for (const q of [o].flat()) if (q) { q.userData.part = id; q.userData.own = true; } return o; };
+  const add0 = T.Object3D.prototype.add; T.Object3D.prototype.add = function (...o) { const c = current(); if (c) for (const q of o) if (q?.userData && !q.userData.part) q.userData.part = c; return add0.apply(this, o); };
+  let update; try { update = build(k, get); } finally { T.Object3D.prototype.add = add0; }
+  const built = new Set(scene.children); scene.children.forEach((o, i) => { o.userData.bi = i; });
+  let stray = null; for (const e of (EXTRA[env.slug] ?? '').split(' ')) { const m = /^(\d+|\*)(\w+)$/.exec(e); if (!m) continue; if (m[1] === '*') stray ??= m[2]; else if (scene.children[+m[1]]) scene.children[+m[1]].userData.part = m[2]; }
+  /* what the eye cannot see: forces, fields, molecules, electrons (src/scenes/unseen.ts); off until asked for */
+  const veil = new T.Group(); veil.visible = false; let unseen = null;
+  try { const n = scene.children.length, f = env.unseen?.(k, get, scene.children.slice(), veil); const mine = scene.children.slice(n); mine.forEach((o) => veil.add(o)); scene.add(veil); veil.traverse((o) => { o.castShadow = o.receiveShadow = false; o.layers.disable(1); }); unseen = f || null; } catch (e) { console.warn('unseen', env.slug, String(e)); }
+ scene.traverse((o: any) => { if (o.material?.userData?.first) o.renderOrder = -1; if (o.material?.transparent && o.material.opacity === 0) { o.layers.disable(1); o.castShadow = o.receiveShadow = false; } });
 
   /* light: sun through the window, softer when the lab needs a dark room */
   const dim = cfg.dim; scene.background = new T.Color(dim ? '#4a4640' : '#d9d3c8'); scene.environment = envMap(pm, dim); scene.environmentIntensity = dim ? .34 : .95; renderer.toneMappingExposure = dim ? 1.05 : 1.2;
@@ -179,8 +195,9 @@ export async function createRoom(host, build, get, env) {
   const up = (e) => {
     ptr.delete(e.pointerId); cv.classList.remove('is-held'); if (ptr.size < 2) pin = null;
     const q = dr; dr = null; if (!q) return; if (q.d) e.stopPropagation();
-    if (q.d && !q.d.tap) { q.d.end?.(e); return; }
+    if (q.d && !q.d.tap) { q.d.end?.(e); if (!q.moved && e.type !== 'pointercancel') label(e.clientX, e.clientY); return; }
     if (e.type === 'pointercancel' || q.moved) return;
+    if (!q.d) label(e.clientX, e.clientY);
     if (q.d) { q.d.used = true; env.buzz?.(); q.d.start?.(e); return; }
     const now = performance.now(); if (now - lastTap < 340 && Math.hypot(e.clientX - tapAt[0], e.clientY - tapAt[1]) < 30) { lastTap = 0; if (close || u.z > 1.2) home(); else { close = true; env.onView?.(true); } } else { lastTap = now; tapAt = [e.clientX, e.clientY]; }
   };
@@ -190,23 +207,38 @@ export async function createRoom(host, build, get, env) {
   cv.addEventListener('touchstart', noScroll, { passive: false }); cv.addEventListener('touchmove', noMove, { passive: false });
   cv.addEventListener('wheel', (e) => { if (!e.ctrlKey && !document.fullscreenElement && !host.closest('.is-full')) return; e.preventDefault(); u.z *= Math.exp(-e.deltaY * .0016); bound(); }, { passive: false });
   cv.tabIndex = 0; cv.onkeydown = (e) => { const f = { ArrowLeft: () => { cg.yaw = C01(cg.yaw - .12, -1, 1); }, ArrowRight: () => { cg.yaw = C01(cg.yaw + .12, -1, 1); }, ArrowUp: () => { cg.pitch = C01(cg.pitch + .08, .03, .8); }, ArrowDown: () => { cg.pitch = C01(cg.pitch - .08, .03, .8); }, '+': () => { u.z *= 1.2; bound(); }, '=': () => { u.z *= 1.2; bound(); }, '-': () => { u.z /= 1.2; bound(); }, '0': home }[e.key]; if (f && !e.ctrlKey && !e.metaKey) { e.preventDefault(); f(); } };
+  /* names: a tap shows one, the button shows them all */
+  const nameOf = (o) => { for (let q = o; q && q !== scene; q = q.parent) { const c = q.userData.part; if (c) return typeof c === 'string' ? (NAMES[c] ? { id: c, name: NAMES[c][env.lang === 'kk' ? 0 : 1], note: NAMES[c][env.lang === 'kk' ? 2 : 3] ?? '' } : null) : { id: 'device', name: c.n, note: '' }; if (q.parent === scene && q.userData.bi === undefined && stray && !q.userData.room) return { id: stray, name: NAMES[stray][env.lang === 'kk' ? 0 : 1], note: '' }; } return null; };
+  const chip = (cls) => { const e = document.createElement('div'); e.className = cls; host.append(e); return e; }, place = (e, v) => { sv.copy(v).project(cam); const x = (sv.x + 1) / 2 * W, y = (1 - sv.y) / 2 * H, w = e.offsetWidth, h = e.offsetHeight; e.style.transform = `translate(${Math.round(C01(x - w / 2, 6, Math.max(6, W - w - 6)))}px,${Math.round(C01(y - h - 14, 6, H - h - 6))}px)`; e.style.setProperty('--px', `${Math.round(C01(x - C01(x - w / 2, 6, Math.max(6, W - w - 6)), 12, w - 12))}px`); return [x, y]; };
+  let one = null, all = null;
+  const unlabel = () => { one?.e.remove(); one = null; };
+  const see = (q) => { if (!q.object.isMesh || !shown(q.object)) return false; const m = q.object.material; return !(m.transparent && m.opacity === 0) && m.colorWrite !== false; };
+  function label(x, y) {
+    unlabel(); cast(x, y); const hs = ray.intersectObjects(scene.children.filter((o) => o !== veil), true).filter(see), h = hs[0]; if (!h || h.object.userData.room) return; let n = nameOf(h.object), at = h.point; if (!n) { const g = hs.find((q) => !q.object.userData.room && nameOf(q.object)); if (!g) return; n = nameOf(g.object); at = g.point; }
+    const e = chip('k3-name'); e.innerHTML = '<b></b><span></span>'; e.firstChild.textContent = n.name; n.note ? (e.lastChild.textContent = n.note) : e.lastChild.remove(); e.setAttribute('role', 'status'); one = { e, p: at.clone(), t: time }; env.buzz?.(5);
+  }
+  const names = (on) => { all?.forEach((q) => q.e.remove()); all = null; unlabel(); if (!on) return; all = []; const seen = new Set(), bx = new T.Box3(), list = []; scene.updateMatrixWorld(true); scene.traverse((o) => { if (o === veil || o.userData.room || !o.userData.part && !(o.parent === scene && o.userData.bi === undefined && stray) || o.isSprite || !shown(o)) return; if (o.parent?.userData?.part === o.userData.part && o.parent !== scene) return; const n = nameOf(o); if (!n || QUIET.has(n.id) || seen.has(n.name)) return; bx.setFromObject(o); const s = bx.getSize(new T.Vector3()); if (bx.isEmpty() || bx.max.y < .05 || s.length() < .12 || s.length() > 30) return; seen.add(n.name); list.push({ o, n, s: s.length(), d: o.worldToLocal(bx.getCenter(new T.Vector3())) }); }); list.sort((a, b) => b.s - a.s).slice(0, 14).forEach((q) => { const e = chip('k3-name is-small'); e.textContent = q.n.name; all.push({ e, ...q }); }); };
+  const nv = new T.Vector3(); let nt = 0;
+  const tickNames = () => { if (one) { if (time - one.t > 7) unlabel(); else place(one.e, one.p); } if (!all) return; const boxes = []; if (time < nt) return; nt = time + .05; for (const q of all) { q.o.localToWorld(nv.copy(q.d)); const [x, y] = place(q.e, nv), w = q.e.offsetWidth, h = q.e.offsetHeight, X0 = C01(x - w / 2, 6, W - w - 6), free = (Y) => Y > 4 && Y + h < H - 4 && !boxes.some((c) => X0 < c[0] + c[2] + 3 && c[0] < X0 + w + 3 && Y < c[1] + c[3] + 3 && c[1] < Y + h + 3), out = x < 0 || x > W || y < 0 || y > H || !shown(q.o), Y = out ? undefined : [y - h - 14, y - h * 2 - 18, y - h * 3 - 22, y + 10, y + h + 14].find(free), bad = Y === undefined; q.e.style.opacity = bad ? '0' : '1'; if (!bad) { q.e.style.transform = `translate(${Math.round(X0)}px,${Math.round(Y)}px)`; q.e.classList.toggle('no-tip', Y > y - h - 13 || Y < y - h - 15); boxes.push([X0, Y, w, h]); } } };
   /* a breathing ring marks the parts that can be moved, until one has been */
   const rt = canvasTex(128, 128, (g) => { g.lineWidth = 13; g.strokeStyle = 'rgba(10,50,40,.8)'; g.beginPath(); g.arc(64, 64, 48, 0, 7); g.stroke(); g.lineWidth = 5; g.strokeStyle = '#fff'; g.beginPath(); g.arc(64, 64, 48, 0, 7); g.stroke(); }), rings = k.drags.filter((d) => d.ring).map((d) => { const o = new T.Sprite(new T.SpriteMaterial({ map: rt, transparent: true, depthTest: false, toneMapped: false })); o.renderOrder = 50; scene.add(o); return { d, o }; });
   const pulse = (t) => { const any = k.drags.some((d) => d.used && d.ring && !d.keep); for (const { d, o } of rings) { o.visible = !thumb && shown(d.mesh) && (d.keep || !any) && (d.on ? d.on() : true); if (!o.visible) continue; spot(d, o.position); const q = d.keep ? 0 : (Math.sin(t * 3.2) + 1) / 2; o.scale.setScalar(upp * (d.keep ? 36 : 40 + q * 14)); o.material.opacity = .95 - q * .45; } };
 
+  for (const o of scene.children) if (!built.has(o)) o.traverse((q) => { q.userData.room = true; });
   let last = performance.now(), sum = 0, cnt = 0, time = 0;
-  const tick = (dt) => { time += dt; k.time = time; const r = update(dt, time); if (test && window.__k3) window.__k3.out = r; if (r) board.show(r.rows, r.graph, dt); motes(time); camera(dt); pulse(time); if (turn++ % every === 0) soft.update(); };
+  const tick = (dt) => { time += dt; k.time = time; const r = update(dt, time); if (unseen && veil.visible) { try { unseen(dt, time); } catch (e) { console.warn('unseen', env.slug, String(e)); unseen = null; } } if (test && window.__k3) window.__k3.out = r; if (r) board.show(env.real?.() ? r.rows.map(([a, b]) => [a, noisyText(b, env.given?.())]) : r.rows, r.graph, dt); motes(time); camera(dt); pulse(time); tickNames(); if (turn++ % every === 0) soft.update(); };
   const frame = (now) => { if (dead) return; const raw = (now - last) / 1000; last = now; if (!vis || cv.clientWidth === 0) return; tick(Math.min(.05, Math.max(.001, raw))); renderer.render(scene, cam); if (raw < .5) { sum += raw; if (++cnt === 40) { if (sum / 40 > .027 && dpr > .7) { dpr = Math.max(.7, dpr * .82); every = Math.min(12, every * 2); size(); } sum = cnt = 0; } } };
   const ro = new ResizeObserver(() => { size(); camera(0); renderer.render(scene, cam); }); ro.observe(host);
   const io = new IntersectionObserver((e) => { vis = e[0].isIntersecting; }); io.observe(host);
   size(); if (still || test) { Object.assign(cs, cfg, cg); }
-  if (test) window.__k3 = { get, spot: (i) => { const v = spot(k.drags[i], new T.Vector3()).project(cam), r = cv.getBoundingClientRect(); return [r.x + (v.x + 1) / 2 * r.width, r.y + (1 - v.y) / 2 * r.height]; }, cs, cg, u, k, cam, w: cfg.near.w, h: cfg.near.h, x: cfg.near.x, step(n, o = {}) { thumb = !!o.thumb; if (o.view) Object.assign(cfg.near, o.view); board.grp.visible = !thumb; if (thumb) { cg.yaw = cs.yaw = cfg.near.yaw ?? -.3; cg.pitch = cs.pitch = cfg.near.pitch ?? .2; Object.assign(cs, { x: cfg.near.x, y: cfg.near.y, h: cfg.near.h, w: cfg.near.w }); } every = 1e9; turn = 1; for (let i = 0; i < n; i++) tick(1 / 30); size(); camera(0); soft.update(); renderer.render(scene, cam); return renderer.info.render.triangles; } };
+  if (test) window.__k3 = { get, scene, veil, names, label, hasUnseen: !!unseen, nameOf, spot: (i) => { const v = spot(k.drags[i], new T.Vector3()).project(cam), r = cv.getBoundingClientRect(); return [r.x + (v.x + 1) / 2 * r.width, r.y + (1 - v.y) / 2 * r.height]; }, cs, cg, u, k, cam, w: cfg.near.w, h: cfg.near.h, x: cfg.near.x, step(n, o = {}) { thumb = !!o.thumb; if (o.view) Object.assign(cfg.near, o.view); board.grp.visible = !thumb; if (thumb) { cg.yaw = cs.yaw = cfg.near.yaw ?? -.3; cg.pitch = cs.pitch = cfg.near.pitch ?? .2; Object.assign(cs, { x: cfg.near.x, y: cfg.near.y, h: cfg.near.h, w: cfg.near.w }); } every = 1e9; turn = 1; for (let i = 0; i < n; i++) tick(1 / 30); size(); camera(0); soft.update(); renderer.render(scene, cam); return renderer.info.render.triangles; } };
   else renderer.setAnimationLoop(frame);
   return {
     zoom(on) { close = on; Object.assign(u, { z: 1, x: 0, y: 0 }); },
     home,
+    names, unseen: unseen ? (on) => { veil.visible = on; for (const o of veil.userData.hide ?? []) o.visible = !on; } : null, note: () => veil.userData.note ?? '',
     /** True when some part of the scene can be moved or tapped. */
     parts: k.drags.length > 0,
-    destroy() { dead = true; renderer.setAnimationLoop(null); ro.disconnect(); io.disconnect(); scene.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material].flat()) { m?.map?.dispose(); m?.dispose?.(); } }); pm.dispose(); soft.dispose(); renderer.dispose(); cv.remove(); },
+    destroy() { dead = true; unlabel(); names(false); renderer.setAnimationLoop(null); ro.disconnect(); io.disconnect(); scene.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material].flat()) { m?.map?.dispose(); m?.dispose?.(); } }); pm.dispose(); soft.dispose(); renderer.dispose(); cv.remove(); },
   };
 }

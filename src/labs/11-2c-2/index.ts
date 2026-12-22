@@ -75,7 +75,7 @@ export default kit.defineLab({
       if (!done) { c.msg.say(S.first); return; }
       const x = tE.read();
       if (x === null || x <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(x - reading()) <= 0.0006;
+      const ok = Math.abs(x - reading()) <= 0.0006 + kit.slack(reading());
       table.add({ v, up, t: x, ok });
       const um = speedFrom(GATES, x);
       if (ok) { measured = um; meas.points.push([v, um]); meas.points.sort((p, q) => p[0] - q[0]); chart.draw(); }

@@ -67,7 +67,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = eE.read();
       if (a === null || apex < 0) { c.msg.say(S.need); return; }
-      const E = springEnergy(SPRINGS[ki], xc), ok = Math.abs(a - E) <= 0.04 * E;
+      const E = springEnergy(SPRINGS[ki], xc), ok = Math.abs(a - E) <= 0.04 * E + kit.slack(E);
       table.add({ k: SPRINGS[ki], x: xc, E: a, ok });
       series[ki].points.push([xc, a]); series[ki].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(E, 3)));

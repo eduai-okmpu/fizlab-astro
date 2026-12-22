@@ -78,7 +78,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const F = fE.read(), r = reading();
       if (!r.sliding || tm - r.tStart < 1 || F === null) { c.msg.say(S.need); return; }
-      const truth = sliding(sf().mu, Nf()), ok = Math.abs(F - truth) <= 0.05 + 1e-9, m = BLOCK + add / 1000;
+      const truth = sliding(sf().mu, Nf()), ok = Math.abs(F - truth) <= 0.05 + 1e-9 + kit.slack(truth), m = BLOCK + add / 1000;
       table.add({ s: si, f: fi, m, F, ok });
       const sr = series[si] ??= chart.add({ name: sf()[c.lang], color: ['#9c6b30', '#1c7ed6', '#5f3dc4'][si], points: [], dots: true });
       sr.points.push([Nf(), F]); chart.draw();

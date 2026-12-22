@@ -71,7 +71,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const v = eE.read();
       if (v === null) { c.msg.say(S.need); return; }
-      const x = I(), t = perNucleon(x.Z, x.A, x.M), ok = Math.abs(v - t) <= 0.03;
+      const x = I(), t = perNucleon(x.Z, x.A, x.M), ok = Math.abs(v - t) <= 0.03 + kit.slack(t);
       table.add({ i: ii, e: v, ok });
       dots.points.push([x.A, v]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(t, 2)));

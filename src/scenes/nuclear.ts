@@ -1,5 +1,6 @@
 // @ts-nocheck
 /** 11.3C Nuclear physics and 11.4A elementary particles. */
+import { as } from '../kit3d/names';
 import * as N1 from '../labs/11-3c-1/physics';
 import * as N2 from '../labs/11-3c-2/physics';
 import * as N3 from '../labs/11-3c-3/physics';
@@ -8,7 +9,7 @@ import * as N5 from '../labs/11-3c-5/physics';
 import * as P1 from '../labs/11-4a-1/physics';
 import * as P2 from '../labs/11-4a-2/physics';
 const { PI, sin, cos, min, max, abs, sqrt } = Math, DARK = { dim: true };
-const chamber = (k, x, z, R) => { k.cyl(R + .12, .5, k.m.dark, x, .25, z); k.cyl(R, .04, k.m.black, x, .52, z); k.cyl(R + .05, .75, k.glassMat('#e6f1ee', .04, .5), x, .9, z, null, 'y', R + .05, true); const t = k.torus(R + .05, .04, k.m.brass, x, 1.27, z); t.rotation.x = PI / 2; const f = k.dots(60, k.phy({ color: '#fff', transparent: true, opacity: .045, depthWrite: false })); return (time) => { for (let i = 0; i < 60; i++) { const a = i * 1.93 + (i % 7) + time * .05, r = sqrt(((i * 37) % 60 + .5) / 60) * R * .86; f.set(i, x + cos(a) * r, .6 + .1 * ((i * .37) % 1), z + sin(a) * r, .16 + .16 * ((i * .73) % 1)); } f.flush(); }; };
+const chamber = as('chamber', (k, x, z, R) => { k.cyl(R + .12, .5, k.m.dark, x, .25, z); k.cyl(R, .04, k.m.black, x, .52, z); k.cyl(R + .05, .75, k.glassMat('#e6f1ee', .04, .5), x, .9, z, null, 'y', R + .05, true); const t = k.torus(R + .05, .04, k.m.brass, x, 1.27, z); t.rotation.x = PI / 2; const f = k.dots(60, k.phy({ color: '#fff', transparent: true, opacity: .045, depthWrite: false })); return (time) => { for (let i = 0; i < 60; i++) { const a = i * 1.93 + (i % 7) + time * .05, r = sqrt(((i * 37) % 60 + .5) / 60) * R * .86; f.set(i, x + cos(a) * r, .6 + .1 * ((i * .37) % 1), z + sin(a) * r, .16 + .16 * ((i * .73) % 1)); } f.flush(); }; });
 
 export default {
   '11-3c-1': (k, get) => {

@@ -1,0 +1,115 @@
+---
+import Base from '../../../layouts/Base.astro';
+import '../../../kit/kit.css';
+import { LANGS, t, otherLang, type Lang } from '../../../i18n';
+import { getLabs, title, moduleName, href, BASE } from '../../../lib/labs';
+
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang, u = t(lang).task;
+const labs = (await getLabs()).map((l) => ({ id: l.id, g: l.data.grade, t: title(l, lang), m: moduleName(l, lang) }));
+---
+<Base lang={lang} title={`${u.title} · FizLab`} description={u.lead} altHref={href(`${otherLang(lang)}/task/`)}>
+  <main class="wrap task">
+    <section id="make" hidden>
+      <h1>{u.title}</h1>
+      <p class="ref-lead">{u.lead}</p>
+      <div class="task-2">
+        <form id="f" autocomplete="off">
+          <label class="fld"><span>{u.name}</span><input name="t" maxlength="80" placeholder={u.namePh} /></label>
+          <div class="fld-3">
+            <label class="fld"><span>{u.cls}</span><input name="c" maxlength="12" placeholder={u.clsPh} /></label>
+            <label class="fld"><span>{u.due}</span><input name="d" type="date" /></label>
+            <label class="fld"><span>{u.need}</span><input name="r" type="number" min="1" max="20" value="3" inputmode="numeric" /></label>
+          </div>
+          <label class="fld"><span>{u.teacher}</span><input name="a" maxlength="50" /></label>
+          <label class="fld"><span>{u.note}</span><textarea name="n" rows="3" maxlength="300" placeholder={u.notePh}></textarea></label>
+          <div class="fld"><span>{u.labs}</span><ul id="picked" class="picked"></ul>
+            <div class="add"><select id="gr" aria-label={u.grade}>{[7, 8, 9, 10, 11].map((g) => <option value={g}>{u.gradeN.replace('{n}', String(g))}</option>)}</select><input id="lq" type="search" placeholder={u.find} aria-label={u.find} /></div>
+            <ul id="found" class="found"></ul>
+          </div>
+        </form>
+        <aside class="out" aria-live="polite">
+          <p id="need-lab">{u.pickFirst}</p>
+          <div id="res" hidden>
+            <div id="qr" class="qr"></div>
+            <p>{u.scan}</p>
+            <div class="kit-acts"><button type="button" class="kit-btn pri" id="copy">{u.copy}</button><button type="button" class="kit-btn" id="share">{u.share}</button><button type="button" class="kit-btn" id="big">{u.big}</button><button type="button" class="kit-btn" id="png">{u.png}</button></div>
+            <p id="said" role="status"></p>
+            <p><a id="see" href="#">{u.see}</a></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view" hidden>
+      <h1 id="v-t"></h1>
+      <p id="v-meta" class="ref-lead"></p>
+      <p id="v-note" class="task-note"></p>
+      <ol id="v-labs" class="v-labs"></ol>
+      <div class="report">
+        <h2>{u.report}</h2>
+        <p>{u.reportLead}</p>
+        <label class="fld"><span>{u.pupil}</span><input id="who" maxlength="60" /></label>
+        <div class="kit-acts"><button type="button" class="kit-btn pri" id="send">{u.send}</button><button type="button" class="kit-btn" id="rcopy">{u.copyReport}</button></div>
+        <p id="v-said" role="status"></p>
+        <pre id="v-text" hidden></pre>
+      </div>
+    </section>
+    <p id="broken" class="empty" hidden>{u.broken}</p>
+    <dialog id="dlg" class="qr-dlg"><h2 id="dlg-t"></h2><div id="dlg-q" class="qr"></div><button type="button" class="kit-btn" id="dlg-x">{u.close}</button></dialog>
+  </main>
+  <script type="application/json" id="task-data" set:html={JSON.stringify({ lang, base: BASE, u, labs })} />
+  <script>
+    import qrcode from 'qrcode-generator';
+    import { decodeTask, encodeTask, readConclusion, readSaved, type Task } from '../../../kit/task';
+    const D = JSON.parse(document.getElementById('task-data')!.textContent!) as { lang: string; base: string; u: Record<string, string>; labs: { id: string; g: number; t: string; m: string }[] };
+    const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T, u = D.u, byId = new Map(D.labs.map((l) => [l.id, l]));
+    const say = (el: HTMLElement, text: string) => { el.textContent = text; setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 4000); };
+    const copy = async (text: string) => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
+    const make = (tag: string, text = '', cls = '') => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+    const qrSvg = (text: string) => { const q = qrcode(0, 'M'); q.addData(text, 'Byte'); q.make(); return { svg: q.createSvgTag({ cellSize: 4, margin: 12, scalable: true }), q }; };
+
+    function maker() {
+      $('make').hidden = false;
+      const f = $<HTMLFormElement>('f'), picked: string[] = [], id = Math.random().toString(36).slice(2, 7); let link = '', cells: ReturnType<typeof qrcode> | null = null;
+      const pre = new URLSearchParams(location.search).get('lab'); if (pre && byId.has(pre)) { picked.push(pre); $<HTMLSelectElement>('gr').value = String(byId.get(pre)!.g); }
+      const val = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value.trim();
+      const update = () => {
+        const has = picked.length > 0; $('res').hidden = !has; $('need-lab').hidden = has; if (!has) return;
+        const task: Task = { i: id, t: val('t') || byId.get(picked[0])!.t, c: val('c'), d: val('d'), a: val('a'), n: val('n'), r: Number(val('r')) || 3, l: picked };
+        link = `${location.origin}${location.pathname}#t=${encodeTask(task)}`; const r = qrSvg(link); cells = r.q; $('qr').innerHTML = r.svg; $<HTMLAnchorElement>('see').href = link;
+      };
+      const list = () => {
+        $('picked').replaceChildren(...picked.map((x) => { const l = byId.get(x)!, li = make('li'), b = make('button', '×') as HTMLButtonElement; b.type = 'button'; b.setAttribute('aria-label', `${u.remove}: ${l.t}`); b.onclick = () => { picked.splice(picked.indexOf(x), 1); list(); }; li.append(make('span', l.t), b); return li; }));
+        const g = Number($<HTMLSelectElement>('gr').value), q = $<HTMLInputElement>('lq').value.trim().toLowerCase();
+        const hits = D.labs.filter((l) => !picked.includes(l.id) && (q ? `${l.t} ${l.m}`.toLowerCase().includes(q) : l.g === g));
+        $('found').replaceChildren(...(hits.length ? hits.slice(0, 80).map((l) => { const li = make('li'), b = make('button') as HTMLButtonElement; b.type = 'button'; b.append(make('b', '+'), make('span', l.t), make('small', `${l.g} · ${l.m}`)); b.onclick = () => { if (picked.length < 12) { picked.push(l.id); list(); } }; li.append(b); return li; }) : [make('li', u.nothing)]));
+        update();
+      };
+      f.addEventListener('input', (e) => { ((e.target as HTMLElement).id === 'lq' || (e.target as HTMLElement).id === 'gr') ? list() : update(); }); f.addEventListener('submit', (e) => e.preventDefault()); list();
+      $('copy').onclick = async () => say($('said'), (await copy(link)) ? u.copied : link);
+      $('share').onclick = async () => { if (navigator.share) { try { await navigator.share({ title: val('t') || u.title, url: link }); } catch { /* closed */ } } else say($('said'), (await copy(link)) ? u.copied : link); };
+      $('big').onclick = () => { $('dlg-t').textContent = val('t') || byId.get(picked[0])!.t; $('dlg-q').innerHTML = $('qr').innerHTML; $<HTMLDialogElement>('dlg').showModal(); };
+      $('dlg-x').onclick = () => $<HTMLDialogElement>('dlg').close();
+      $('png').onclick = () => { if (!cells) return; const n = cells.getModuleCount(), s = Math.max(6, Math.floor(1000 / (n + 8))), c = document.createElement('canvas'); c.width = c.height = (n + 8) * s; const g = c.getContext('2d')!; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000'; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (cells.isDark(y, x)) g.fillRect((x + 4) * s, (y + 4) * s, s, s); const a = document.createElement('a'); a.download = 'fizlab-qr.png'; a.href = c.toDataURL('image/png'); a.click(); };
+    }
+
+    function viewer(code: string) {
+      const T = decodeTask(code); if (!T) { $('broken').hidden = false; return; }
+      $('view').hidden = false; document.title = `${T.t} · FizLab`; $('v-t').textContent = T.t;
+      const due = T.d ? T.d.split('-').reverse().join('.') : '', labs = T.l.map((x) => byId.get(x)).filter((x) => !!x);
+      $('v-meta').textContent = [T.c && `${u.cls}: ${T.c}`, T.a && `${u.teacher}: ${T.a}`, due && `${u.due}: ${due}`].filter(Boolean).join('   '); $('v-note').textContent = T.n ?? ''; $('v-note').hidden = !T.n;
+      const stat = (x: string) => ({ s: readSaved(x, D.lang), c: readConclusion(x, D.lang).trim() });
+      const draw = () => $('v-labs').replaceChildren(...labs.map((l) => { const { s, c } = stat(l.id), n = s?.rows.length ?? 0, ok = n >= T.r, li = make('li', '', ok && c ? 'done' : ''), a = make('a') as HTMLAnchorElement; a.href = `${D.base}${D.lang}/lab/${l.id}/#task=${code}`; const img = make('img') as HTMLImageElement; img.src = `${D.base}thumbs/${l.id}.webp`; img.alt = ''; img.loading = 'lazy'; const p = make('div'); p.append(make('b', l.t), make('span', u.count.replace('{n}', String(n)).replace('{m}', String(T.r)), ok ? 'yes' : ''), make('span', c ? u.hasConcl : u.noConcl, c ? 'yes' : '')); a.append(img, p); li.append(a); return li; }));
+      draw(); addEventListener('pageshow', draw); addEventListener('focus', draw);
+      const who = $<HTMLInputElement>('who'); try { who.value = localStorage.getItem('fl-who') ?? ''; } catch { /* private */ } who.oninput = () => { try { localStorage.setItem('fl-who', who.value); } catch { /* private */ } };
+      const text = () => { const L = [`${u.report}: ${T.t}`, `${u.pupil}: ${who.value.trim() || '—'}${T.c ? `, ${T.c}` : ''}`, `${new Date().toLocaleDateString(D.lang === 'kk' ? 'kk-KZ' : 'en-GB')}`]; for (const l of labs) { const { s, c } = stat(l.id); L.push('', `— ${l.t}`); if (s) { L.push(s.head.join(' | ')); s.rows.forEach((r, i) => L.push(`${i + 1}) ${r.join(' | ')}`)); } else L.push(u.noRecords); L.push(`${u.concl}: ${c || '—'}`); } return L.join('\n'); };
+      const show = () => { $('v-text').textContent = text(); $('v-text').hidden = false; };
+      $('send').onclick = async () => { show(); if (navigator.share) { try { await navigator.share({ title: T.t, text: text() }); } catch { /* closed */ } } else say($('v-said'), (await copy(text())) ? u.reportCopied : u.copyByHand); };
+      $('rcopy').onclick = async () => { show(); say($('v-said'), (await copy(text())) ? u.reportCopied : u.copyByHand); };
+    }
+    const code = /[#&]t=([\w-]+)/.exec(location.hash)?.[1]; code ? viewer(code) : maker(); addEventListener('hashchange', () => location.reload());
+    /* the other language opens the same assignment */
+    if (code) document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach((a) => { a.href += `#t=${code}`; });
+  </script>
+</Base>

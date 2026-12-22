@@ -72,7 +72,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = aE.read();
       if (a === null || !done) { c.msg.say(S.need); return; }
-      const A = truth(), ok = Math.abs(a - A) <= Math.max(0.03 * Math.abs(A), 0.03);
+      const A = truth(), ok = Math.abs(a - A) <= Math.max(0.03 * Math.abs(A), 0.03) + kit.slack(A);
       const L = pathLength(pts());
       table.add({ g: grav, key: paths()[pi].key, L, A: a, ok });
       (grav ? gS : fS).points.push([L, a]); (grav ? gS : fS).points.sort((p, q) => p[0] - q[0]); chart.draw();

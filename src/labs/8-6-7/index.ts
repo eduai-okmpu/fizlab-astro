@@ -94,7 +94,7 @@ export default kit.defineLab({
         c.result({ magnet: mag().id, t, B_mT: b });
       } else {
         if (t === null || mark < 0) { c.msg.say(S.needN); return; }
-        const ok = Math.abs(t - mark) <= TCS.minor / 2 + 1e-9;
+        const ok = Math.abs(t - mark) <= TCS.minor / 2 + 1e-9 + kit.slack(mark);
         table.add({ mode, mag: -1, t, B: null, ok });
         c.msg.say(ok ? S.ok : S.badN(c.n(kit.toDivision(mark, 10), 0)));
         c.result({ nickel_release_C: t });

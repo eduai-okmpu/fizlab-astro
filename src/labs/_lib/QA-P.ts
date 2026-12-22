@@ -14,7 +14,7 @@ const D = kit.COL;
 export const mark = (ok: boolean): string => (ok ? '✓' : '✗');
 
 /** True when a typed reading is within half a scale division of the true value. */
-export const withinHalf = (typed: number, truth: number, division: number): boolean => Math.abs(typed - truth) <= division / 2 + 1e-9;
+export const withinHalf = (typed: number, truth: number, division: number): boolean => Math.abs(typed - truth) <= division / 2 + 1e-9 + ((globalThis as any).fzTol ?? 0) * Math.abs(truth);
 
 /** Is v a whole multiple of step (to rounding)? */
 const onStep = (v: number, step: number): boolean => Math.abs(v / step - Math.round(v / step)) < 1e-6;

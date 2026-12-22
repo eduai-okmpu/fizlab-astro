@@ -40,4 +40,4 @@ export function annihilation(Ek: number, m: number = ME): [number, number] {
 /** Wavelength of a photon of energy E (MeV) in picometres: λ = hc/E. */
 export const wavelength = (E: number): number => HC / E;
 /** True when a reading is within half a division of the true value. */
-export const within = (read: number, truth: number, div: number): boolean => Math.abs(read - truth) <= div / 2 + 1e-9;
+export const within = (read: number, truth: number, div: number): boolean => Math.abs(read - truth) <= div / 2 + 1e-9 + ((globalThis as any).fzTol ?? 0) * Math.abs(truth);

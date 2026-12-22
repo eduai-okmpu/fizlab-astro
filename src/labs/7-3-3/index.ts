@@ -68,7 +68,7 @@ export default kit.defineLab({
       const a = vE.read();
       if (a === null || !done) { c.msg.say(S.need); return; }
       const r = averageSpeed(legs);
-      c.msg.say(Math.abs(a - r) <= 0.05 ? S.ok(c.n(r, 2), c.n(meanOfSpeeds(legs), 2)) : S.bad(c.n(r, 2)));
+      c.msg.say(Math.abs(a - r) <= 0.05 + kit.slack(r) ? S.ok(c.n(r, 2), c.n(meanOfSpeeds(legs), 2)) : S.bad(c.n(r, 2)));
       c.result({ v_av: a });
     });
     c.panel(c.group('', ...sliders.slice(0, 3).map((x) => x.el)), c.group('', ...sliders.slice(3).map((x) => x.el), c.acts(goB)), c.group('', vE.el, c.acts(chB)));

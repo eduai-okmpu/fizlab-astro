@@ -84,7 +84,7 @@ export default kit.defineLab({
       if (t[1] > 60) { c.msg.say(S.off); return; }
       const a = x1E.read(), b = x2E.read();
       if (a === null || b === null || a <= 0 || b <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - t[0]) <= 0.26 && Math.abs(b - t[1]) <= 0.26;
+      const ok = Math.abs(a - t[0]) <= 0.26 + kit.slack(t[0]) && Math.abs(b - t[1]) <= 0.26 + kit.slack(t[1]);
       t1.add({ mix: xi, v: v(), B: B2, x1: a, x2: b, ok });
       c.msg.say(ok ? S.ok : S.bad(c.n(t[0], 1), c.n(t[1], 1)));
       c.result({ mix: MIXES[xi].id, v_m_s: v(), B2_T: B2, x1_cm: a, x2_cm: b });

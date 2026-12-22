@@ -160,4 +160,4 @@ export function waterColor(T: number, a = 0.8): string {
 }
 
 /** Does a typed reading match the true value within half a division? */
-export const readOk = (typed: number, truth: number, division: number): boolean => Math.abs(typed - truth) <= division / 2 + 1e-9;
+export const readOk = (typed: number, truth: number, division: number): boolean => Math.abs(typed - truth) <= division / 2 + 1e-9 + ((globalThis as any).fzTol ?? 0) * Math.abs(truth);

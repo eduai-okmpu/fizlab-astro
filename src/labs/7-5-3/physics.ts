@@ -25,7 +25,7 @@ export const divisionValue = (a: number, b: number, n: number): number => (b - a
 export const weight = (mg: number): number => (mg / 1000) * G;
 
 /** A reading is correct to half a division. */
-export const readingOk = (read: number, F: number, c: number): boolean => Math.abs(read - F) <= c / 2 + 1e-9;
+export const readingOk = (read: number, F: number, c: number): boolean => Math.abs(read - F) <= c / 2 + 1e-9 + ((globalThis as any).fzTol ?? 0) * Math.abs(F);
 
 /** The spring is overloaded when the force is beyond the range. */
 export const overloaded = (F: number, max: number): boolean => F > max;

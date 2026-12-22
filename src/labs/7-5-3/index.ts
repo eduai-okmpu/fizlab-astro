@@ -66,7 +66,7 @@ export default kit.defineLab({
     const cEn = c.entry({ label: S.cE, unit: c.t('Н', 'N') });
     const cB = c.button(S.check, () => {
       const a = cEn.read(); if (a === null) return;
-      c.msg.say(Math.abs(a - dy().c) < 1e-6 ? S.cOk : S.cBad(c.n(dy().c, 2)));
+      c.msg.say(Math.abs(a - dy().c) < 1e-6 + kit.slack(dy().c) ? S.cOk : S.cBad(c.n(dy().c, 2)));
     });
     const fE = c.entry({ label: S.F, unit: c.t('Н', 'N') });
     type Row = { b: number; d: number; F: number; ok: boolean };

@@ -84,7 +84,7 @@ export default kit.defineLab({
       const T = periodD(K, m, b()), tn = n * T, a = aE.read(), tr = tnE.read();
       if (tn + WIN > TMAX) { c.msg.say(S.far); return; }
       if (a === null || a <= 0 || tr === null || tr <= 0 || !run || ts < tn + WIN) { c.msg.say(S.need); return; }
-      const At = nthMax(A0, K, m, b(), n), ok = Math.abs(a - At) <= 0.06 && Math.abs(tr - tn) <= 0.02;
+      const At = nthMax(A0, K, m, b(), n), ok = Math.abs(a - At) <= 0.06 + kit.slack(At) && Math.abs(tr - tn) <= 0.02 + kit.slack(tn);
       table.add({ mi, m, n, t: tr, A: a, ok });
       pts[mi].points.push([tr, a]); pts[mi].points.sort((p, q) => p[0] - q[0]);
       env[mi].points = []; for (let t = 0; t <= TMAX; t += 0.1) env[mi].points.push([t, A0 * Math.exp(-beta(b(), m) * t)]);

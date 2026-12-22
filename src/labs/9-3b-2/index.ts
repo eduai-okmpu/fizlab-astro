@@ -73,7 +73,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const n = nE.read(), L = lE.read();
       if (n === null || L === null || n < 1 || n !== Math.round(n) || L <= 0) { c.msg.say(S.need); return; }
-      const l = L / n, lt = wavelength(f, DEPTHS[di]) * 100, ok = Math.abs(L - n * lt) <= 0.25 + 0.02 * n * lt;
+      const l = L / n, lt = wavelength(f, DEPTHS[di]) * 100, ok = Math.abs(L - n * lt) <= 0.25 + 0.02 * n * lt + kit.slack(n * lt);
       table.add({ di, f, n, L, l, ok });
       pts[di].points.push([f, l * f]); pts[di].points.sort((a, b) => a[0] - b[0]); chart.draw();
       c.msg.say(ok ? S.ok(c.n(l * f, 1)) : S.bad(c.n(lt, 2)));

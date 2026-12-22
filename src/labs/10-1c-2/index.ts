@@ -76,7 +76,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const t = tE.read();
       if (!tg || t === null || t <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(t - tg) <= 0.0015, a = accelFrom(s, t), k = kFrom(ang, a);
+      const ok = Math.abs(t - tg) <= 0.0015 + kit.slack(tg), a = accelFrom(s, t), k = kFrom(ang, a);
       table.add({ b: bi, ang, s, t, ok });
       const sr = series[bi] ??= chart.add({ name: b()[c.lang], color: ['#495057', '#e8590c', '#3b5bdb', '#c92a2a'][bi], points: [], dots: true });
       sr.points.push([Math.sin(rad(ang)), a]); chart.draw();

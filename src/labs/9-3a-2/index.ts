@@ -70,7 +70,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = vE.read();
       if (a === null || !dtShown) { c.msg.say(S.need); return; }
-      const vt = speedFromGate(FLAG, dtShown / 1000), ok = Math.abs(a - vt) <= 0.01 * vt + 0.002;
+      const vt = speedFromGate(FLAG, dtShown / 1000), ok = Math.abs(a - vt) <= 0.01 * vt + 0.002 + kit.slack(vt);
       table.add({ m, F, s, dt: dtShown, v: a, ok });
       series.points.push([work(F, s), kinetic(m, a)]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(vt, 3)));

@@ -78,7 +78,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const T = tE.read();
       if (T === null || T <= 0) { c.msg.say(S.need); return; }
-      const Tt = thomson(Lh(), C()) * 1e6, ok = Math.abs(T - Tt) <= Math.max(0.03, 0.03 * Tt);
+      const Tt = thomson(Lh(), C()) * 1e6, ok = Math.abs(T - Tt) <= Math.max(0.03, 0.03 * Tt) + kit.slack(Tt);
       table.add({ li, C: C(), T, ok });
       pts[li].points.push([C() * 1e12, T * T]); pts[li].points.sort((p, q) => p[0] - q[0]);
       if (!lines[li].points.length) lines[li].points.push([0, 0], [550, (thomson(Lh(), 550e-12) * 1e6) ** 2]);

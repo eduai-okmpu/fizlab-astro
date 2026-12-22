@@ -69,7 +69,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = xE.read();
       if (a === null || n === 0) { c.msg.say(S.need); return; }
-      const x = xNow(), F = weightN(n * 50), ok = Math.abs(a - x) <= 0.15;
+      const x = xNow(), F = weightN(n * 50), ok = Math.abs(a - x) <= 0.15 + kit.slack(x);
       table.add({ s: si, m: n * 50, F, x: a, ok });
       const pts = series[si].points; pts.push([a, F]); pts.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(x, 1)));
@@ -80,7 +80,7 @@ export default kit.defineLab({
       const a = kE.read(), pts = series[si].points;
       if (a === null || pts.length < 3) { c.msg.say(S.kNeed); return; }
       const k = fitK(pts);
-      c.msg.say(Math.abs(a - k) <= 0.06 * k ? S.kOk(c.n(k, 0)) : S.kBad(c.n(k, 0)));
+      c.msg.say(Math.abs(a - k) <= 0.06 * k + kit.slack(k) ? S.kOk(c.n(k, 0)) : S.kBad(c.n(k, 0)));
       c.result({ spring: names[si], k: a });
     });
     c.panel(c.group('', sS.el, c.acts(addB, remB)), c.group('', xE.el, c.acts(recB)), c.group('', kE.el, c.acts(kB)));

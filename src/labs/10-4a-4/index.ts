@@ -83,7 +83,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = bE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const R = rng(), ok = Math.abs(a - B()) <= R.minor / 2 + 1e-12;
+      const R = rng(), ok = Math.abs(a - B()) <= R.minor / 2 + 1e-12 + kit.slack(B());
       const p = mode === 'wire' ? r : x;
       table.add({ m: mode, I, p, B: a, u: unit(), ok });
       (mode === 'wire' ? ptsW : ptsS).points.push([p, a]);

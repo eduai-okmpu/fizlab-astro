@@ -71,7 +71,7 @@ export default kit.defineLab({
       if (on || tau <= 0) { c.msg.say(S.need); return; }
       const a = t0E.read(), b = tE.read(), d = tauE.read();
       if (a === null || b === null || d === null) { c.msg.say(S.needAll); return; }
-      const ok1 = withinHalf(a, t0, DIV), ok2 = withinHalf(b, temp(), DIV), ok3 = Math.abs(d - tau) <= 1;
+      const ok1 = withinHalf(a, t0, DIV), ok2 = withinHalf(b, temp(), DIV), ok3 = Math.abs(d - tau) <= 1 + kit.slack(tau);
       table.add({ m, t0: a, t: b, tau: d, ok: ok1 && ok2 && ok3 });
       dots.points.push([m, heaterHeat(d) / 1000]); chart.draw();
       const bad = [ok1 ? '' : `t₀ = ${c.n(t0, 0)} °C`, ok2 ? '' : `t = ${c.n(temp(), 1)} °C`, ok3 ? '' : `τ = ${c.n(tau, 0)} ${S.s}`].filter(Boolean).join(', ');

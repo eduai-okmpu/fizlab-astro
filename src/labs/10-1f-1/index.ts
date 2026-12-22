@@ -76,7 +76,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = tE.read();
       if (a === null || watch.on || watch.t === 0) { c.msg.say(S.need); return; }
-      const read = Math.abs(a - watch.reading) <= 0.01 + 1e-9;
+      const read = Math.abs(a - watch.reading) <= 0.01 + 1e-9 + kit.slack(watch.reading);
       const tTrue = t1 >= 0 && t2 >= 0 ? t2 - t1 : MARKS / vT();
       const timed = Math.abs(watch.reading - tTrue) <= Math.max(0.3, tTrue * 0.05);
       table.add({ l: li, r: RADII[ri], t: a, ok: read && timed });

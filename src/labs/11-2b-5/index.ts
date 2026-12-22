@@ -88,7 +88,7 @@ export default kit.defineLab({
       const v = dE.read(), tr = path(a, A, nD()).dev;
       if (tr === null) { c.msg.say(S.tir); return; }
       if (v === null || v <= 0 || v >= 90) { c.msg.say(S.need); return; }
-      const ok = Math.abs(v - tr) <= 0.5 + 1e-9;
+      const ok = Math.abs(v - tr) <= 0.5 + 1e-9 + kit.slack(tr);
       table.add({ pi, A, a, d: v, ok });
       series[pi].points.push([a, v]); series[pi].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(tr, 1)));

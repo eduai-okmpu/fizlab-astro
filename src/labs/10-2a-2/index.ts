@@ -76,7 +76,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = vE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const vt = mostProbable(T, m()), ok = Math.abs(a - vt) <= bw();
+      const vt = mostProbable(T, m()), ok = Math.abs(a - vt) <= bw() + kit.slack(vt);
       const sp = gas.speeds(), vm = sp.reduce((s, v) => s + v, 0) / sp.length;
       table.add({ g: gi, T, vp: a, vm, ok });
       dots.points.push([Math.sqrt(T / GASES[gi].M), a]); chart.draw();

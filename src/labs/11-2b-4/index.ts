@@ -82,7 +82,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const N = nE.read(), Nt = divisions(kind, f1(), f2());
       if (N === null || N <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(N - Nt) <= 0.5 + 1e-9;
+      const ok = Math.abs(N - Nt) <= 0.5 + 1e-9 + kit.slack(Nt);
       table.add({ k: kind, a: f1(), b: f2(), N, ok });
       dots.points.push([gamma(kind, f1(), f2()), gammaFrom(kind, N)]);
       const m = Math.max(10, ...dots.points.map((p) => Math.max(p[0], p[1])));

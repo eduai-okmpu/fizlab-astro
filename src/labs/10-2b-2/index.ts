@@ -81,7 +81,7 @@ export default kit.defineLab({
       if (!stage) { c.msg.say(S.first); return; }
       if (Math.abs(Ta - kelvin(t2)) > 0.2) { c.msg.say(S.cool); return; }
       if (Math.abs(levelGap(l(), d)) > 2) { c.msg.say(S.level); return; }
-      const ok = Math.abs(a - l()) <= 1.5 + 1e-9;
+      const ok = Math.abs(a - l()) <= 1.5 + 1e-9 + kit.slack(l());
       const r: Row = { t1, t2, l2: a, T1, T2: kelvin(t2), ok };
       table.add(r);
       dots.points.push([r.T1 / r.T2, TUBE / a]); chart.draw();

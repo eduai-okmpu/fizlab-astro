@@ -73,7 +73,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = tE.read();
       if (!done || a === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - reading) <= STOPWATCH / 2 + 1e-9;
+      const ok = Math.abs(a - reading) <= STOPWATCH / 2 + 1e-9 + kit.slack(reading);
       table.add({ l, t: ok ? a : reading, ok });
       done = false; tE.clear(); redraw();
       c.msg.say(ok ? S.ok : S.bad(c.n(reading, 2)));
@@ -87,7 +87,7 @@ export default kit.defineLab({
       const M = mean(v), Dt = absError(v), E = relError(Dt, M);
       const res = S.res(c.n(M, 2), c.n(Dt, 2), c.n(E, 1));
       if (m === null || d === null || e === null) { c.msg.say(`${S.fill} ${res}`); return; }
-      const ok = [Math.abs(m - M) <= 0.011, Math.abs(d - Dt) <= 0.011, Math.abs(e - E) <= 0.15];
+      const ok = [Math.abs(m - M) <= 0.011 + kit.slack(M), Math.abs(d - Dt) <= 0.011 + kit.slack(Dt), Math.abs(e - E) <= 0.15] + kit.slack(E);
       c.msg.say(`${ok.map(mark).join(' ')} ${res}`);
       c.result({ l, n: v.length, mean: M, dt: Dt, eps: E, correct: ok.every(Boolean) ? 1 : 0 });
     });

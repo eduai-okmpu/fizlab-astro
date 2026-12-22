@@ -78,7 +78,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = kE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const p = nearestPeak(a, g()), ok = Math.abs(a - p.U) <= 0.25;
+      const p = nearestPeak(a, g()), ok = Math.abs(a - p.U) <= 0.25 + kit.slack(p.U);
       table.add({ g: gi, k: p.k, U: a, ok });
       table.rows.sort((x, y) => x.g - y.g || x.U - y.U); table.add(table.rows.pop()!);
       series[gi].points.push([p.k, a]);

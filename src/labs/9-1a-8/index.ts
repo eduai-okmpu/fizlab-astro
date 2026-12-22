@@ -77,7 +77,7 @@ export default kit.defineLab({
       const a = aE.read(), s = sE.read();
       if (mode !== 'task' || !finished || a === null || s === null) { c.msg.say(S.need); return; }
       const ra = hidden.stages[ask - 1].a, rs = displacement(hidden.v0, hidden.stages);
-      const ok = Math.abs(a - ra) <= 0.05 && Math.abs(s - rs) <= Math.max(0.5, rs * 0.02);
+      const ok = Math.abs(a - ra) <= 0.05 + kit.slack(ra) && Math.abs(s - rs) <= Math.max(0.5, rs * 0.02) + kit.slack(rs);
       table.add({ k: ask, a, s, ra, rs, ok }); shown = true;
       c.msg.say(ok ? S.ok : S.bad(c.n(ra, 1), c.n(rs, 1)));
       c.result({ stage: ask, a, s, rightA: ra, rightS: rs });

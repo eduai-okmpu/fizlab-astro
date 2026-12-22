@@ -91,7 +91,7 @@ export default kit.defineLab({
       const t = halfValue(ray(), mat());
       if (ray() === 'alpha') c.msg.say(v <= 0.1 ? S.alphaOk : S.bad(c.n(t, 3)));
       else if (t > 60) c.msg.say(S.far(c.n(t, 0)));
-      else c.msg.say(Math.abs(v - t) <= 0.15 * t ? `${S.ok} d½ = ${c.n(t, t < 1 ? 3 : 1)} ${S.mm}` : S.bad(c.n(t, t < 1 ? 3 : 1)));
+      else c.msg.say(Math.abs(v - t) <= 0.15 * t + kit.slack(t) ? `${S.ok} d½ = ${c.n(t, t < 1 ? 3 : 1)} ${S.mm}` : S.bad(c.n(t, t < 1 ? 3 : 1)));
       c.result({ radiation: ray(), material: mat(), half_value_mm: v });
     });
     c.panel(c.group('', sSel.el, mSel.el, dS.el), c.group('', c.acts(countB, recB), hE.el, c.acts(chkB)));

@@ -10,7 +10,7 @@ type C2 = CanvasRenderingContext2D;
 const D = kit.COL;
 
 /** Is a typed reading within half a scale division of the true value? */
-export const withinHalf = (typed: number, truth: number, division: number): boolean => Math.abs(typed - truth) <= division / 2 + 1e-9;
+export const withinHalf = (typed: number, truth: number, division: number): boolean => Math.abs(typed - truth) <= division / 2 + 1e-9 + ((globalThis as any).fzTol ?? 0) * Math.abs(truth);
 
 /** Round down to a step, as a digital display does (1,809 s shows 1,80 s with step 0,01). */
 export const floorTo = (v: number, step: number): number => Math.floor(v / step + 1e-9) * step;

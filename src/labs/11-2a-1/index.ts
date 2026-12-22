@@ -87,7 +87,7 @@ export default kit.defineLab({
       if (lt !== null) {
         l = lE.read();
         if (l === null || l <= 0) { c.msg.say(S.needL); return; }
-        okL = Math.abs(l - lt) <= 1 + 1e-9;
+        okL = Math.abs(l - lt) <= 1 + 1e-9 + kit.slack(lt);
         lam = mode === 'two' ? lambdaFromFringes(l, 5, d) : lambdaFromCentral(l, a);
       }
       table.add({ m: mode, s: mode === 'pol' ? S.lamp : SOURCES[si][c.lang], p: setting(), o: oi, l, lam, ok: okSeen && okL });

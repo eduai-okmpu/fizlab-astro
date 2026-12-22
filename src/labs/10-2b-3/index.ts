@@ -72,7 +72,7 @@ export default kit.defineLab({
       const a = pE.read();
       if (a === null) { c.msg.say(S.need); return; }
       if (Math.abs(T - T0) > 0.5) { c.msg.say(S.warm); return; }
-      const ok = Math.abs(a - peq()) <= 2.5 + 1e-9;
+      const ok = Math.abs(a - peq()) <= 2.5 + 1e-9 + kit.slack(peq());
       table.add({ V, p: a, ok });
       dots.points.push([V, a]); chart.draw();
       dots2.points.push([1000 / V, a]); chart2.draw();

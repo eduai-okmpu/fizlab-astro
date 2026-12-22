@@ -75,7 +75,7 @@ export default kit.defineLab({
       if (I === 0) { c.msg.say(S.noI); return; }
       const a = mE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - shown()) <= 0.006;
+      const ok = Math.abs(a - shown()) <= 0.006 + kit.slack(shown());
       table.add({ m: mi, L: L(), I, dm: a, ok });
       series[li].points.push([I, forceFromMass(a) * 1000]); series[li].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(shown(), 2)));

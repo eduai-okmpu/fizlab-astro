@@ -80,7 +80,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const x = xE.read(), y = yE.read();
       if (x === null || y === null || lines.length < 2) { c.msg.say(T.need); return; }
-      const [cx, cy] = centroid(sh().pts), ok = Math.abs(x - cx) <= 0.3 && Math.abs(y - cy) <= 0.3;
+      const [cx, cy] = centroid(sh().pts), ok = Math.abs(x - cx) <= 0.3 + kit.slack(cx) && Math.abs(y - cy) <= 0.3 + kit.slack(cy);
       table.add({ s: si, k: lines.length, x, y, ok });
       c.msg.say(ok ? T.ok : T.bad(c.n(cx, 1), c.n(cy, 1)));
       c.result({ shape: sh().key, x, y });

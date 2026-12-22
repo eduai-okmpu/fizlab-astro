@@ -82,7 +82,7 @@ export default kit.defineLab({
       if (!done) { c.msg.say(S.first); return; }
       const t = eT.read(), v = eV.read(), p = eP.read();
       if (t === null || v === null || p === null || v <= 0) { c.msg.say(S.need); return; }
-      const s = after(proc(), E), ok = Math.abs(t - s.T) <= TS.minor / 2 + 1e-9 && Math.abs(v - s.V * 1000) <= VS.minor / 2 + 1e-9 && Math.abs(p - s.p / 1000) <= PS.minor / 2 + 1e-9;
+      const s = after(proc(), E), ok = Math.abs(t - s.T) <= TS.minor / 2 + 1e-9 + kit.slack(s.T) && Math.abs(v - s.V * 1000) <= VS.minor / 2 + 1e-9 + kit.slack(s.V * 1000) && Math.abs(p - s.p / 1000) <= PS.minor / 2 + 1e-9 + kit.slack(s.p / 1000);
       const U = deltaUFrom(t), Aw = workFrom(proc(), v, p);
       table.add({ p: pi, Q: s.Q, T: t, V: v, P: p, U, A: Aw, ok });
       if (pi < 3) { series[pi].points.push([s.Q, U]); series[pi].points.sort((a, b) => a[0] - b[0]); chart.draw(); }

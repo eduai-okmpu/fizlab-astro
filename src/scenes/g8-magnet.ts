@@ -1,13 +1,14 @@
 // @ts-nocheck
 /** 8.6 Magnetic field and electromagnetic induction. */
+import { as } from '../kit3d/names';
 import * as M9 from '../labs/8-6-9/physics';
 import { hotplate, steam } from './shared';
 const { PI, sin, cos, min, max, abs, sqrt } = Math, RAD = PI / 180;
 const MT = (k) => k.t('мТл', 'mT'), MM = (k) => k.t('мм', 'mm'), CM = (k) => k.t('см', 'cm'), A_ = (k) => k.t('А', 'A');
 const TOP = { pitch: .5, h: 6.2, y: 1.95, near: { x: -.2, y: .6, h: 3.4, w: 6.2, pitch: .68, yaw: -.1 } };
-const bar = (k, p, L = 1.6, w = .4, h = .3) => { const g = k.group(0, 0, 0, p ?? undefined); k.box(L / 2, h, w, k.m.red, L / 4, 0, 0, g, .02); k.box(L / 2, h, w, k.m.blue, -L / 4, 0, 0, g, .02); k.tag('N', L * .36, 0, w / 2 + .03, .3, '#7a0f08', g); k.tag('S', -L * .36, 0, w / 2 + .03, .3, '#0f2f6a', g); return g; };
-const compass = (k, x, y, z, r = .42, p) => { const g = k.group(x, y, z, p); k.cyl(r, .12, k.m.brass, 0, 0, 0, g); k.cyl(r * .9, .125, k.m.white, 0, .002, 0, g); const n = k.group(0, .11, 0, g); for (const [s, m] of [[1, k.m.red], [-1, k.m.steel]]) { const c = k.cyl(.055, r * .8, m, s * r * .4, 0, 0, n, 'x', .004); c.rotation.z = -s * PI / 2; } k.cyl(.03, .06, k.m.brass, 0, .1, 0, g); k.cyl(r * .93, .16, k.glassMat('#e6f1ee', .03, .5), 0, .13, 0, g); g.n = n; return g; };
-const wound = (k, g, r, len, ax, m) => { let c = null, w = -1; return (N, per = 12) => { if (N === w) return; w = N; if (c) { g.remove(c); c.geometry.dispose(); } const n = max(4, Math.round(N / per)); c = k.coil(0, 0, 0, r, len, n, ax, m, g, min(.05, len / n * .46)); }; };
+const bar = as('magnet', (k, p, L = 1.6, w = .4, h = .3) => { const g = k.group(0, 0, 0, p ?? undefined); k.box(L / 2, h, w, k.m.red, L / 4, 0, 0, g, .02); k.box(L / 2, h, w, k.m.blue, -L / 4, 0, 0, g, .02); k.tag('N', L * .36, 0, w / 2 + .03, .3, '#7a0f08', g); k.tag('S', -L * .36, 0, w / 2 + .03, .3, '#0f2f6a', g); return g; });
+const compass = as('compass', (k, x, y, z, r = .42, p) => { const g = k.group(x, y, z, p); k.cyl(r, .12, k.m.brass, 0, 0, 0, g); k.cyl(r * .9, .125, k.m.white, 0, .002, 0, g); const n = k.group(0, .11, 0, g); for (const [s, m] of [[1, k.m.red], [-1, k.m.steel]]) { const c = k.cyl(.055, r * .8, m, s * r * .4, 0, 0, n, 'x', .004); c.rotation.z = -s * PI / 2; } k.cyl(.03, .06, k.m.brass, 0, .1, 0, g); k.cyl(r * .93, .16, k.glassMat('#e6f1ee', .03, .5), 0, .13, 0, g); g.n = n; return g; });
+const wound = as('winding', (k, g, r, len, ax, m) => { let c = null, w = -1; return (N, per = 12) => { if (N === w) return; w = N; if (c) { g.remove(c); c.geometry.dispose(); } const n = max(4, Math.round(N / per)); c = k.coil(0, 0, 0, r, len, n, ax, m, g, min(.05, len / n * .46)); }; });
 
 export default {
   '8-6-1': (k, get) => {

@@ -103,10 +103,10 @@ html.kit-noscroll{overflow:hidden}
 .k3-bar>.tab{background:var(--soft)}
 /* The experiment and its controls side by side; the worksheet follows. */
 @media(min-width:1000px){
-.kit-work{grid-template-columns:minmax(0,1fr) 330px;gap:12px 28px;align-items:start;grid-template-rows:auto auto auto auto auto 1fr}
+.kit-work{grid-template-columns:minmax(0,1fr) 330px;gap:12px 28px;align-items:start;grid-template-rows:auto auto auto auto auto auto auto 1fr}
 .kit-work>*{grid-column:1}
 .kit-work>.kit-work-top,.kit-work>.kit-rotate{grid-column:1/-1}
-.kit-work>.kit-panel{grid-column:2;grid-row:2/span 5;grid-template-columns:minmax(0,1fr);gap:22px}
+.kit-work>.kit-panel{grid-column:2;grid-row:2/span 7;grid-template-columns:minmax(0,1fr);gap:22px}
 .kit-work>.kit-panel~.kit-panel{grid-column:1/-1;grid-row:auto}
 .kit-work:fullscreen,.kit-work.is-full{display:grid}
 }
@@ -159,10 +159,10 @@ html[data-input=touch] .kit-acts .kit-btn{min-height:50px;flex:1 1 auto}
 }
 /* A phone on its side: the model on the left, the controls scroll on the right */
 @media(max-width:999px) and (orientation:landscape){
-.kit-work{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,36%);gap:10px 18px;align-items:start;grid-template-rows:auto auto auto auto auto 1fr}
+.kit-work{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,36%);gap:10px 18px;align-items:start;grid-template-rows:auto auto auto auto auto auto auto 1fr}
 .kit-work>*{grid-column:1}
 .kit-work>.kit-work-top,.kit-work>.kit-rotate{grid-column:1/-1}
-.kit-work>.kit-panel{grid-column:2;grid-row:2/span 5;grid-template-columns:minmax(0,1fr);gap:20px}
+.kit-work>.kit-panel{grid-column:2;grid-row:2/span 7;grid-template-columns:minmax(0,1fr);gap:20px}
 .kit-work>.kit-panel~.kit-panel{grid-column:1/-1;grid-row:auto}
 .kit-work>.k3,.kit-work>.kit-canvas{position:sticky;top:6px;z-index:5}
 .kit-work>.k3{aspect-ratio:auto;height:calc(100svh - 12px);max-height:560px;margin:0;border-radius:8px}
@@ -183,9 +183,30 @@ html[data-input=touch] .kit-acts .kit-btn{min-height:50px;flex:1 1 auto}
 .kit-work:fullscreen .k3-bar,.kit-work.is-full .k3-bar,.kit-work:fullscreen .k3-tip,.kit-work.is-full .k3-tip{display:none}
 .kit-work:fullscreen .k3,.kit-work.is-full .k3{height:calc(100dvh - 16px);max-height:none;top:0}
 .kit-work:fullscreen>.k3,.kit-work.is-full>.k3,.kit-work:fullscreen>.kit-canvas,.kit-work.is-full>.kit-canvas{grid-row:1}
-.kit-work:fullscreen>.kit-panel,.kit-work.is-full>.kit-panel{grid-row:1/span 6}
+.kit-work:fullscreen>.kit-panel,.kit-work.is-full>.kit-panel{grid-row:1/span 8}
 .kit-work:fullscreen>.kit-panel~.kit-panel,.kit-work.is-full>.kit-panel~.kit-panel{grid-row:auto}
 .k3-ctl{flex-direction:column}
 }
 @media(max-width:700px){.k3-tabs .tab{white-space:nowrap;font-size:15px;padding-inline:11px}}
 html[data-screen=phone] .kit-full:not(.k3-full){display:none}
+
+/* Names, the invisible, instrument error, assignment */
+.k3-tools{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(16px,4vw));padding-inline:max(16px,4vw)}
+@media(min-width:701px){.k3-tools{margin-inline:0;padding-inline:0;flex-wrap:wrap}}
+.k3-tools[hidden],.kit-btn[hidden]{display:none}
+.kit-btn.chip{flex:none;border:0;background:var(--soft);border-radius:8px;padding:9px 14px;font-size:15px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)}
+.kit-btn.chip:hover:not(:disabled){background:var(--acs)}
+.kit-btn.chip[aria-pressed=true],.kit-btn.chip[aria-pressed=true]:hover:not(:disabled){background:var(--ac);color:#fff}
+.k3-said{margin:0;font-size:15px;line-height:1.45;max-width:70ch}
+.k3-said[hidden]{display:none}
+.k3-name{position:absolute;left:0;top:0;max-width:min(270px,80%);padding:8px 12px;border-radius:8px;background:rgba(255,255,255,.96);color:var(--ink);font-size:15px;line-height:1.35;pointer-events:none;z-index:3}
+.k3-name::after{content:"";position:absolute;left:var(--px,50%);top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:rgba(255,255,255,.96);border-bottom:0}
+.k3-name b{display:block;font-weight:600}
+.k3-name span{color:var(--mute);font-size:14px}
+.k3-name.is-small{padding:3px 8px;font-size:13.5px;font-weight:500;white-space:nowrap;border-radius:6px;transition:opacity .15s}
+.k3-name.is-small::after{border-width:5px;margin-left:-5px;border-bottom:0}
+.k3-ctl{z-index:4}
+.kit-task{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:12px 16px;border-radius:8px;background:var(--acs)}
+.kit-task p{margin:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.kit-task .kit-btn{display:inline-flex;align-items:center;text-decoration:none}
+.k3-name.no-tip::after{display:none}

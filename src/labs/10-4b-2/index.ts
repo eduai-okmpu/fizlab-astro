@@ -87,7 +87,7 @@ export default kit.defineLab({
       const a = tE.read(), sg = Number(sS.value);
       if (a === null || a <= 0 || sg === 0) { c.msg.say(S.need); return; }
       const shown = Math.round(T * 100) / 100, sign = nd ? '+' : '−';
-      const ok = Math.abs(a - shown) <= 0.006 && S.sws[sg] === sign;
+      const ok = Math.abs(a - shown) <= 0.006 + kit.slack(shown) && S.sws[sg] === sign;
       table.add({ tube: ti, d, nd, t: a, sign: S.sws[sg], ok });
       dots[ti].points.push([(tube().sigma * d * 1e-3) / 1000, brakingFrom(a)]); dots[ti].points.sort((p, q) => p[0] - q[0]);
       if (!theo.points.length) theo.points.push([0, 0], [180, SLOPE * 180e3]);

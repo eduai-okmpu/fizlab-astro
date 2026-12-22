@@ -81,7 +81,7 @@ export default kit.defineLab({
       if (lit || burned <= 0) { c.msg.say(S.need); return; }
       const a = t0E.read(), b = tE.read(), p = m1E.read(), q = m2E.read();
       if (a === null || b === null || p === null || q === null) { c.msg.say(S.needAll); return; }
-      const ok = [withinHalf(a, t0, DIV), withinHalf(b, temp(), DIV), Math.abs(p - m1) <= 0.006, Math.abs(q - m2()) <= 0.006];
+      const ok = [withinHalf(a, t0, DIV), withinHalf(b, temp(), DIV), Math.abs(p - m1) <= 0.006 + kit.slack(m1), Math.abs(q - m2()) <= 0.006] + kit.slack(m2());
       const row = { f: fi, m1: p, m2: q, t0: a, t: b, ok: ok.every(Boolean) };
       table.add(row);
       if (p > q) { series[fi].points.push([fuelHeat(fuel().q, p - q) / 1000, usefulHeat(MW, b - a) / 1000]); chart.draw(); }

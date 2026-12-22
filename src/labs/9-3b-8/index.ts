@@ -84,7 +84,7 @@ export default kit.defineLab({
       const dl = lE.read(), tt = tE.read();
       if (dl === null || tt === null || dl <= 0 || tt <= 0) { c.msg.say(S.need); return; }
       const dlT = stretch(m, k()) * 100, tT = N * period(m, k());
-      const okL = M.withinHalf(dl, dlT, 0.5), okT = Math.abs(tt - tT) <= Math.max(0.15, 0.02 * tT);
+      const okL = M.withinHalf(dl, dlT, 0.5), okT = Math.abs(tt - tT) <= Math.max(0.15, 0.02 * tT) + kit.slack(tT);
       table.add({ si, m, dl, t: tt, okL, okT });
       pts[si].points.push([m, tt / N]); pts[si].points.sort((a, b) => a[0] - b[0]);
       const kk = kFrom(m, dl / 100);

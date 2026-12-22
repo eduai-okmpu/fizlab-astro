@@ -89,7 +89,7 @@ export default kit.defineLab({
       const d = dE.read();
       if (d === null || d <= 0) { c.msg.say(S.need); return; }
       const t = tr(), q = Number(sSel.value), k = kSel.value, g = gSel.value as Cat;
-      const dOk = Math.abs(d - ev.d) <= 1, m = massFromTrack(d, ev.B, ev.v);
+      const dOk = Math.abs(d - ev.d) <= 1 + kit.slack(ev.d), m = massFromTrack(d, ev.B, ev.v);
       const errs = [q !== t.q && S.wSign, k !== t.base && S.wKind, g !== t.cat && S.wGrp].filter(Boolean) as string[];
       const ok = dOk && !errs.length;
       table.add({ ev, n: nEv, d, dOk, m, q, k, g, ok });

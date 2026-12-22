@@ -74,7 +74,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = hE.read();
       if (a === null) { c.msg.say(T.need); return; }
-      const lat = PLACES[pi].lat, hh = noonAltitude(lat, declination(day)), ok = Math.abs(a - hh) <= 1.5;
+      const lat = PLACES[pi].lat, hh = noonAltitude(lat, declination(day)), ok = Math.abs(a - hh) <= 1.5 + kit.slack(hh);
       table.add({ d: day, p: pi, h: a, ok });
       series[pi].points.push([day, a]); series[pi].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? T.ok : T.bad(c.n(hh, 1)));

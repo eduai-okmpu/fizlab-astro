@@ -78,7 +78,7 @@ export default kit.defineLab({
       if (Math.abs(w) > 0.08) { c.msg.say(S.wait); return; }
       const a = aE.read();
       if (a === null || a <= 0 || a >= 90) { c.msg.say(S.need); return; }
-      const tru = Math.abs(alpha()), ok = Math.abs(a - tru) <= 1.05;
+      const tru = Math.abs(alpha()), ok = Math.abs(a - tru) <= 1.05 + kit.slack(tru);
       table.add({ city: ci, N: N(), I, a, ok });
       series[ni].points.push([I, Math.tan((a * Math.PI) / 180)]); series[ni].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(tru, 0)));

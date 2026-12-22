@@ -60,7 +60,7 @@ export function stripChart(c: C2, x: number, y: number, w: number, h: number, pt
 }
 
 /** True when a typed reading is within half a scale division of the true value. */
-export const withinHalf = (typed: number, truth: number, division: number): boolean => Math.abs(typed - truth) <= division / 2 + 1e-9;
+export const withinHalf = (typed: number, truth: number, division: number): boolean => Math.abs(typed - truth) <= division / 2 + 1e-9 + ((globalThis as any).fzTol ?? 0) * Math.abs(truth);
 
 /**
  * A horizontal syringe like H-gas's, but its scale is printed along the top edge of the

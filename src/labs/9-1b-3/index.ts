@@ -74,7 +74,7 @@ export default kit.defineLab({
       const rp = pE.read(), ra = aE.read(), o = orb(), dv = division(o.a);
       if (rp === null || ra === null) { c.msg.say(S.need); return; }
       if (!lap) { c.msg.say(S.wait); return; }
-      const ok = Math.abs(rp - perihelion(o.a, o.e)) <= dv / 2 + 1e-6 && Math.abs(ra - aphelion(o.a, o.e)) <= dv / 2 + 1e-6;
+      const ok = Math.abs(rp - perihelion(o.a, o.e)) <= dv / 2 + 1e-6 + kit.slack(perihelion(o.a, o.e)) && Math.abs(ra - aphelion(o.a, o.e)) <= dv / 2 + 1e-6 + kit.slack(aphelion(o.a, o.e));
       table.add({ name: o.name, rp, ra, T: lap, ok });
       const { a } = fromRadii(rp, ra);
       dots.points.push([a, lap]); chart.draw();

@@ -76,7 +76,7 @@ export default kit.defineLab({
       const a = rE.read();
       if (a === null) { c.msg.say(S.need); return; }
       const m = mass(mat.rho, mat.liquid ? Vliq : V), vol = mat.liquid ? Vliq : V;
-      const r = density(Math.round(m * 10) / 10, vol), ok = Math.abs(a - r) <= 0.05 * r + 0.02;
+      const r = density(Math.round(m * 10) / 10, vol), ok = Math.abs(a - r) <= 0.05 * r + 0.02 + kit.slack(r);
       const found = closest(mat.liquid ? LIQUIDS : SOLIDS, a);
       table.add({ label: label(mat), m: Math.round(m * 10) / 10, V: vol, r: a, ok });
       c.msg.say(ok ? S.ok(found[c.lang], c.n(toSI(a), 0)) : S.bad(c.n(r, 2)));

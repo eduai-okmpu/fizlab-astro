@@ -87,7 +87,7 @@ export default kit.defineLab({
       if (!over) { c.msg.say(S.need); return; }
       const a = m1E.read(), b = m2E.read();
       if (a === null || b === null) { c.msg.say(S.needAll); return; }
-      const ok1 = Math.abs(a - m1True) <= 0.006, ok2 = Math.abs(b - shown()) <= 0.006;
+      const ok1 = Math.abs(a - m1True) <= 0.006 + kit.slack(m1True), ok2 = Math.abs(b - shown()) <= 0.006 + kit.slack(shown());
       table.add({ l: li, t: tl, S: dishArea(DIAMS[di] / 100) * 1e4, v, phi, tau, m1: a, m2: b, ok: ok1 && ok2 });
       const bad = [ok1 ? '' : `m₁ = ${c.n(m1True, 2)} ${S.g}`, ok2 ? '' : `m₂ = ${c.n(shown(), 2)} ${S.g}`].filter(Boolean).join(', ');
       c.msg.say(bad ? S.bad(bad) : S.ok(c.n(((a - b) / tau) * 3600, 2)));

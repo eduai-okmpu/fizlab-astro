@@ -71,7 +71,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = dE.read();
       if (a === null || a <= 0) { c.msg.say(S.need); return; }
-      const t = 2 * ringRadius(U * 1000, D_PLANES[ri]), ok = Math.abs(a - t) <= 0.6;
+      const t = 2 * ringRadius(U * 1000, D_PLANES[ri]), ok = Math.abs(a - t) <= 0.6 + kit.slack(t);
       table.add({ U, r: ri, D: a, ok });
       series[ri].points.push([1 / Math.sqrt(U), a]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(t, 1)));

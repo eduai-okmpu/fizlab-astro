@@ -79,7 +79,7 @@ export default kit.defineLab({
       const x = aE.read();
       if (n === 0 || x === null) { c.msg.say(S.need); return; }
       if (mode === 'opp') { c.msg.say(S.att); return; }
-      const truth = deg(eq().alpha), ok = Math.abs(x - truth) <= 0.5 + 1e-9;
+      const truth = deg(eq().alpha), ok = Math.abs(x - truth) <= 0.5 + 1e-9 + kit.slack(truth);
       table.add({ n, a: x, ok });
       dots.points.push([n, chargeFromAngle(rad(x)) * 1e9]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(truth, 1)));

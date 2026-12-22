@@ -72,7 +72,7 @@ export default kit.defineLab({
       const a = sE.read();
       if (a === null || dose < 0.5) { c.msg.say(S.need); return; }
       if (n === 0) { c.msg.say(S.still); return; }
-      const truth = shape()[0] * 1000, ok = Math.abs(a - truth) <= 0.5 + 1e-9;
+      const truth = shape()[0] * 1000, ok = Math.abs(a - truth) <= 0.5 + 1e-9 + kit.slack(truth);
       table.add({ T, n, s: a, ok });
       dots.points.push([n, a]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(truth, 1)));

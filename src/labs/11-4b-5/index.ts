@@ -86,7 +86,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const P = pE.read(), d = dE.read(), x = exo(), ax = axes();
       if (P === null || d === null || P <= 0 || d <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(P - x.P) <= ax.tMinor + 1e-9 && Math.abs(d - ax.dp) <= ax.fMinor + 1e-9;
+      const ok = Math.abs(P - x.P) <= ax.tMinor + 1e-9 + kit.slack(x.P) && Math.abs(d - ax.dp) <= ax.fMinor + 1e-9 + kit.slack(ax.dp);
       const r = { i: xi, P, d, ok }, p = props(r);
       table.add(r);
       last = `${x.name}: Rp = ${c.n(p.Rp, 2)} R⊕, a = ${c.n(p.a, p.a < 0.1 ? 4 : 3)}, S = ${c.n(p.Sv, 2)}; ${p.k}, ${p.hz ? S.hz : S.nohz}`;

@@ -76,7 +76,7 @@ export default kit.defineLab({
       const F = fE.read(), Ek = eE.read();
       if (F === null || Ek === null || dt0 === null) { c.msg.say(S.need); return; }
       const tE = kinetic(m, FLAG / dt0), tF = springForce(k(), x);
-      const ok = Math.abs(F - tF) <= 0.1 + 1e-9 && Math.abs(Ek - tE) <= tE * 0.03 + 0.0005;
+      const ok = Math.abs(F - tF) <= 0.1 + 1e-9 + kit.slack(tF) && Math.abs(Ek - tE) <= tE * 0.03 + 0.0005 + kit.slack(tE);
       table.add({ m, x, F, t: dt0, E: Ek, ok });
       pts.points.push([workFromForce(F, x), Ek]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(tF, 1), c.n(tE, 3)));

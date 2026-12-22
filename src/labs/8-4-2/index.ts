@@ -85,7 +85,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const x = aE.read();
       if (x === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(x - truth()) <= 1 + 1e-9;
+      const ok = Math.abs(x - truth()) <= 1 + 1e-9 + kit.slack(truth());
       table.add({ rod, d: dist, f: finger, a: x, ok });
       if (!finger && rod !== 'mystery') { pts[rod].points.push([dist, x]); pts[rod].points.sort((p, q) => p[0] - q[0]); chart.draw(); }
       c.msg.say(ok ? S.ok : S.bad(c.n(truth(), 0)));

@@ -9,6 +9,8 @@ export interface Column<R> { head: string; cell: (r: R, i: number) => string }
  */
 export function resultsTable<R>(o: {
   title: string; empty: string; columns: Column<R>[]; lang: Lang;
+  /** Told about every change: the heads and the rows as text. */
+  onChange?: (head: string[], rows: string[][]) => void;
   labels: { copy: string; copied: string; clear: string; copyFail: string };
 }) {
   const rows: R[] = [];
@@ -38,7 +40,8 @@ export function resultsTable<R>(o: {
     catch { note.textContent = o.labels.copyFail; }
     setTimeout(() => (note.textContent = ''), 2500);
   });
-  clearB.addEventListener('click', () => { rows.length = 0; render(); });
+  clearB.addEventListener('click', () => { rows.length = 0; render(); change(); });
+  const change = () => o.onChange?.(o.columns.map((c) => c.head), rows.map((r, i) => o.columns.map((c) => c.cell(r, i))));
   render();
-  return { el, rows, add(r: R) { rows.push(r); render(); }, tsv };
+  return { el, rows, add(r: R) { rows.push(r); render(); change(); }, tsv };
 }

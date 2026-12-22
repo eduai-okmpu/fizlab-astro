@@ -72,7 +72,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = e1.read(), b = e2.read();
       if (a === null || b === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - h1()) <= 0.5 + 1e-9 && Math.abs(b - h2()) <= 0.5 + 1e-9;
+      const ok = Math.abs(a - h1()) <= 0.5 + 1e-9 + kit.slack(h1()) && Math.abs(b - h2()) <= 0.5 + 1e-9 + kit.slack(h2());
       table.add({ Q, d2, h1: a, h2: b, ok });
       pts.points.push([pressureDrop(v1(), v2()), fromHeights((a - b) / 100)]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(h1(), 1), c.n(h2(), 1)));

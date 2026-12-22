@@ -68,7 +68,7 @@ export default kit.defineLab({
     const chB = c.button(S.check, () => {
       const a = vE.read();
       if (a === null || !done) { c.msg.say(S.need); return; }
-      const r = seen(frame, vt, u), ok = Math.abs(a - r) < 0.15;
+      const r = seen(frame, vt, u), ok = Math.abs(a - r) < 0.15 + kit.slack(r);
       table.add({ f: frame, vt, u, v: a, ok });
       c.msg.say(ok ? S.ok : S.bad(c.n(r, 1)));
       c.result({ frame, v: a });

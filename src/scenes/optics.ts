@@ -1,5 +1,6 @@
 // @ts-nocheck
 /** 11.2A Wave optics and 11.2B geometrical optics. */
+import { as } from '../kit3d/names';
 import * as A1 from '../labs/11-2a-1/physics';
 import * as A2 from '../labs/11-2a-2/physics';
 import * as A3 from '../labs/11-2a-3/physics';
@@ -17,7 +18,7 @@ const mix = (f) => [[640, [1, .1, .05]], [580, [.6, .6, 0]], [530, [0, .75, .1]]
 /** Vertical stripes with a millimetre scale under them. at(x mm) → [r,g,b] */
 const stripes = (g, W, H, half, at) => { g.fillStyle = '#0b0b0c'; g.fillRect(0, 0, W, H); const S = H - 74; for (let x = 0; x < W; x += 2) { g.fillStyle = rgb(at((x / W * 2 - 1) * half), 1.15); g.fillRect(x, 0, 2, S); } g.fillStyle = '#fff'; g.fillRect(0, S, W, 74); g.fillStyle = g.strokeStyle = '#111'; g.textAlign = 'center'; g.font = '600 26px sans-serif'; const st = half > 220 ? 50 : half > 60 ? 10 : half > 25 ? 5 : half > 9 ? 1 : .5; for (let v = -Math.floor(half / st) * st; v <= half; v += st) { const x = (v / half + 1) / 2 * W, M = abs(Math.round(v / (st * 5)) - v / (st * 5)) < 1e-6; g.lineWidth = M ? 3 : 1.5; g.beginPath(); g.moveTo(x, S); g.lineTo(x, S + (M ? 26 : 14)); g.stroke(); if (M) g.fillText(String(+v.toFixed(1)), x, S + 58); } };
 const bench = (k, x0 = -4, x1 = 4) => k.rail(x0, x1, .32);
-const slitPlate = (k, x, y, n) => { const g = k.group(x, y, 0); k.box(.05, 1, .9, k.m.black, 0, 0, 0, g, .01); const s = []; for (let i = 0; i < n; i++) s.push(k.box(.056, .5, .02, k.glow('#fff'), 0, 0, 0, g, 0)); g.hold = k.holder(x, y - .45); g.s = s; return g; };
+const slitPlate = as('slits', (k, x, y, n) => { const g = k.group(x, y, 0); k.box(.05, 1, .9, k.m.black, 0, 0, 0, g, .01); const s = []; for (let i = 0; i < n; i++) s.push(k.box(.056, .5, .02, k.glow('#fff'), 0, 0, 0, g, 0)); g.hold = k.holder(x, y - .45); g.s = s; return g; });
 
 export default {
   '11-2a-1': (k, get) => {

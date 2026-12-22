@@ -1,5 +1,6 @@
 // @ts-nocheck
 /** 7.3 Motion, 7.5 Interaction of bodies: forces. */
+import { as } from '../kit3d/names';
 import * as M1 from '../labs/7-3-1/physics';
 import * as M3 from '../labs/7-3-3/physics';
 import * as M5 from '../labs/7-3-5/physics';
@@ -9,7 +10,7 @@ const N_ = (k) => k.t('Н', 'N'), MT = (k) => k.t('м', 'm'), CM = (k) => k.t('�
 const mix = (a, b, q) => a + (b - a) * q, RAIL = 5.6, PX = -1.8, PZ = -.3;
 /** Tall stand with a spring balance; the body hangs on its hook. */
 const scaleStand = (k, o = {}) => { k.stand(-3.4, PZ, 5.9, 1.6); return dyn(k, PX, RAIL - .05, PZ, null, { w: .9, h: 2.2, ...o }); };
-const toyCar = (k, c, p) => { const g = k.group(0, 0, 0, p), b = k.phy({ color: c, roughness: .2, clearcoat: 1 }); k.box(1.05, .24, .5, b, 0, .27, 0, g, .09); k.box(.56, .22, .44, b, -.04, .47, 0, g, .09); k.box(.58, .13, .45, k.phy({ color: '#1f2c38', roughness: .05, clearcoat: 1 }), -.04, .48, 0, g, .05); g.w = [-.32, .32].flatMap((x) => [-.26, .26].map((z) => { const w = k.group(x, .14, z, g); k.cyl(.14, .09, k.m.rubber, 0, 0, 0, w, 'z'); k.cyl(.07, .1, k.m.steel, 0, 0, 0, w, 'z'); k.box(.02, .12, .11, k.m.dark, 0, 0, 0, w, 0); return w; })); for (const z of [-.15, .15]) k.sph(.045, k.glow('#fff3c4'), .52, .28, z, g); g.roll = (x) => g.w.forEach((w) => { w.rotation.z = -x / .14; }); return g; };
+const toyCar = as('toycar', (k, c, p) => { const g = k.group(0, 0, 0, p), b = k.phy({ color: c, roughness: .2, clearcoat: 1 }); k.box(1.05, .24, .5, b, 0, .27, 0, g, .09); k.box(.56, .22, .44, b, -.04, .47, 0, g, .09); k.box(.58, .13, .45, k.phy({ color: '#1f2c38', roughness: .05, clearcoat: 1 }), -.04, .48, 0, g, .05); g.w = [-.32, .32].flatMap((x) => [-.26, .26].map((z) => { const w = k.group(x, .14, z, g); k.cyl(.14, .09, k.m.rubber, 0, 0, 0, w, 'z'); k.cyl(.07, .1, k.m.steel, 0, 0, 0, w, 'z'); k.box(.02, .12, .11, k.m.dark, 0, 0, 0, w, 0); return w; })); for (const z of [-.15, .15]) k.sph(.045, k.glow('#fff3c4'), .52, .28, z, g); g.roll = (x) => g.w.forEach((w) => { w.rotation.z = -x / .14; }); return g; });
 
 export default {
   '7-3-1': (k, get) => {

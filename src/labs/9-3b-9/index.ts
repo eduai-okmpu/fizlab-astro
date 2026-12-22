@@ -86,8 +86,8 @@ export default kit.defineLab({
       const T = tE.read(), Uin = uE.read(), l = lE.read();
       if (T === null || Uin === null || T <= 0 || Uin <= 0) { c.msg.say(S.need); return; }
       const Tt = periodMs(f()), Ut = U(), lt = wavelength(f());
-      const okT = Math.abs(T - Tt) <= Math.max(td / 10, 0.02 * Tt), okU = Math.abs(Uin - Ut) <= Math.max(vd / 10, 0.03 * Ut);
-      const okL = l === null || Math.abs(l - lt) <= Math.max(0.03, 0.05 * lt);
+      const okT = Math.abs(T - Tt) <= Math.max(td / 10, 0.02 * Tt) + kit.slack(Tt), okU = Math.abs(Uin - Ut) <= Math.max(vd / 10, 0.03 * Ut) + kit.slack(Ut);
+      const okL = l === null || Math.abs(l - lt) <= Math.max(0.03, 0.05 * lt) + kit.slack(lt);
       table.add({ si, r, T, U: Uin, l, f: f(), ok: okT && okU && okL });
       (pts[si] ??= chart.add({ name: src()[c.lang], color: COLORS[si], points: [], dots: true })).points.push([r, Uin]);
       chart.draw();

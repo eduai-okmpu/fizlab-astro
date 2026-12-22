@@ -65,7 +65,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = lE.read();
       if (a === null || !pick) { c.msg.say(T.need); return; }
-      const k = litFraction(day) * 100, truth = phaseOf(day), okP = pick === truth, okK = Math.abs(a - k) <= 5;
+      const k = litFraction(day) * 100, truth = phaseOf(day), okP = pick === truth, okK = Math.abs(a - k) <= 5 + kit.slack(k);
       table.add({ d: day, p: pick, k: a, ok: okP && okK });
       pts.points.push([day, a]); pts.points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(okP && okK ? T.ok : !okP ? T.badPh(T.names[truth]) : T.badLit(c.n(k, 0)));

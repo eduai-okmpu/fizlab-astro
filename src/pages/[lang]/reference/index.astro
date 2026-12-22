@@ -1,0 +1,85 @@
+---
+import Base from '../../../layouts/Base.astro';
+import '../../../kit/kit.css';
+import { LANGS, t, otherLang, type Lang } from '../../../i18n';
+import { href } from '../../../lib/labs';
+import { CONSTANTS, PREFIXES, SECTIONS, TABLES } from '../../../data/reference';
+
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang, i = lang === 'kk' ? 0 : 1, u = t(lang).ref;
+const IDX: Record<string, string> = { ор: 'av', с: 'l', п: 'u', т: 't', берген: 'given', алған: 'taken', қ: 's', я: 'nuc', эВ: 'eV', 'А т': 'A t', '0 К': '0 K' };
+const num = (s: string) => (lang === 'kk' ? s : s.replace(/(\d),(\d)/g, '$1.$2').replace(/"([^"]*[а-яА-Яәғқңөұүһі][^"]*)"/g, (_, x) => `"${IDX[x] ?? x}"`));
+const nav = [...SECTIONS.map((s) => [s.id, s.t[i]]), ['const', u.constants], ['prefix', u.prefixes], ...TABLES.map((x) => [`t-${x.id}`, x.t[i]])];
+---
+<Base lang={lang} title={`${u.title} · FizLab`} description={u.lead} altHref={href(`${otherLang(lang)}/reference/`)}>
+  <main class="wrap ref">
+    <h1>{u.title}</h1>
+    <p class="ref-lead">{u.lead}</p>
+    <div class="ref-find">
+      <input id="ref-q" type="search" placeholder={u.search} aria-label={u.search} autocomplete="off" />
+      <div class="ref-g" role="group" aria-label={u.grade}>{[0, 7, 8, 9, 10, 11].map((g) => <button type="button" class="btn" data-g={g} aria-pressed={g === 0 ? 'true' : 'false'}>{g || u.all}</button>)}</div>
+    </div>
+    <div class="ref-body">
+      <nav class="ref-nav" aria-label={u.title}>{nav.map(([id, x]) => <a href={`#${id}`}>{x}</a>)}</nav>
+      <div>
+        <p id="ref-none" class="empty" hidden>{u.none}</p>
+        {SECTIONS.map((s) => (
+          <section class="ref-sec" id={s.id}>
+            <h2>{s.t[i]}</h2>
+            <div class="ref-list">
+              {s.list.map((f) => (
+                <article class="ref-f" data-g={f.g} data-q={`${f.n[0]} ${f.n[1]} ${s.t[i]}`.toLowerCase()}>
+                  <h3>{f.n[i]}</h3>
+                  <div class="ref-m" data-fx={num(f.f)}>{f.f}</div>
+                  {f.s[i] && <p data-rich={num(f.s[i])}>{f.s[i].replace(/\$/g, '')}</p>}
+                  <p class="ref-x">{u.grade} {f.g}{f.lab && <a href={href(`${lang}/lab/${f.lab}/`)}>{u.toLab}</a>}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
+        <section class="ref-sec" id="const">
+          <h2>{u.constants}</h2>
+          <div class="kit-scroll"><table class="ref-t">
+            <thead><tr><th>{u.name}</th><th>{u.sym}</th><th>{u.value}</th><th>{u.unit}</th></tr></thead>
+            <tbody>{CONSTANTS.map((c) => <tr data-q={`${c[0]} ${c[1]}`.toLowerCase()}><td>{c[i]}</td><td data-fx={c[2]}>{c[2]}</td><td class="n">{num(c[3])}</td><td>{c[4 + i]}</td></tr>)}</tbody>
+          </table></div>
+        </section>
+        <section class="ref-sec" id="prefix">
+          <h2>{u.prefixes}</h2>
+          <div class="kit-scroll"><table class="ref-t">
+            <thead><tr><th>{u.name}</th><th>{u.sym}</th><th>{u.value}</th></tr></thead>
+            <tbody>{PREFIXES.map((c) => <tr data-q={`${c[1][0]} ${c[1][1]}`}><td>{c[1][i]}</td><td>{c[0][i]}</td><td class="n">{c[2]}</td></tr>)}</tbody>
+          </table></div>
+        </section>
+        {TABLES.map((x) => (
+          <section class="ref-sec" id={`t-${x.id}`}>
+            <h2>{x.t[i]}</h2>
+            <div class="kit-scroll"><table class="ref-t">
+              <thead><tr><th>{u.name}</th><th>{x.u[i] || u.value}</th></tr></thead>
+              <tbody>{x.rows.map((r) => <tr data-q={`${r[0]} ${r[1]} ${x.t[i]}`.toLowerCase()}><td>{r[i]}</td><td class="n">{num(r[2])}</td></tr>)}</tbody>
+            </table></div>
+          </section>
+        ))}
+        <p class="ref-note">{u.note}</p>
+      </div>
+    </div>
+  </main>
+  <script>
+    import { fx, rich } from '../../../kit/math';
+    document.querySelectorAll<HTMLElement>('[data-fx]').forEach((e) => { if (e.dataset.fx) e.replaceChildren(fx(e.dataset.fx, e.classList.contains('ref-m'))); });
+    document.querySelectorAll<HTMLElement>('[data-rich]').forEach((e) => e.replaceChildren(rich(e.dataset.rich!)));
+    const q = document.getElementById('ref-q') as HTMLInputElement, none = document.getElementById('ref-none')!, B = [...document.querySelectorAll<HTMLButtonElement>('.ref-g .btn')];
+    let g = '0';
+    const run = () => {
+      const w = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean); let any = false;
+      document.querySelectorAll<HTMLElement>('.ref-sec').forEach((s) => {
+        let n = 0; s.querySelectorAll<HTMLElement>('[data-q]').forEach((e) => { const ok = w.every((x) => e.dataset.q!.includes(x)) && (g === '0' || e.dataset.g === g); e.hidden = !ok; if (ok) n++; });
+        s.hidden = !n; if (n) any = true;
+      });
+      none.hidden = any;
+    };
+    q.addEventListener('input', run);
+    B.forEach((b) => b.addEventListener('click', () => { g = b.dataset.g!; B.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); run(); }));
+  </script>
+</Base>

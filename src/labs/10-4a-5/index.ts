@@ -75,7 +75,7 @@ export default kit.defineLab({
       if (hitsGlass()) { c.msg.say(S.glass); return; }
       const a = dE.read();
       if (a === null || a <= 0) { c.msg.say(S.need); return; }
-      const tru = 2 * r() * 100, ok = Math.abs(a - tru) <= 0.06;
+      const tru = 2 * r() * 100, ok = Math.abs(a - tru) <= 0.06 + kit.slack(tru);
       table.add({ U, I, d: a, ok });
       pts.points.push([U / (B() * 1e3) ** 2, (a / 2) ** 2]); pts.points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(tru, 1)));

@@ -69,7 +69,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = rE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const r = density(m, V), ok = Math.abs(a - r) <= 0.04 * r + 0.02;
+      const r = density(m, V), ok = Math.abs(a - r) <= 0.04 * r + 0.02 + kit.slack(r);
       const best = ROCKS.reduce((b, x) => (Math.abs(x.rho - a) < Math.abs(b.rho - a) ? x : b));
       table.add({ i: ri + 1, m, V, r: a, z: best[c.lang], ok });
       c.msg.say(ok ? S.ok(best[c.lang], c.n(toKgM3(a), 0)) : S.bad(c.n(r, 2)));

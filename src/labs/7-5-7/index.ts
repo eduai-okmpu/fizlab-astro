@@ -69,7 +69,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = sE.read();
       if (a === null || state !== 'done' || fell) { c.msg.say(fell ? S.fell : S.need); return; }
-      const s = slip(v, tb, MATS[mi].mu) * 100, ok = Math.abs(a - s) <= 0.6;
+      const s = slip(v, tb, MATS[mi].mu) * 100, ok = Math.abs(a - s) <= 0.6 + kit.slack(s);
       table.add({ m: mi, v, t: tb, s: a, ok });
       const pts = series[mi].points; pts.push([tb, a]); pts.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(s, 1)));

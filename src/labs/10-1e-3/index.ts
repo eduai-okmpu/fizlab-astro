@@ -82,7 +82,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = vE.read();
       if (a === null || !done) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - vEnd()) <= Math.abs(vEnd()) * 0.02 + 0.01;
+      const ok = Math.abs(a - vEnd()) <= Math.abs(vEnd()) * 0.02 + 0.01 + kit.slack(vEnd());
       table.add({ earth, mf, u, v: vEnd(), vc: a, ok });
       (earth ? sE : sS).points.push([Math.log(m0() / DRY), vEnd()]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(vEnd(), 2)));

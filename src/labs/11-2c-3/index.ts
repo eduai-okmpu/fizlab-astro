@@ -77,7 +77,7 @@ export default kit.defineLab({
       if (phase !== 'done') { c.msg.say(S.first); return; }
       const dm = dE.read(), E = eE.read(), dt = defect(P().before, P().after), Et = energyMeV(dt);
       if (dm === null || E === null || dm <= 0 || E <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(dm - dt) <= 2e-6 && Math.abs(E - Et) <= 0.01 * Et;
+      const ok = Math.abs(dm - dt) <= 2e-6 + kit.slack(dt) && Math.abs(E - Et) <= 0.01 * Et + kit.slack(Et);
       table.add({ pi, dm, E, ok });
       dots.points.push([dm, E]); chart.draw();
       c.msg.say(ok ? S.ok(c.n(E, 2)) : S.bad(c.n(dt, 6), c.n(Et, 2)));

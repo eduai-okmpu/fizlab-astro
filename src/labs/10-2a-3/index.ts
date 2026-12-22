@@ -84,7 +84,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = pE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - pTrue()) <= pTrue() * 0.03;
+      const ok = Math.abs(a - pTrue()) <= pTrue() * 0.03 + kit.slack(pTrue());
       table.add({ g: gi, N, V, T, pm: pMeas(), pc: a, ok });
       dots.points.push([pressureFromEnergy(n(), meanEnergy(T)) / 1000, pMeas()]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(pTrue(), 1)));

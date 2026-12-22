@@ -70,7 +70,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = eE.read();
       if (a === null || !(moving || done)) { c.msg.say(T.need); return; }
-      const m = MASSES[mi], mu = SURFACES[si].mu, e = efficiency(m, h, mu), ok = Math.abs(a - e) <= 3;
+      const m = MASSES[mi], mu = SURFACES[si].mu, e = efficiency(m, h, mu), ok = Math.abs(a - e) <= 3 + kit.slack(e);
       table.add({ s: si, m, h, F: pullForce(m, h, mu), e: a, ok });
       series[si].points.push([h, a]); series[si].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? T.ok : T.bad(c.n(e, 0)));

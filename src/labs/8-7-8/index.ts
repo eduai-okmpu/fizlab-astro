@@ -95,8 +95,8 @@ export default kit.defineLab({
       const near = nE.read(), far = farE.read() ?? Infinity;
       if (near === null || near <= 0) { c.msg.say(S.needN); return; }
       const [tn, tf] = truth();
-      const okF = Number.isFinite(tf) ? Math.abs(far - tf) <= 1 + 1e-9 : !Number.isFinite(far);
-      const ok = Math.abs(near - tn) <= 1 + 1e-9 && okF;
+      const okF = Number.isFinite(tf) ? Math.abs(far - tf) <= 1 + 1e-9 : !Number.isFinite(far) + kit.slack(tf);
+      const ok = Math.abs(near - tn) <= 1 + 1e-9 + kit.slack(tn) && okF;
       tE.add({ e: ei, near, far, ok });
       c.msg.say(ok ? S.okE : S.badE(c.n(tn, 0), Number.isFinite(tf) ? `${c.n(tf, 0)} ${cm}` : '∞'));
       c.result({ eye: EYES[ei].id, near_cm: near, far_cm: Number.isFinite(far) ? far : 'inf' });

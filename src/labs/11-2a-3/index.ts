@@ -75,7 +75,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const dx = dxE.read(), tr = spacing(nm(), d, L);
       if (dx === null || dx <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(dx - tr) <= Math.max(0.04, 0.03 * tr);
+      const ok = Math.abs(dx - tr) <= Math.max(0.04, 0.03 * tr) + kit.slack(tr);
       table.add({ si, d, L, dx, ok });
       series[si].points.push([L / d, dx]); series[si].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok(c.n(lambdaFrom(dx, d, L), 0)) : S.bad(c.n(tr, 2)));

@@ -83,7 +83,7 @@ export default kit.defineLab({
       const a = eT.read(), d = eD.read(), f = eP.read();
       if (a === null || d === null || f === null) { c.msg.say(S.need); return; }
       const fromTable = (tableValue(Math.round(d)) / tableValue(Math.round(a))) * 100;
-      const ok = A.readOk(a, t, TH.minor) && A.readOk(d, Tc, TH.minor) && Math.abs(f - fromTable) <= 2.5;
+      const ok = A.readOk(a, t, TH.minor) && A.readOk(d, Tc, TH.minor) && Math.abs(f - fromTable) <= 2.5 + kit.slack(fromTable);
       table.add({ p: pi, t: a, d, f, truth: phi, ok });
       c.msg.say(ok ? S.ok(c.n(phi, 0)) : S.bad(c.n(t, 0), c.n(Tc, 0)));
       c.result({ t_C: a, td_C: d, phi_pct: f, phi_true: phi, rho_gm3: vapourDensity(satPressure(td), t) });

@@ -68,7 +68,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const h = eH.read();
       if (h === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(h - hmm(ti)) <= 0.5 + 1e-9;
+      const ok = Math.abs(h - hmm(ti)) <= 0.5 + 1e-9 + kit.slack(hmm(ti));
       table.add({ l: li, t: ti, h, ok });
       series[li].points.push([1 / RADII[ti], h]); series[li].points.sort((a, b) => a[0] - b[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(hmm(ti), 1)));

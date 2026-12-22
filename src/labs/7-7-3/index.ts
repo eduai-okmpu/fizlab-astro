@@ -64,7 +64,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = nE.read();
       if (a === null || !done) { c.msg.say(S.need); return; }
-      const N = power(veh().F, TRACK, TRACK / veh().v), ok = Math.abs(a - N) <= 0.03 * N;
+      const N = power(veh().F, TRACK, TRACK / veh().v), ok = Math.abs(a - N) <= 0.03 * N + kit.slack(N);
       table.add({ i: vi, t: TRACK / veh().v, N: a, ok });
       c.msg.say(ok ? S.ok : S.bad(c.n(N, 0)));
       c.result({ vehicle: veh().key, N: a });

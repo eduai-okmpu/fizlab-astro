@@ -78,7 +78,7 @@ export default kit.defineLab({
       if (mode === 'A') {
         const a = f1E.read(), b = f2E.read();
         if (a === null || b === null) { c.msg.say(S.needF); return; }
-        const ok = Math.abs(a - F) <= 0.05 + 1e-9 && Math.abs(b - F) <= 0.05 + 1e-9;
+        const ok = Math.abs(a - F) <= 0.05 + 1e-9 + kit.slack(F) && Math.abs(b - F) <= 0.05 + 1e-9 + kit.slack(F);
         tA.add({ f1: a, f2: b, ok });
         c.msg.say(ok ? S.ok : S.badF(c.n(F, 2)));
         c.result({ exp: 'balances', F1: a, F2: b, correct: ok ? 1 : 0 });
@@ -87,7 +87,7 @@ export default kit.defineLab({
       if (t < TSHOT) { c.msg.say(S.shot); return; }
       const a = s1E.read(), b = s2E.read();
       if (a === null || b === null || a <= 0 || b <= 0) { c.msg.say(S.needS); return; }
-      const r = carts(m1, m2, TSHOT), ok = Math.abs(a - r.s1) <= 0.005 + 1e-9 && Math.abs(b - r.s2) <= 0.005 + 1e-9;
+      const r = carts(m1, m2, TSHOT), ok = Math.abs(a - r.s1) <= 0.005 + 1e-9 + kit.slack(r.s1) && Math.abs(b - r.s2) <= 0.005 + 1e-9 + kit.slack(r.s2);
       tB.add({ m1, m2, s1: a, s2: b, ok });
       dots.points.push([m2 / m1, a / b]); chart.draw();
       c.msg.say(ok ? S.ok : S.badS(c.n(r.s1, 3), c.n(r.s2, 3)));

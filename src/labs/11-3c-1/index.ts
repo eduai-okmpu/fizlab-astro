@@ -101,7 +101,7 @@ export default kit.defineLab({
     const chkB = c.button(S.check, () => {
       const a = tE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - iso().T) <= 0.1 * iso().T;
+      const ok = Math.abs(a - iso().T) <= 0.1 * iso().T + kit.slack(iso().T);
       c.msg.say(ok ? S.ok(c.n(iso().T, 1)) : S.bad(c.n(iso().T, 1)));
       c.result({ isotope: iso().id, T_s: a, correct: ok ? 1 : 0 });
     });

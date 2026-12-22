@@ -84,7 +84,7 @@ export default kit.defineLab({
       const v = aE.read();
       if (v === null || v <= 0 || v > 90) { c.msg.say(S.need); return; }
       const k = mode === 'crit' ? 'crit' : 'acc', tr = k === 'crit' ? critical(f().n1, f().n2) : acceptance(f().n1, f().n2);
-      const ok = Math.abs(v - tr) <= 1 + 1e-9;
+      const ok = Math.abs(v - tr) <= 1 + 1e-9 + kit.slack(tr);
       table.add({ fi, k, a: v, ok });
       c.msg.say(ok ? S.ok : S.bad(c.n(tr, 1)));
       c.result({ fibre: f().id, measured: k, angle: v });

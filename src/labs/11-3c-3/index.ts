@@ -74,7 +74,7 @@ export default kit.defineLab({
     const uB = c.button(S.chk, () => {
       const a = uE.read();
       if (a === null || serB.points.length < 5) { c.msg.say(S.needU); return; }
-      const ok = Math.abs(a - workingVoltage()) <= 40;
+      const ok = Math.abs(a - workingVoltage()) <= 40 + kit.slack(workingVoltage());
       c.msg.say(ok ? S.okU(c.n(TUBE.p0, 0), c.n(TUBE.p1, 0)) : S.badU);
       c.result({ U_work_V: a, correct: ok ? 1 : 0 });
     });

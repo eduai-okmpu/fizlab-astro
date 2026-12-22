@@ -70,7 +70,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = kE.read();
       if (a === null || !measured) { c.msg.say(T.need); return; }
-      const P = PLANETS[pi], k = keplerRatio(lapT, P.a), ok = Math.abs(a - k) <= 0.03;
+      const P = PLANETS[pi], k = keplerRatio(lapT, P.a), ok = Math.abs(a - k) <= 0.03 + kit.slack(k);
       table.add({ p: pi, T: lapT, k: a, ok });
       pts.points.push([P.a, lapT]); pts.points.sort((x, y) => x[0] - y[0]); chart.draw();
       c.msg.say(ok ? T.ok : T.bad(c.n(k, 2)));

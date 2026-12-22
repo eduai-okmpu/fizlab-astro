@@ -85,7 +85,7 @@ export default kit.defineLab({
       const p = pE.read(), pa = paE.read();
       if (p === null || pa === null || !read) { c.msg.say(S.need); return; }
       const tp = total(m1, read.v1, m2, read.v2), tpa = total(m1, read.u1, m2, read.u2);
-      const ok = Math.abs(p - tp) <= 0.003 && Math.abs(pa - tpa) <= 0.003;
+      const ok = Math.abs(p - tp) <= 0.003 + kit.slack(tp) && Math.abs(pa - tpa) <= 0.003 + kit.slack(tpa);
       table.add({ k: kind, m1, m2, r: read, p, pa, ok });
       series.points.push([tp, tpa]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(tp, 3), c.n(tpa, 3)));

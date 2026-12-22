@@ -73,7 +73,7 @@ export default kit.defineLab({
       const s = pathLength(path) * BLOCK, r = displacement(path) * BLOCK;
       if (task === 'long' && s < 1200 - 1e-6) { c.msg.say(S.tooShort); return; }
       if (task === 'round' && !path.some((p) => p[0] === SHOP[0] && p[1] === SHOP[1])) { c.msg.say(S.noShop); return; }
-      const ok = Math.abs(a - r) <= 1;
+      const ok = Math.abs(a - r) <= 1 + kit.slack(r);
       table.add({ task, s, r: a, ok });
       c.msg.say(ok ? S.ok : S.bad(c.n(r, 0)));
       c.result({ task, s_m: s, r_m: a });

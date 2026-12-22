@@ -82,7 +82,7 @@ export default kit.defineLab({
       const T = tE.read(), A = aE.read();
       if (T === null || A === null || T <= 0 || A <= 0 || x0 === 0) { c.msg.say(S.need); return; }
       const Tt = period(m, k()), At = Math.abs(x0);
-      const okT = Math.abs(T - Tt) <= Math.max(0.02, 0.03 * Tt), okA = Math.abs(A - At) <= 0.25;
+      const okT = Math.abs(T - Tt) <= Math.max(0.02, 0.03 * Tt) + kit.slack(Tt), okA = Math.abs(A - At) <= 0.25 + kit.slack(At);
       table.add({ k: k(), m, A, T, ok: okT && okA });
       pts[ki].points.push([m, T * T]); pts[ki].points.sort((a, b) => a[0] - b[0]);
       if (!lines[ki].points.length) lines[ki].points.push([0, 0], [0.45, period(0.45, k()) ** 2]);

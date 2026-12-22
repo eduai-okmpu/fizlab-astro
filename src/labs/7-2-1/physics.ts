@@ -18,4 +18,4 @@ export const diameter = (L: number, N: number): number => L / N;
 export const diameterError = (dL: number, N: number): number => dL / N;
 
 /** A reading counts as right if it is within one ruler division (1 mm). */
-export const readingOk = (read: number, trueL: number, div = 1): boolean => Math.abs(read - trueL) <= div;
+export const readingOk = (read: number, trueL: number, div = 1): boolean => Math.abs(read - trueL) <= div + ((globalThis as any).fzTol ?? 0) * Math.abs(trueL);

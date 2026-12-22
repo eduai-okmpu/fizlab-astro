@@ -79,7 +79,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = oE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const t = output(m(), R(), P) * 1000, ok = Math.abs(a - t) <= rng().minor / 2 + 1e-9;
+      const t = output(m(), R(), P) * 1000, ok = Math.abs(a - t) <= rng().minor / 2 + 1e-9 + kit.slack(t);
       table.add({ m: mi, r: ri, P, o: a, ok });
       const s = sers[key(mi, ri)];
       s.points.push([P, mi === 0 ? a / 1000 : a]); s.points.sort((x, y) => x[0] - y[0]);

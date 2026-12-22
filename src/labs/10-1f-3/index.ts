@@ -72,7 +72,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = reE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const ok = guess === kind() && Math.abs(a - Re()) <= Re() * 0.03 + 0.5;
+      const ok = guess === kind() && Math.abs(a - Re()) <= Re() * 0.03 + 0.5 + kit.slack(Re());
       table.add({ l: li, d, v, Re: a, k: guess, ok });
       (pts[kind()]).points.push([v, Re()]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(S.kinds[kind()], c.n(Re(), 0)));

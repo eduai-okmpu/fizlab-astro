@@ -66,7 +66,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = dE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - dh()) <= 0.2;
+      const ok = Math.abs(a - dh()) <= 0.2 + kit.slack(dh());
       table.add({ l: li, h, d: dir, dh: a, ok });
       series[li].points.push([h, fromManometer(a)]); series[li].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(dh(), 1)));

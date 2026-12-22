@@ -64,7 +64,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = hE.read();
       if (a === null || mode !== 'u') { c.msg.say(S.need); return; }
-      const L = levels(L0, hOil, OILS[oi].rho), hw = L.waterTop - L.boundary, ok = Math.abs(a - hw) <= 0.15;
+      const L = levels(L0, hOil, OILS[oi].rho), hw = L.waterTop - L.boundary, ok = Math.abs(a - hw) <= 0.15 + kit.slack(hw);
       table.add({ l: oi, o: hOil, w: a, ok });
       series[oi].points.push([hOil, a]); series[oi].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(hw, 1)));

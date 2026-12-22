@@ -74,7 +74,7 @@ export default kit.defineLab({
       const a = xE.read();
       if (a === null) { c.msg.say(S.need); return; }
       if (Math.abs(phi - target()) > 2e-4 || Math.abs(om) > 2e-4) { c.msg.say(S.wait); return; }
-      const t = spot(target()), ok = Math.abs(a - t) <= 0.6;
+      const t = spot(target()), ok = Math.abs(a - t) <= 0.6 + kit.slack(t);
       table.add({ v: vi, P, x: a, ok });
       series[vi].points.push([P, a]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(t, 1)));

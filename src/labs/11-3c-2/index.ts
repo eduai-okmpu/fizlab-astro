@@ -75,8 +75,8 @@ export default kit.defineLab({
       const d = dE.read(), e = eE.read();
       if (d === null || e === null) { c.msg.say(S.need); return; }
       const x = nu(), td = cardDefect(x.Z, x.A, x.M), te = cardEps(x.Z, x.A, x.M);
-      const okD = Math.abs(d - td) <= 3e-6 || Math.abs(d - massDefect(x.Z, x.A, x.M)) <= 3e-6;
-      const okE = Math.abs(e - te) <= 0.01 || Math.abs(e - perNucleon(x.Z, x.A, x.M)) <= 0.01;
+      const okD = Math.abs(d - td) <= 3e-6 + kit.slack(td) || Math.abs(d - massDefect(x.Z, x.A, x.M)) <= 3e-6 + kit.slack(massDefect(x.Z, x.A, x.M));
+      const okE = Math.abs(e - te) <= 0.01 + kit.slack(te) || Math.abs(e - perNucleon(x.Z, x.A, x.M)) <= 0.01 + kit.slack(perNucleon(x.Z, x.A, x.M));
       table.add({ k: ni, dm: d, e, okD, okE });
       pts.points.push([x.A, e]); pts.points.sort((a, b) => a[0] - b[0]);
       if (!done.includes(ni)) done.push(ni);

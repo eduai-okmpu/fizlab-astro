@@ -80,7 +80,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const t = tE.read();
       if (!tg || t === null || t <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(t - tg) <= 0.0015, mu = muFrom(ang, accelFrom(s, t));
+      const ok = Math.abs(t - tg) <= 0.0015 + kit.slack(tg), mu = muFrom(ang, accelFrom(s, t));
       table.add({ b: bi, ang, s, t, ok });
       const sr = series[bi] ??= chart.add({ name: b()[c.lang], color: ['#9c6b30', '#868e96', '#1c7ed6'][bi], points: [], dots: true });
       sr.points.push([ang, mu]); chart.draw();

@@ -69,7 +69,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = fE.read();
       if (a === null || phase < 2) { c.msg.say(S.need); return; }
-      const F = Fk(), ok = Math.abs(a - F) <= 0.06;
+      const F = Fk(), ok = Math.abs(a - F) <= 0.06 + kit.slack(F);
       table.add({ s: si, n: narrow, m: m(), F: a, ok });
       const pts = series[si].points; pts.push([normalForce(m()), a]); pts.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(F, 2)));

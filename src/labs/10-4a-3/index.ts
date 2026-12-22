@@ -77,7 +77,7 @@ export default kit.defineLab({
       if (ri > bestRange(Bm()) && Bm() < RANGES[ri - 1].max * 0.9) { c.msg.say(S.small); return; }
       const a = bE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - Bm()) <= rng().minor / 2 + 1e-9;
+      const ok = Math.abs(a - Bm()) <= rng().minor / 2 + 1e-9 + kit.slack(Bm());
       table.add({ m: mi, z, r: rng().max, B: a, ok });
       series[mi].points.push([z, a]); series[mi].points.sort((p, q) => p[0] - q[0]);
       if (!theo[mi].points.length) for (let q = 0; q <= 40; q += 0.5) theo[mi].points.push([q, axialField(mag().Br, mag().R, mag().L, q / 1000) * 1000]);

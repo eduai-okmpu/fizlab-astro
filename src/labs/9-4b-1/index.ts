@@ -83,7 +83,7 @@ export default kit.defineLab({
     const chkB = c.button(S.check, () => {
       const v = tE.read(), f = fitHalfLife(pts);
       if (v === null || f === null || pts.length < 5) { c.msg.say(S.need); return; }
-      const ok = Math.abs(v - f) <= 0.1 * f;
+      const ok = Math.abs(v - f) <= 0.1 * f + kit.slack(f);
       c.msg.say(ok ? S.ok(c.n(f, 0), c.n(Th(), 1)) : S.bad(c.n(f, 0)));
       c.result({ isotope: ISOTOPES[iso].id, N0, halfLife_s: v, fitted_s: Math.round(f * 10) / 10 });
     });

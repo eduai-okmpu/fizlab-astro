@@ -73,7 +73,7 @@ export default kit.defineLab({
       const y = yE.read(), x = xE.read();
       if (!done || y === null || x === null) { c.msg.say(S.need); return; }
       const t = k * FLASH, ty = drop(t) * 100, tx = across(v0, t) * 100;
-      const ok = Math.abs(y - ty) <= 1 + 1e-9 && Math.abs(x - tx) <= 1 + 1e-9;
+      const ok = Math.abs(y - ty) <= 1 + 1e-9 + kit.slack(ty) && Math.abs(x - tx) <= 1 + 1e-9 + kit.slack(tx);
       table.add({ v: v0, k, y, x, ok });
       dy.points.push([t, y]); dx.points.push([t, x]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(ty, 0), c.n(tx, 0)));

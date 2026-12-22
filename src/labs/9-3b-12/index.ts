@@ -74,7 +74,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const d = dE.read();
       if (d === null || d <= 0) { c.msg.say(S.need); return; }
-      const nt = index(glass(), LINES[li].nm), dt = minDeviation(nt, A), ok = Math.abs(d - dt) <= 0.3;
+      const nt = index(glass(), LINES[li].nm), dt = minDeviation(nt, A), ok = Math.abs(d - dt) <= 0.3 + kit.slack(dt);
       table.add({ gi, A, li, d, ok });
       pts[gi].points.push([LINES[li].nm, indexFrom(A, d)]); pts[gi].points.sort((a, b) => a[0] - b[0]);
       if (!curves[gi].points.length) for (let nm = 400; nm <= 700; nm += 5) curves[gi].points.push([nm, index(glass(), nm)]);

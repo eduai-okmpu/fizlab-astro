@@ -75,7 +75,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = xE.read();
       if (a === null || F === 0) { c.msg.say(S.need); return; }
-      const x = extension(mat(), F, Fmax), ok = Math.abs(a - x) <= 0.15;
+      const x = extension(mat(), F, Fmax), ok = Math.abs(a - x) <= 0.15 + kit.slack(x);
       table.add({ m: mi, F, x: a, r: residual(mat(), Fmax), ok });
       const pts = series[mi].points; pts.push([F, a]); pts.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(x, 1)));

@@ -74,7 +74,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const AE = aeE.read(), CD = cdE.read(), sg = segments(a, n(), R);
       if (AE === null || CD === null || AE <= 0 || CD <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(AE - sg.AE) <= 0.5 + 1e-9 && Math.abs(CD - sg.CD) <= 0.5 + 1e-9;
+      const ok = Math.abs(AE - sg.AE) <= 0.5 + 1e-9 + kit.slack(sg.AE) && Math.abs(CD - sg.CD) <= 0.5 + 1e-9 + kit.slack(sg.CD);
       table.add({ pi, AE, CD, ok });
       series[pi].points.push([CD, AE]); series[pi].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok(c.n(indexFrom(AE, CD), 2)) : S.bad(c.n(sg.AE, 1), c.n(sg.CD, 1)));

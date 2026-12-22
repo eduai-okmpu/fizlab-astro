@@ -76,7 +76,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const rr = rE.read();
       if (rr === null || rr <= 0) { c.msg.say(S.need); return; }
-      const F = force(m1, m2, r), ok = Math.abs(rr - r) <= 0.005 + 1e-9;
+      const F = force(m1, m2, r), ok = Math.abs(rr - r) <= 0.005 + 1e-9 + kit.slack(r);
       table.add({ m1, m2, r: rr, F, ok });
       dots.points.push([1 / (rr * rr), F * 1e8]); chart.draw();
       c.msg.say(ok ? S.ok(fs(gFrom(F, rr, m1, m2))) : S.bad(c.n(r, 3)));

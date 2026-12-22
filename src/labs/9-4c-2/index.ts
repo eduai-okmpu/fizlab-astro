@@ -87,7 +87,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const v = lE.read();
       if (v === null || v < 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(v - Ltrue()) <= 0.5, phi = rayAngle(v, STICK);
+      const ok = Math.abs(v - Ltrue()) <= 0.5 + kit.slack(Ltrue()), phi = rayAngle(v, STICK);
       const row: Row = { p: pi, d: di, t: ti, L: v, ok, phi };
       const mate = [...table.rows].reverse().find((r) => r.p === pi && r.d === di && r.t !== ti);
       if (mate) {

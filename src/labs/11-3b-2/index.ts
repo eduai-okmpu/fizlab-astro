@@ -81,7 +81,7 @@ export default kit.defineLab({
       if (a === null) { c.msg.say(S.need); return; }
       const L = lineAt(tel(), 0.5);
       if (!L) { c.msg.say(S.none); return; }
-      const ok = Math.abs(a - angleOf(L.nm)) <= LC + 1e-9;
+      const ok = Math.abs(a - angleOf(L.nm)) <= LC + 1e-9 + kit.slack(angleOf(L.nm));
       table.add({ m: L.m, name: L.name, th: a, ok });
       if (ok) done.add(L.m);
       dots.points.push([factor(L.m, 2), 1000 / lambdaFrom(a)]);
@@ -111,7 +111,7 @@ export default kit.defineLab({
 
     // drag the telescope by its body
     F.dragger(st, {
-      pick: (x, y) => { const d = Math.hypot(x - G.x, y - G.y), a = -Math.atan2(y - G.y, x - G.x) / RAD; return d > 90 && d < 250 && Math.abs(a - tel()) < 6 ? 1 : null; },
+      pick: (x, y) => { const d = Math.hypot(x - G.x, y - G.y), a = -Math.atan2(y - G.y, x - G.x) / RAD; return d > 90 && d < 250 && Math.abs(a - tel()) < 6 + kit.slack(tel()) ? 1 : null; },
       move: (_, x, y) => { const a = -Math.atan2(y - G.y, x - G.x) / RAD; cS.set(Math.max(0, Math.min(27, a - fine)), true); coarse = cS.value; },
       drop: () => {},
     });

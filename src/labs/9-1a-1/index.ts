@@ -82,7 +82,7 @@ export default kit.defineLab({
       const sv = sE.read(), tv = tE.read(), av = aE.read();
       if (!done || sv === null || tv === null || av === null) { c.msg.say(S.need); return; }
       const tt = shown(), at = accelFrom(s(), tt);
-      const ok = withinHalf(sv, sCm, 1) && withinHalf(tv, tt, 0.01) && Math.abs(av - at) <= Math.max(0.01, at * 0.03);
+      const ok = withinHalf(sv, sCm, 1) && withinHalf(tv, tt, 0.01) && Math.abs(av - at) <= Math.max(0.01, at * 0.03) + kit.slack(at);
       table.add({ ang, s: sv / 100, t: tv, a: av, ok });
       let sr = series.get(ang);
       if (!sr) { sr = chart.add({ name: `α = ${ang}°`, color: COLORS[ang - 2], points: [], dots: true }); series.set(ang, sr); }

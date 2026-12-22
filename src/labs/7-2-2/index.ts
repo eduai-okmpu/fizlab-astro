@@ -75,7 +75,7 @@ export default kit.defineLab({
       const ci = cB.read(), ri = rB.read();
       if (ci === null || ri === null) { c.msg.say(S.need); return; }
       const { s, v } = task[id], cv = divisionValue(s);
-      const okC = close(ci, cv), okR = Math.abs(ri - v) < cv / 2 - 1e-9;
+      const okC = close(ci, cv), okR = Math.abs(ri - v) < cv / 2 - 1e-9 + kit.slack(v);
       table.add({ id, cIn: ci, r: ri, okC, okR, s });
       c.msg.say(`${NAMES[id][c.lang]}: ${okC ? S.okC : S.badC(c.n(cv, digits(cv)))}, ${okR ? S.okR : S.badR(c.n(v, digits(cv)))}.`);
       c.result({ instrument: id, c: ci, reading: ri });

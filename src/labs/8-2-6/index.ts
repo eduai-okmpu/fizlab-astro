@@ -82,7 +82,7 @@ export default kit.defineLab({
       if (!settled()) { c.msg.say(S.wait); return; }
       const a = eT.read(), b = eW.read(), f = eP.read();
       if (a === null || b === null || f === null) { c.msg.say(S.need); return; }
-      const truth = tableValue(t, dt), ok = A.readOk(a, t, TH.minor) && A.readOk(b, tw(), TH.minor) && Math.abs(f - truth) <= 1;
+      const truth = tableValue(t, dt), ok = A.readOk(a, t, TH.minor) && A.readOk(b, tw(), TH.minor) && Math.abs(f - truth) <= 1 + kit.slack(truth);
       table.add({ p: pi, t: a, tw: b, phi: f, truth, dp: dewPoint(t, humidity(t, tw())), ok });
       c.msg.say(ok ? S.ok(c.n(truth, 0)) : S.bad(c.n(t, 0), c.n(tw(), 0), c.n(truth, 0)));
       c.result({ t_C: a, tw_C: b, phi_pct: f, phi_true: truth, ok: ok ? 1 : 0 });

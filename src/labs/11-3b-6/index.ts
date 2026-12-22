@@ -73,7 +73,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = eE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const t = energy(n, L), g = ax(), ok = Math.abs(a - t) <= g.minor / 2 + 1e-9;
+      const t = energy(n, L), g = ax(), ok = Math.abs(a - t) <= g.minor / 2 + 1e-9 + kit.slack(t);
       table.add({ L, n, E: a, ok });
       pts.points.push([(n * n) / (L * L), a]);
       const k = fitOrigin(pts.points);

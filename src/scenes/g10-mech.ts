@@ -1,5 +1,6 @@
 // @ts-nocheck
 /** 10.1 Measurements, kinematics, dynamics, statics, conservation laws, fluids. */
+import { as } from '../kit3d/names';
 import * as A1 from '../labs/10-1a-1/physics';
 import * as B3 from '../labs/10-1b-3/physics';
 import * as B1 from '../labs/10-1b-1/physics';
@@ -17,7 +18,7 @@ const TALL = { x: .1, y: 2.85, h: 6.5, w: 9, board: { x: 1.8, y: 3.7, w: 5.3, h:
 const tall = (k, o = {}) => { k.setup({ ...TALL, ...o }); k.stand(-3.3, -.3, 5.7, 1.5); };
 const incline = (k, get, make) => { k.setup({ near: { x: -.2, y: 1.25, h: 3.2, w: 6.6, yaw: -.25 } }); const R = k.ramp(), b = make(R), tm = k.timer(3.5, 1); return (dt) => { const s = get(); R.set(s.ang, s.s); const X = R.top - .28 - s.x * R.U; b.place(X, s, dt); R.lit(s.state === 'run', s.state === 'done'); tm.set(k.sec(s.state === 'ready' ? 0 : s.tg || s.tm)); return s; }; };
 const incRows = (k, s) => [[k.t('Көлбеу бұрышы α', 'Angle of slope α'), `${k.n(s.ang, 0)}°`], [k.t('Жол s', 'Distance s'), `${k.n(s.s, 2)} ${k.t('м', 'm')}`], [k.t('Уақыт t', 'Time t'), s.state === 'done' ? k.sec(s.tg) : s.state === 'run' ? k.sec(s.tm) : '—'], [k.t('Жылдамдық v', 'Speed v'), `${k.n(s.v, 2)} ${k.t('м/с', 'm/s')}`]];
-const weight = (k, p, n, y = 0) => { const d = Array.from({ length: n }, (_, i) => { const g = k.group(0, y - i * .22, 0, p); k.cyl(.36, .19, k.m.brass, 0, 0, 0, g); k.cyl(.37, .03, k.m.steel, 0, 0, 0, g); return g; }); return (q) => d.forEach((g, i) => { g.visible = i < q; }); };
+const weight = as('weights', (k, p, n, y = 0) => { const d = Array.from({ length: n }, (_, i) => { const g = k.group(0, y - i * .22, 0, p); k.cyl(.36, .19, k.m.brass, 0, 0, 0, g); k.cyl(.37, .03, k.m.steel, 0, 0, 0, g); return g; }); return (q) => d.forEach((g, i) => { g.visible = i < q; }); });
 
 export default {
   '10-1a-1': (k, get) => {

@@ -88,7 +88,7 @@ export default kit.defineLab({
       if (!onAxis()) { c.msg.say(S.onAxis); return; }
       const a = aE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const tru = deflection(axialField(r() / 100)), ok = Math.abs(a - tru) <= 1;
+      const tru = deflection(axialField(r() / 100)), ok = Math.abs(a - tru) <= 1 + kit.slack(tru);
       table.add({ r: r(), a, ok });
       pts.points.push([r(), fieldFromAngle(a) * 1e6]); pts.points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(tru, 0)));

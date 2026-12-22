@@ -71,7 +71,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = eE.read();
       if (a === null || !paused) { c.msg.say(S.need); return; }
-      const Ek = kinetic(m(), vNow()), ok = Math.abs(a - Ek) <= Math.max(0.03 * Ek, 0.01);
+      const Ek = kinetic(m(), vNow()), ok = Math.abs(a - Ek) <= Math.max(0.03 * Ek, 0.01) + kit.slack(Ek);
       table.add({ m: m(), h: hNow(), v: vNow(), Ek: a, ok });
       series[mi].points.push([hNow(), a]); series[mi].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(Ek, 2)));

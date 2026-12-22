@@ -98,7 +98,7 @@ export default kit.defineLab({
       } else {
         const e1 = eE1.read(), e2 = eE2.read();
         if (e1 === null || e2 === null) { c.msg.say(S.need); return; }
-        const [t1, t2] = annihilation(EkP), ok = Math.abs(e1 - t1) <= Math.max(0.005, 0.01 * t1) && Math.abs(e2 - t2) <= Math.max(0.005, 0.01 * t2);
+        const [t1, t2] = annihilation(EkP), ok = Math.abs(e1 - t1) <= Math.max(0.005, 0.01 * t1) + kit.slack(t1) && Math.abs(e2 - t2) <= Math.max(0.005, 0.01 * t2) + kit.slack(t2);
         table.add({ p: 'ann', b: EkP + 2 * ME, a: e1 + e2, r: `E₁ = ${c.n(e1, 3)}, E₂ = ${c.n(e2, 3)} ${S.MeV}`, ok });
         c.msg.say(ok ? S.okA : S.badA);
         c.result({ process: 'annihilation', Ek: EkP, E1: e1, E2: e2, correct: ok ? 1 : 0 });

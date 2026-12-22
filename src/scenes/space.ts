@@ -1,5 +1,6 @@
 // @ts-nocheck
 /** 11.4B The Universe: models on the table under a dimmed light. */
+import { as } from '../kit3d/names';
 import * as H1 from '../labs/11-4b-1/physics';
 import * as H2 from '../labs/11-4b-2/physics';
 import * as H3 from '../labs/11-4b-3/physics';
@@ -7,8 +8,8 @@ import * as H4 from '../labs/11-4b-4/physics';
 import * as H5 from '../labs/11-4b-5/physics';
 const { PI, sin, cos, min, max, abs, sqrt, log10 } = Math, DARK = { dim: true };
 const tint = (T) => (T > 20000 ? '#8fb0ff' : T > 9000 ? '#bcd0ff' : T > 7000 ? '#eef0ff' : T > 5500 ? '#fff0c8' : T > 4200 ? '#ffc98a' : '#ff8a58');
-const star = (k, r, x, y, z) => { const g = k.group(x, y, z), tex = k.canvasTex(512, 256, (c, w, h) => { c.fillStyle = '#d8d8d8'; c.fillRect(0, 0, w, h); let s = 91; const R = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 900; i++) { c.fillStyle = R() > .5 ? '#fff' : '#a8a8a8'; c.globalAlpha = .25; c.beginPath(); c.arc(R() * w, R() * h, 3 + R() * 12, 0, 7); c.fill(); } }), m = new k.T.MeshBasicMaterial({ map: tex, toneMapped: false }), b = k.sph(r, m, 0, 0, 0, g), h1 = k.halo('#fff', r * 4.6, 0, 0, 0, g), li = new k.T.PointLight('#fff', 16, 9, 1.5); li.position.z = r + .4; g.add(li); g.tint = (c) => { m.color.set(c).multiplyScalar(1.15); h1.material.color.set(c); h1.material.opacity = .5; li.color.set(c); }; g.ball = b; g.li = li; return g; };
-const stand = (k, x, y, z, r = .45) => { k.cyl(r, .12, k.m.dark, x, .06, z); k.cyl(.045, y, k.m.brass, x, y / 2, z); };
+const star = as('star', (k, r, x, y, z) => { const g = k.group(x, y, z), tex = k.canvasTex(512, 256, (c, w, h) => { c.fillStyle = '#d8d8d8'; c.fillRect(0, 0, w, h); let s = 91; const R = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 900; i++) { c.fillStyle = R() > .5 ? '#fff' : '#a8a8a8'; c.globalAlpha = .25; c.beginPath(); c.arc(R() * w, R() * h, 3 + R() * 12, 0, 7); c.fill(); } }), m = new k.T.MeshBasicMaterial({ map: tex, toneMapped: false }), b = k.sph(r, m, 0, 0, 0, g), h1 = k.halo('#fff', r * 4.6, 0, 0, 0, g), li = new k.T.PointLight('#fff', 16, 9, 1.5); li.position.z = r + .4; g.add(li); g.tint = (c) => { m.color.set(c).multiplyScalar(1.15); h1.material.color.set(c); h1.material.opacity = .5; li.color.set(c); }; g.ball = b; g.li = li; return g; });
+const stand = as('stand', (k, x, y, z, r = .45) => { k.cyl(r, .12, k.m.dark, x, .06, z); k.cyl(.045, y, k.m.brass, x, y / 2, z); });
 
 export default {
   '11-4b-1': (k, get) => {

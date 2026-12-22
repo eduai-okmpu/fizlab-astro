@@ -219,7 +219,7 @@ export function meterWithZoom(c: C2, m: MeterGeo, value: number, s: Scale, o: { 
 }
 
 /** True when a reading is within half a division of the true value. */
-export const readOk = (read: number, truth: number, minor: number) => Math.abs(read - truth) <= minor / 2 + 1e-9;
+export const readOk = (read: number, truth: number, minor: number) => Math.abs(read - truth) <= minor / 2 + 1e-9 + ((globalThis as any).fzTol ?? 0) * Math.abs(truth);
 
 /* ---------------- apparatus pictures ---------------- */
 

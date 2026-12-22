@@ -74,7 +74,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const x = xE.read(), y = yE.read(), r = rE.read();
       if (x === null || y === null || r === null) { c.msg.say(S.need); return; }
-      const [rx, ry] = R(), ok = x === rx && y === ry && Math.abs(r - length(R())) <= 0.06;
+      const [rx, ry] = R(), ok = x === rx && y === ry && Math.abs(r - length(R())) <= 0.06 + kit.slack(length(R()));
       table.add({ a: [...a], b: [...b], op, x, y, r, ok });
       c.msg.say(ok ? S.ok : S.bad(sg(rx), sg(ry), c.n(length(R()), 2)));
       c.result({ ax: a[0], ay: a[1], bx: b[0], by: b[1], op, Rx: x, Ry: y, R: r });

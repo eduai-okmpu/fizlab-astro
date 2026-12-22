@@ -69,7 +69,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = fE.read();
       if (a === null || phase < 2) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - F()) <= 0.3;
+      const ok = Math.abs(a - F()) <= 0.3 + kit.slack(F());
       table.add({ s: si, z: sealed, F: a, ok });
       (meas[sy().id] ??= {})[sealed ? 'sealed' : 'open'] = a;
       c.msg.say(ok ? S.ok : S.bad(c.n(F(), 1)));
@@ -80,7 +80,7 @@ export default kit.defineLab({
       const a = pE.read(), m = meas[sy().id];
       if (a === null || m?.open === undefined || m.sealed === undefined) { c.msg.say(S.pNeed); return; }
       const p = pressureFrom(m.sealed, m.open, sy().d) / 1000;
-      c.msg.say(Math.abs(a - p) <= 0.03 * p ? S.pOk(c.n(p, 0)) : S.pBad(c.n(p, 0)));
+      c.msg.say(Math.abs(a - p) <= 0.03 * p + kit.slack(p) ? S.pOk(c.n(p, 0)) : S.pBad(c.n(p, 0)));
       c.result({ syringe: sy().id, p_kPa: a });
     });
     c.panel(c.group('', sS.el, zS.el, c.acts(pB)), c.group('', fE.el, c.acts(recB)), c.group('', pE.el, c.acts(pBt)));

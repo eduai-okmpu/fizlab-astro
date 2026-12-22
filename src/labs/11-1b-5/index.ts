@@ -80,7 +80,7 @@ export default kit.defineLab({
       if (!balanced(Um, Udc)) { c.msg.say(S.unbal); return; }
       const a = uE.read();
       if (a === null || a <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - Um) <= (MINOR * vd) / 2 + 1e-9;
+      const ok = Math.abs(a - Um) <= (MINOR * vd) / 2 + 1e-9 + kit.slack(Um);
       table.add({ Um: a, U: Udc, ok });
       pts.points.push([a, Udc]); pts.points.sort((p, q) => p[0] - q[0]);
       chart.draw();

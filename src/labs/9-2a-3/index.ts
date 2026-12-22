@@ -80,7 +80,7 @@ export default kit.defineLab({
       if (mode !== 'stopped') { c.msg.say(S.run); return; }
       const t = tE.read();
       if (t === null || t <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(t - swShown()) <= 0.1 + 1e-9, Tm = periodFrom(t, N);
+      const ok = Math.abs(t - swShown()) <= 0.1 + 1e-9 + kit.slack(swShown()), Tm = periodFrom(t, N);
       table.add({ p: pi, l, t, ok });
       dots.points.push([l, Tm * Tm]);
       const kk = slope(dots.points); fitNote.set(S.fit(c.n(gFromSlope(kk), 2)));

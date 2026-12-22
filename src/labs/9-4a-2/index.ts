@@ -73,7 +73,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = lE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const t = peakNm(T), ok = Math.abs(a - t) <= 0.04 * t;
+      const t = peakNm(T), ok = Math.abs(a - t) <= 0.04 * t + kit.slack(t);
       table.add({ T, l: a, ok });
       dots.points.push([1000 / T, a / 1000]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(t, 0)));

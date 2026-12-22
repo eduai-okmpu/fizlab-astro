@@ -72,7 +72,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const F3 = f3E.read();
       if (F3 === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(F3 - R()) <= 0.05 + 1e-9;
+      const ok = Math.abs(F3 - R()) <= 0.05 + 1e-9 + kit.slack(R());
       table.add({ F1, F2, a: al, F3, ok });
       pts.points.push([R(), F3]); chart.draw();
       c.msg.say(ok ? S.ok(c.n(R(), 2)) : S.bad(c.n(R(), 2)));

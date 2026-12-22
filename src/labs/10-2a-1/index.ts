@@ -75,7 +75,7 @@ export default kit.defineLab({
       const a = r0E.read(), b = u0E.read();
       if (a === null || b === null) { c.msg.say(S.need); return; }
       const tr = equilibrium(A().sigma), tu = U(tr);
-      const ok = Math.abs(a - tr) <= 0.006 && Math.abs(b - tu) <= Math.abs(tu) * 0.05 + 0.05;
+      const ok = Math.abs(a - tr) <= 0.006 + kit.slack(tr) && Math.abs(b - tu) <= Math.abs(tu) * 0.05 + 0.05 + kit.slack(tu);
       table.add({ a: ai, r0: a, u0: b, ok });
       pts.points.push([A().sigma, a]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(tr, 3), c.n(tu, 2)));

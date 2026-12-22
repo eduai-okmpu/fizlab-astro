@@ -64,7 +64,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = fE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const F = gravity(m), ok = Math.abs(a - F) <= 0.1;
+      const F = gravity(m), ok = Math.abs(a - F) <= 0.1 + kit.slack(F);
       table.add({ k: ki, m, F: a, ok });
       const pts = series[ki].points; pts.push([m / 1000, a]); pts.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(F, 2)));
@@ -75,7 +75,7 @@ export default kit.defineLab({
       const a = gE.read(), all = series.flatMap((s) => s.points);
       if (a === null || all.length < 3) { c.msg.say(S.gNeed); return; }
       const g = fitSlope(all);
-      c.msg.say(Math.abs(a - g) <= 0.3 ? S.gOk(c.n(g, 1)) : S.gBad(c.n(g, 1)));
+      c.msg.say(Math.abs(a - g) <= 0.3 + kit.slack(g) ? S.gOk(c.n(g, 1)) : S.gBad(c.n(g, 1)));
       c.result({ g: a });
     });
     c.panel(c.group('', kS.el, mS.el), c.group('', fE.el, c.acts(recB)), c.group('', gE.el, c.acts(gB)));

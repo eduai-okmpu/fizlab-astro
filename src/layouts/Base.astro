@@ -33,6 +33,7 @@ const selfHref = Astro.url.pathname;
   <body data-lang={lang}>
     <header><div class="wrap">
       <a class="brand" href={catalogueHref(lang)}><b>FizLab</b><span>{u.kick}</span></a>
+      <nav class="menu" aria-label="FizLab"><a href={href(`${lang}/reference/`)}>{u.nav.ref}</a><a href={href(`${lang}/task/`)}>{u.nav.task}</a></nav>
       <nav class="lang" aria-label="Language">
         {(['kk', 'en'] as const).map((l) =>
           l === lang

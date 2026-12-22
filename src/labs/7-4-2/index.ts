@@ -77,7 +77,7 @@ export default kit.defineLab({
       if (a === null) { c.msg.say(S.need); return; }
       if (mode === 'lever' && !balanced(mBody, total(pan.map((i) => WEIGHTS[i])))) { c.msg.say(S.notLevel); return; }
       const right = mode === 'lever' ? mBody : sandTarget;
-      const ok = Math.abs(a - right) < 0.051 && (mode === 'lever' || tareV > 0);
+      const ok = Math.abs(a - right) < 0.051 + kit.slack(right) && (mode === 'lever' || tareV > 0);
       table.add({ mode, o: mode === 'lever' ? BODIES[body][c.lang] : S.sand, m: a, ok });
       c.msg.say(ok ? S.ok : S.bad(c.n(right, 1)));
       c.result({ balance: mode, m_g: a });

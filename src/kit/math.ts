@@ -38,7 +38,11 @@ class Parser {
       if (c === '/') {
         this.i++;
         const num = out.pop() ?? el('mrow');
-        const den = this.atom() ?? el('mrow');
+        let den = this.atom() ?? el('mrow');
+        while (this.peek() === '_' || this.peek() === '^') { // a/b_1^2: the index belongs to the denominator
+          const sub = this.peek() === '_'; this.i++; const q = this.atom() ?? el('mrow');
+          if (sub && this.peek() === '^') { this.i++; den = el('msubsup', den, q, this.atom() ?? el('mrow')); } else den = el(sub ? 'msub' : 'msup', den, q);
+        }
         out.push(el('mfrac', num, den));
         continue;
       }

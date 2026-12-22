@@ -84,7 +84,7 @@ export default kit.defineLab({
       if (a === null) { c.msg.say(S.need); return; }
       if (Math.abs(tNow - tSet) > 0.1) { c.msg.say(S.wait); return; }
       const pr = Math.round(p() * 10) / 10, rTrue = gasConstant(pr, V, m, M(), tSet + ZERO_C);
-      const ok = Math.abs(a - rTrue) <= rTrue * 0.03;
+      const ok = Math.abs(a - rTrue) <= rTrue * 0.03 + kit.slack(rTrue);
       table.add({ g: gi, m, V, t: tSet, p: pr, R: a, ok });
       const x = (moles(m, M()) * (tSet + ZERO_C)) / V;
       dots.points.push([x, pr]);

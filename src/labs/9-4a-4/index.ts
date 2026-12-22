@@ -90,7 +90,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = aE.read();
       if (a === null || !last) { c.msg.say(S.need); return; }
-      const tt = scatterAngle(b, d()), ok = Math.abs(a - tt) <= 1;
+      const tt = scatterAngle(b, d()), ok = Math.abs(a - tt) <= 1 + kit.slack(tt);
       table.add({ t: ti, E, b, th: a, ok });
       pts.points.push([b, a]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(tt, 0)));

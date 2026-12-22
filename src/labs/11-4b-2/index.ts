@@ -75,7 +75,7 @@ export default kit.defineLab({
       const P = pE.read(), m = mE.read(), x = cep(), ax = timeAxis(x.P);
       if (P === null || m === null || P <= 0) { c.msg.say(S.need); return; }
       if (tc < ax.span) { c.msg.say(S.wait); return; }
-      const ok = Math.abs(P - x.P) <= ax.minor + 1e-9 && Math.abs(m - meanMag(x)) <= 0.05 + 1e-9;
+      const ok = Math.abs(P - x.P) <= ax.minor + 1e-9 + kit.slack(x.P) && Math.abs(m - meanMag(x)) <= 0.05 + 1e-9 + kit.slack(meanMag(x));
       table.add({ s: x[L], P, m, plx: x.plx, ok });
       c.msg.say(ok ? S.ok : S.bad(c.n(x.P, 2), c.n(meanMag(x), 2)));
       const M = plMag(P);

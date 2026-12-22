@@ -1,5 +1,6 @@
 // @ts-nocheck
 /** 9.4 Atom and nucleus, radiation, physics in the modern world. */
+import { as } from '../kit3d/names';
 import * as A1 from '../labs/9-4a-1/physics';
 import * as A2 from '../labs/9-4a-2/physics';
 import * as A3 from '../labs/9-4a-3/physics';
@@ -17,7 +18,7 @@ const { PI, sin, cos, min, max, abs, sqrt } = Math, RAD = PI / 180;
 const NM = (k) => k.t('нм', 'nm'), EV = (k) => k.t('эВ', 'eV'), V_ = (k) => k.t('В', 'V'), MEV = (k) => k.t('МэВ', 'MeV'), CM = (k) => k.t('см', 'cm'), MTL = (k) => k.t('мТл', 'mT');
 const vis = (k, nm) => (nm < 390 ? '#a06aff' : nm > 740 ? '#7a1010' : k.nm(nm));
 /** Balance with two pans at y; tilt(a). */
-const scales = (k, y = 1.75) => { k.box(1.4, .16, 1.1, k.m.dark, 0, .08, 0, null, .04); k.cyl(.08, y - .05, k.m.brass, 0, y / 2 + .1, 0); const bm = k.group(0, y, .02); k.box(4.6, .1, .12, k.m.brass, 0, 0, 0, bm); k.sph(.12, k.m.brass, 0, 0, .05, bm); const pans = [-1, 1].map(() => { const g = k.group(); k.cyl(.95, .05, k.m.brass, 0, 0, 0, g); for (const a of [0, 2.1, 4.2]) k.tube([[cos(a) * .85, 0, sin(a) * .85], [cos(a) * .45, .55, sin(a) * .45], [0, 1.1, 0]], .012, k.m.steel, g, 8); return g; }); return { pans, tilt(a) { bm.rotation.z = a; pans.forEach((p, i) => { const x = (i ? 1 : -1) * 2.25; p.position.set(cos(a) * x, y + sin(a) * x - 1.1, 0); }); } }; };
+const scales = as('balance', (k, y = 1.75) => { k.box(1.4, .16, 1.1, k.m.dark, 0, .08, 0, null, .04); k.cyl(.08, y - .05, k.m.brass, 0, y / 2 + .1, 0); const bm = k.group(0, y, .02); k.box(4.6, .1, .12, k.m.brass, 0, 0, 0, bm); k.sph(.12, k.m.brass, 0, 0, .05, bm); const pans = [-1, 1].map(() => { const g = k.group(); k.cyl(.95, .05, k.m.brass, 0, 0, 0, g); for (const a of [0, 2.1, 4.2]) k.tube([[cos(a) * .85, 0, sin(a) * .85], [cos(a) * .45, .55, sin(a) * .45], [0, 1.1, 0]], .012, k.m.steel, g, 8); return g; }); return { pans, tilt(a) { bm.rotation.z = a; pans.forEach((p, i) => { const x = (i ? 1 : -1) * 2.25; p.position.set(cos(a) * x, y + sin(a) * x - 1.1, 0); }); } }; });
 
 export default {
   '9-4a-1': (k, get) => {

@@ -67,7 +67,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = pE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - reading()) <= range().minor / 2 + 0.005;
+      const ok = Math.abs(a - reading()) <= range().minor / 2 + 0.005 + kit.slack(reading());
       table.add({ l: li, Vs: Vsub(), P: a, Pa: weightInAir(b().V, b().rho), ok });
       const s = series[li]; s.points.push([Vsub(), weightInAir(b().V, b().rho) - a]); s.points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(reading(), 2)));

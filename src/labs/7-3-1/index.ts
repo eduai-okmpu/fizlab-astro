@@ -81,7 +81,7 @@ export default kit.defineLab({
       if (a === null || lastV === null) { c.msg.say(S.need); return; }
       const s = build();
       const right = slope(0, position(x0, s, 0), 1, position(x0, s, 1));
-      c.msg.say(Math.abs(a - right) < 0.051 ? S.ok(c.n(right, 1)) : S.bad(c.n(right, 1)));
+      c.msg.say(Math.abs(a - right) < 0.051 + kit.slack(right) ? S.ok(c.n(right, 1)) : S.bad(c.n(right, 1)));
       c.result({ v_from_graph: a });
     });
     c.panel(c.group('', kS.el, xS.el, vS.el, c.acts(goB)), c.group('', vE.el, c.acts(chB)));

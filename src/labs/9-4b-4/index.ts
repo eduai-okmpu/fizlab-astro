@@ -104,7 +104,7 @@ export default kit.defineLab({
       const v = kE.read();
       if (v === null) { c.msg.say(S.need); return; }
       if (!done || gens.length < 2) { c.msg.say(S.wait); return; }
-      const ko = observedK(gens), ok = Math.abs(v - ko) <= Math.max(0.04, 0.05 * ko);
+      const ko = observedK(gens), ok = Math.abs(v - ko) <= Math.max(0.04, 0.05 * ko) + kit.slack(ko);
       table.add({ m, e: e(), g: gens.length - 1, k: v, ko, ok });
       dots.points.push([m, v]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(ko, 2)));

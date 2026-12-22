@@ -31,4 +31,4 @@ export function fitStiffness(pts: [number, number][]): number {
 /** Damped settling of a body lowered gently onto the spring: x(t) = x₀(1 − a·e^{−γt}cos ωt). */
 export const settle = (x0: number, t: number, w = 9, gamma = 2.2, a = 0.25): number => x0 * (1 - a * Math.exp(-gamma * t) * Math.cos(w * t));
 /** True if a reading is within half a division of the true value. */
-export const within = (read: number, truth: number, div: number): boolean => Math.abs(read - truth) <= div / 2 + 1e-9;
+export const within = (read: number, truth: number, div: number): boolean => Math.abs(read - truth) <= div / 2 + 1e-9 + ((globalThis as any).fzTol ?? 0) * Math.abs(truth);

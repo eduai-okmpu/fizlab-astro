@@ -75,7 +75,7 @@ export default kit.defineLab({
       if (!done) { c.msg.say(S.first); return; }
       const a = e1.read(), b = e2.read();
       if (a === null || b === null || a <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - heatIn(cy)) <= 0.05 + 1e-9 && Math.abs(b - heatOut(cy)) <= 0.05 + 1e-9;
+      const ok = Math.abs(a - heatIn(cy)) <= 0.05 + 1e-9 + kit.slack(heatIn(cy)) && Math.abs(b - heatOut(cy)) <= 0.05 + 1e-9 + kit.slack(heatOut(cy));
       table.add({ ...cy, Q1: a, Q2: b, ok });
       const e = (a - b) / a;
       dots.points.push([cy.T2 / cy.T1, e]); chart.draw();

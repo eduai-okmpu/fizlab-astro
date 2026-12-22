@@ -73,7 +73,7 @@ export default kit.defineLab({
       const a = v1B.read(), b = v2B.read();
       if (a === null || b === null) { c.msg.say(S.need); return; }
       const cc = CYLINDERS[ci].c;
-      const ok = Math.abs(a - V1) <= cc / 2 + 1e-6 && Math.abs(b - levelWith(V1, Vb[body])) <= cc / 2 + 1e-6;
+      const ok = Math.abs(a - V1) <= cc / 2 + 1e-6 + kit.slack(V1) && Math.abs(b - levelWith(V1, Vb[body])) <= cc / 2 + 1e-6 + kit.slack(levelWith(V1, Vb[body]));
       table.add({ b: body, c: cc, V1: a, V2: b, ok });
       const v = c.n(bodyVolume(a, b), cc < 1 ? 1 : 0);
       c.msg.say(ok ? S.ok(v) : S.bad(v));

@@ -75,7 +75,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const t = tE.read(), F = fE.read();
       if (state !== 'done' || t === null || F === null || t <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(t - tRead()) <= 0.006 && Math.abs(F - Fb()) <= 0.0101;
+      const ok = Math.abs(t - tRead()) <= 0.006 + kit.slack(tRead()) && Math.abs(F - Fb()) <= 0.0101 + kit.slack(Fb());
       table.add({ m, R, t, F, ok });
       pts.points.push([F, forceFromMotion(m, R, t / N)]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(tRead(), 2), c.n(Fb(), 2)));

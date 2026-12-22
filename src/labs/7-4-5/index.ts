@@ -66,7 +66,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = rE.read();
       if (a === null || !melted) { c.msg.say(S.need); return; }
-      const V = Math.round(alloyVolume(M, w, pair().a.rho, pair().b.rho)), r = M / V, ok = Math.abs(a - r) <= 0.03 * r;
+      const V = Math.round(alloyVolume(M, w, pair().a.rho, pair().b.rho)), r = M / V, ok = Math.abs(a - r) <= 0.03 * r + kit.slack(r);
       table.add({ w, V, r: a, ok });
       pts.points.push([w * 100, a]); pts.points.sort((x, y) => x[0] - y[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(r, 2)));
@@ -83,7 +83,7 @@ export default kit.defineLab({
       const a = cE.read();
       if (a === null || !crown) { c.msg.say(S.cNeed); return; }
       const f = fractionFromDensity(crown.m / crown.V, PAIRS[0].a.rho, PAIRS[0].b.rho) * 100;
-      c.msg.say(Math.abs(a - f) <= 5 ? S.cOk(c.n(f, 0)) : S.cBad(c.n(f, 0)));
+      c.msg.say(Math.abs(a - f) <= 5 + kit.slack(f) ? S.cOk(c.n(f, 0)) : S.cBad(c.n(f, 0)));
       c.result({ crown_gold_percent: a });
     });
     c.panel(c.group('', pS.el, wS.el, c.acts(mB)), c.group('', rE.el, c.acts(recB)), c.group('', c.acts(cB), cE.el, c.acts(ccB)));

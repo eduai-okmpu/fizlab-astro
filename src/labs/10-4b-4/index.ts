@@ -76,7 +76,7 @@ export default kit.defineLab({
     const rec1 = c.button(c.w.record, () => {
       const a = eE.read();
       if (a === null || a <= 0) { c.msg.say(S.need); return; }
-      const tru = amplitude(n), ok = Math.abs(a - tru) <= vd() * 0.1 + 0.005;
+      const tru = amplitude(n), ok = Math.abs(a - tru) <= vd() * 0.1 + 0.005 + kit.slack(tru);
       t1.add({ comm, n, e: a, ok });
       p1.points.push([n, a]); p1.points.sort((p, q) => p[0] - q[0]); ch1.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(tru, 2), S.V));
@@ -94,7 +94,7 @@ export default kit.defineLab({
       if (a === null) { c.msg.say(S.need); return; }
       const tru = motorCurrent(U, w);
       if (tru > AR[ai].max * 1.02) { c.msg.say(c.t('Тілше шкаладан шығып кетті: үлкенірек шекті таңдаңыз.', 'The needle is off the scale: choose a larger range.')); return; }
-      const ok = Math.abs(a - tru) <= AR[ai].minor / 2 + 1e-6;
+      const ok = Math.abs(a - tru) <= AR[ai].minor / 2 + 1e-6 + kit.slack(tru);
       t2.add({ U, n: w / (2 * Math.PI), I: a, ok });
       if (!held) { p2.points.push([U, w / (2 * Math.PI)]); p2.points.sort((p, q) => p[0] - q[0]); ch2.draw(); }
       c.msg.say(ok ? S.ok : S.bad(c.n(tru, 2), S.A));

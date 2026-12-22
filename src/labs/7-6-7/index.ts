@@ -69,7 +69,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = fE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const F2 = bigForce(F1, s1, s2), ok = Math.abs(a - F2) <= 0.03 * F2;
+      const F2 = bigForce(F1, s1, s2), ok = Math.abs(a - F2) <= 0.03 * F2 + kit.slack(F2);
       table.add({ s1, s2, F1, F2: a, ok });
       c.msg.say(ok ? S.ok : S.bad(c.n(F2, 0)));
       c.result({ S1: s1, S2: s2, F1, F2: a });

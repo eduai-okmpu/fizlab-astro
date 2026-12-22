@@ -87,7 +87,7 @@ export default kit.defineLab({
     const gB = c.button(S.check, () => {
       const g = gE.read();
       if (g === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(g - nyquist(FMAX)) <= 1;
+      const ok = Math.abs(g - nyquist(FMAX)) <= 1 + kit.slack(nyquist(FMAX));
       c.msg.say(ok ? S.okG : S.badG);
       c.result({ least_rate_Hz: g, correct: ok ? 1 : 0 });
     });

@@ -69,7 +69,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = aE.read();
       if (a === null || !done) { c.msg.say(T.need); return; }
-      const A = effortWork(m, h, k), ok = Math.abs(a - A) <= Math.max(0.03 * A, 0.005);
+      const A = effortWork(m, h, k), ok = Math.abs(a - A) <= Math.max(0.03 * A, 0.005) + kit.slack(A);
       table.add({ mc, k, m, h, A: a, ok });
       pts.points.push([usefulWork(m, h), a]); pts.points.sort((q, r) => q[0] - r[0]); chart.draw();
       c.msg.say(ok ? T.ok : T.bad(c.n(A, 3)));

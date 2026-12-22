@@ -69,7 +69,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = rE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const R = resultantSize(F1, F2, same), ok = Math.abs(a - R) <= 0.05;
+      const R = resultantSize(F1, F2, same), ok = Math.abs(a - R) <= 0.05 + kit.slack(R);
       table.add({ F1, F2, same, R: a, ok });
       c.msg.say(ok ? S.ok : S.bad(c.n(R, 1)));
       c.result({ F1, F2, same: same ? 1 : 0, R: a });

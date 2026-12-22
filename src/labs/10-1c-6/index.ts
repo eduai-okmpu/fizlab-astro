@@ -77,7 +77,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const T = tE.read();
       if (!L || !lap || T === null || T <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(T - lapTruth()) <= 0.006, I = inertia(r), Lm = momentum(I, omegaFrom(T));
+      const ok = Math.abs(T - lapTruth()) <= 0.006 + kit.slack(lapTruth()), I = inertia(r), Lm = momentum(I, omegaFrom(T));
       table.add({ r, T, ok });
       pts.points.push([r, Lm]); pts.points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok(c.n(Lm, 2)) : S.bad(c.n(lapTruth(), 2)));

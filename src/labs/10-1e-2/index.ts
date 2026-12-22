@@ -85,7 +85,7 @@ export default kit.defineLab({
       const [u1, u2] = res, Ek0 = kinetic(m1, [v1, 0]);
       const r1 = Math.round(len(u1) * 100) / 100, r2 = Math.round(len(u2) * 100) / 100;
       const Ea = (m1 * r1 * r1 + m2 * r2 * r2) / 2;
-      const ok = Math.abs(a - Ea) <= Ea * 0.03 + 0.0005;
+      const ok = Math.abs(a - Ea) <= Ea * 0.03 + 0.0005 + kit.slack(Ea);
       const pa = momentum(m1, u1), pb = momentum(m2, u2);
       table.add({ m1, m2, e, u1, u2, p: m1 * v1, pa: Math.hypot(pa[0] + pb[0], pa[1] + pb[1]), E: Ek0, Ea: a, ok });
       dots.points.push([e, a / Ek0]); chart.draw();

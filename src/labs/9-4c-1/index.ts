@@ -84,7 +84,7 @@ export default kit.defineLab({
       const P = pE.read(), Ev = eE.read();
       if (P === null || Ev === null || P <= 0 || Ev <= 0) { c.msg.say(S.needP); return; }
       if (lamp().P > rg().max) { c.msg.say(S.over); return; }
-      const pOk = B.readOk(P, lamp().P, rg().minor), eOk = Math.abs(Ev - lux()) <= Math.max(0.06, 0.01 * lux());
+      const pOk = B.readOk(P, lamp().P, rg().minor), eOk = Math.abs(Ev - lux()) <= Math.max(0.06, 0.01 * lux()) + kit.slack(lux());
       tL.add({ l: li, r, P, pOk, E: Ev, eOk });
       const F = fluxFromLux(Ev, r), Wy = yearKWh(P);
       if (pOk && eOk) measured.set(lamp().id, { F, eta: efficacy(F, P), Wy, m: Wy * COAL_KG });
@@ -103,7 +103,7 @@ export default kit.defineLab({
     const recP = c.button(c.w.record, () => {
       const v = mE.read();
       if (v === null) { c.msg.say(S.need); return; }
-      const t = co2Tonnes(src().co2, E) / 1000, ok = Math.abs(v - t) <= 0.02 * t + 0.05;
+      const t = co2Tonnes(src().co2, E) / 1000, ok = Math.abs(v - t) <= 0.02 * t + 0.05 + kit.slack(t);
       tP.add({ s: si, E, m: v, ok });
       if (ok) done.add(key());
       pSer[si].points.push([E, v]); chP.draw();

@@ -69,7 +69,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = hE.read();
       if (a === null || !still) { c.msg.say(S.need); return; }
-      const h = Math.min(A, eq()), ok = Math.abs(a - h) <= 0.2;
+      const h = Math.min(A, eq()), ok = Math.abs(a - h) <= 0.2 + kit.slack(h);
       table.add({ b: bi, l: li, h: a, ok });
       pts.points.push([b().rho / l().rho, a / A]); pts.points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say((ok ? S.ok : S.bad(c.n(h, 1))) + ' ' + c.t('Куб ', 'The cube ') + S.res[outcome(b().rho, l().rho)] + '.');

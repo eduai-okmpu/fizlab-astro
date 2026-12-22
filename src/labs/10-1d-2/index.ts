@@ -96,7 +96,7 @@ export default kit.defineLab({
       const m = tE.read();
       if (m === null || m <= 0 || m >= 90) { c.msg.say(S.needT); return; }
       table2.add({ b: bi, m });
-      const T = tipAngle(blk().b, blk().h), ok = Math.abs(m - T) <= 1 + 1e-9;
+      const T = tipAngle(blk().b, blk().h), ok = Math.abs(m - T) <= 1 + 1e-9 + kit.slack(T);
       c.msg.say(ok ? S.okT : S.badT(c.n(T, 1)));
       c.result({ block: blk().id, measured: m, theory: Number(T.toFixed(2)), correct: ok ? 1 : 0 });
     });

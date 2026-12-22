@@ -76,7 +76,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const L = lE.read();
       if (!landed || !flight || L === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(L - flight.range) <= 0.25 + 1e-9;
+      const ok = Math.abs(L - flight.range) <= 0.25 + 1e-9 + kit.slack(flight.range);
       table.add({ v: v0, a: ang, air, L, ok });
       const key = `${v0}-${air}`;
       if (!series.has(key)) series.set(key, chart.add({ name: `${v0} ${c.t('м/с', 'm/s')}, ${air ? S.yes : S.no}`, color: COLORS[series.size % COLORS.length], points: [], dots: true }));

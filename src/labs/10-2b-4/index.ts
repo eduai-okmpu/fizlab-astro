@@ -72,7 +72,7 @@ export default kit.defineLab({
       const t = tE.read(), p = pE.read();
       if (t === null || p === null) { c.msg.say(S.need); return; }
       if (Math.abs(Tw - target) > 0.2 || Math.abs(Tg - Tw) > 0.2) { c.msg.say(S.wait); return; }
-      const ok = Math.abs(t - Tw) <= 0.5 + 1e-9 && Math.abs(p - pressureAt(Tg)) <= 0.5 + 1e-9;
+      const ok = Math.abs(t - Tw) <= 0.5 + 1e-9 + kit.slack(Tw) && Math.abs(p - pressureAt(Tg)) <= 0.5 + 1e-9 + kit.slack(pressureAt(Tg));
       table.add({ t, p, ok });
       pts.push([t, p]); dots.points.push([t, p]);
       const f = fit(pts);

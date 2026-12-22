@@ -75,7 +75,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = kE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const t = kEff(h), ok = Math.abs(a - t) <= 0.001 + 1e-9;
+      const t = kEff(h), ok = Math.abs(a - t) <= 0.001 + 1e-9 + kit.slack(t);
       table.add({ h, k: a, ok });
       const i = pts.points.findIndex((q) => q[0] === h * 100);
       if (i >= 0) pts.points.splice(i, 1);

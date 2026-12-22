@@ -70,7 +70,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = kE.read();
       if (a === null || !done) { c.msg.say(T.need); return; }
-      const k = forceGain(mode, LOADS[mi]), ok = Math.abs(a - k) <= 0.05;
+      const k = forceGain(mode, LOADS[mi]), ok = Math.abs(a - k) <= 0.05 + kit.slack(k);
       table.add({ mode, m: LOADS[mi], h: hT, k: a, ok });
       const s = series[mode === 'fixed' ? 0 : 1];
       s.points.push([LOADS[mi] * G, ropeForce(mode, LOADS[mi])]); s.points.sort((p, q) => p[0] - q[0]); chart.draw();

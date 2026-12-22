@@ -93,7 +93,7 @@ export default kit.defineLab({
       const h = hE.read(), p = pE.read();
       if (h === null || p === null) { c.msg.say(S.need); return; }
       const s = strokeAt(phi), hT = depth(phi, eps), pT = gasPressure(phi, eps);
-      const ok = Math.abs(h - hT) <= 0.5 + 1e-9 && Math.abs(p - pT) <= 0.1 + 1e-9;
+      const ok = Math.abs(h - hT) <= 0.5 + 1e-9 + kit.slack(hT) && Math.abs(p - pT) <= 0.1 + 1e-9 + kit.slack(pT);
       table.add({ phi, a: ans, s, h, p, ok });
       dots.points.push([cylVolume(h), p]); chart.draw();
       const vs = table.rows.map((r) => cylVolume(r.h)), v1 = Math.max(...vs), v2 = Math.min(...vs);

@@ -77,7 +77,7 @@ export default kit.defineLab({
       if (!tg) { c.msg.say(S.wait); return; }
       const s = sE.read(), tt = tE.read();
       if (s === null || tt === null || s <= 0 || tt <= 0) { c.msg.say(S.need); return; }
-      const { M, m } = masses(), ok = Math.abs(s - gs) <= 0.005 + 1e-9 && Math.abs(tt - tg) <= 0.0015;
+      const { M, m } = masses(), ok = Math.abs(s - gs) <= 0.005 + 1e-9 + kit.slack(gs) && Math.abs(tt - tg) <= 0.0015 + kit.slack(tg);
       table.add({ M, m, s, t: tt, ok });
       const a = accelFrom(s, tt);
       (ser === 'A' ? dA : dB).points.push(ser === 'A' ? [force(m), a] : [1 / (M + m), a]);

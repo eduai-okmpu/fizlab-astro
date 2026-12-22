@@ -85,7 +85,7 @@ export default kit.defineLab({
       const prev = table.rows.filter((r) => r.run === run);
       if (prev.length && V < prev[prev.length - 1].V - 1e-9) { c.msg.say(S.back); return; }
       if (prev.some((r) => Math.abs(r.V - V) < 0.05 && Math.abs(r.V - v) < 0.05)) { c.msg.say(S.same); return; }
-      const ok = Math.abs(v - V) <= VSCALE.minor / 2 + 1e-9 && Math.abs(pr - p()) <= GAUGE.minor / 2 + 1e-9;
+      const ok = Math.abs(v - V) <= VSCALE.minor / 2 + 1e-9 + kit.slack(V) && Math.abs(pr - p()) <= GAUGE.minor / 2 + 1e-9 + kit.slack(p());
       table.add({ run, pi, p1: o.p1, V: v, P: pr, ok });
       series[pi].points.push([v, pr]); chart.draw();
       const pts = mine();

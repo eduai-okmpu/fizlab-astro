@@ -1,5 +1,6 @@
 // @ts-nocheck
 /** 10.4 Magnetic field, forces on currents and charges, electromagnetic induction. */
+import { as } from '../kit3d/names';
 import * as A3 from '../labs/10-4a-3/physics';
 import * as A4 from '../labs/10-4a-4/physics';
 import * as A5 from '../labs/10-4a-5/physics';
@@ -8,10 +9,10 @@ import * as B4 from '../labs/10-4b-4/physics';
 const { PI, sin, cos, min, max, abs, sqrt } = Math, RAD = PI / 180;
 const V_ = (k) => k.t('В', 'V'), A_ = (k) => k.t('А', 'A'), CM = (k) => k.t('см', 'cm'), MT = (k) => k.t('мТл', 'mT');
 /** Coil whose number of drawn turns follows N; rebuilt only when it changes. */
-const wind = (k, g, r, len, axis, mat, per = 28) => { let c = null, was = -1; return (N) => { if (N === was) return; was = N; if (c) { g.remove(c); c.geometry.dispose(); } const n = Math.max(3, Math.round(N / per)); c = k.coil(0, 0, 0, r, len, n, axis, mat, g, min(.06, len / n * .46)); }; };
-const needle = (k, L, p) => { const g = k.group(0, 0, 0, p), a = k.cyl(.07, L / 2, k.m.red, L / 4, 0, 0, g, 'x', .005), b = k.cyl(.07, L / 2, k.m.steel, -L / 4, 0, 0, g, 'x', .005); a.rotation.z = -PI / 2; b.rotation.z = PI / 2; k.cyl(.04, .08, k.m.brass, 0, 0, 0, g); return g; };
-const rose = (k, r, y, p) => { const f = k.pic(r * 2, r * 2, 700, 0, y, 0, p); f.rotation.x = -PI / 2; f.material.transparent = true; f.draw((g, W) => { g.clearRect(0, 0, W, W); g.fillStyle = '#fbf8ee'; g.beginPath(); g.arc(W / 2, W / 2, W / 2, 0, 7); g.fill(); g.strokeStyle = g.fillStyle = '#222'; g.textAlign = 'center'; g.font = '600 30px sans-serif'; const R = W / 2 - 4; for (let a = 0; a < 360; a += 5) { const q = a * RAD, l = a % 30 ? 14 : 30; g.lineWidth = a % 30 ? 2 : 4; g.beginPath(); g.moveTo(W / 2 + cos(q) * R, W / 2 + sin(q) * R); g.lineTo(W / 2 + cos(q) * (R - l), W / 2 + sin(q) * (R - l)); g.stroke(); if (a % 30 === 0) g.fillText(String(a % 180 > 90 ? 180 - a % 180 : a % 180), W / 2 + cos(q) * (R - 58), W / 2 + sin(q) * (R - 58) + 10); } }); return f; };
-const slab = (k, g, r1, r2, w, mat) => { const s = new k.T.Shape(); s.absarc(0, 0, r2, 0, PI); s.absarc(0, 0, r1, PI, 0, true); const m = new k.T.Mesh(new k.T.ExtrudeGeometry(s, { depth: w, bevelEnabled: false, curveSegments: 40 }).translate(0, 0, -w / 2), mat); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
+const wind = as('winding', (k, g, r, len, axis, mat, per = 28) => { let c = null, was = -1; return (N) => { if (N === was) return; was = N; if (c) { g.remove(c); c.geometry.dispose(); } const n = Math.max(3, Math.round(N / per)); c = k.coil(0, 0, 0, r, len, n, axis, mat, g, min(.06, len / n * .46)); }; });
+const needle = as('needle', (k, L, p) => { const g = k.group(0, 0, 0, p), a = k.cyl(.07, L / 2, k.m.red, L / 4, 0, 0, g, 'x', .005), b = k.cyl(.07, L / 2, k.m.steel, -L / 4, 0, 0, g, 'x', .005); a.rotation.z = -PI / 2; b.rotation.z = PI / 2; k.cyl(.04, .08, k.m.brass, 0, 0, 0, g); return g; });
+const rose = as('rose', (k, r, y, p) => { const f = k.pic(r * 2, r * 2, 700, 0, y, 0, p); f.rotation.x = -PI / 2; f.material.transparent = true; f.draw((g, W) => { g.clearRect(0, 0, W, W); g.fillStyle = '#fbf8ee'; g.beginPath(); g.arc(W / 2, W / 2, W / 2, 0, 7); g.fill(); g.strokeStyle = g.fillStyle = '#222'; g.textAlign = 'center'; g.font = '600 30px sans-serif'; const R = W / 2 - 4; for (let a = 0; a < 360; a += 5) { const q = a * RAD, l = a % 30 ? 14 : 30; g.lineWidth = a % 30 ? 2 : 4; g.beginPath(); g.moveTo(W / 2 + cos(q) * R, W / 2 + sin(q) * R); g.lineTo(W / 2 + cos(q) * (R - l), W / 2 + sin(q) * (R - l)); g.stroke(); if (a % 30 === 0) g.fillText(String(a % 180 > 90 ? 180 - a % 180 : a % 180), W / 2 + cos(q) * (R - 58), W / 2 + sin(q) * (R - 58) + 10); } }); return f; });
+const slab = as('polecap', (k, g, r1, r2, w, mat) => { const s = new k.T.Shape(); s.absarc(0, 0, r2, 0, PI); s.absarc(0, 0, r1, PI, 0, true); const m = new k.T.Mesh(new k.T.ExtrudeGeometry(s, { depth: w, bevelEnabled: false, curveSegments: 40 }).translate(0, 0, -w / 2), mat); m.castShadow = m.receiveShadow = true; g.add(m); return m; });
 
 export default {
   '10-4a-1': (k, get) => {

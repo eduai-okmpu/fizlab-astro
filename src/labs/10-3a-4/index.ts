@@ -80,8 +80,8 @@ export default kit.defineLab({
       if (q === null) { c.msg.say(S.need); return; }
       const F = Phi(), qt = qIn(), e = ee.read();
       if (Math.abs(qt) > 1e-9 && e === null) { c.msg.say(S.needE); return; }
-      const et = EPS0 * 1e12, okE = Math.abs(qt) < 1e-9 || (e !== null && Math.abs(e - et) <= 0.02 * et);
-      const ok = Math.abs(q - qt) < 0.01 && okE;
+      const et = EPS0 * 1e12, okE = Math.abs(qt) < 1e-9 || (e !== null && Math.abs(e - et) <= 0.02 * et + kit.slack(et));
+      const ok = Math.abs(q - qt) < 0.01 + kit.slack(qt) && okE;
       table.add({ s: shape, R: sf.R, F, q, e: Math.abs(qt) < 1e-9 ? null : e, ok });
       meas.points.push([q, F]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(qt, 0), c.n(et, 2)));

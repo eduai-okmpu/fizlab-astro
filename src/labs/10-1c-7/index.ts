@@ -81,7 +81,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const t = tE.read();
       if (state !== 'done' || t === null || t <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(t - tRead()) <= 0.006, I = inertiaFrom(t / N, b().m, d());
+      const ok = Math.abs(t - tRead()) <= 0.006 + kit.slack(tRead()), I = inertiaFrom(t / N, b().m, d());
       table.add({ b: bi, d: d(), t, ok });
       const sr = series[bi] ??= chart.add({ name: b()[c.lang], color: ['#2f6fdf', '#e8590c'][bi], points: [], dots: true });
       sr.points.push([d() * d(), I]); sr.points.sort((p, q) => p[0] - q[0]);

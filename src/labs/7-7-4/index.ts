@@ -68,7 +68,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = aE.read();
       if (a === null || !done) { c.msg.say(S.need); return; }
-      const F = weight(MASSES[mi] / 1000), A = liftWork(F, hT), ok = Math.abs(a - A) <= Math.max(0.03 * A, 0.01);
+      const F = weight(MASSES[mi] / 1000), A = liftWork(F, hT), ok = Math.abs(a - A) <= Math.max(0.03 * A, 0.01) + kit.slack(A);
       table.add({ m: MASSES[mi], F, h: hT, t: clock, A: a, ok });
       series[mi].points.push([hT, a]); series[mi].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(A, 2)));

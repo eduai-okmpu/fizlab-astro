@@ -78,7 +78,7 @@ export default kit.defineLab({
       const fa = aE.read(), fb = bE.read();
       if (fa === null || fb === null || fa <= 0 || fb <= 0) { c.msg.say(S.need); return; }
       const ta = heard(f0, vs, 1), tb = heard(f0, vs, -1);
-      const ok = Math.abs(fa - ta) <= 0.03 * ta && Math.abs(fb - tb) <= 0.03 * tb;
+      const ok = Math.abs(fa - ta) <= 0.03 * ta + kit.slack(ta) && Math.abs(fb - tb) <= 0.03 * tb + kit.slack(tb);
       table.add({ f0, vs, fa, fb, ok });
       pa.points.push([vs, fa]); pb.points.push([vs, fb]); pa.points.sort((p, q) => p[0] - q[0]); pb.points.sort((p, q) => p[0] - q[0]);
       la.points = []; lb.points = []; for (let v = 0; v <= 60; v += 5) { la.points.push([v, heard(f0, v, 1)]); lb.points.push([v, heard(f0, v, -1)]); }

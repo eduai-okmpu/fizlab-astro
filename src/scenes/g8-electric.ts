@@ -1,5 +1,6 @@
 // @ts-nocheck
 /** 8.4 Electrostatics, 8.5 Direct current. */
+import { as } from '../kit3d/names';
 import * as A1 from '../labs/8-4-1/physics';
 import * as A5 from '../labs/8-4-5/physics';
 import { TALL, FLAT, sheet, bubbles, steam } from './shared';
@@ -8,7 +9,7 @@ const V_ = (k) => k.t('В', 'V'), A_ = (k) => k.t('А', 'A'), OM = (k) => k.t('�
 const RED = '#e0301c', BLU = '#2b63d6';
 /** Little + and − signs scattered over a surface. */
 const signs = (k, n, p) => { const P = Array.from({ length: n }, () => k.box(.09, .022, .02, k.glow(RED), 0, -9, 0, p, 0)), Q = Array.from({ length: n }, () => k.box(.022, .09, .02, k.glow(RED), 0, -9, 0, p, 0)); return (m, q, at) => { for (let i = 0; i < n; i++) { const on = i < m; P[i].visible = on; Q[i].visible = on && q > 0; if (!on) continue; const c = at(i); P[i].position.set(...c); Q[i].position.set(...c); P[i].material.color.set(q > 0 ? RED : BLU); } }; };
-const chargeBall = (k, x, y, z, r, p) => { const m = k.phy({ color: RED, roughness: .18, clearcoat: 1 }), g = k.group(x, y, z, p); k.sph(r, m, 0, 0, 0, g); const a = k.box(r * 1.05, r * .2, .03, k.m.white, 0, 0, r * .98, g, 0), b = k.box(r * .2, r * 1.05, .03, k.m.white, 0, 0, r * .98, g, 0), h = k.halo(RED, r * 6, 0, 0, 0, g); g.q = (q) => { const c = abs(q) < 1e-12 ? '#b9bec4' : q > 0 ? RED : BLU; m.color.set(c); h.material.color.set(c); a.visible = q !== 0; b.visible = q > 0; h.material.opacity = q ? .3 : 0; }; return g; };
+const chargeBall = as('charge', (k, x, y, z, r, p) => { const m = k.phy({ color: RED, roughness: .18, clearcoat: 1 }), g = k.group(x, y, z, p); k.sph(r, m, 0, 0, 0, g); const a = k.box(r * 1.05, r * .2, .03, k.m.white, 0, 0, r * .98, g, 0), b = k.box(r * .2, r * 1.05, .03, k.m.white, 0, 0, r * .98, g, 0), h = k.halo(RED, r * 6, 0, 0, 0, g); g.q = (q) => { const c = abs(q) < 1e-12 ? '#b9bec4' : q > 0 ? RED : BLU; m.color.set(c); h.material.color.set(c); a.visible = q !== 0; b.visible = q > 0; h.material.opacity = q ? .3 : 0; }; return g; });
 /** Bench circuit: battery, key, body(k), ammeter and voltmeter with wires. */
 const bench = (k, o = {}) => {
   k.setup({ near: { x: 0, y: .9, h: 2.8, w: 8 } }); const bat = k.battery(-3.6, .1, o.cells ?? 4, o.lab ?? ''), key = k.key(-2.2, .95), a = k.dial(1.75, .9, 'A', o.A ?? 1, 1.4), v = k.dial(3.45, .9, 'V', o.V ?? 6, 1.4);

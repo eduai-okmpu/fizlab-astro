@@ -68,7 +68,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = nE.read();
       if (a === null || !done) { c.msg.say(S.need); return; }
-      const t = Math.round(clock * 100) / 100, N = climbPower(m, n, h1, t), ok = Math.abs(a - N) <= 0.05 * N;
+      const t = Math.round(clock * 100) / 100, N = climbPower(m, n, h1, t), ok = Math.abs(a - N) <= 0.05 * N + kit.slack(N);
       table.add({ m, n, h1, t, N: a, run, ok });
       c.msg.say(ok ? S.ok : S.bad(c.n(N, 0)));
       c.result({ m, n, h1_cm: h1, t, N: a });

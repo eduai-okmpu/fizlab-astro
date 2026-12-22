@@ -75,7 +75,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const v = lE.read();
       if (v === null) { c.msg.say(S.need); return; }
-      const t = lambdaMin(U), ok = Math.abs(v - t) <= Math.max(0.04 * t, 0.0015);
+      const t = lambdaMin(U), ok = Math.abs(v - t) <= Math.max(0.04 * t, 0.0015) + kit.slack(t);
       table.add({ a: ai, U, l: v, ok });
       dots.points.push([1 / U, v]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(t, 4)));

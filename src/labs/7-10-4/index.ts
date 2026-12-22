@@ -72,7 +72,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = dE.read();
       if (a === null || t * 365.25 < 400) { c.msg.say(T.need); return; }
-      const r = retrogradeDays(PLANETS[pi].a), ok = Math.abs(a - r) <= 5;
+      const r = retrogradeDays(PLANETS[pi].a), ok = Math.abs(a - r) <= 5 + kit.slack(r);
       table.add({ p: pi, d: a, ok });
       c.msg.say(ok ? T.ok : T.bad(c.n(r, 0)));
       c.result({ planet: PLANETS[pi].key, days: a });

@@ -77,7 +77,7 @@ export default kit.defineLab({
       const T = tE.read(), rho = rE.read(), p = pl();
       if (T === null || rho === null || T <= 0) { c.msg.say(S.need); return; }
       if (!lap) { c.msg.say(S.wait); return; }
-      const ok = Math.abs(T - p.T) <= 0.01 * p.T && Math.abs(rho - density(p.M, p.R)) <= 0.02 * density(p.M, p.R);
+      const ok = Math.abs(T - p.T) <= 0.01 * p.T + kit.slack(p.T) && Math.abs(rho - density(p.M, p.R)) <= 0.02 * density(p.M, p.R) + kit.slack(density(p.M, p.R));
       table.add({ i: pi, T, rho, ok });
       dots.points.push([Math.log10(p.a), Math.log10(T / 365.256)]); chart.draw();
       c.msg.say(ok ? `${S.ok} ${density(p.M, p.R) > 3000 ? S.rocky : S.giant}.` : S.bad(c.n(p.T, 1), c.n(density(p.M, p.R), 0)));

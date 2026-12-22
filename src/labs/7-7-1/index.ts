@@ -71,7 +71,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = aE.read();
       if (a === null || x < s - 1e-9) { c.msg.say(S.need); return; }
-      const A = area(pts), ok = Math.abs(a - A) <= 0.03 * A;
+      const A = area(pts), ok = Math.abs(a - A) <= 0.03 * A + kit.slack(A);
       table.add({ k: KINDS[ki], s, A: a, ok });
       c.msg.say(ok ? S.ok : S.bad(c.n(A, 2)));
       c.result({ kind: KINDS[ki], s, A: a });

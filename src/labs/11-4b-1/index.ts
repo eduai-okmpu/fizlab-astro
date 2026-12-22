@@ -99,7 +99,7 @@ export default kit.defineLab({
       const s = star(), l = lE.read(), m = mE.read();
       if (l === null || m === null || l <= 0) { c.msg.say(S.need); return; }
       const pk = readPeak(s.T), mt = appMag(s.L, s.plx);
-      const okR = Math.abs(l - pk) <= 0.02 * pk && Math.abs(m - mt) <= 0.05 + 1e-9, okG = gS.value === s.group;
+      const okR = Math.abs(l - pk) <= 0.02 * pk + kit.slack(pk) && Math.abs(m - mt) <= 0.05 + 1e-9 + kit.slack(mt), okG = gS.value === s.group;
       const T = wienT(l), Lm = lumFrom(m, s.plx), R = radius(Lm, T);
       table.add({ s: s[L], lam: l, m, T, d: distPc(s.plx), L: Lm, R, g: gS.value, okR, okG });
       done.set(s.id, { T, L: Lm, g: gS.value });

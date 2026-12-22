@@ -71,7 +71,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const t = tE.read();
       if (!tg || t === null || t <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(t - tg) <= 0.0015;
+      const ok = Math.abs(t - tg) <= 0.0015 + kit.slack(tg);
       table.add({ ang, s, t, ok });
       meas.points.push([Math.sin(rad(ang)), accelFrom(s, t)]); chart.draw();
       c.msg.say(ok ? S.ok(c.n(accelFrom(s, t), 2)) : S.bad(c.n(tg, 3)));

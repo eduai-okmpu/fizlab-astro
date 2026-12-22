@@ -76,7 +76,7 @@ export default kit.defineLab({
       if (n === null || n < 1 || !Number.isInteger(n) || d === null || d <= 0) { c.msg.say(S.need); return; }
       const nt = nearest(f, Ls, v()), res = gain(f, Ls, v()) * Math.sinh(DELTA) >= 0.5 && nt >= 1;
       if (!res) { c.msg.say(S.notRes); return; }
-      const dt = (Ls * 100) / nt, ok = n === nt && Math.abs(d - dt) <= 0.5 + 1e-9;
+      const dt = (Ls * 100) / nt, ok = n === nt && Math.abs(d - dt) <= 0.5 + 1e-9 + kit.slack(dt);
       table.add({ L: Ls, mi, n, d, f, ok });
       pts[mi].points.push([n, f]); pts[mi].points.sort((a, b) => a[0] - b[0]);
       chart.draw();

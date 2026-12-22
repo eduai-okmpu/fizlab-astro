@@ -11,7 +11,7 @@ type C2 = CanvasRenderingContext2D;
 const D = kit.COL;
 
 /** Whether a typed reading is within half a scale division of the true value. */
-export const withinHalf = (typed: number, truth: number, division: number): boolean => Math.abs(typed - truth) <= division / 2 + 1e-9;
+export const withinHalf = (typed: number, truth: number, division: number): boolean => Math.abs(typed - truth) <= division / 2 + 1e-9 + ((globalThis as any).fzTol ?? 0) * Math.abs(truth);
 
 /**
  * A magnifier k times around the scene point (px, py), drawn into dst with its

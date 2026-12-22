@@ -86,7 +86,7 @@ export default kit.defineLab({
       const hi = hiE.read(), lo = loE.read();
       if (hi === null || lo === null || hi <= 0 || lo < 0 || lo > hi) { c.msg.say(S.need); return; }
       const [tHi, tLo] = extremes(Uc, Um), tol = (MINOR * VDIV) / 2 + 1e-9;
-      const ok = Math.abs(hi - tHi) <= tol && Math.abs(lo - tLo) <= tol;
+      const ok = Math.abs(hi - tHi) <= tol + kit.slack(tHi) && Math.abs(lo - tLo) <= tol + kit.slack(tLo);
       table.add({ Uc, Um, fm, hi, lo, ok });
       pts.get(Uc)?.points.push([Um, depthFrom(hi, lo)]);
       chart.draw();

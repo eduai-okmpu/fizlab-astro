@@ -88,8 +88,8 @@ export default kit.defineLab({
       if (a === null || b === null) { c.msg.say(S.need); return; }
       if (!cond && e === null) { c.msg.say(S.needE); return; }
       const Et = fieldIn(E0, m.eps) / 1000, tolB = Et <= 12 && rng === 'r12' ? 0.1 : 0.5;
-      const okA = Math.abs(a - E0 / 1000) <= 0.5 + 1e-9, okB = Math.abs(b - Et) <= tolB + 1e-9;
-      const okE = cond || (b > 0 && e !== null && Math.abs(e - a / b) <= 0.02 * (a / b));
+      const okA = Math.abs(a - E0 / 1000) <= 0.5 + 1e-9 + kit.slack(E0 / 1000), okB = Math.abs(b - Et) <= tolB + 1e-9 + kit.slack(Et);
+      const okE = cond || (b > 0 && e !== null && Math.abs(e - a / b) <= 0.02 * (a / b) + kit.slack(a / b));
       table.add({ m: mi, a, b, e: cond ? null : e, ok: okA && okB && okE });
       meas.points.push([cond ? 0 : 1 / m.eps, b]); chart.draw();
       c.msg.say(okA && okB ? (okE ? S.ok : S.badE) : S.bad(c.n(E0 / 1000, 0), c.n(Et, 2)));

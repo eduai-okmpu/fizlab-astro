@@ -78,7 +78,7 @@ export default kit.defineLab({
       const a = lE.read();
       if (a === null) { c.msg.say(S.need); return; }
       if (th === 0) { c.msg.say(S.zero); return; }
-      const t = scattered(th), ok = Math.abs(a - t) <= 0.1;
+      const t = scattered(th), ok = Math.abs(a - t) <= 0.1 + kit.slack(t);
       table.add({ t: th, l: a, ok });
       dots.points.push([1 - Math.cos((th * Math.PI) / 180), a - L0]);
       const k = fitOrigin(dots.points);

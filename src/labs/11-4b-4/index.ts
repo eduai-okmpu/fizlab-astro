@@ -73,7 +73,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const l = lE.read(), g = gal(), tl = observed(LAMBDA_K, g.v);
       if (l === null || l <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(l - tl) <= 0.05 + 1e-6, v = velocity(redshift(l, LAMBDA_K));
+      const ok = Math.abs(l - tl) <= 0.05 + 1e-6 + kit.slack(tl), v = velocity(redshift(l, LAMBDA_K));
       table.add({ g: gi, l, ok });
       dots.points.push([g.d, v]);
       if (dots.points.length >= 2) {

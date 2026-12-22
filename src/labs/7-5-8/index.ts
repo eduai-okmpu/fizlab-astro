@@ -68,7 +68,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = pE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - P()) <= range().c / 2 + 1e-9;
+      const ok = Math.abs(a - P()) <= range().c / 2 + 1e-9 + kit.slack(P());
       table.add({ p: pi, m, P: a, ok });
       let s = seriesOf.get(pi);
       if (!s) { s = chart.add({ name: PLANETS[pi][c.lang], color: PLANETS[pi].color, points: [], dots: true }); seriesOf.set(pi, s); }
@@ -80,7 +80,7 @@ export default kit.defineLab({
     const gB = c.button(S.check, () => {
       const a = gE.read(); if (a === null) return;
       const g = PLANETS[pi].g;
-      c.msg.say(Math.abs(a - g) <= 0.04 * g + 0.05 ? S.gOk : S.gBad(c.n(g, 1)));
+      c.msg.say(Math.abs(a - g) <= 0.04 * g + 0.05 + kit.slack(g) ? S.gOk : S.gBad(c.n(g, 1)));
       c.result({ planet: PLANETS[pi].id, g: a });
     });
     c.panel(c.group('', pS.el, mS.el), c.group('', pE.el, c.acts(recB)), c.group('', gE.el, c.acts(gB)));

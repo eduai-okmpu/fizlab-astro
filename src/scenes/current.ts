@@ -1,5 +1,6 @@
 // @ts-nocheck
 /** 11.1B Electromagnetic oscillations, alternating current; 11.1C electromagnetic waves. */
+import { as } from '../kit3d/names';
 import * as B1 from '../labs/11-1b-1/physics';
 import * as B3 from '../labs/11-1b-3/physics';
 import * as B4 from '../labs/11-1b-4/physics';
@@ -8,10 +9,10 @@ import * as B6 from '../labs/11-1b-6/physics';
 import * as C2 from '../labs/11-1c-2/physics';
 import * as C4 from '../labs/11-1c-4/physics';
 const { PI, sin, cos, min, max, abs } = Math;
-const cap = (k, x, y, z, c = '#2f6fdf') => { const g = k.group(x, y, z); k.cyl(.24, .62, k.col(c, .35), 0, 0, 0, g, 'x'); k.cyl(.245, .08, k.m.steel, -.27, 0, 0, g, 'x'); k.cyl(.025, 1.2, k.m.steel, 0, 0, 0, g, 'x'); return g; };
-const coilOn = (k, x, z, n = 14, y = .5) => { k.cyl(.2, 1.15, k.m.wood, x, y, z, null, 'x'); for (const q of [-.6, .6]) k.cyl(.42, .07, k.m.black, x + q, y, z, null, 'x'); return k.coil(x, y, z, .27, 1.02, n, 'x', k.m.copper, null, .04); };
-const plate = (k, x, z, w = 1.7) => { k.box(w, .12, 1.1, k.m.wood, x, .06, z, null, .03); for (const q of [-1, 1]) { k.cyl(.07, .16, k.m.brass, x + q * (w / 2 - .14), .2, z); } };
-const spark = (k, path, n = 26) => { const c = new k.T.CatmullRomCurve3(path.map((p) => new k.T.Vector3(...p)), true), d = k.dots(n, k.glow('#ffd23a', 1.2)); return (sh, r = .04) => { for (let i = 0; i < n; i++) { const p = c.getPointAt((((i / n + sh) % 1) + 1) % 1); d.set(i, p.x, p.y, p.z, r); } d.flush(); }; };
+const cap = as('cap', (k, x, y, z, c = '#2f6fdf') => { const g = k.group(x, y, z); k.cyl(.24, .62, k.col(c, .35), 0, 0, 0, g, 'x'); k.cyl(.245, .08, k.m.steel, -.27, 0, 0, g, 'x'); k.cyl(.025, 1.2, k.m.steel, 0, 0, 0, g, 'x'); return g; });
+const coilOn = as('coil', (k, x, z, n = 14, y = .5) => { k.cyl(.2, 1.15, k.m.wood, x, y, z, null, 'x'); for (const q of [-.6, .6]) k.cyl(.42, .07, k.m.black, x + q, y, z, null, 'x'); return k.coil(x, y, z, .27, 1.02, n, 'x', k.m.copper, null, .04); });
+const plate = as('base', (k, x, z, w = 1.7) => { k.box(w, .12, 1.1, k.m.wood, x, .06, z, null, .03); for (const q of [-1, 1]) { k.cyl(.07, .16, k.m.brass, x + q * (w / 2 - .14), .2, z); } });
+const spark = as('spark', (k, path, n = 26) => { const c = new k.T.CatmullRomCurve3(path.map((p) => new k.T.Vector3(...p)), true), d = k.dots(n, k.glow('#ffd23a', 1.2)); return (sh, r = .04) => { for (let i = 0; i < n; i++) { const p = c.getPointAt((((i / n + sh) % 1) + 1) % 1); d.set(i, p.x, p.y, p.z, r); } d.flush(); }; });
 
 export default {
   '11-1b-1': (k, get) => {

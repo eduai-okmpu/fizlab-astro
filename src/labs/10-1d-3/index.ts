@@ -81,7 +81,7 @@ export default kit.defineLab({
       if (mode) {
         guess = xE.read();
         if (dir() !== 0 || guess === null) { c.msg.say(S.needX); return; }
-        c.msg.say(Math.abs(guess - unknownMass(m2, d2, d1)) <= 0.01 ? S.ok : S.bad(c.n(unknownMass(m2, d2, d1), 2)));
+        c.msg.say(Math.abs(guess - unknownMass(m2, d2, d1)) <= 0.01 + kit.slack(unknownMass(m2, d2, d1)) ? S.ok : S.bad(c.n(unknownMass(m2, d2, d1), 2)));
       }
       table.add({ x: !!mode, m1: left(), d1, m2, d2, s: dir(), guess });
       if (dir() === 0) { pts.points.push([moment(left(), d1), moment(m2, d2)]); chart.draw(); }

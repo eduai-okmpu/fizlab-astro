@@ -11,3 +11,4 @@ export * from './chart';
 export * from './math';
 export * from './draw';
 export * from './lab';
+export { slack } from './real';

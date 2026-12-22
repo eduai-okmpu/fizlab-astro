@@ -76,7 +76,7 @@ export default kit.defineLab({
       const v = E.map((e) => e.read()), m = mE.read();
       if (v.some((x) => x === null || x <= 0) || m === null || m <= 0) { c.msg.say(S.need); return; }
       const [a, b, cc] = v as number[], tr = edges();
-      const ok = [a, b, cc].every((x, i) => Math.abs(x - tr[i]) <= RULER + 1e-9) && Math.abs(m - mass()) <= BALANCE / 2 + 1e-9;
+      const ok = [a, b, cc].every((x, i) => Math.abs(x - tr[i]) <= RULER + 1e-9) && Math.abs(m - mass()) <= BALANCE / 2 + 1e-9 + kit.slack(mass());
       table.add({ b: bi, a, bb: b, c: cc, m, ok });
       c.msg.say(ok ? S.ok : S.bad(`a = ${tr[0]}, b = ${tr[1]}, c = ${tr[2]} ${S.mm}, m = ${c.n(mass(), 1)} ${S.g}`));
       c.result({ body: blk().id, a, b, c: cc, m, V: volume(a, b, cc), rho: density(m, volume(a, b, cc)), eps: densityRelError(m, a, b, cc) * 100 });

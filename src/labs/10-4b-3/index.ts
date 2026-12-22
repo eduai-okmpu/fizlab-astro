@@ -80,7 +80,7 @@ export default kit.defineLab({
       if (ev !== 'on' || tEv < SWEEP) { c.msg.say(S.first); return; }
       const a = tE.read();
       if (a === null || a <= 0) { c.msg.say(S.need); return; }
-      const tru = tau(frozen.L, frozen.R) * 1e3, ok = Math.abs(a - tru) <= base() * 1e3 * 0.12;
+      const tru = tau(frozen.L, frozen.R) * 1e3, ok = Math.abs(a - tru) <= base() * 1e3 * 0.12 + kit.slack(tru);
       table.add({ c: ci, R: frozen.R, tau: a, ok });
       series[ci].points.push([1 / frozen.R, a]); series[ci].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok : S.bad(c.n(tru, 2)));

@@ -69,7 +69,7 @@ export default kit.defineLab({
       const a = mE.read();
       if (a === null) { c.msg.say(T.need); return; }
       if (!balanced(n1, l1, n2, l2)) { c.msg.say(T.notBal); return; }
-      const M2 = moment(weightOf(n2), l2), ok = Math.abs(a - M2) <= Math.max(0.02 * M2, 0.002);
+      const M2 = moment(weightOf(n2), l2), ok = Math.abs(a - M2) <= Math.max(0.02 * M2, 0.002) + kit.slack(M2);
       table.add({ n1, l1, n2, l2, M: a, ok });
       pts.points.push([weightOf(n2), l2 / 100]); pts.points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? T.ok : T.bad(c.n(M2, 3)));

@@ -1,5 +1,6 @@
 // @ts-nocheck
 /** 9.1 Kinematics and astronomy; 9.2 Dynamics. */
+import { as } from '../kit3d/names';
 import * as A3 from '../labs/9-1a-3/physics';
 import * as A6 from '../labs/9-1a-6/physics';
 import * as A8 from '../labs/9-1a-8/physics';
@@ -18,7 +19,7 @@ const { PI, sin, cos, min, max, abs, sqrt, acos } = Math, RAD = PI / 180;
 const M_ = (k) => k.t('м', 'm'), CM = (k) => k.t('см', 'cm'), MS = (k) => k.t('м/с', 'm/s'), N_ = (k) => k.t('Н', 'N'), KG = (k) => k.t('кг', 'kg');
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹', sup = (n) => (n < 0 ? '⁻' : '') + String(abs(n)).split('').map((c) => SUP[c]).join('');
 /** Spring lying along x between two points. */
-const flatSpring = (k, y, z, r = .12, n = 10) => { const G = k.group(0, y, z), s = k.spring(0, 0, r, n); k.scene.remove(s); G.add(s); G.rotation.z = PI / 2; return { G, set(x0, x1) { G.position.x = x0; s.span(0, -(x1 - x0)); } }; };
+const flatSpring = as('spring', (k, y, z, r = .12, n = 10) => { const G = k.group(0, y, z), s = k.spring(0, 0, r, n); k.scene.remove(s); G.add(s); G.rotation.z = PI / 2; return { G, set(x0, x1) { G.position.x = x0; s.span(0, -(x1 - x0)); } }; });
 
 export default {
   '9-1a-1': (k, get) => {

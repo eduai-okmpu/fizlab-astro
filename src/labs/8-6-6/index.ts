@@ -76,7 +76,7 @@ export default kit.defineLab({
     const recB = c.button(c.w.record, () => {
       const a = aE.read();
       if (a === null || queue || t >= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - alpha()) <= 1;
+      const ok = Math.abs(a - alpha()) <= 1 + kit.slack(alpha());
       table.add({ ri, one, n, k: knocks, a, ok });
       if (!knocks) { series[ri].points.push([n, a]); series[ri].points.sort((p, q) => p[0] - q[0]); chart.draw(); }
       c.msg.say(ok ? S.ok : S.bad(c.n(alpha(), 0)));

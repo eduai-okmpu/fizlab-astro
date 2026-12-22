@@ -83,7 +83,7 @@ export default kit.defineLab({
       const Tc = cE.read(), t = tE.read();
       if (Tc === null || t === null || t <= 0) { c.msg.say(S.need); return; }
       if (mode !== 3) { c.msg.say(S.noRun); return; }
-      const T0 = period0(l), ok1 = Math.abs(Tc - T0) <= 0.011, ok2 = Math.abs(t - tm) <= 0.006;
+      const T0 = period0(l), ok1 = Math.abs(Tc - T0) <= 0.011 + kit.slack(T0), ok2 = Math.abs(t - tm) <= 0.006 + kit.slack(tm);
       table.add({ l, mi, amp, N, t, Tc, ok1, ok2 });
       pts[mi].points.push([l, t / N]); pts[mi].points.sort((a, b) => a[0] - b[0]); chart.draw();
       c.msg.say(ok1 && ok2 ? S.ok(c.n(diffPct(t / N, Tc), 1)) : !ok1 ? S.badC(c.n(T0, 2)) : S.badM);

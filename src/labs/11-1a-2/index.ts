@@ -85,7 +85,7 @@ export default kit.defineLab({
       const a = l1E.read(), b = l2E.read();
       if (a === null || b === null || a <= 0 || b <= a) { c.msg.say(S.need); return; }
       const R = resonances(v(), f).map((q) => q * 100);
-      const ok = Math.abs(a - R[0]) <= 1 && Math.abs(b - R[1]) <= 1;
+      const ok = Math.abs(a - R[0]) <= 1 + kit.slack(R[0]) && Math.abs(b - R[1]) <= 1 + kit.slack(R[1]);
       table.add({ f, t: tC, L1: a, L2: b, ok });
       pts.points.push([1000 / f, (2 * (b - a)) / 100]); pts.points.sort((p, q) => p[0] - q[0]);
       chart.draw();

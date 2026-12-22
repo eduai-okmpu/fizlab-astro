@@ -82,7 +82,7 @@ export default kit.defineLab({
       if (!nm()) { c.msg.say(S.white); return; }
       const r = rE.read(), tr = darkRadius(k, nm(), R());
       if (r === null || r <= 0) { c.msg.say(S.need); return; }
-      const ok = Math.abs(r - tr) <= 0.05 + 1e-9;
+      const ok = Math.abs(r - tr) <= 0.05 + 1e-9 + kit.slack(tr);
       table.add({ si, li, k, r, ok });
       series[li].points.push([k, r * r]); series[li].points.sort((p, q) => p[0] - q[0]); chart.draw();
       c.msg.say(ok ? S.ok(c.n(radiusFrom(r, k, nm()), 2)) : S.bad(c.n(tr, 2)));

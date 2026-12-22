@@ -75,7 +75,7 @@ export default kit.defineLab({
       if (over()) { found[si] = 'ferro'; table.add({ s: si, B, dm: null, ok: true }); c.msg.say(S.ol); c.result({ sample: smp().id, B_T: B, dm_mg: 'OL' }); return; }
       const a = dE.read();
       if (a === null) { c.msg.say(S.need); return; }
-      const ok = Math.abs(a - dmNow()) <= 0.051;
+      const ok = Math.abs(a - dmNow()) <= 0.051 + kit.slack(dmNow());
       table.add({ s: si, B, dm: a, ok });
       if (ok && a !== 0) found[si] = kind(chiFrom(a, B));
       series[si].points.push([B * B, a]); series[si].points.sort((p, q) => p[0] - q[0]); chart.draw();
