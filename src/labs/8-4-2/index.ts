@@ -144,6 +144,7 @@ export default kit.defineLab({
       if (rod === 'mystery') kit.txt(ctx, S.unk, tip + 150, KY, { size: 15, weight: 700, color: '#fff' });
       if (finger) { kit.box(ctx, X0 - 70, KY - 46, 60, 24, '#f1c9a5', '#b88b62', 11); kit.line(ctx, X0 - 18, KY - 30, X0 - 12, KY - 16, '#b88b62', 2); }
     };
+    c.view3d(() => ({ metal, rod, d: dShown(), qRod, qE, qL: qLeaves(), finger, a }));
     c.loop((dt) => {
       if (touchT >= 0) {
         const before = touchT; touchT += dt;

@@ -96,6 +96,7 @@ export default kit.defineLab({
     const meas = chart.add({ name: S.meas, color: D.red, points: [], dots: true });
     chart.draw();
 
+    c.view3d(() => ({ p, on, T, tb: tb(), fizz, boil: boiling() }));
     c.loop((dt, time) => {
       const tB = tb(), loss = 0.02 * (T - 20);
       if (T > tB + 0.01) { T += (tB - T) * Math.min(1, dt * 1.5); fizz = Math.min(1, fizz + dt * 3); }

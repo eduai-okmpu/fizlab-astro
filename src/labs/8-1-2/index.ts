@@ -123,6 +123,7 @@ export default kit.defineLab({
       ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(x - 11, bottom - h + 3, 5, h - 6);
       kit.circle(ctx, x, bottom - h - 3, 3, 'none', D.metalDark, 1.2);
     };
+    c.view3d(() => ({ met: metal(), mb, mw, tw, tb, Tc, phase, p, clock }));
     c.loop((dt, T) => {
       const aY = BAL.y - 12, bY = BEAK.bottom - 6, cY = CAL.bottom - 10;
       if (phase === 'move1' || phase === 'move2') {

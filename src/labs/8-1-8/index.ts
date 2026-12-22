@@ -101,6 +101,7 @@ export default kit.defineLab({
       kit.txt(ctx, '?', x + 20, (TOP + BOT) / 2 - 12, { size: 34, weight: 700, color: D.mute });
       kit.txt(ctx, S.hidden, x + 20, (TOP + BOT) / 2 + 22, { size: 12, color: D.mute });
     };
+    c.view3d(() => ({ smp: sample(), t, open }));
     c.loop((dt, T) => {
       t += (sample().t - t) * Math.min(1, dt * 1.6);
       if (Math.abs(t - sample().t) < 0.02) t = sample().t;

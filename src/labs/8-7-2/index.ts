@@ -132,6 +132,7 @@ export default kit.defineLab({
       ctx.restore();
     };
 
+    c.view3d(() => ({ li, F: F(), obj, L, Sx, f: fImg() }));
     c.loop((_, t) => {
       st.begin();
       rail(ctx, X0, RAIL, 100, PX, 5);

@@ -113,6 +113,7 @@ export default kit.defineLab({
         }
       }
     };
+    c.view3d(() => ({ sub: sub(), T, phase: phase(), checked }));
     c.loop((dt) => {
       clock += dt;
       for (let k = 0; k < 2; k++) step(dt / 2);

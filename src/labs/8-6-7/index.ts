@@ -118,6 +118,7 @@ export default kit.defineLab({
       ctx.fillStyle = D.red; ctx.fillRect(TX - 2.5, T0Y - T * PXC, 5, T * PXC + 12); kit.circle(ctx, TX, T0Y + 12, 8, D.red, null);
       kit.scale(ctx, { x: TX + 4, y: T0Y, from: 0, to: 100, px: PXC, minor: 1, major: 10, vertical: true, side: 1, tick: 6, size: 8 });
     };
+    c.view3d(() => ({ mode, mag: mag(), heat, T, tTop, Tn, held, th, B: Bf() }));
     c.loop((dt) => {
       if (mode === 'water') {
         T = heat ? Math.min(95, T + 1.5 * dt) : Math.max(20, T - 0.03 * (T - 20) * dt);

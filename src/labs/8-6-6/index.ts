@@ -95,6 +95,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: 'n', yLabel: 'α, °', x: [0, 40], y: [0, 70], legend: true });
     const series = RODS.map((r, i) => chart.add({ name: r[c.lang], color: ['#2f6fdf', '#9a6b3f', '#d9480f'][i], points: [], dots: true }));
 
+    c.view3d(() => ({ rod: rod(), one, n, t, needle, knocks, shake, al: alpha() }));
     c.loop((dt) => {
       if (t < 0 && queue > 0) { t = 0; queue--; }
       if (t >= 0) { t += dt / 0.45; if (t >= 1) { t = -1; n++; } }

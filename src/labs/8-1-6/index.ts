@@ -209,6 +209,7 @@ export default kit.defineLab({
       });
       clock(740, 4, mmss(tau));
     };
+    c.view3d(() => ({ mode, run, tau, rods, fallen, layers, cans }));
     c.loop((dt, T) => {
       if (run) {
         const d = Math.min(dt * SPEED[mode], TMAX[mode] - tau);

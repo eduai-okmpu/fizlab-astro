@@ -118,6 +118,7 @@ export default kit.defineLab({
     ideal();
 
     const gOpt = { max: PMAX, minor: 0.2, major: 1, unit: S.MPa, lang: c.lang };
+    c.view3d(() => ({ eps, phi, run, p: gasPressure(phi, eps), st: strokeAt(phi), V: cylVolume(depth(phi, eps)) }));
     c.loop((dt, T) => {
       if (run) phi = mod(phi + dt * spd * 360);
       const s = strokeAt(phi), v = valves(phi), a = (phi * Math.PI) / 180, p = gasPressure(phi, eps);

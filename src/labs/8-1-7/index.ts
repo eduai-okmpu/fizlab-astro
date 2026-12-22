@@ -107,6 +107,7 @@ export default kit.defineLab({
         xs[i] = x; ys[i] = y;
       }
     };
+    c.view3d(() => ({ mode, T, open, tau, xs, ys, red, big, trail, share: share(), box: [BX, BY, BW, BH] }));
     c.loop((dt) => {
       walk(mode === 'brown' ? dt * 3 : dt);
       if (mode === 'diff' && open) {

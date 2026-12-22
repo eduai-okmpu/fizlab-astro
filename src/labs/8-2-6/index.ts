@@ -105,6 +105,7 @@ export default kit.defineLab({
     });
     st.canvas.addEventListener('pointerleave', () => { hover = null; });
 
+    c.view3d(() => ({ t, wet, tw: twNow, ok: settled() }));
     c.loop((dtf, T) => {
       if (wet) {
         const was = settled(); since += dtf;

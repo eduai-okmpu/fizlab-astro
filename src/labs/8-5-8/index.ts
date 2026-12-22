@@ -101,6 +101,7 @@ export default kit.defineLab({
     c.onDestroy(() => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); });
 
     const loop: B.Pt[] = [[60, 250], [60, 70], [360, 70], [360, 250], [60, 250]];
+    c.view3d(() => ({ k, Rr: Rr(), closed, I: shownI, U: shownU }));
     c.loop((dt) => {
       shownI += (I() - shownI) * Math.min(1, dt * 6); shownU += (U() - shownU) * Math.min(1, dt * 6);
       phase += I() * 300 * dt;

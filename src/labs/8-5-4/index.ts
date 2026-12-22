@@ -108,6 +108,7 @@ export default kit.defineLab({
 
     const mainIn: B.Pt[] = [[60, 170], [60, 90], [240, 90]], mainOut: B.Pt[] = [[240, 340], [60, 340], [60, 280]];
     const b1: B.Pt[] = [[240, 90], [240, 340]], b2: B.Pt[] = [[240, 90], [350, 90], [350, 340], [240, 340]];
+    c.view3d(() => ({ R1: R1(), R2: R2(), ap, closed, I: shownI, U: shownU, rg, u0: U() }));
     c.loop((dt) => {
       shownI += (I() - shownI) * Math.min(1, dt * 6); shownU += (U() - shownU) * Math.min(1, dt * 6);
       const Iu = U();

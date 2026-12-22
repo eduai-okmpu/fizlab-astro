@@ -112,6 +112,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('τ, мин', 'τ, min'), yLabel: c.t('Δm, г', 'Δm, g'), x: [0, RUN / 60], y: [0, 1], autoY: true, legend: true });
 
     const BX = 480, PAD = 334, FAN = { x: 110, y: 238, r: 58 };
+    c.view3d(() => ({ liq: LIQUIDS[li], tl, d: DIAMS[di], v, phi, tau, m: shown(), run, over, spin }));
     c.loop((dt, T) => {
       if (run) {
         const h = Math.min(dt * SPEED, RUN - tau);

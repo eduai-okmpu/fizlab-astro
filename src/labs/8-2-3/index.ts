@@ -104,6 +104,7 @@ export default kit.defineLab({
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('τ, мин', 'τ, min'), yLabel: 't, °C', x: [0, END / 60], y: [-25, 25], legend: true });
 
+    c.view3d(() => ({ salt, plate, tau, run, held, Tth, mix }));
     c.loop((dt, T) => {
       if (run && !held) {
         const next = (Math.floor(tau / STEP + 1e-9) + 1) * STEP;

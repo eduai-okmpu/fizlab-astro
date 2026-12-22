@@ -114,6 +114,7 @@ export default kit.defineLab({
     }, () => { dragX = null; });
 
     const L = LENGTH * PX, RC = RADIUS * PX + 10;
+    c.view3d(() => ({ N: N(), v, pole, x, I, peak }));
     c.loop((dt) => {
       const x0 = x, sub = 10;
       if (dt > 0) {

@@ -105,6 +105,7 @@ export default kit.defineLab({
     chart.draw();
 
     const loop: B.Pt[] = [[70, 180], [70, 80], [320, 80], [320, 330], [70, 330], [70, 230]];
+    c.view3d(() => ({ ri, R: R(), k, closed, I: shownI, U: shownU }));
     c.loop((dt) => {
       shownI += (I() - shownI) * Math.min(1, dt * 6); shownU += (U() - shownU) * Math.min(1, dt * 6);
       phase += I() * 90 * dt;

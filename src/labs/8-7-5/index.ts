@@ -132,6 +132,7 @@ export default kit.defineLab({
       ctx.restore();
     };
 
+    c.view3d(() => ({ A, B, E, ok: matched(), img: imageOf(A[0], A[1]) }));
     c.loop((_, t) => {
       st.begin();
       ctx.fillStyle = '#fbfbf8'; ctx.fillRect(20, 18, W - 40, RY - 24);

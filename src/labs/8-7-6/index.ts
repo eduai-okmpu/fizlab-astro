@@ -134,6 +134,7 @@ export default kit.defineLab({
     const scrPos = () => (meth === 'beam' ? [AY - 44, AY + 44] : [AY + 8, AY + 122]);
     const zoomRail = (x: number) => () => { rail(ctx, X0, RAIL, 100, PX, 5); pointer(ctx, x, RAIL); };
 
+    c.view3d(() => ({ R: R(), F: F(), meth, dC, sC, f: fImg(), unk: mi === 3 }));
     c.loop((_, t) => {
       st.begin();
       rail(ctx, X0, RAIL, 100, PX, 5);

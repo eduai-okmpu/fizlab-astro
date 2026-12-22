@@ -132,6 +132,7 @@ export default kit.defineLab({
       laser(ctx, lx, ly, Math.atan2(-Math.cos(ar), Math.sin(ar)));
     };
 
+    c.view3d(() => ({ g: BLOCKS[mi], a, b: beta(), n: nOf(mi) }));
     c.loop(() => {
       st.begin();
       scene();

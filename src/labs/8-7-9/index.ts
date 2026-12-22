@@ -115,6 +115,7 @@ export default kit.defineLab({
       ctx.restore();
     };
 
+    c.view3d(() => ({ a, Db, l, L }));
     c.loop(() => {
       st.begin();
       const xs = X0, xb = X0 + l * K, xe = X0 + L * K;

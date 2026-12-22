@@ -102,6 +102,7 @@ export default kit.defineLab({
     const pts = chart.add({ name: S.meas, color: D.red, points: [], dots: true });
     chart.draw();
 
+    c.view3d(() => ({ t1, t2, m, Q1, q, phase, ang, h: hNow() }));
     c.loop((dt) => {
       if (phase === 'run') { q = Math.min(Q1, q + dt * 6); ang += dt * 5; if (q >= Q1) { phase = 'done'; c.msg.say(S.done); } }
       const e = eta(), on = phase === 'run', yb = FLOOR - hNow() * PXM;

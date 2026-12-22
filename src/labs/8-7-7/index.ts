@@ -123,6 +123,7 @@ export default kit.defineLab({
       ctx.restore();
     };
 
+    c.view3d(() => ({ li, F: F(), L, unk: li === 6 }));
     c.loop(() => {
       st.begin();
       const X = xs(), Fv = F();

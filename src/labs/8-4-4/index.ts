@@ -121,6 +121,7 @@ export default kit.defineLab({
     c.onDestroy(() => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); });
 
     const rulerAt = () => kit.ruler(ctx, X1, RY, 22, PX);
+    c.view3d(() => ({ q1, q2, r, F: F() }));
     c.loop((dt) => {
       shown += (F() - shown) * Math.min(1, dt * 5);
       st.begin();

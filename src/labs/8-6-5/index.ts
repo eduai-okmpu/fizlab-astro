@@ -137,6 +137,7 @@ export default kit.defineLab({
       const parts = inn.ring ? `${S.core}: ${c.t('болат', 'steel')}, ${S.ring}: ${c.t('жез', 'brass')}` : inn.skin ? `${S.core}: ${c.t('болат', 'steel')}, ${S.skin}: ${k.id === 'steelCu' ? c.t('мыс', 'copper') : c.t('никель', 'nickel')}` : k[c.lang];
       kit.txt(ctx, parts, cx, cy + h + 16, { size: 11, align: 'left' });
     };
+    c.view3d(() => ({ coin: coin(), face, moving, done, jumped, coinX, gap: Math.max(0, edge() - face) }));
     c.loop((dt) => {
       if (moving) {
         face += 10 * dt;

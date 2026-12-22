@@ -113,6 +113,7 @@ export default kit.defineLab({
       kit.circle(ctx, TX, TB + 16, 8, D.red, D.glass, 1.5);
       kit.txt(ctx, '°C', TX - 15, tY(60), { size: 9, color: D.mute });
     };
+    c.view3d(() => ({ m, Us, closed, t, T0, T, I: shownI, U: shownU }));
     c.loop((dt) => {
       const k = fast ? 10 : 1, P = U() * I();
       if (closed) t += dt * k;

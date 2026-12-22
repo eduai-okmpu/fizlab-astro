@@ -136,6 +136,7 @@ export default kit.defineLab({
       mirror(ctx, OX, OY, x2, y2, 1);
     };
 
+    c.view3d(() => ({ th, beads, n: imageCount(th) }));
     c.loop(() => {
       st.begin();
       kit.txt(ctx, S.top, 20, 18, { size: 12, align: 'left', color: D.mute });

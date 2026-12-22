@@ -129,6 +129,7 @@ export default kit.defineLab({
       });
     };
 
+    c.view3d(() => ({ p1, p2, paths: paths(), out: out(), M1, M2, ap: [FX, W1, W2, TX, TW, TOP, BOT] }));
     c.loop((_, t) => {
       st.begin();
       ctx.fillStyle = D.sky; ctx.fillRect(0, 0, W, GROUND);

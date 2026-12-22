@@ -97,6 +97,7 @@ export default kit.defineLab({
       ctx.strokeStyle = '#4b515b'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(L / 2 - 7, 0, 5, 1.8, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     };
+    c.view3d(() => ({ dir, m, strokes, a, mag, d, sweep, north: northEnd(), az: trueAz() }));
     c.loop((dt) => {
       if (sweep >= 0) { sweep += dt / 0.6; if (sweep >= 1) { sweep = -1; m = afterStroke(m, sweepDir); strokes++; } }
       const f = field();

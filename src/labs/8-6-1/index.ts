@@ -113,6 +113,7 @@ export default kit.defineLab({
     });
     build();
 
+    c.view3d(() => ({ pic, sown, fade, cx, cy, needle, poles, strokes, bars, r: r(), O: [AX, AY, PX] }));
     c.loop((dt) => {
       fade = kit.clamp(fade + (sown ? dt : -dt) * 2, 0, 1);
       let d = target() - needle; d = Math.atan2(Math.sin(d), Math.cos(d)); needle += d * Math.min(1, dt * 5);

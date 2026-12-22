@@ -106,6 +106,7 @@ export default kit.defineLab({
     const pts = chart.add({ name: c.t('өлшеулер', 'measurements'), color: D.red, points: [], dots: true });
     chart.draw();
 
+    c.view3d(() => ({ cup: cup(), lid, mc, mh, th, tc, poured, mix, phase, fin: theta() }));
     c.loop((dt, T) => {
       if (phase === 'pour') { poured = Math.min(1, poured + dt * 0.6); mix = poured * 0.3; if (poured >= 1) phase = 'mix'; }
       else if (phase === 'mix') { mix = Math.min(1, mix + dt * 0.35); if (mix >= 1) { phase = 'done'; c.msg.say(S.steady); } }

@@ -161,6 +161,7 @@ export default kit.defineLab({
       for (let i = 0; i < N; i++) { const x = x0 + (i + 0.5) * d * px; kit.line(ctx, x, y - 11, x, y + 11, i % 2 ? '#a9622a' : '#c87533', Math.max(1.2, d * px * 0.9)); }
       kit.ruler(ctx, x0, y + 14, 3, 10 * px);
     };
+    c.view3d(() => ({ ci, coil: k(), Us, closed, way, N, I: shownI, U: shownU }));
     c.loop((dt) => {
       shownI += (I() - shownI) * Math.min(1, dt * 6); shownU += (U() - shownU) * Math.min(1, dt * 6);
       phase += I() * 200 * dt;

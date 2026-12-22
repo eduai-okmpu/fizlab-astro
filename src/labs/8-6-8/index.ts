@@ -148,6 +148,7 @@ export default kit.defineLab({
       kit.txt(ctx, `θ = ${c.n(((th * 180) / Math.PI % 360 + 360) % 360, 0)}°`, TX, 270, { size: 12, color: D.mute });
     };
 
+    c.view3d(() => ({ U, N: N(), B: B(), com, th, w, I: iNow, n: nShow }));
     c.loop((dt) => {
       const n = 20;
       for (let k = 0; k < n; k++) [th, w] = step(th, w, U, N(), B(), com, dt / n);

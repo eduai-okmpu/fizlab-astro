@@ -96,6 +96,7 @@ export default kit.defineLab({
     const series = new Map<number, ReturnType<typeof chart.add>>();
     let wasUp = true;
 
+    c.view3d(() => ({ mat: mat(), n, B: shown, y, up: clipHolds(Bt()) }));
     c.loop((dt) => {
       shown += (Bt() - shown) * Math.min(1, dt * 5);
       const hold = clipHolds(Bt());

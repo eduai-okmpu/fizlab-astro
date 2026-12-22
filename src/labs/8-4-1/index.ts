@@ -127,6 +127,7 @@ export default kit.defineLab({
       kit.circle(ctx, XL, TOP, 3, D.ink, null); kit.circle(ctx, XR, TOP, 3, D.ink, null);
       return { xr: rb[0], cy: rb[1] };
     };
+    c.view3d(() => ({ n, mode, a, rubT, q1: q1(), q2: q2() }));
     c.loop((dt, t) => {
       const e = eq(), target = e.alpha;
       const acc = -(G / L) * (a - target) - 2.2 * v;

@@ -135,6 +135,7 @@ export default kit.defineLab({
       B.meterSym(ctx, x + 48, 140, x + 48, 200, 'V');
       B.node(ctx, x, 130); B.node(ctx, x, 214); B.node(ctx, LX[0], 110); B.node(ctx, LX[0], 330);
     };
+    c.view3d(() => ({ mode, li, closed, I: shownI, U: shownU }));
     c.loop((dt) => {
       const s = state();
       shownI += (s.I[li] - shownI) * Math.min(1, dt * 6); shownU += (s.U[li] - shownU) * Math.min(1, dt * 6);

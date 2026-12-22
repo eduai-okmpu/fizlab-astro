@@ -306,6 +306,7 @@ export default kit.defineLab({
 
     /* ---------- loop ---------- */
     let sample = 0;
+    c.view3d(() => ({ hot, cold, cal, heating, busy, done, time, room: ROOM_T, act: streamFrom?.side ?? null }));
     c.loop((dt, T) => {
       if (heating && !hot.poured) {
         const l = liquid(hot.liq);

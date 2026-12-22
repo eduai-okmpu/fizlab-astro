@@ -105,6 +105,7 @@ export default kit.defineLab({
     ]);
     const chart = c.chart({ title: S.chart, xLabel: 'Δt, °C', yLabel: c.t('Q, кДж', 'Q, kJ'), x: [0, 40], y: [0, 20], autoX: true, autoY: true, legend: true });
 
+    c.view3d(() => ({ liq: liq(), m, t0, tau, left, T: temp() }));
     c.loop((dt, T) => {
       if (left > 0) { const d = Math.min(left, (dt * STEP) / RUN); left -= d; tau += d; if (left <= 1e-9) { left = 0; tau = Math.round(tau); sync(); } }
       const on = left > 0, t = temp();

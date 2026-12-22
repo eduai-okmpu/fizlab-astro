@@ -104,6 +104,7 @@ export default kit.defineLab({
     // the circuit: supply + → switch → rheostat → ammeter → top of the coil … bottom of the coil → supply −
     const [ta, tb] = terminals(AM);
     const loop = (sx: number): B.Pt[] => [[110, 300], [110, 222], [110, 172], [110, 120], [192, 120], [192, 96], [192, 84], [sx, 84], [sx, 52], [408, 52], [408, 48], [600, 48], [600, 222], [ta[0], 222], [ta[0], ta[1]], [tb[0], tb[1]], [tb[0], 222], [892, 222], [892, 344], [530, 344], [530, 146], [NX + 22, 146], [NX - 22, 262], [380, 262], [380, 390], [150, 390], [150, 346]];
+    c.view3d(() => ({ N, core, p, on, dir, needle, I: I(), n: n() }));
     c.loop((dt) => {
       const k = n();
       lift.forEach((v, i) => { lift[i] = kit.clamp(v + (i < k ? 1 : -1) * dt * 2.5, 0, 1); });

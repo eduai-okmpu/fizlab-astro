@@ -191,6 +191,7 @@ export default kit.defineLab({
       return P;
     };
 
+    c.view3d(() => ({ mode, d: dM(), v: v(), eye: EYES[ei], pos }));
     c.loop((_, t) => {
       st.begin();
       let blurPx: number, P = 0;

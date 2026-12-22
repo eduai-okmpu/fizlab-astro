@@ -134,6 +134,7 @@ export default kit.defineLab({
       ctx.strokeStyle = WIRE_COLORS[i % WIRE_COLORS.length]; ctx.lineWidth = 3; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(mx, my, b[0], b[1]); ctx.stroke();
     };
+    c.view3d(() => ({ n, closed, wires, v: verdict(), I: shownI, U: shownU, live: live() }));
     c.loop((dt) => {
       shownI += (I() - shownI) * Math.min(1, dt * 6); shownU += (U() - shownU) * Math.min(1, dt * 6);
       st.begin();

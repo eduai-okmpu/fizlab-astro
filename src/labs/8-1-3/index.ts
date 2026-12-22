@@ -96,6 +96,7 @@ export default kit.defineLab({
     const dots = chart.add({ name: S.meas, color: D.ac, points: [], dots: true });
     chart.draw();
 
+    c.view3d(() => ({ m, t0, tau, on, T: temp() }));
     c.loop((dt, T) => {
       if (on) { tau += dt * SPEED; if (temp() >= 95) { on = false; sync(); c.msg.say(S.hot); } }
       const t = temp();

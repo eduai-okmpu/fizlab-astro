@@ -107,6 +107,7 @@ export default kit.defineLab({
         kit.box(ctx, cx - s / 2, cy - s / 2, s, s, 'rgba(225,240,252,0.95)', '#8fb7d9', 3);
       }
     };
+    c.view3d(() => ({ mw, mi, t1, f, Tth, phase, p, th: theta(), tw: waterT() }));
     c.loop((dt, T) => {
       if (phase === 'move') {
         p = Math.min(1, p + dt / 1.2);

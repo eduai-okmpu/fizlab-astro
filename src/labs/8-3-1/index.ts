@@ -103,6 +103,7 @@ export default kit.defineLab({
     const ptsA = chart.add({ name: 'A', color: D.ac, points: [], dots: true }), ptsQ = chart.add({ name: 'Q', color: D.red, points: [], dots: true });
     chart.draw();
 
+    c.view3d(() => ({ m, on, t, h: hShow, lamp, tw, popped }));
     c.loop((dt, T) => {
       // cork: water heats, then closed steam builds pressure until the cork gives way
       if (lamp && popped < 0) {

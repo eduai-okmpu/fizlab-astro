@@ -124,6 +124,7 @@ export default kit.defineLab({
         if (lit) { A.flame(ctx, x - 10, bottom - 26, 56, T, 14); A.flame(ctx, x + 12, bottom - 26, 48, T + 1, 12); }
       }
     };
+    c.view3d(() => ({ fuel: fuel(), lit, m1, m2: m2(), t0, T: temp(), burned }));
     c.loop((dt, T) => {
       if (lit) {
         burned += fuel().rate * dt * SPEED;

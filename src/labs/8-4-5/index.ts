@@ -134,6 +134,7 @@ export default kit.defineLab({
     c.onDestroy(() => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); });
 
     const vecLen = (v: number) => 18 + 22 * Math.log10(1 + v / 100);
+    c.view3d(() => ({ cfg, qs, tx, ty, E: E(), kE: kE() }));
     c.loop((dt) => {
       shown += (kE() - shown) * Math.min(1, dt * 6);
       st.begin();

@@ -99,6 +99,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('U, В', 'U, V'), yLabel: c.t('I, А', 'I, A'), x: [0, 6], y: [0, 1], autoY: true, legend: true });
 
     const loop: B.Pt[] = [[60, 250], [60, 70], [360, 70], [360, 250], [60, 250]];
+    c.view3d(() => ({ R, Us, rng: RANGES[rng].max, closed, I: shownI, U: shownU }));
     c.loop((dt) => {
       const sA = RANGES[rng];
       shownI += (I() - shownI) * Math.min(1, dt * 6); shownU += (U() - shownU) * Math.min(1, dt * 6);

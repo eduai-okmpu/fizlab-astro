@@ -117,6 +117,7 @@ export default kit.defineLab({
       const mid = (SX[i] + SX[other]) / 2, gap = Math.sign(SX[i] - SX[other]) * SR;
       return [SX[i] + (mid + gap - SX[i]) * p, SY - (Math.abs(i - other) > 1 ? 90 * p : 0)];
     };
+    c.view3d(() => ({ pr: PAIRS[pi], n, obj, rubT, touchT, pair, sph, shown, qRod: qRod() }));
     c.loop((dt, t) => {
       if (rubT >= 0) { rubT += dt; if (rubT > 0.6) rubT = -1; }
       if (touchT >= 0) {
