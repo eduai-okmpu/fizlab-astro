@@ -89,6 +89,7 @@ export default kit.defineLab({
     const series = MASSES.map((m, i) => chart.add({ name: `${m} ${c.t('г', 'g')}`, color: COLORS[i], points: [], dots: true }));
     const hookOff = kit.dynamometer(ctx, -2000, 0, 0, 5, { minor: 0.1, major: 1, len: LEN });
     const DX = 380;
+    c.view3d(() => ({ m: MASSES[mi], mi, y, hT, t: clock, F: Fshow, lifting, done }));
     c.loop((dt) => {
       const F = weight(MASSES[mi] / 1000);
       if (lifting) { age += dt; y = Math.min(hT, y + SPEED * dt); clock = y / SPEED; if (y >= hT) { lifting = false; done = true; } }

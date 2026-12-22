@@ -96,6 +96,7 @@ export default kit.defineLab({
       kit.box(ctx, 30, Y(1.3), 34, 1.3 * PX, '#f3e3b9', D.woodDark, 2);
       kit.scale(ctx, { x: 64, y: GY, from: 0, to: 1.3, px: PX, minor: 0.01, major: 0.1, vertical: true, side: -1, tick: 8, size: 10, fmt: (v: number) => c.n(v, 1) });
     };
+    c.view3d(() => ({ x, u, m: m(), mi, h0, heat, mu, running }));
     c.loop((dt) => {
       if (running) {
         const n = 20, h = dt / n;

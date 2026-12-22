@@ -101,6 +101,7 @@ export default kit.defineLab({
       kit.txt(ctx, c.t('Н', 'N'), x0 + len + 30, y + 8, { size: 10, color: D.mute });
     };
 
+    c.view3d(() => ({ s: SURFACES[si], k, narrow, phase, pos, F: Fshow, m: m() }));
     c.loop((dt) => {
       if (phase === 1) { t += dt; if (t > 1.2) { phase = 2; c.msg.say(S.start); } }
       if (phase === 2) pos = Math.min(pos + dt * 40, 180);

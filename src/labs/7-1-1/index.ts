@@ -162,6 +162,7 @@ export default kit.defineLab({
       },
     };
 
+    c.view3d(() => ({ sel, p: prog[sel] ?? 0, name: name(sel), i: PHEN.findIndex((q) => q.id === sel) }));
     c.loop((dt, T) => {
       for (const k in prog) prog[k] = Math.min(1, prog[k] + dt / 2.6);
       st.begin();

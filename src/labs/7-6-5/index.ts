@@ -86,6 +86,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('p, кПа', 'p, kPa'), yLabel: c.t('d, мм', 'd, mm'), x: [0, 12], y: [0, 24], legend: false });
     const pts = chart.add({ name: 'd(p)', color: D.ac, points: [], dots: true });
 
+    c.view3d(() => ({ fi, n, d: shown, f: f(), p: p() }));
     c.loop((dt) => {
       shown += (dent(p()) - shown) * Math.min(1, dt * 4);
       st.begin();

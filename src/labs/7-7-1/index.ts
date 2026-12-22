@@ -99,6 +99,7 @@ export default kit.defineLab({
     // graph
     const GX = 80, GY = 425, GPX = 450, GPN = 34;
     const gx = (v: number) => GX + v * GPX, gy = (f: number) => GY - f * GPN;
+    c.view3d(() => ({ pts, x, F: Fshow, moving, s: pts[pts.length - 1][0] }));
     c.loop((dt) => {
       if (moving) { x = Math.min(s, x + dt * 0.25); if (x >= s) moving = false; }
       Fshow += (forceAt(pts, x) - Fshow) * Math.min(1, dt * 12);

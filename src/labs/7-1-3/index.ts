@@ -67,12 +67,14 @@ export default kit.defineLab({
     st.canvas.addEventListener('click', (e) => {
       const [x, y] = st.point(e);
       const s = hit(x, y);
-      if (!s) return;
+      if (s) tap(s);
+    });
+    function tap(s: Spot) {
       flash = { s, t: 0 };
       if (!s.hazard) { c.msg.say(`${s[c.lang]}. ${S.safe} ${c.lang === 'kk' ? s.ruleKk : s.ruleEn}`); return; }
       if (!found.has(s.id)) { found.add(s.id); table.add(s); c.result({ hazard: s.id }); }
       c.msg.say(found.size === HAZARDS ? S.all : `${s[c.lang]}. ${S.found(found.size)}`);
-    });
+    }
     c.msg.say(S.start);
     const D = kit.COL;
 
@@ -123,6 +125,7 @@ export default kit.defineLab({
       kit.box(ctx, 440, 372, 62, 40, '#6d4c8f', '#4a3463', 8); ctx.strokeStyle = '#4a3463'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(471, 372, 16, Math.PI, 0); ctx.stroke();
     }
 
+    c.view3d(() => ({ found: [...found], shown, n: HAZARDS, last: flash?.s[c.lang] ?? '', tap: (id: string) => tap(SPOTS.find((q) => q.id === id)!) }));
     c.loop((dt, T) => {
       st.begin();
       scene(T);

@@ -103,6 +103,7 @@ export default kit.defineLab({
       kit.box(ctx, bx, RY - 44, bw, 44, '#d8b07a', kit.COL.woodDark, 1);
       for (let k = 1; k < 5; k++) kit.line(ctx, bx + 4, RY - 44 + k * 9, bx + bw - 4, RY - 44 + k * 9 + (k % 2 ? 2 : -2), 'rgba(140,100,60,0.35)', 1);
     };
+    c.view3d(() => ({ start, L: Ltrue, c: RULERS[ri].c, name: c.t(RULERS[ri].k, RULERS[ri].e), n: table.rows.length }));
     c.loop(() => {
       st.begin();
       drawScene();

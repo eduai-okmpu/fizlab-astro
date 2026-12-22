@@ -103,6 +103,7 @@ export default kit.defineLab({
         }
       }
     }
+    c.view3d(() => ({ obj, N, d: dTrue[obj], color: OBJECTS.find((q) => q.id === obj)!.color, name: OBJECTS.find((q) => q.id === obj)![c.lang] }));
     c.loop(() => {
       st.begin();
       kit.ruler(ctx, X0, RY, 30, PXC);

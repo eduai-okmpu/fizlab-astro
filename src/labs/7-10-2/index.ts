@@ -95,6 +95,7 @@ export default kit.defineLab({
     chart.draw();
 
     let acc = 0;
+    c.view3d(() => ({ pi, day, lat: PLACES[pi].lat, date: dateText(day), place: T.places[PLACES[pi].key as PK], L: dayLength(PLACES[pi].lat, declination(day)) }));
     c.loop((dt) => {
       if (playing) { acc += dt * 20; while (acc >= 1) { acc -= 1; day = day >= 365 ? 1 : day + 1; } dS.set(day, true); }
       const lat = PLACES[pi].lat, dec = declination(day), hh = noonAltitude(lat, dec), L = dayLength(lat, dec);

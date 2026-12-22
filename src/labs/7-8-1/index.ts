@@ -98,6 +98,7 @@ export default kit.defineLab({
       kit.box(ctx, RX, FLOOR - 105 * PX, 36, 105 * PX, '#f3e3b9', D.woodDark, 2);
       kit.scale(ctx, { x: RX + 36, y: FLOOR, from: 0, to: 105, px: PX, minor: 1, major: 10, vertical: true, side: -1, tick: 10, size: 10 });
     };
+    c.view3d(() => ({ b: BALLS[bi], si, sn: SURFACES[si][c.lang], h0, y, apex, bounces, flying }));
     c.loop((dt) => {
       if (flying) {
         const steps = 8, h = (dt * SLOW) / steps;

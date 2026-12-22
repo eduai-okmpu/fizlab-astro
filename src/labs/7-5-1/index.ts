@@ -97,6 +97,7 @@ export default kit.defineLab({
     const series = SPRINGS.map((_, i) => chart.add({ name: `${S.spring} ${names[i]}`, color: ['#2f6fdf', '#d9480f', '#2b8a3e'][i], points: [], dots: true }));
     upd();
 
+    c.view3d(() => ({ si, n, x: shown, sp: sp(), name: names[si] }));
     c.loop((dt) => {
       shown += (xNow() - shown) * Math.min(1, dt * 6);
       st.begin();

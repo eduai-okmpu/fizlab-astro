@@ -100,6 +100,7 @@ export default kit.defineLab({
     let track = makeTrack();
     const unwrap = (day: number): number => { const i = Math.min(730, Math.floor(day)), f = day - i; return track[i] + (track[i + 1] - track[i]) * f; };
 
+    c.view3d(() => ({ pi, view, t, marks, back: t * 365.25 < 730 && unwrap(t * 365.25 + .5) < unwrap(t * 365.25), dir: unwrap(Math.min(729, t * 365.25)), name: T.names[PLANETS[pi].key as keyof typeof T.names] }));
     c.loop((dt) => {
       const P = PLANETS[pi];
       if (playing) { t += (speed * dt) / 365.25; if (t >= 2) { t = 2; playing = false; plB.textContent = T.play; } }

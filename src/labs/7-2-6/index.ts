@@ -158,6 +158,7 @@ export default kit.defineLab({
       kit.box(ctx, xT + TW, LINE - 18, 50, 36, '#d0d3d9', D.metalDark, 3);
     }
 
+    c.view3d(() => ({ tool, L, obj, shown, hint, name: OBJ[tool][obj][c.lang] }));
     c.loop((dt) => {
       if (shown > L) shown = Math.max(L, shown - dt * 8);
       st.begin();

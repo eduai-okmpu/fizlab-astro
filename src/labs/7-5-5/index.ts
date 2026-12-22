@@ -99,6 +99,7 @@ export default kit.defineLab({
       else if (m.id === 'rubber') { ctx.strokeStyle = m.color; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x - 4, y1); ctx.lineTo(x - 4, y2); ctx.moveTo(x + 4, y1); ctx.lineTo(x + 4, y2); ctx.stroke(); }
       else kit.line(ctx, x, y1, x, y2, m.color, m.id === 'copper' ? 2.5 : 1.5);
     };
+    c.view3d(() => ({ mat: mat(), F, x: shown, res: residual(mat(), Fmax) }));
     c.loop((dt) => {
       const x = extension(mat(), F, Fmax);
       shown += (x - shown) * Math.min(1, dt * 6);

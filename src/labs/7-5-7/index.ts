@@ -100,6 +100,7 @@ export default kit.defineLab({
       xb += vb * h;
       if (xb - xc + BLK > LEN + 0.02) fell = true;
     };
+    c.view3d(() => ({ v, tb, mi, state, xc, xb, vc, vb, fell }));
     c.loop((dt) => {
       if (state === 'run') {
         for (let i = 0; i < 40; i++) step((dt * 0.35) / 40);

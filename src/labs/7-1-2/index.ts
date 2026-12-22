@@ -117,6 +117,7 @@ export default kit.defineLab({
       kit.txt(ctx, `${count} / 10 ${S.swings}`, sx, sy + 110, { size: 15 });
     }
 
+    c.view3d(() => ({ l, m, th, t, count, running, ampDeg }));
     c.loop((dt) => {
       if (running) {
         const sub = 40, h = (dt * speed) / sub;

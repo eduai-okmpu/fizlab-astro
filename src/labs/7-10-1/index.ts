@@ -93,6 +93,7 @@ export default kit.defineLab({
     chart.draw();
     const stars = Array.from({ length: 70 }, () => [Math.random() * 600, Math.random() * H, Math.random() * 1.2 + 0.3]);
 
+    c.view3d(() => ({ view, pi, t, start, name: T.names[PLANETS[pi].key as keyof typeof T.names], watch: t0 < 0 ? 0 : measured ? lapT : t - t0, on: t0 >= 0, measured, t0 }));
     c.loop((dt) => {
       if (!paused) t += speed * dt;
       const P = PLANETS[pi], Tp = period(P.a);

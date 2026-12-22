@@ -92,10 +92,14 @@ export default kit.defineLab({
       const gx = Math.round((x - OX) / CELL), gy = Math.round((y - OY) / CELL);
       if (gx < 0 || gx >= NX || gy < 0 || gy >= NY) return;
       if (Math.hypot(x - P([gx, gy])[0], y - P([gx, gy])[1]) > 24) return;
-      const last = path[path.length - 1], q: Pt = [gx, gy];
+      tap([gx, gy]);
+    });
+    function tap(q: Pt) {
+      const last = path[path.length - 1];
       if (path.length > 1 && q[0] === path[path.length - 2][0] && q[1] === path[path.length - 2][1]) { path.pop(); return; }
       if (neighbours(last, q)) path.push(q); else c.msg.say(S.click);
-    });
+    }
+    c.view3d(() => ({ path, task, tap: (q: Pt) => tap(q) }));
     c.loop(() => {
       st.begin();
       // blocks

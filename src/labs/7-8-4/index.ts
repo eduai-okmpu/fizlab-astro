@@ -98,6 +98,7 @@ export default kit.defineLab({
       kit.box(ctx, 640, lowY - 0.45 * PXL, 34, 0.45 * PXL, '#f3e3b9', D.woodDark, 2);
       kit.scale(ctx, { x: 640, y: lowY, from: 0, to: 45, px: PXL / 100, minor: 1, major: 5, vertical: true, side: 1, tick: 8, size: 10 });
     };
+    c.view3d(() => ({ m: MASSES[mi], mi, h, th, w, ms: gateMs, passed, air, running }));
     c.loop((dt) => {
       if (running) {
         const n = 20, s = dt / n;

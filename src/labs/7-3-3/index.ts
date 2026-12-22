@@ -92,6 +92,7 @@ export default kit.defineLab({
     };
     const speedFactor = 25; // animation runs 25× faster than real time
     let shown = 0;
+    c.view3d(() => ({ legs, names, t: Math.min(t, totalTime(legs)), running, done }));
     c.loop((dt) => {
       if (running) {
         t += dt * speedFactor;

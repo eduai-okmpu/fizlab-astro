@@ -98,6 +98,7 @@ export default kit.defineLab({
       kit.circle(ctx, cx - 36, y + 4, 9, '#495057', '#212529');
       kit.circle(ctx, cx + 36, y + 4, 9, '#495057', '#212529');
     };
+    c.view3d(() => ({ F1, F2, same, pos, v, run }));
     c.loop((dt) => {
       if (run) { const a = signed() * 0.25; v += a * dt; pos += v * dt * 60; if (Math.abs(pos) > 150) { pos = Math.sign(pos) * 150; v = 0; } }
       st.begin();

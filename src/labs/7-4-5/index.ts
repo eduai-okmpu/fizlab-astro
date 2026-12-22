@@ -105,6 +105,7 @@ export default kit.defineLab({
     }
     drawTheory();
 
+    c.view3d(() => ({ p: pair(), w, melted, anim, crown, M }));
     c.loop((dt) => {
       anim = Math.min(1, anim + dt * 0.8);
       st.begin();

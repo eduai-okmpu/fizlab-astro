@@ -137,6 +137,7 @@ export default kit.defineLab({
       kit.txt(ctx, `${NAMES[id][c.lang]}: ${c.lang === 'kk' ? NAMES[id].qk : NAMES[id].qe}`, 16, 18, { align: 'left', size: 14, weight: 600 });
       void T;
     }
+    c.view3d(() => ({ id, s: task[id].s, v: task[id].v, name: NAMES[id][c.lang], unit: unit(id), q: c.lang === 'kk' ? NAMES[id].qk : NAMES[id].qe }));
     c.loop((_, T) => draw(T));
     c.msg.say(c.t('Шкаланы қарап, бөлік құны мен көрсетуді анықтаңыз.', 'Study the scale, then find the division and the reading.'));
   },

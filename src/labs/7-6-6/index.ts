@@ -86,6 +86,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('h, см', 'h, cm'), yLabel: c.t('p, Па', 'p, Pa'), x: [0, 20], y: [0, 2500], legend: true });
     const series = LIQUIDS.map((x, i) => chart.add({ name: x[c.lang], color: ['#2f6fdf', '#0b7285', '#9c36b5'][i], points: [], dots: true }));
 
+    c.view3d(() => ({ l: LIQUIDS[li], h: shownH, dh: shownDh, dir, dirName: dirName(dir) }));
     c.loop((dt) => {
       shownH += (h - shownH) * Math.min(1, dt * 4);
       shownDh += (dh() - shownDh) * Math.min(1, dt * 4);

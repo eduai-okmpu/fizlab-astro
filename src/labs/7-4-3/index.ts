@@ -105,6 +105,7 @@ export default kit.defineLab({
       kit.circle(ctx, left, yHit, ix ? 1.5 : 4, Math.abs(eyeDiv) < 0.75 ? '#2b8a3e' : D.red, null);
       return { ye, yHit };
     }
+    c.view3d(() => ({ b: BEAKERS[bi], level, eye: eyeDiv }));
     c.loop(() => {
       st.begin();
       const { ye, yHit } = scene(false);

@@ -108,6 +108,7 @@ export default kit.defineLab({
     ]);
     show();
 
+    c.view3d(() => ({ ch: chain(), t, ran, checked, name: T.chains[chain().key as keyof typeof T.chains], things: chain().stages.map((q) => (T.things as Record<string, string>)[q.thing]) }));
     c.loop((dt) => {
       if (ran) t += dt;
       st.begin();

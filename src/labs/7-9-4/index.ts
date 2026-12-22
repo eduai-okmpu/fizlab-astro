@@ -85,6 +85,7 @@ export default kit.defineLab({
     chart.draw();
 
     const HOOK = LEN + 44; // from the top of the balance to the tip of its hook
+    c.view3d(() => ({ m: LOADS[mi], mi, l, F: Fshow }));
     c.loop((dt) => {
       const F = holdForce(LOADS[mi], l);
       Fshow += (F - Fshow) * Math.min(1, dt * 8);

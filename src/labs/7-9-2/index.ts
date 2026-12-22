@@ -91,6 +91,7 @@ export default kit.defineLab({
     const theory = chart.add({ name: c.t('l₂ = M₁/F₂', 'l₂ = M₁/F₂'), color: '#adb5bd', points: [], dash: [6, 4] });
     let lastM = -1;
 
+    c.view3d(() => ({ n1, l1, n2, l2, ang }));
     c.loop((dt) => {
       const M1 = moment(weightOf(n1), l1), M2 = moment(weightOf(n2), l2);
       if (M1 !== lastM) { lastM = M1; theory.points = []; for (let F = 0.3; F <= 3.001; F += 0.05) { const l = M1 / F; if (l <= 0.5) theory.points.push([F, l]); } chart.draw(); }

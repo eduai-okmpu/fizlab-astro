@@ -101,6 +101,7 @@ export default kit.defineLab({
       kit.box(ctx, LX - 16, top - 6, 32, 6, '#495057', null, 2);
       return top - 6;
     };
+    c.view3d(() => ({ k: SPRINGS[ki], xc, comp, pressed, y, apex, flying, fired }));
     c.loop((dt) => {
       const target = pressed ? xc : 0;
       if (!flying) comp += (target - comp) * Math.min(1, dt * 6);

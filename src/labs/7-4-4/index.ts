@@ -95,6 +95,7 @@ export default kit.defineLab({
       ctx.closePath(); ctx.fill(); ctx.stroke();
       return R;
     };
+    c.view3d(() => ({ m, V, depth, out, color: ROCKS[ri].color, ri }));
     c.loop((dt) => {
       if (depth < target) depth = Math.min(1, depth + dt * 0.6);
       const sub = Math.max(0, Math.min(1, (depth - 0.45) / 0.45));

@@ -86,6 +86,7 @@ export default kit.defineLab({
 
     const trainAt = (tt: number) => trainX0 + vt * tt;           // rear of the carriage, ground metres
     const passAt = (tt: number) => trainAt(tt) + pass0 + u * tt; // passenger, ground metres
+    c.view3d(() => ({ vt, u, frame, t, running, done }));
     c.loop((dt) => {
       if (running) { t = Math.min(T, t + dt); if (t >= T) { running = false; done = true; sync(); c.msg.say(S.fin); } }
       st.begin();

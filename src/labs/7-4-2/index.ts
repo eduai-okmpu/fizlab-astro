@@ -125,6 +125,7 @@ export default kit.defineLab({
         pan.splice(best, 1);
       }
     });
+    c.view3d(() => ({ mode, body, m: mBody, pan, ang, beakerOn, tareV, sand, mb: mBeaker, name: BODIES[body][c.lang], put: (i: number) => { if (mode === 'lever' && !pan.includes(i)) { pan.push(i); pan.sort((a, b) => a - b); } }, take: (i: number) => { const j = pan.indexOf(i); if (j >= 0) pan.splice(j, 1); } }));
     c.loop((dt) => {
       st.begin();
       if (mode === 'lever') {

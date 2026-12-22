@@ -76,6 +76,7 @@ export default kit.defineLab({
     chart.draw();
     function sync() { pS.setDisabled(running); sS.setDisabled(running); goB.disabled = running; }
 
+    c.view3d(() => ({ p, s, x, v, t: tClock, running, timing }));
     c.loop((dt) => {
       if (running) {
         const nx = x + v * dt;

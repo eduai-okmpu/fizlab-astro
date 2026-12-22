@@ -17,7 +17,7 @@ export function makeParts(T, scene, canvasTex) {
   const glow = (c, i = 1) => new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), toneMapped: false });
   const add = (g, mat, x, y, z, p = scene) => { const o = new T.Mesh(g, mat); o.position.set(x, y, z); const tr = mat.transparent || mat.isMeshBasicMaterial; o.castShadow = !tr; o.receiveShadow = !mat.transparent; (p ?? scene).add(o); return o; };
   const k = { m, col, glow, glassMat, std, phy };
-  k.group = (x = 0, y = 0, z = 0, p = scene) => { const g = new T.Group(); g.position.set(x, y, z); p.add(g); return g; };
+  k.group = (x = 0, y = 0, z = 0, p = scene) => { const g = new T.Group(); g.position.set(x, y, z); (p ?? scene).add(g); return g; };
   k.box = (w, h, d, mat, x = 0, y = 0, z = 0, p, r = .03) => add(r ? new RB(w, h, d, 4, Math.min(r, w / 2.1, h / 2.1, d / 2.1)) : new T.BoxGeometry(w, h, d), mat, x, y, z, p);
   /** Cylinder centred at (x,y,z); axis 'x' | 'y' | 'z'. */
   k.cyl = (r, h, mat, x = 0, y = 0, z = 0, p, axis = 'y', r2 = r, open = false) => { const o = add(new T.CylinderGeometry(r2, r, h, 48, 1, open), mat, x, y, z, p); if (axis === 'x') o.rotation.z = -PI / 2; if (axis === 'z') o.rotation.x = PI / 2; return o; };

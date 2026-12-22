@@ -113,6 +113,7 @@ export default kit.defineLab({
       // water in front of the submerged part
       if (depth > 0) { ctx.fillStyle = 'rgba(126,186,236,0.35)'; ctx.fillRect(g.left, g.level, CW, BOT - g.level); }
     };
+    c.view3d(() => ({ cy: CYLINDERS[ci], V1, Vb: Vb[body], depth, body, name: BODIES.find((q) => q.id === body)![c.lang] }));
     c.loop((dt) => {
       const sp = dt / 1.6;
       if (depth < target) depth = Math.min(target, depth + sp); else if (depth > target) depth = Math.max(target, depth - sp);

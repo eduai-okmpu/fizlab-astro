@@ -110,6 +110,7 @@ export default kit.defineLab({
       kit.box(ctx, X - 4, RY - 110, 8, 110, '#495057', null, 2);
       kit.circle(ctx, X, RY - 118, 7, on ? '#fab005' : '#dee2e6', D.line, 1);
     };
+    c.view3d(() => ({ veh: veh(), name: veh()[c.lang], x, t: clock, running, done }));
     c.loop((dt) => {
       const v = veh().v;
       if (running) {

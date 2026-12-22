@@ -102,6 +102,7 @@ export default kit.defineLab({
       const xp = x0 + 18 + Math.min(Fv, MAX) * PXN;
       kit.line(ctx, xp, y - 10, xp, y + 6, D.red, 2.5);
     };
+    c.view3d(() => ({ sy: sy(), sealed, phase, pos, F: Fshow }));
     c.loop((dt) => {
       if (phase === 1) { t += dt; if (t > 1) phase = 2; }
       if (phase === 2) pos = Math.min(pos + dt * 30, 60);

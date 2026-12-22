@@ -110,6 +110,7 @@ export default kit.defineLab({
       s.holes.forEach(([x, y], i) => { kit.circle(ctx, x * S, -y * S, 4, '#fff', D.line, 1.2); if (holeMark) kit.txt(ctx, String(i + 1), x * S + 10, -y * S - 8, { size: 11, color: D.mute }); });
     };
 
+    c.view3d(() => ({ si, sh: sh(), hi, hung, ang, lines, name: T.shapes[sh().key as keyof typeof T.shapes] }));
     c.loop((dt) => {
       const s = sh(), cm = centroid(s.pts);
       if (hung >= 0) {

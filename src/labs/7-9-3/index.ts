@@ -94,6 +94,7 @@ export default kit.defineLab({
     chart.draw();
 
     const BLK = 0.1; // m, block length
+    c.view3d(() => ({ si, m: MASSES[mi], h, s, F: Fshow, moving, done, name: T.surfs[SURFACES[si].key as keyof typeof T.surfs] }));
     c.loop((dt) => {
       const m = MASSES[mi], mu = SURFACES[si].mu, F = pullForce(m, h, mu);
       if (moving) { s += SPEED * dt; if (s >= L - BLK - 0.02) { s = L - BLK - 0.02; moving = false; done = true; } }

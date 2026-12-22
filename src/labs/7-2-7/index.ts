@@ -107,6 +107,7 @@ export default kit.defineLab({
     ]);
     newTask();
 
+    c.view3d(() => ({ us: UNITS[q].map((u) => ({ n: name(u), f: u.f, si: !!u.si })), q, qn: QN[q][c.lang], from, to, pos, show, val: fmt(val), now: fmt(convert(val, UNITS[q][from], UNITS[q][Math.round(pos)])) }));
     c.loop((dt) => {
       const us = UNITS[q], n = us.length;
       if (pos < goal) pos = Math.min(goal, pos + dt * 1.2); else if (pos > goal) pos = Math.max(goal, pos - dt * 1.2);

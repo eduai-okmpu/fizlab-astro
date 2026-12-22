@@ -87,6 +87,7 @@ export default kit.defineLab({
       kit.box(ctx, x - 2, BASE - 30 * PX - 10, 34, 30 * PX + 20, '#f3e3b9', D.woodDark, 2);
       kit.scale(ctx, { x, y: BASE, from: 0, to: 30, px: PX, minor: 0.1, major: 1, vertical: true, side: 1, tick: 9, size: 9 });
     };
+    c.view3d(() => ({ mode, fill: shownFill, h: shownOil, oil: OILS[oi] }));
     c.loop((dt) => {
       shownFill += (fill - shownFill) * Math.min(1, dt * 3);
       shownOil += (hOil - shownOil) * Math.min(1, dt * 3);

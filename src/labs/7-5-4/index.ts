@@ -90,6 +90,7 @@ export default kit.defineLab({
     const chart = c.chart({ title: S.chart, xLabel: c.t('m, кг', 'm, kg'), yLabel: c.t('F, Н', 'F, N'), x: [0, 0.8], y: [0, 8], legend: true });
     const series = KINDS.map((k, i) => chart.add({ name: k[c.lang], color: ['#495057', '#a0522d', '#d9a400'][i], points: [], dots: true }));
 
+    c.view3d(() => ({ kind: KINDS[ki], ki, m, F: shown }));
     c.loop((dt) => {
       shown += (gravity(m) - shown) * Math.min(1, dt * 6);
       st.begin();

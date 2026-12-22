@@ -104,6 +104,7 @@ export default kit.defineLab({
       kit.box(ctx, x - w / 2, bottom - h, w, h, mat.color, D.line, 3);
       return bottom - h;
     };
+    c.view3d(() => ({ mat, V, V1, Vliq, step, anim, label: label(mat), m: mass(mat.rho, mat.liquid ? Vliq : V), dry: CYL_EMPTY }));
     c.loop((dt) => {
       anim = Math.min(1, anim + dt * 1.2);
       st.begin();

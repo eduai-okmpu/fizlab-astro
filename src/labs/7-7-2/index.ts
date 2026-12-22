@@ -106,6 +106,7 @@ export default kit.defineLab({
       kit.line(ctx, xp, y + 3, xp, y + 8, D.red, 2);
       return xp;
     };
+    c.view3d(() => ({ grav, pts: pts(), l, F: Fshow, done, name: names()[paths()[pi].key] }));
     c.loop((dt) => {
       const L = pathLength(pts());
       if (moving) { l = Math.min(L, l + dt * (grav ? 0.3 : 0.12)); if (l >= L) { moving = false; done = true; } }

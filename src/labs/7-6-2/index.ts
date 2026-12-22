@@ -90,6 +90,7 @@ export default kit.defineLab({
     chart.add({ name: c.t('теория', 'theory'), color: '#9aa0aa', points: [[0, 0], [1, 1], [2, 1]], dash: [5, 4] });
     const pts = chart.add({ name: c.t('өлшеу', 'measured'), color: D.ac, points: [], dots: true });
 
+    c.view3d(() => ({ b: b(), l: l(), d, dropped, still, h: Math.min(A, eq()) }));
     c.loop((dt) => {
       // d = depth of the cube's bottom below the surface, cm; damped motion towards equilibrium
       if (dropped && !still) {

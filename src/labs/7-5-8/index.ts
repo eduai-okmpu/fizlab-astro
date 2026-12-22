@@ -94,6 +94,7 @@ export default kit.defineLab({
     ]);
     const chart = c.chart({ title: S.chart, xLabel: c.t('m, кг', 'm, kg'), yLabel: c.t('P, Н', 'P, N'), x: [0, 1], y: [0, 25], legend: true });
 
+    c.view3d(() => ({ p: PLANETS[pi], m, F: shown, r: range() }));
     c.loop((dt) => {
       shown += (P() - shown) * Math.min(1, dt * 5);
       st.begin();

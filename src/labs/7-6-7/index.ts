@@ -102,6 +102,7 @@ export default kit.defineLab({
       kit.circle(ctx, x, y, 4, D.red, null);
       kit.txt(ctx, S.kpa, x, y + R * 0.45, { size: 11, color: D.mute });
     };
+    c.view3d(() => ({ s1, s2, F1, k: stroke, p: shownP }));
     c.loop((dt) => {
       stroke += (target - stroke) * Math.min(1, dt * 1.5);
       shownP += (pressure(F1, s1) / 1000 - shownP) * Math.min(1, dt * 4);

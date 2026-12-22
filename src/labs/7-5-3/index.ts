@@ -99,6 +99,7 @@ export default kit.defineLab({
       if (b.id === 'keys') { kit.circle(ctx, x, y + 10, 8, '#fff', D.metalDark); kit.box(ctx, x - 4, y + 16, 8, 34, '#d4af37', '#9c7c14', 2); kit.box(ctx, x + 4, y + 16, 7, 30, '#c0c4cc', D.metalDark, 2); return; }
       for (let i = 0; i < 6; i++) kit.box(ctx, x - 6, y + i * 10, 12, 9, 'transparent', D.metalDark, 3);
     };
+    c.view3d(() => ({ d: dy(), b: BODIES[bi], on, F: shown }));
     c.loop((dt) => {
       const target = Math.min(F(), dy().max * 1.08);
       shown += (target - shown) * Math.min(1, dt * 6);

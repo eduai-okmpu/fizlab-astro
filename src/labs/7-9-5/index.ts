@@ -95,6 +95,7 @@ export default kit.defineLab({
     chart.draw();
 
     const pulley = (x: number, yy: number) => { kit.circle(ctx, x, yy, R, '#e7e9ee', D.metalDark, 2); kit.circle(ctx, x, yy, 4, D.metalDark, null); };
+    c.view3d(() => ({ mode, m: LOADS[mi], mi, y, lifting, done, F: ropeForce(mode, LOADS[mi]), s: ropeTravel(mode, y) }));
     c.loop((dt) => {
       if (lifting) { y = Math.min(hT, y + 4 * dt); if (y >= hT) { lifting = false; done = true; } }
       const m = LOADS[mi], F = ropeForce(mode, m), s = ropeTravel(mode, y);

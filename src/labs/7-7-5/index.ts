@@ -95,6 +95,7 @@ export default kit.defineLab({
       kit.line(ctx, x + 2, y - 58, x - 8 - sw, y - 40, D.ink, 2.5); kit.line(ctx, x + 2, y - 58, x + 12 + sw, y - 42, D.ink, 2.5);
       kit.circle(ctx, x + 3, y - 72, 8, '#f1c27d', D.ink, 1.5);
     };
+    c.view3d(() => ({ m, run, n, h1, prog, t: clock, going, done }));
     c.loop((dt) => {
       if (going) { clock += dt; prog = Math.min(n, clock / per); if (prog >= n) { going = false; done = true; clock = n * per; } }
       st.begin();

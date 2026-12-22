@@ -109,6 +109,7 @@ export default kit.defineLab({
       kit.line(ctx, x - Math.cos(a) * 12, y - Math.sin(a) * 12, x + Math.cos(a) * (R - 6), y + Math.sin(a) * (R - 6), D.red, 2);
       kit.circle(ctx, x, y, 4, D.ink, null);
     };
+    c.view3d(() => ({ h, p: shown }));
     c.loop((dt) => {
       shown += (mmHgAt(h) - shown) * Math.min(1, dt * 3);
       st.begin();

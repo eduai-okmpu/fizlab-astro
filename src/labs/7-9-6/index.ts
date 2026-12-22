@@ -95,6 +95,7 @@ export default kit.defineLab({
 
     const load = (x: number, yTop: number) => { kit.box(ctx, x - 22, yTop, 44, 34, '#9aa1ad', D.metalDark, 3); kit.txt(ctx, `${c.n(m, 1)} ${c.t('кг', 'kg')}`, x, yTop + 17, { size: 11, color: '#fff', weight: 600 }); };
     const hand = (x: number, y: number) => kit.box(ctx, x - 14, y, 28, 20, '#f1c27d', D.line, 8);
+    c.view3d(() => ({ mc, k, m, h, p, done, name: T.machs[mc] }));
     c.loop((dt) => {
       if (running) { p = Math.min(1, p + dt / 2.5); if (p >= 1) { running = false; done = true; } }
       const hy = h * p, sy = k * hy, F = effort(m, k);

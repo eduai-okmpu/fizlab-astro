@@ -97,6 +97,7 @@ export default kit.defineLab({
       ctx.restore();
     };
 
+    c.view3d(() => ({ day }));
     c.loop((dt) => {
       if (playing) { day += dt * 2; if (day > 29.5) day = 0; dS.set(Math.round(day * 2) / 2, true); }
       const th = phaseAngle(day);

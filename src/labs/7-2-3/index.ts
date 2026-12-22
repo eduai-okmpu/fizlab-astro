@@ -87,6 +87,7 @@ export default kit.defineLab({
     ]);
 
     const D = kit.COL;
+    c.view3d(() => ({ id: g.id, o, v: shownV, unit: unit(), name: g[c.lang] }));
     c.loop((dt) => {
       shownV += (v - shownV) * Math.min(1, dt * 6);
       st.begin();

@@ -106,6 +106,7 @@ export default kit.defineLab({
       ctx.restore();
       kit.line(ctx, X, y + 4, X, y + 18, D.red, 2);
     };
+    c.view3d(() => ({ kind, x0, t, running, runNo, lastSec, st: running || t > 0 ? stages : build() }));
     c.loop((dt) => {
       if (running) {
         t = Math.min(TMAX, t + dt);
