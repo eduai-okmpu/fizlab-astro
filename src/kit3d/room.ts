@@ -9,6 +9,8 @@ import * as T from 'three';
 import { makeParts } from './parts';
 import { addMore } from './more';
 import { contact, dust, finish } from './look';
+import { fit } from '../kit/device';
+import { BOARD_PLACE } from './board-place';
 import { current, during, EXTRA, NAMES, QUIET } from './names';
 import { noisy, noisyText } from '../kit/real';
 
@@ -146,6 +148,7 @@ export async function createRoom(host, build, get, env) {
     if (cfg.board.y === 3.95) { cfg.board = { x: 0, y: 4.75 - 3.4 * (Math.tan(cfg.pitch) - .141), w: 8.3, h: 3.5 }; cfg.w = 9.1; cfg.h = 8.6; cfg.y = 2.75; }
     else { const b = cfg.board, w = Math.min(6.1, b.w * 1.15); cfg.board = { ...b, x: b.x + (w - b.w) * .1, w, h: b.h * 1.25, y: b.y + b.h * .1 }; }
   } else if (cfg.board.y === 3.95) cfg.board = { ...cfg.board, y: 3.95 - 3.4 * (Math.tan(cfg.pitch) - .141) }; // seen from above, the wall slides up
+  { const m = BOARD_PLACE[env.slug]?.[(host.clientWidth || 600) < 620 ? 'phone' : 'wide']; if (m) cfg.board = { x: cfg.board.x + m[0], y: cfg.board.y + m[1], w: cfg.board.w * m[2], h: cfg.board.h * m[2] }; }
   const board = makeBoard(scene, cfg.board), small = (host.clientWidth || 600) < 620, soft = contact(renderer, scene, { size: small ? 256 : 512, opacity: dim ? .5 : .62 }), motes = dust(scene, dim); let turn = 0, every = small ? 3 : 2;
 
   /* camera */
@@ -171,7 +174,7 @@ export async function createRoom(host, build, get, env) {
   const spot = (d, v) => { d.mesh.getWorldPosition(v); const o = typeof d.off === 'function' ? d.off() : d.off; if (o) { v.x += o[0]; v.y += o[1]; v.z += o[2]; } return v; };
   const sv = new T.Vector3(), byRing = (x, y, R) => { const r = cv.getBoundingClientRect(); let best = null, bd = R; for (const d of k.drags) { if (!d.ring || !shown(d.mesh) || (d.tap && !d.keep && d.on && !d.on())) continue; spot(d, sv).project(cam); const q = Math.hypot(r.left + (sv.x + 1) / 2 * r.width - x, r.top + (1 - sv.y) / 2 * r.height - y); if (q < bd) { bd = q; best = d; } } return best; };
   /** The part under the pointer; a fingertip also finds small parts next to it. */
-  const hit = (e) => { if (!k.drags.length) return null; const d = at1(e.clientX, e.clientY); const mouse = (e.pointerType ?? 'touch') === 'mouse', near = d ?? byRing(e.clientX, e.clientY, mouse ? 14 : 28); if (near || mouse) return near; for (const R of [12, 22]) for (let i = 0; i < 8; i++) { const q = at1(e.clientX + Math.cos(i * PI / 4) * R, e.clientY + Math.sin(i * PI / 4) * R); if (q) return q; } return null; };
+  const hit = (e) => { if (!k.drags.length) return null; const d = at1(e.clientX, e.clientY); const mouse = (e.pointerType ?? 'touch') === 'mouse', near = d ?? byRing(e.clientX, e.clientY, (mouse ? 14 : 28) * fit()); if (near || mouse) return near; for (const R of [12 * fit(), 22 * fit()]) for (let i = 0; i < 8; i++) { const q = at1(e.clientX + Math.cos(i * PI / 4) * R, e.clientY + Math.sin(i * PI / 4) * R); if (q) return q; } return null; };
   const pl3 = new T.Plane(), p3 = new T.Vector3();
   /** Where the pointer meets the plane a part slides in. */
   const onPlane = (e, d) => { cast(e.clientX, e.clientY); pl3.setComponents(0, d.axis === 'z' ? 0 : 1, d.axis === 'z' ? 1 : 0, -d.level()); return ray.ray.intersectPlane(pl3, p3) ? [p3.x, p3.y, p3.z] : null; };
@@ -185,9 +188,9 @@ export async function createRoom(host, build, get, env) {
   };
   cv.onpointermove = (e) => {
     if (ptr.has(e.pointerId)) ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pin && ptr.size >= 2) { const q = two(); u.z = pin.z * q.d / pin.d; bound(); u.x = pin.ux - (q.x - pin.x) * upp; u.y = pin.uy + (q.y - pin.y) * upp; bound(); return; }
+    if (pin && ptr.size >= 2) { const q = two(); u.z = pin.z * q.d / pin.d; bound(); u.x = pin.ux - (q.x - pin.x) / fit() * upp; u.y = pin.uy + (q.y - pin.y) / fit() * upp; bound(); return; }
     if (!dr) { if (!ptr.size && e.pointerType === 'mouse') cv.style.cursor = hit(e) ? 'grab' : ''; return; }
-    const dx = e.clientX - dr.x, dy = e.clientY - dr.y; if (Math.hypot(dx, dy) > 8) dr.moved = true;
+    const dx = (e.clientX - dr.x) / fit(), dy = (e.clientY - dr.y) / fit(); if (Math.hypot(dx, dy) > 8) dr.moved = true;
     if (dr.d) e.stopPropagation(); // some drawings listen on the window for the real pointer
     if (dr.d && !dr.d.tap) { if (dr.d.axis === 's') dr.d.move([dx * upp, -dy * upp, 0], e); else if (dr.d.level) { const q = onPlane(e, dr.d); if (q && dr.p0) dr.d.move(q.map((v, i) => v - dr.p0[i]), e); } else dr.d.move(dx * upp, -dy * upp); return; }
     const s = e.pointerType === 'mouse' ? .006 : .0052; cg.yaw = C01(dr.yaw - dx * s, -1, 1); cg.pitch = C01(dr.p + dy * s * .7, .03, .8);
@@ -199,7 +202,7 @@ export async function createRoom(host, build, get, env) {
     if (e.type === 'pointercancel' || q.moved) return;
     if (!q.d) label(e.clientX, e.clientY);
     if (q.d) { q.d.used = true; env.buzz?.(); q.d.start?.(e); return; }
-    const now = performance.now(); if (now - lastTap < 340 && Math.hypot(e.clientX - tapAt[0], e.clientY - tapAt[1]) < 30) { lastTap = 0; if (close || u.z > 1.2) home(); else { close = true; env.onView?.(true); } } else { lastTap = now; tapAt = [e.clientX, e.clientY]; }
+    const now = performance.now(); if (now - lastTap < 340 && Math.hypot(e.clientX - tapAt[0], e.clientY - tapAt[1]) < 30 * fit()) { lastTap = 0; if (close || u.z > 1.2) home(); else { close = true; env.onView?.(true); } } else { lastTap = now; tapAt = [e.clientX, e.clientY]; }
   };
   cv.onpointerup = cv.onpointercancel = up;
   /* a vertical swipe still scrolls the page; two fingers or a finger on a part never do */
@@ -231,7 +234,7 @@ export async function createRoom(host, build, get, env) {
   const ro = new ResizeObserver(() => { size(); camera(0); renderer.render(scene, cam); }); ro.observe(host);
   const io = new IntersectionObserver((e) => { vis = e[0].isIntersecting; }); io.observe(host);
   size(); if (still || test) { Object.assign(cs, cfg, cg); }
-  if (test) window.__k3 = { get, scene, veil, names, label, hasUnseen: !!unseen, nameOf, spot: (i) => { const v = spot(k.drags[i], new T.Vector3()).project(cam), r = cv.getBoundingClientRect(); return [r.x + (v.x + 1) / 2 * r.width, r.y + (1 - v.y) / 2 * r.height]; }, cs, cg, u, k, cam, w: cfg.near.w, h: cfg.near.h, x: cfg.near.x, step(n, o = {}) { thumb = !!o.thumb; if (o.view) Object.assign(cfg.near, o.view); board.grp.visible = !thumb; if (thumb) { cg.yaw = cs.yaw = cfg.near.yaw ?? -.3; cg.pitch = cs.pitch = cfg.near.pitch ?? .2; Object.assign(cs, { x: cfg.near.x, y: cfg.near.y, h: cfg.near.h, w: cfg.near.w }); } every = 1e9; turn = 1; for (let i = 0; i < n; i++) tick(1 / 30); size(); camera(0); soft.update(); renderer.render(scene, cam); return renderer.info.render.triangles; } };
+  if (test) window.__k3 = { board: board.grp, room: cfg, drags: k.drags, get, scene, veil, names, label, hasUnseen: !!unseen, nameOf, spot: (i) => { const v = spot(k.drags[i], new T.Vector3()).project(cam), r = cv.getBoundingClientRect(); return [r.x + (v.x + 1) / 2 * r.width, r.y + (1 - v.y) / 2 * r.height]; }, cs, cg, u, k, cam, w: cfg.near.w, h: cfg.near.h, x: cfg.near.x, step(n, o = {}) { thumb = !!o.thumb; if (o.view) Object.assign(cfg.near, o.view); board.grp.visible = !thumb; if (thumb) { cg.yaw = cs.yaw = cfg.near.yaw ?? -.3; cg.pitch = cs.pitch = cfg.near.pitch ?? .2; Object.assign(cs, { x: cfg.near.x, y: cfg.near.y, h: cfg.near.h, w: cfg.near.w }); } every = 1e9; turn = 1; for (let i = 0; i < n; i++) tick(1 / 30); size(); camera(0); soft.update(); renderer.render(scene, cam); return renderer.info.render.triangles; } };
   else renderer.setAnimationLoop(frame);
   return {
     zoom(on) { close = on; Object.assign(u, { z: 1, x: 0, y: 0 }); },

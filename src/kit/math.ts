@@ -108,9 +108,14 @@ class Parser {
       return m;
     }
     this.i++;
-    if (c === '-') return el('mo', '−');
+    if (c === '-') {
+      // a sign (after "=", a bracket, a comma or at the start) sits close to its number
+      const m = el('mo', '−'), prev = this.s.slice(0, this.i - 1).trimEnd().slice(-1);
+      if (!prev || '=([{,;<>≤≥≈·/'.includes(prev)) { m.setAttribute('form', 'prefix'); m.setAttribute('lspace', '0'); m.setAttribute('rspace', '0'); }
+      return m;
+    }
     if (c === '*') return el('mo', '·');
-    if (c === ',') return el('mo', ',');
+    if (c === ',') { const m = el('mo', ','); if (this.peek() === ' ') m.setAttribute('rspace', '0.7em'); return m; }
     if (OPS.includes(c) || c === 'π') return c === 'π' ? el('mi', 'π') : el('mo', c);
     return el('mi', c);
   }

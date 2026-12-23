@@ -32,7 +32,7 @@ const nav = [...SECTIONS.map((s) => [s.id, s.t[i]]), ['const', u.constants], ['p
                   <h3>{f.n[i]}</h3>
                   <div class="ref-m" data-fx={num(f.f)}>{f.f}</div>
                   {f.s[i] && <p data-rich={num(f.s[i])}>{f.s[i].replace(/\$/g, '')}</p>}
-                  <p class="ref-x">{u.grade} {f.g}{f.lab && <a href={href(`${lang}/lab/${f.lab}/`)}>{u.toLab}</a>}</p>
+                  <p class="ref-x">{lang === 'kk' ? `${f.g}-сынып` : `${u.grade} ${f.g}`}{f.lab && <a href={href(`${lang}/lab/${f.lab}/`)}>{u.toLab}</a>}</p>
                 </article>
               ))}
             </div>

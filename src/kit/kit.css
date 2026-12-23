@@ -49,7 +49,7 @@
 .kit-keep{white-space:nowrap}
 .kit-solve{margin-top:6px}
 .kit-solve summary{cursor:pointer;color:var(--ac);font-weight:600;width:max-content;max-width:100%;padding:8px 0}
-.kit-solve p{padding:10px 14px;background:var(--soft);border-radius:6px;overflow-x:auto}
+.kit-solve p{padding:10px 14px;background:var(--soft);border-radius:6px;overflow:auto hidden}
 .kit-steps{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:12px}
 .kit-steps summary{cursor:pointer;list-style:none}
 .kit-steps summary::-webkit-details-marker{display:none}
@@ -74,8 +74,8 @@
 .kit-work-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .kit-work-top .kit-work-h{margin:0}
 .kit-full{font-size:13.5px;padding:6px 12px}
-.kit-full::before{content:"⤢";margin-right:6px}
-.kit-full[aria-pressed=true]::before{content:"⤡"}
+.kit-full::before{content:"";display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px;background:currentColor;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9'/%3E%3C/svg%3E");-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.kit-full[aria-pressed=true]::before{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M5 1v4H1M13 5H9V1M9 13V9h4M1 9h4v4'/%3E%3C/svg%3E")}
 .kit-btn.kit-full[aria-pressed=true]{background:var(--bg);border-color:var(--ink);color:var(--ink)}
 .kit-rotate{display:none;margin:0;font-size:14px;color:var(--mute)}
 .kit-work:fullscreen,.kit-work.is-full{display:block;background:var(--bg);overflow:auto;padding:14px max(14px,2vw) 24px;border-top:0}
@@ -122,7 +122,7 @@ html.kit-noscroll{overflow:hidden}
 .kit-work:fullscreen .k3,.kit-work.is-full .k3{max-height:none;height:calc(100dvh - 150px);aspect-ratio:auto}
 .kit-btn,.kit-num,.kit-field select{min-height:44px;font-size:16px}
 .kit-sheet{border-top:1px solid var(--rule);padding-top:20px;font-size:16px}
-.kit-theory{overflow-x:auto}.kit-lab math[display=block]{max-width:100%;overflow-x:auto}
+.kit-theory{overflow:auto hidden}.kit-lab math[display=block]{max-width:100%;overflow:auto hidden;scrollbar-width:none;padding-block:3px}.kit-lab math::-webkit-scrollbar{display:none}
 
 /* Buttons on the picture, the speaker, and the first-use tip */
 .k3-ctl{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}

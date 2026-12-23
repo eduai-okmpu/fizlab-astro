@@ -31,6 +31,7 @@ const selfHref = Astro.url.pathname;
     <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body data-lang={lang}>
+    <script is:inline src={href('fit.js')}></script>
     <header><div class="wrap">
       <a class="brand" href={catalogueHref(lang)}><b>FizLab</b><span>{u.kick}</span></a>
       <nav class="menu" aria-label="FizLab"><a href={href(`${lang}/reference/`)}>{u.nav.ref}</a><a href={href(`${lang}/task/`)}>{u.nav.task}</a></nav>

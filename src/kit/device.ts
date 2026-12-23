@@ -8,9 +8,11 @@ const subs = new Set<() => void>();
 
 const mq = (q: string) => typeof matchMedia === 'function' && matchMedia(q).matches;
 export const isTouch = (): boolean => document.documentElement.dataset.input === 'touch';
+/** How much public/fit.js enlarges the page on a phone that shows the "desktop site"; 1 everywhere else. */
+export const fit = (): number => (typeof document === 'undefined' ? 1 : +(document.documentElement.dataset.fit ?? 1) || 1);
 export const screenKind = (): 'phone' | 'tablet' | 'desktop' => {
-  const short = Math.min(innerWidth, innerHeight), touch = isTouch();
-  return short < 560 && (touch || innerWidth < 700) ? 'phone' : touch && short < 1100 ? 'tablet' : 'desktop';
+  const short = Math.min(innerWidth, innerHeight) / fit(), touch = isTouch();
+  return short < 560 && (touch || innerWidth / fit() < 700) ? 'phone' : touch && short < 1100 ? 'tablet' : 'desktop';
 };
 
 export function watchDevice(): void {

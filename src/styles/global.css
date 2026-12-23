@@ -104,7 +104,7 @@ a.open:hover{color:var(--ac)}
 .menu{display:flex;gap:4px;margin-left:auto}
 .menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:16px;font-weight:500}
 .menu a:hover{background:var(--soft)}
-@media(max-width:760px){header .wrap{flex-wrap:wrap;gap:0 12px;padding-block:4px}.brand{margin-right:auto}.brand span{display:none}.menu{order:3;flex:0 0 100%;margin:0 -12px;border-top:1px solid var(--rule)}.menu a{font-size:15.5px}}
+@media(max-width:760px){header .wrap{flex-wrap:wrap;gap:0 12px;padding-block:4px}.brand{margin-right:auto}.brand span{display:none}.menu{order:3;flex:0 0 100%;margin:0;border-top:1px solid var(--rule)}.menu a{font-size:15.5px}.menu a:first-child{margin-left:-12px}.lang a:last-child{margin-right:-10px}}
 
 /* Reference book */
 .ref h1,.task h1{font-size:clamp(28px,3.4vw,46px);line-height:1.1;padding-top:28px}
