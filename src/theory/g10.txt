@@ -1,0 +1,1000 @@
+@10-1a-1
+Қателік — жіберілген кемшілік емес, өлшеудің табиғи шегі. Ол нақты мән қай аралықта жатқанын көрсетеді. Қайталау кездейсоқ қателікті азайтады, бірақ аспаптың өз қателігін жоя алмайды.
+An error is not a blunder but the natural limit of a measurement. It tells the interval in which the true value lies. Repeating reduces the random error, but not the error of the instrument.
+Уақыт: $2,1$; $2,3$; $2,2$ с, аспап қателігі $0,1$ с. Нәтижені жазыңыз.
+Times of $2.1$, $2.3$ and $2.2$ s; the instrument error is $0.1$ s. Write the result.
+$x̄ = 2,2$ с, $Δx_"кезд" = {0,1 + 0,1 + 0}/3 ≈ 0,07$ с, $x = (2,2 ± 0,2)$ с, $ε = {0,17}/{2,2}·100 "%" ≈ 8 "%"$.
+$x̄ = 2.2$ s, $Δx_"rand" = {0.1 + 0.1 + 0}/3 ≈ 0.07$ s, so $x = (2.2 ± 0.2)$ s and $ε = {0.17}/{2.2}·100 "%" ≈ 8 "%"$.
+Дәрі мөлшері, ұшақ бөлшегі, сот сараптамасы: барлығында нәтижемен бірге рұқсат етілген ауытқу жазылады.
+Doses of medicine, aircraft parts and forensic tests all state the allowed deviation next to the result.
+Калькулятор берген он цифрдың бәрін жазбаңыз: мәнді қателіктің разрядына дейін дөңгелектеңіз.
+Do not copy all ten digits from the calculator: round the value to the same place as its error.
+0.17/2.2*100=7.7
+
+@10-1a-2
+Жанама өлшеуде қателіктер «жиналады». Ең әлсіз буын — салыстырмалы қателігі ең үлкен шама, сондықтан дәлдікті алдымен сол жерде арттыру керек.
+In an indirect measurement the errors build up. The weakest link is the quantity with the largest relative error, so improve that one first.
+$a = 5,0$ см ($±0,05$ см), $m = 100,0$ г ($±0,1$ г). Қай қателік үлкен?
+$a = 5.0$ cm ($±0.05$ cm) and $m = 100.0$ g ($±0.1$ g). Which error matters more?
+$ε_a = {0,05}/5 = 1 "%"$, $ε_m = {0,1}/100 = 0,1 "%"$. Ұзындықтікі он есе үлкен.
+$ε_a = {0.05}/5 = 1 "%"$ and $ε_m = {0.1}/100 = 0.1 "%"$. The length is ten times worse.
+Жер радиусы, жұлдыз массасы, атом өлшемі — бәрі тек жанама жолмен табылған.
+The radius of the Earth, the mass of a star and the size of an atom are all known only indirectly.
+Көбейтіндіде абсолют емес, салыстырмалы қателіктер қосылады.
+In a product it is the relative errors that add, not the absolute ones.
+0.05/5*100=1; 0.1/100*100=0.1
+
+@10-1b-1
+Көлбеу жазықтық ауырлық күшін екіге жіктейді: бірі денені жазықтыққа басады, екіншісі төмен сырғытады. Бұрышты өзгертіп, «әлсіретілген ауырлықты» қалауымызша аламыз.
+An incline splits gravity in two: one part presses the body to the plane, the other pulls it down the slope. By choosing the angle we get a “weakened gravity” of any size.
+Бұрыш $10°$, $μ = 0,02$. Арбаның үдеуі қандай? ($"sin" 10° = 0,174$, $"cos" 10° = 0,985$)
+The angle is $10°$ and $μ = 0.02$. What is the acceleration? ($"sin" 10° = 0.174$, $"cos" 10° = 0.985$)
+$a = 9,8·(0,174 - 0,02·0,985) ≈ 1,51$ м/с².
+$a = 9.8·(0.174 - 0.02·0.985) ≈ 1.51$ m/s².
+Тау жолдарында жүк көлігінің тежегіші істен шықса, қиыршық тасты апат жолы оны көлбеу арқылы тоқтатады.
+On mountain roads a truck with failed brakes can stop on an escape lane that runs uphill through gravel.
+Бұрыш көкжиектен өлшенеді, вертикальдан емес. Шатастырсаңыз, $"sin"$ пен $"cos"$ орын ауысады.
+The angle is measured from the horizontal, not the vertical. Mix them up and $"sin"$ and $"cos"$ change places.
+9.8*(sin(radians(10))-0.02*cos(radians(10)))=1.51
+
+@10-1b-2
+Ұшу қашықтығы екі нәрсенің көбейтіндісі: көлденең жылдамдық және ауада болу уақыты. Бұрыш өссе, біріншісі кемиді, екіншісі артады, сондықтан ортасында ең тиімді мән бар.
+The range is the product of two things: horizontal speed and time in the air. As the angle grows the first falls and the second rises, so the best value lies in between.
+$v_0 = 12$ м/с, $α = 45°$. Ұшу қашықтығы қандай?
+$v_0 = 12$ m/s and $α = 45°$. What is the range?
+$L = {12^2·1}/{9,8} ≈ 14,7$ м.
+$L = {12^2·1}/{9.8} ≈ 14.7$ m.
+Ядро лақтырушы $45°$ емес, шамамен $38°$ таңдайды: ядро иықтан, жерден биік нүктеден ұшады.
+A shot-putter chooses about $38°$, not $45°$, because the shot leaves the hand high above the ground.
+$45°$-тың айналасында қашықтық баяу өзгереді: $40°$ пен $50°$ айырмасы $2 "%"$-дан аз. Максимумды дәл табу үшін көп нүкте керек.
+Near $45°$ the range hardly changes: at $40°$ and $50°$ it is less than $2 "%"$ smaller. You need many points to locate the maximum.
+144/9.8=14.7; (1-sin(radians(80)))*100=1.52
+
+@10-1b-3
+Осы принцип үлкен есепті жеңілдетеді: қисық траекторияның орнына екі қарапайым түзу қозғалысты қарастырамыз. Оларды байланыстыратын жалғыз шама — уақыт.
+This principle makes hard problems easy: instead of a curved path we study two simple straight motions. The only thing that links them is time.
+Екі шар $1,8$ м биіктіктен бірге кетті, бірі тік, бірі $4$ м/с-пен көлденең. Қашан және қандай арақашықтықта түседі?
+Two balls leave a height of $1.8$ m together, one dropped, one launched at $4$ m/s. When and how far apart do they land?
+$t = √{{2·1,8}/{9,8}} ≈ 0,61$ с, $x = 4·0,61 ≈ 2,4$ м.
+$t = √{{2·1.8}/{9.8}} ≈ 0.61$ s, so $x = 4·0.61 ≈ 2.4$ m.
+Көлденең атылған оқ пен қолдан түсірілген оқ (ауа кедергісін ескермегенде) жерге бір мезгілде жетеді.
+A bullet fired horizontally and one dropped from the hand would land together if there were no air.
+Көлденең жылдамдық денені «ауада ұстап тұрады» деген ой қате.
+It is a mistake to think that horizontal speed keeps a body up in the air.
+sqrt(3.6/9.8)=0.606; 4*0.606=2.42
+
+@10-1b-4
+Қатты дененің барлық нүктесі бірдей уақытта бірдей бұрышқа бұрылады, бірақ шеткісі ұзақ жол жүреді. Сондықтан бұрыштық жылдамдық ортақ, сызықтық жылдамдық әртүрлі.
+All points of a solid disc turn through the same angle in the same time, but the outer ones go farther. So the angular speed is shared while the linear speed is not.
+Диск $10$ айналымды $5$ с-та жасады, $r = 0,1$ м. $ω$, $v$, $a$ қандай?
+A disc makes $10$ turns in $5$ s; $r = 0.1$ m. Find $ω$, $v$ and $a$.
+$T = 0,5$ с, $ω = 12,6$ рад/с, $v = 1,26$ м/с, $a = 15,8$ м/с².
+$T = 0.5$ s, $ω = 12.6$ rad/s, $v = 1.26$ m/s, $a = 15.8$ m/s².
+Велосипедтің үлкен және кіші тісті дөңгелектерінде тізбектің жылдамдығы ортақ, ал бұрыштық жылдамдық әртүрлі: беріліс осыған негізделген.
+On a bicycle the chain gives both sprockets the same linear speed but different angular speeds: that is how gears work.
+$ω$ формуласына бұрышты радианмен қойыңыз: $360° = 2π$ рад.
+Use radians in formulas with $ω$: $360° = 2π$ rad.
+2*pi/0.5=12.57; 12.566**2*0.1=15.8
+
+@10-1c-1
+Көлбеуде әр күштің өз рөлі бар: ауырлық тартады, үйкеліс тежейді, реакция күші екеуін байланыстырады. Масса теңдеудің екі жағында да тұрғандықтан қысқарып кетеді.
+On an incline each force has its role: gravity pulls, friction holds back and the normal force links them. The mass is on both sides of the equation and cancels.
+$α = 30°$, білеушенің үдеуі $2,35$ м/с². $μ$ қандай? ($"tg" 30° = 0,577$, $"cos" 30° = 0,866$)
+$α = 30°$ and the block accelerates at $2.35$ m/s². Find $μ$. ($"tan" 30° = 0.577$, $"cos" 30° = 0.866$)
+$μ = 0,577 - {2,35}/{9,8·0,866}$ $= 0,577 - 0,277 = 0,3$.
+$μ = 0.577 - {2.35}/{9.8·0.866}$ $= 0.577 - 0.277 = 0.3$.
+Қар көшкіні қауіпті көлбеулікте ($30$–$45°$) қар қабатының үйкелісі жетпей қалғанда басталады.
+An avalanche starts on slopes of $30$–$45°$ when friction can no longer hold the layer of snow.
+$N = mg$ деп жазбаңыз: көлбеуде $N = mg"cos" α$, ол кішірек.
+Do not write $N = mg$: on a slope $N = mg"cos" α$, which is smaller.
+tan(radians(30))-2.35/(9.8*cos(radians(30)))=0.3
+
+@10-1c-2
+Инерция моменті айналыста массаның рөлін атқарады, бірақ оған масса қайда орналасқаны да маңызды: оське жақын масса айналуға аз кедергі жасайды.
+The moment of inertia plays the part of mass in rotation, but it also matters where the mass is: mass near the axis resists turning less.
+$α = 20°$ көлбеуде тұтас шар қандай үдеумен домалайды? ($"sin" 20° = 0,342$)
+With what acceleration does a solid ball roll down a $20°$ slope? ($"sin" 20° = 0.342$)
+$a = {9,8·0,342}/{1 + 0,4} ≈ 2,39$ м/с².
+$a = {9.8·0.342}/{1 + 0.4} ≈ 2.39$ m/s².
+Бірдей екі банканың (бірі сұйық, бірі қатып қалған сорпа) домалауынан ішін ашпай-ақ ажыратуға болады.
+You can tell a can of clear broth from a can of thick soup by how it rolls, without opening it.
+Шар сырғанаса, бұл формула жарамайды: домалау үшін үйкеліс қажет.
+The formula fails if the ball slips: rolling needs friction.
+9.8*sin(radians(20))/1.4=2.39
+
+@10-1c-3
+Центрге тартқыш күш — жаңа күш түрі емес, бар күштердің қосындысы. Мұнда ол жіп пен ауырлықтан, вираждағы көлікте үйкелістен, серікте тартылыстан туады.
+The centripetal force is not a new kind of force but the sum of real ones. Here it comes from the thread and gravity, for a car on a bend from friction, for a satellite from gravitation.
+Жіп $1$ м, $R = 0,6$ м. Период қандай?
+The thread is $1$ m long and $R = 0.6$ m. What is the period?
+$h = √{1 - 0,36} = 0,8$ м, $T = 2π√{h/g} = 6,28·√{{0,8}/{9,8}} ≈ 1,8$ с.
+$h = √{1 - 0.36} = 0.8$ m, so $T = 2π√{h/g} = 6.28·√{{0.8}/{9.8}} ≈ 1.8$ s.
+Саябақтағы тізбекті карусель — дәл осы конустық маятник. Бос орындық пен адам отырған орындық бірдей бұрышқа ауытқиды.
+A swing carousel in a park is just such a conical pendulum. An empty seat and one with a person tilt by the same angle.
+«Центрден тепкіш күш» шарға әсер етпейді: ол айналып тұрған адамға ғана сезіледі.
+No outward force acts on the ball: a “centrifugal force” appears only to someone turning with it.
+2*pi*sqrt(0.8/9.8)=1.795
+
+@10-1c-4
+Юнг модулі материалдың өзін сипаттайды, ал қатаңдық $k$ нақты бұйымды. Резеңкені қалың етсеңіз, $k$ артады, $E$ өзгермейді.
+Young’s modulus belongs to the material, while the stiffness $k$ belongs to a particular object. Make the cord thicker and $k$ grows, but $E$ does not.
+$l_0 = 0,2$ м, $S = 4$ мм², $F = 2$ Н күш $5$ см ұзартты. $E$ қандай?
+$l_0 = 0.2$ m, $S = 4$ mm²; a force of $2$ N stretches it by $5$ cm. Find $E$.
+$E = {2·0,2}/{4·10^{-6}·0,05} = 2·10^6$ Па $= 2$ МПа.
+$E = {2·0.2}/{4·10^{-6}·0.05} = 2·10^6$ Pa $= 2$ MPa.
+Көпір арқандары, сіңірлер мен имплант материалдары осы шамамен таңдалады: сүйек $≈ 15$ ГПа, титан $≈ 110$ ГПа.
+Bridge cables and implants are chosen by this value: bone has about $15$ GPa and titanium about $110$ GPa.
+Созылғанда резеңке жіңішкереді, сондықтан үлкен ұзаруда нәтиже ауытқиды. Кіші ұзарулармен жұмыс істеңіз.
+A stretched cord gets thinner, so large extensions give a wrong value. Work with small ones.
+2*0.2/(4e-6*0.05)/1e6=2
+
+@10-1c-5
+Беттер шын мәнінде ұсақ төбешіктерімен ғана жанасады. Қатты басқанда нақты жанасу ауданы артады, сондықтан үйкеліс күшке пропорционал, ал көрінетін ауданға тәуелсіз.
+Surfaces really touch only at tiny bumps. Press harder and the true contact area grows, so friction follows the force and not the visible area.
+$0,5$ кг білеушені бірқалыпты тарту үшін $1,47$ Н керек. $μ$ қандай?
+It takes $1.47$ N to pull a $0.5$ kg block steadily. What is $μ$?
+$N = 0,5·9,8 = 4,9$ Н, $μ = {1,47}/{4,9} = 0,3$.
+$N = 0.5·9.8 = 4.9$ N, so $μ = {1.47}/{4.9} = 0.3$.
+ABS жүйесі дөңгелекті сырғанатпайды: тыныштық үйкелісі үлкенірек болғандықтан көлік тезірек тоқтайды.
+Anti-lock brakes keep the wheels from sliding, because static friction is larger and stops the car sooner.
+Динамометрді көлденең ұстаңыз. Жоғары тартсаңыз, $N$ азайып, үйкеліс кеміп кетеді.
+Hold the spring balance level. Pull upwards and $N$ becomes smaller, and friction with it.
+1.47/4.9=0.3
+
+@10-1c-6
+Мәнерлеп сырғанаушы қолын жинағанда ешкім оны итермейді, бірақ айналуы жылдамдайды. $Iω$ көбейтіндісі сақталады: $I$ азайса, $ω$ артуы тиіс.
+When a skater pulls in the arms nobody pushes, yet the spin gets faster. The product $Iω$ is kept: if $I$ falls, $ω$ has to rise.
+$I_1 = 3$ кг·м², $ω_1 = 2$ рад/с. $I_2 = 1,5$ кг·м² болса, $ω_2$ қандай?
+$I_1 = 3$ kg·m² and $ω_1 = 2$ rad/s. What is $ω_2$ if $I_2 = 1.5$ kg·m²?
+$ω_2 = {3·2}/{1,5} = 4$ рад/с. Энергия $6$-дан $12$ Дж-ға өсті.
+$ω_2 = {3·2}/{1.5} = 4$ rad/s. The energy rises from $6$ to $12$ J.
+Жұлдыз сығылып нейтрон жұлдызға айналғанда секундына ондаған рет айнала бастайды.
+When a star collapses into a neutron star it starts to spin tens of times a second.
+Импульс моменті сақталса да, энергия сақталмайды: оны бұлшықет жұмысы қосады.
+Angular momentum is kept but energy is not: the muscles add to it.
+3*2/1.5=4; 0.5*1.5*16=12
+
+@10-1c-7
+Есік топсасы шетінде болғандықтан оны айналдыру ортасынан айналдырудан қиын. Штейнер теоремасы қаншалықты қиын екенін айтады: қосымша $md^2$.
+A door is harder to turn about its edge than about its middle. The theorem tells how much harder: by an extra $md^2$.
+$0,3$ кг, $1$ м білікті шетінен ілді. $I$ қандай?
+A $0.3$ kg rod $1$ m long is hung by its end. What is $I$?
+$I_c = {0,3·1}/12 = 0,025$, $I = 0,025 + 0,3·0,25 = 0,1$ кг·м².
+$I_c = {0.3·1}/12 = 0.025$, so $I = 0.025 + 0.3·0.25 = 0.1$ kg·m².
+Теннис ракеткасы мен балғаның «салмақ орталығы» осы заңмен есептеледі: сабынан ұстағанда айналдыру жеңіл әрі соққы күшті болуы тиіс.
+Rackets and hammers are designed with this law so that they are easy to swing and hit hard.
+Теорема тек массалар центрінен бастайды: екі кез келген осьтің арасына тікелей қолдануға болмайды.
+The theorem always starts from the centre of mass: you cannot use it directly between any two axes.
+0.3/12+0.3*0.25=0.1
+
+@10-1d-1
+Екі адам бір жүкті көтергенде қолдары алшақ болса, әрқайсысы көбірек күш жұмсайды. Бұрыш үлкейген сайын күштер бір-біріне «қарсы» жұмыс істейді.
+When two people carry a bag with their arms spread apart, each has to pull harder. The larger the angle, the more the forces work against each other.
+$F_1 = F_2 = 3$ Н, бұрыш $60°$. Теңәрекетті күш қандай?
+$F_1 = F_2 = 3$ N at $60°$. What is the resultant?
+$R = √{9 + 9 + 18·0,5} = √{27} ≈ 5,2$ Н.
+$R = √{9 + 9 + 18·0.5} = √{27} ≈ 5.2$ N.
+Аспалы көпірдің, шамды ілген арқанның керілуін осылай табады: арқан көкжиекке жақын болса, керілу орасан.
+The tension in a bridge cable or the wire of a street lamp is found like this: a nearly level wire is under huge tension.
+Динамометрлерді бір жазықтықта ұстаңыз, әйтпесе үш вектор үшбұрыш құрамайды.
+Keep the balances in one plane, or the three vectors will not close into a triangle.
+sqrt(27)=5.196
+
+@10-1d-2
+Табиғат әрқашан төменгі энергияға ұмтылады. Орнықты тепе-теңдік — «шұңқыр», орнықсызы — «төбе», талғаусызы — «тегіс алаң».
+Nature heads for lower energy. Stable equilibrium is a hollow, unstable a hilltop, neutral a flat plain.
+Ені $6$ см, биіктігі $12$ см білеуше қандай бұрышта аударылады?
+At what angle does a block $6$ cm wide and $12$ cm high topple?
+$"tg" α = b/h = 6/12 = 0,5$, $α ≈ 27°$.
+$"tan" α = b/h = 6/12 = 0.5$, so $α ≈ 27°$.
+Жарыс көлігі аласа, кеме түбіне балласт салынады: массалар центрі төмен болса, орнықтылық артады.
+Racing cars are low and ships carry ballast at the bottom: a lower centre of mass makes them steadier.
+Орнықтылықты салмақ емес, тіреу ауданы мен массалар центрінің биіктігі шешеді.
+Stability depends on the base and on the height of the centre of mass, not on the weight.
+degrees(atan(0.5))=26.6
+
+@10-1d-3
+Иінтірек күштен ұттырып, жолдан ұтылдырады: кіші күш ұзақ жол жүреді. Энергия тегін берілмейді.
+A lever wins in force and loses in distance: the small force moves a long way. No energy comes for free.
+$2$ кг жүк тіректен $0,3$ м-де. $0,5$ м-де қандай масса теңестіреді?
+A $2$ kg mass is $0.3$ m from the fulcrum. What mass at $0.5$ m balances it?
+$m = {2·0,3}/{0,5} = 1,2$ кг.
+$m = {2·0.3}/{0.5} = 1.2$ kg.
+Қайшы, есік тұтқасы, кран, тіпті шынтақ буыны — иінтірек. Бұлшықет жүктен бірнеше есе үлкен күшпен тартады.
+Scissors, door handles, cranes and even your elbow are levers. The muscle pulls several times harder than the load.
+Иін — тірекке дейінгі қашықтық емес, күш сызығына түсірілген перпендикуляр.
+The arm is the perpendicular to the line of the force, not just the distance to the point where it acts.
+2*0.3/0.5=1.2
+
+@10-1e-1
+Серіппе күші тұрақты емес: басында үлкен, соңында нөл. Сондықтан жұмысты есептегенде орташа күш, яғни ең үлкен мәннің жартысы алынады.
+The force of a spring is not constant: large at first, zero at the end. That is why the work uses the average force, half of the greatest one.
+$k = 200$ Н/м серіппе $5$ см сығылды, арба $0,25$ кг. Жылдамдығы қандай?
+A spring of $k = 200$ N/m is squeezed by $5$ cm; the cart is $0.25$ kg. How fast does it go?
+$A = {200·0,05^2}/2 = 0,25$ Дж, $v = √{{2·0,25}/{0,25}} ≈ 1,41$ м/с.
+$A = {200·0.05^2}/2 = 0.25$ J, so $v = √{{2·0.25}/{0.25}} ≈ 1.41$ m/s.
+Батут, садақ, механикалық сағат энергияны осылай сақтайды.
+Trampolines, bows and wind-up clocks store energy in this way.
+Сығылу екі есе артса, жұмыс төрт есе, ал жылдамдық екі есе артады.
+Squeeze twice as far and the work is four times larger, the speed twice as large.
+200*0.0025/2=0.25; sqrt(2)=1.414
+
+@10-1e-2
+Соқтығысудың екі шегі бар: мінсіз серіппе мен жабысқақ ермексаз. Нақты денелер осының арасында, ал $e$ коэффициенті қай жерде екенін айтады.
+Collisions lie between two extremes: a perfect spring and sticky putty. Real bodies are in between, and $e$ tells where.
+Бірдей екі шайба, бірі $0,8$ м/с, екіншісі тыныш. $e = 1$ және $e = 0$ болса не болады?
+Two equal pucks, one at $0.8$ m/s, one at rest. What happens for $e = 1$ and for $e = 0$?
+$e = 1$: бірінші тоқтап, екінші $0,8$ м/с алады. $e = 0$: екеуі бірге $0,4$ м/с, энергияның $50 "%"$-ы жылуға кетеді.
+For $e = 1$ the first stops and the second takes $0.8$ m/s. For $e = 0$ both move at $0.4$ m/s and $50 "%"$ of the energy becomes heat.
+Бильярд шарлары, Ньютон бесігі, реактордағы нейтронды баяулату бірдей массалардың соқтығысуына негізделген.
+Billiards, Newton’s cradle and the slowing of neutrons in a reactor all rely on collisions of equal masses.
+Екі өлшемде импульсті тек проекциялармен қосыңыз, модульдерін қосуға болмайды.
+In two dimensions add momentum by components, never by magnitudes.
+0.5*2*0.16/(0.5*0.64)*100=50
+
+@10-1e-3
+Зымыран жылдамдығын екі нәрсе шешеді: газдың ағу жылдамдығы және массалар қатынасы. Логарифм баяу өсетіндіктен, отынды көбейту пайдасы тез азаяды.
+Two things decide a rocket’s speed: how fast the gas leaves and the ratio of masses. A logarithm grows slowly, so adding more fuel helps less and less.
+$u = 2500$ м/с, $m_0/m = 4$. Ғарыштағы жылдамдық қандай? ($"ln" 4 = 1,386$)
+$u = 2500$ m/s and $m_0/m = 4$. What is the speed in space? ($"ln" 4 = 1.386$)
+$v = 2500·1,386 ≈ 3470$ м/с.
+$v = 2500·1.386 ≈ 3470$ m/s.
+Жер бетінен баяу көтерілген зымыран отынын «тұрып қалуға» жұмсайды: $gt$ шығыны көбейеді. Сондықтан тартымы салмағынан айқын артық болуы керек.
+A rocket that climbs slowly wastes fuel just holding itself up: the $gt$ loss grows. So its thrust must clearly exceed its weight.
+Зымыран $u$-дан жылдам ұша алмайды деу қате: $m_0/m > e$ болса, асып түседі.
+It is wrong that a rocket cannot outrun its own gas: for $m_0/m > e$ it does.
+2500*log(4)=3466
+
+@10-1f-1
+Шар басында үдейді, бірақ жылдамдықпен бірге кедергі де өседі. Күштер теңескен сәттен бастап ол бірқалыпты түседі: Ньютонның бірінші заңы.
+The ball speeds up at first, but the drag grows with speed. Once the forces balance it falls steadily, just as Newton’s first law says.
+$r = 1$ мм болат шар ($7800$ кг/м³) глицеринде ($1260$ кг/м³, $η = 1,4$ Па·с) қандай жылдамдықпен түседі?
+How fast does a steel ball of $r = 1$ mm ($7800$ kg/m³) fall in glycerine ($1260$ kg/m³, $η = 1.4$ Pa·s)?
+$v = {2·10^{-6}·9,8·6540}/{9·1,4} ≈ 0,01$ м/с $= 1$ см/с.
+$v = {2·10^{-6}·9.8·6540}/{9·1.4} ≈ 0.01$ m/s $= 1$ cm/s.
+Тұман тамшылары ұсақ болғандықтан ауада ілініп тұрғандай көрінеді, ал ірі жаңбыр тез түседі. Қандағы эритроциттердің шөгу жылдамдығы да осы заңға бағынады.
+Fog seems to hang in the air because its drops are tiny, while large raindrops fall fast. The settling of red blood cells follows the same law.
+Санақты шар бірқалыпты түсе бастағаннан кейін ғана бастаңыз.
+Start timing only after the ball has reached its steady speed.
+2e-6*9.8*6540/(9*1.4)*100=1.02
+
+@10-1f-2
+Бернулли теңдеуі — сұйыққа арналған энергияның сақталу заңы. Тар жерде су жылдамдауы үшін артқы қысым алдыңғыдан жоғары болуы керек.
+Bernoulli’s equation is conservation of energy for a liquid. To speed up in the narrow part, water must be pushed: the pressure behind is higher than in front.
+$S_1 = 10$ см², $S_2 = 5$ см², $v_1 = 0,6$ м/с. $v_2$ мен қысым айырмасы қандай?
+$S_1 = 10$ cm², $S_2 = 5$ cm², $v_1 = 0.6$ m/s. Find $v_2$ and the pressure difference.
+$v_2 = 1,2$ м/с, $Δp = {1000·(1,44 - 0,36)}/2 = 540$ Па, яғни $5,5$ см су бағаны.
+$v_2 = 1.2$ m/s, so $Δp = {1000·(1.44 - 0.36)}/2 = 540$ Pa, or $5.5$ cm of water.
+Бүріккіш, карбюратор, су шығынын өлшейтін Вентури түтігі осыған негізделген. Қатарлас жүзген кемелер бір-біріне тартылады.
+Sprayers and Venturi flow meters use this. Ships sailing side by side are drawn together for the same reason.
+«Тар жерде қысым жоғары» деген сезім алдайды: керісінше төмен.
+Common sense says the pressure is higher in the narrow part, but it is lower.
+1000*(1.44-0.36)/2=540; 540/9800*100=5.5
+
+@10-1f-3
+Рейнольдс саны инерция мен тұтқырлықтың «күресін» өлшейді. Тұтқырлық жеңсе, ағын тәртіпті, инерция жеңсе, құйындар туады.
+The Reynolds number measures a contest between inertia and viscosity. If viscosity wins, the flow is orderly; if inertia wins, eddies appear.
+Су $0,1$ м/с, түтік $1$ см, $η = 10^{-3}$ Па·с. $Re$ қандай?
+Water at $0.1$ m/s in a $1$ cm pipe, $η = 10^{-3}$ Pa·s. What is $Re$?
+$Re = {1000·0,1·0,01}/{10^{-3}} = 1000$, ағын ламинарлық.
+$Re = {1000·0.1·0.01}/{10^{-3}} = 1000$, so the flow is laminar.
+Жіңішке шүмектен су мөлдір шыны таяқшадай ағады, қаттырақ ашсаңыз, көпіршіп, шулайды. Қан қысымын өлшегендегі дыбыс та турбуленттіліктен.
+A gently opened tap gives a glassy stream; open it more and it roars. The sound heard when blood pressure is taken is turbulence too.
+$2000$ мен $4000$ аралығында ағын тұрақсыз: нәтиже шүмектің дірілінен де өзгереді.
+Between about $2000$ and $4000$ the flow is unsteady: even a shaking tap changes the result.
+1000*0.1*0.01/1e-3=1000
+
+@10-1f-4
+Қанат ауаны төмен бұрады, ал ауа қанатты жоғары итереді: Ньютонның үшінші заңы. Бернулли заңы осы құбылысты қысым тілімен сипаттайды, екеуі бірін-бірі толықтырады.
+A wing turns the air downwards and the air pushes the wing up: Newton’s third law. Bernoulli describes the same thing in terms of pressure; the two views agree.
+$C_L = 0,5$, $S = 20$ м², $v = 60$ м/с, $ρ = 1,2$ кг/м³. Көтеру күші қандай?
+$C_L = 0.5$, $S = 20$ m², $v = 60$ m/s, $ρ = 1.2$ kg/m³. What is the lift?
+$F = {0,5·1,2·3600·20}/2 = 21 600$ Н: шамамен $2,2$ тонна.
+$F = {0.5·1.2·3600·20}/2 = 21 600$ N, enough for about $2.2$ tonnes.
+Ұшақ қонарда қанатшаларын шығарады: баяу жылдамдықта көтеру күші жетсін деп. Жел турбинасы мен жарыс көлігінің аударылған қанаты да осы заңмен жұмыс істейді.
+Before landing a plane puts out its flaps to get enough lift at low speed. Wind turbines and the upside-down wings of racing cars use the same law.
+«Үстімен өткен ауа астымен өткенмен бірге жетуі керек» деген түсіндірме қате: үстіңгі ауа ертерек жетеді.
+The story that air above and below must arrive together is wrong: the upper air gets there first.
+0.5*1.2*3600*20/2=21600
+
+@10-2b-1
+Үш шаманың бірін «қатырып» қойсақ, қалған екеуінің байланысы анық көрінеді. Бұл — ғылымның негізгі тәсілі: бір мезгілде бір ғана нәрсені өзгерту.
+Freeze one of the three quantities and the link between the other two becomes clear. This is a basic method of science: change one thing at a time.
+$V = 2$ л, $T = 300$ К, $p = 100$ кПа газды $1$ л-ге сығып, $330$ К-ге қыздырды. Қысым қандай?
+A gas at $V = 2$ L, $T = 300$ K, $p = 100$ kPa is squeezed to $1$ L and warmed to $330$ K. What is the pressure?
+$p_2 = {100·2·330}/{300·1} = 220$ кПа.
+$p_2 = {100·2·330}/{300·1} = 220$ kPa.
+Шина — изохоралық, тыныс алу — изотермалыққа жақын, ал ашық аспандағы әуе шары — изобаралық үдеріс.
+A tyre is nearly isochoric, breathing nearly isothermal, and a hot-air balloon isobaric.
+Барлық заңда температура кельвинмен. $20$ °C-тан $40$ °C-қа қыздыру көлемді екі есе өсірмейді.
+All the laws need kelvins. Going from $20$ °C to $40$ °C does not double the volume.
+100*2*330/300=220
+
+@10-2b-2
+Қыздырғанда молекулалар қаттырақ соғылады. Қысым өзгермеуі үшін газ кеңейіп, соққыларды үлкен аумаққа таратады.
+Heated molecules hit harder. To keep the pressure the same the gas expands and spreads the blows over a larger area.
+Ауа бағаны $360$ К-де $60$ см. $300$ К-де қандай?
+The air column is $60$ cm at $360$ K. How long is it at $300$ K?
+$l_2 = 60·{300/360} = 50$ см.
+$l_2 = 60·{300/360} = 50$ cm.
+Әуе шары ішіндегі ауаны қыздырғанда бір бөлігі шығып, шар жеңілдейді де, көтеріледі.
+Heat the air in a balloon and some of it leaves, so the balloon gets lighter and rises.
+Салқын суға батырғанда деңгейлерді теңестірмесеңіз, қысым басқа болып, заң «бұзылады».
+If you do not make the water levels equal, the pressure is different and the law seems to fail.
+60*300/360=50
+
+@10-2b-3
+Молекулалар бұрынғыдай жылдам, тек оларға орын аз. Көлем екі есе кемісе, қабырғаға соғылу екі есе жиілейді.
+The molecules are as fast as before, they just have less room. Halve the volume and they hit the walls twice as often.
+$20$ мл ауа $100$ кПа-да. $8$ мл-ге сықса, қысым қандай?
+$20$ mL of air is at $100$ kPa. What is the pressure when it is squeezed to $8$ mL?
+$p_2 = {100·20}/8 = 250$ кПа.
+$p_2 = {100·20}/8 = 250$ kPa.
+Сүңгуір көтерілгенде өкпедегі ауа кеңейеді, сондықтан дем ұстап көтерілу өте қауіпті.
+When a diver goes up, the air in the lungs expands, so holding the breath on the way up is very dangerous.
+Шприц ұшындағы ауаны да көлемге қосыңыз, әйтпесе $pV$ баяу «өзгеріп» отырады.
+Count the air in the tip of the syringe too, or $pV$ will seem to drift.
+100*20/8=250
+
+@10-2b-4
+Көлем бекітілген, сондықтан энергияның бәрі молекулалардың жылдамдығына кетеді. Қысым — газ термометрі: дәл температура эталоны осыдан жасалған.
+With the volume fixed, all the energy goes into the speed of the molecules. The pressure becomes a thermometer; gas thermometers once set the standard of temperature.
+$27$ °C-та қысым $100$ кПа. $87$ °C-та қандай?
+At $27$ °C the pressure is $100$ kPa. What is it at $87$ °C?
+$p_2 = 100·{360/300} = 120$ кПа.
+$p_2 = 100·{360/300} = 120$ kPa.
+Аэрозоль баллонын отқа тастауға болмайтыны осыдан: көлем өзгермейді, қысым өседі.
+This is why a spray can must never be thrown into a fire: the volume cannot grow, so the pressure does.
+Манометр артық қысымды көрсетсе, оған атмосфералық қысымды қосыңыз.
+If the gauge shows excess pressure, add atmospheric pressure to it.
+100*360/300=120
+
+@10-2b-5
+Бұл бір теңдеу бұрынғы үш заңды біріктіреді, әрі газдың түріне тәуелсіз: газ үшін қандай молекула емес, нешеу екені маңызды.
+This one equation joins the three gas laws and does not depend on the kind of gas: what counts is how many molecules there are, not which ones.
+$0,02$ моль газ $0,5$ л-де $300$ К. Қысымы қандай?
+$0.02$ mol of gas fills $0.5$ L at $300$ K. What is the pressure?
+$p = {0,02·8,31·300}/{0,5} ≈ 99,7$ кПа.
+$p = {0.02·8.31·300}/{0.5} ≈ 99.7$ kPa.
+Автомобиль қауіпсіздік жастығына қанша газ керегін, өрт сөндіргіштегі қысымды осы теңдеу береді.
+It gives the amount of gas for an airbag and the pressure in a fire extinguisher.
+$M$-ді кг/моль-мен қойыңыз: азот үшін $0,028$, $28$ емес.
+Put $M$ in kg/mol: $0.028$ for nitrogen, not $28$.
+0.02*8.31*300/0.5=99.7
+
+@10-2c-1
+Электр қыздырғыштың артықшылығы: берілген энергияны вольтметр, амперметр және секундомермен дәл білеміз. Енді термометр қалғанын айтады.
+The advantage of an electric heater is that a voltmeter, an ammeter and a stopwatch tell exactly how much energy was given. The thermometer tells the rest.
+$12$ В, $3$ А, $5$ мин; $1$ кг блок $12$ °C-қа қызды. $c$ қандай?
+$12$ V, $3$ A for $5$ min warm a $1$ kg block by $12$ °C. Find $c$.
+$Q = 12·3·300 = 10 800$ Дж, $c = 10800/{1·12} = 900$ Дж/(кг·К) — алюминий.
+$Q = 12·3·300 = 10 800$ J, so $c = 10800/{1·12} = 900$ J/(kg·K): aluminium.
+Ноутбук радиаторы мен қозғалтқыш салқындату жүйесі осы шамаға сүйеніп жобаланады.
+Laptop coolers and engine cooling systems are designed with this quantity.
+Токты өшіргеннен кейін температура біраз өсе береді: ең үлкен мәнін алыңыз.
+The temperature keeps rising a little after the heater is off: take the highest reading.
+12*3*300/12=900
+
+@10-2c-2
+Бір килограмм қорғасында атом аз, бір килограмм алюминийде көп. Мольмен есептесек, атом саны теңеседі де, жылу сыйымдылықтар да дерлік теңеседі.
+A kilogram of lead has few atoms, a kilogram of aluminium many. Count in moles and the numbers of atoms become equal, and so do the heat capacities.
+Мыс: $c = 385$ Дж/(кг·К), $M = 0,0635$ кг/моль. $C$ қандай?
+Copper: $c = 385$ J/(kg·K), $M = 0.0635$ kg/mol. Find $C$.
+$C = 385·0,0635 ≈ 24,4$ Дж/(моль·К), $3R = 24,9$-ға жақын.
+$C = 385·0.0635 ≈ 24.4$ J/(mol·K), close to $3R = 24.9$.
+XIX ғасырда химиктер белгісіз металдың атомдық массасын осы заңмен бағалаған.
+In the 19th century chemists used this law to estimate atomic masses of new metals.
+Заң төмен температурада орындалмайды: алмаз үшін бөлме температурасында да $C$ әлдеқайда аз.
+The law fails at low temperatures, and for diamond even at room temperature $C$ is much smaller.
+385*0.0635=24.4; 3*8.31=24.9
+
+@10-2c-3
+Бірінші заң — газдың «бухгалтериясы»: кіріс ($Q$) не ішкі энергия қорына, не жұмысқа шығындалады. Ешнәрсе жоғалмайды.
+The first law is the bookkeeping of a gas: the income ($Q$) goes either into the store of internal energy or into work. Nothing is lost.
+Газ $500$ Дж жылу алып, $200$ Дж жұмыс істеді. $ΔU$ қандай?
+A gas takes in $500$ J and does $200$ J of work. What is $ΔU$?
+$ΔU = 500 - 200 = 300$ Дж: газ қызды.
+$ΔU = 500 - 200 = 300$ J, so the gas got hotter.
+Велосипед сорғышы қолмен сыққанда қызады, ал көмірқышқыл газ баллоны ашылғанда мұздайды: екеуі де адиабаталыққа жақын үдеріс.
+A bicycle pump gets warm when you push it and a CO₂ bottle gets icy when opened: both are nearly adiabatic.
+Таңбаға назар: газды сығғанда $A < 0$, газ жылу берсе $Q < 0$.
+Watch the signs: $A < 0$ when the gas is squeezed, $Q < 0$ when it gives off heat.
+500-200=300
+
+@10-2c-4
+Ауданның мағынасы қарапайым: қысым — күштің, көлем өзгерісі — жолдың рөлінде. Олардың көбейтіндісі — жұмыс.
+The meaning of the area is simple: pressure plays the part of force and change of volume the part of distance. Their product is work.
+Қысым $200$-ден $100$ кПа-ға бірқалыпты түсіп, көлем $1$-ден $3$ л-ге өсті. Жұмыс қандай?
+The pressure falls evenly from $200$ to $100$ kPa while the volume grows from $1$ to $3$ L. What is the work?
+$A = {200 + 100}/2·2 = 300$ Дж.
+$A = {200 + 100}/2·2 = 300$ J.
+Инженерлер мотор цилиндріндегі $p$–$V$ диаграммасынан оның қуатын есептейді, дәрігер жүрек жұмысын да осылай бағалайды.
+Engineers find the power of an engine from its $p$–$V$ diagram, and doctors estimate the work of the heart in the same way.
+Жұмыс жолға байланысты: бастапқы және соңғы күй бірдей болса да, аудан әртүрлі болуы мүмкін.
+Work depends on the path: the same start and finish can enclose different areas.
+150*2=300
+
+@10-2c-5
+Карно циклы — нақты мотор емес, ешкім асып түсе алмайтын шек. Ол жылудың қанша бөлігі негізінде пайдаға жарайтынын көрсетеді.
+The Carnot cycle is not a real engine but a limit that nobody can beat. It shows what part of the heat can be made useful in principle.
+$T_1 = 600$ К, $T_2 = 300$ К, $Q_1 = 800$ Дж. $η$ мен $A$ қандай?
+$T_1 = 600$ K, $T_2 = 300$ K, $Q_1 = 800$ J. Find $η$ and $A$.
+$η = 1 - {300/600} = 50 "%"$, $A = 400$ Дж.
+$η = 1 - {300/600} = 50 "%"$, so $A = 400$ J.
+Қазіргі газ-бу станцияларының ПӘК-і $60 "%"$-ға жетеді, себебі газдың температурасы $1500$ °C-тан асады.
+Modern combined gas and steam stations reach $60 "%"$, because their gas is hotter than $1500$ °C.
+Үйкелісті жойсақ, ПӘК $100 "%"$ болады деу қате: шекті температуралар қояды.
+Getting rid of friction would not give $100 "%"$: the limit is set by the temperatures.
+(1-300/600)*800=400
+
+@10-2c-6
+Жылу сорғысы жылуды «жасамайды», сырттан тасиды. Сондықтан $1$ кВт·сағ электрден $3$–$4$ кВт·сағ жылу алуға болады, бұл сақталу заңына қайшы емес.
+A heat pump does not make heat, it carries it in from outside. So $1$ kWh of electricity can bring $3$–$4$ kWh of heat without breaking any law.
+Тоңазытқыш $A = 100$ Дж жұмсап, $Q_2 = 300$ Дж алды. $Q_1$ мен $ε$ қандай?
+A refrigerator uses $A = 100$ J and takes out $Q_2 = 300$ J. Find $Q_1$ and $ε$.
+$Q_1 = 400$ Дж, $ε = 300/100 = 3$.
+$Q_1 = 400$ J and $ε = 300/100 = 3$.
+Тоңазытқыштың арты жылы болатыны осыдан. Кондиционер де сол машина, тек «ыстық жағы» көшеде.
+That is why the back of a refrigerator is warm. An air conditioner is the same machine with its hot side outdoors.
+Тоңазытқыш есігін ашып қойып бөлмені салқындата алмайсыз: бөлмеге $Q_1 > Q_2$ бөлінеді.
+Leaving the refrigerator open will not cool the room: it gives out $Q_1 > Q_2$.
+100+300=400; 300/100=3
+
+@10-2d-1
+Ауаға сыятын бу мөлшері температурамен тез өседі. Ауаны суытсаңыз, «ыдыс» кішірейіп, артық бу тамшыға айналады: шық нүктесі осы сәт.
+The amount of vapour air can hold grows quickly with temperature. Cool the air and the “container” shrinks until the extra vapour turns into drops: that is the dew point.
+Ауа $20$ °C ($p_0 = 2,33$ кПа), шық нүктесі $10$ °C ($1,23$ кПа). $φ$ қандай?
+Air at $20$ °C ($p_0 = 2.33$ kPa) has a dew point of $10$ °C ($1.23$ kPa). Find $φ$.
+$φ = {1,23}/{2,33}·100 "%" ≈ 53 "%"$.
+$φ = {1.23}/{2.33}·100 "%" ≈ 53 "%"$.
+Таңғы шық, тұман, суық бөтелкенің терлеуі, көзілдіріктің булануы — бәрі шық нүктесі.
+Morning dew, fog, a sweating cold bottle and misted glasses are all about the dew point.
+Тамшы пайда болған және жоғалған сәттердің орташасын алыңыз: біреуі сәл төмен, біреуі сәл жоғары шығады.
+Take the mean of the moments when dew appears and when it vanishes: one reads a little low, the other a little high.
+1.23/2.33*100=52.8
+
+@10-2d-2
+Беттегі молекулаларды тек ішке қарай тартады, сондықтан сұйық бетін барынша кішірейтуге тырысады. Тамшы шар тәрізді болуы осыдан.
+Molecules at the surface are pulled only inwards, so a liquid makes its surface as small as it can. That is why drops are round.
+$100$ тамшы судың көлемі $5$ мл, $d = 2,2$ мм. $σ$ қандай?
+$100$ drops of water have a volume of $5$ mL; $d = 2.2$ mm. Find $σ$.
+$σ = {1000·9,8·5·10^{-6}}/{100·3,14·0,0022} ≈ 0,071$ Н/м.
+$σ = {1000·9.8·5·10^{-6}}/{100·3.14·0.0022} ≈ 0.071$ N/m.
+Су қандалалары бетте жүреді, ал сабын $σ$-ны азайтып, судың матаға сіңуін жеңілдетеді.
+Water striders walk on the surface; soap lowers $σ$ and lets water soak into cloth.
+Тамшы түтіктен толық үзілмейді, бір бөлігі ұшында қалады. Дәл жұмыста түзету енгізіледі.
+A drop does not break off completely; a little stays on the tip. Precise work needs a correction.
+1000*9.8*5e-6/(100*pi*0.0022)=0.0709
+
+@10-2d-3
+Шыны суды өзіне тартады, су бетке өрмелеп, артындағы бағанды ертіп шығады. Көтерілу бағанның салмағы беттік керілуге тең болғанда тоқтайды.
+Glass attracts water, so the water climbs the wall and pulls the column after it. It stops when the weight of the column equals the pull of the surface.
+Су ($σ = 0,073$ Н/м) радиусы $0,5$ мм түтікте қанша көтеріледі?
+How high does water ($σ = 0.073$ N/m) rise in a tube of radius $0.5$ mm?
+$h = {2·0,073}/{1000·9,8·0,0005} ≈ 0,03$ м $= 3$ см.
+$h = {2·0.073}/{1000·9.8·0.0005} ≈ 0.03$ m $= 3$ cm.
+Сүлгі, қағаз майлық, топырақтағы ылғал, шам білтесі капиллярлықпен жұмыс істейді. Үй іргетасына су өткізбейтін қабат сондықтан салынады.
+Towels, napkins, soil and candle wicks work by capillarity. That is why a damp-proof layer is put into the foundations of a house.
+Түтік кір болса, су жұқпайды да, биіктік кем шығады.
+If the tube is dirty, water does not wet it and the height comes out too small.
+2*0.073/(1000*9.8*0.0005)*100=2.98
+
+@10-2d-4
+Кристалда барлық байланыс бірдей, сондықтан бәрі бір температурада үзіледі. Аморф денеде әлсіз және берік байланыстар аралас, олар кезекпен үзіліп, дене біртіндеп жұмсарады.
+In a crystal all bonds are alike and break at one temperature. In an amorphous body weak and strong bonds are mixed, so they give way one after another and the body softens gradually.
+$0,05$ кг кристалл балқу кезінде $10$ кДж алды. $λ$ қандай?
+A $0.05$ kg crystal takes in $10$ kJ while melting. Find $λ$.
+$λ = 10000/{0,05} = 200 000$ Дж/кг $= 200$ кДж/кг.
+$λ = 10000/{0.05} = 200 000$ J/kg $= 200$ kJ/kg.
+Шыны үрлеуші шыныға пішінді осы жұмсару аралығында береді, ал шоколадтың дұрыс кристалы оған жылтыр мен сықырлақтық береді.
+A glass blower shapes glass while it is soft, and the right crystals make chocolate shiny and crisp.
+Шыны мөлдір болғандықтан кристалл деп ойламаңыз: терезе шынысы — аморф дене.
+Do not take glass for a crystal because it is clear: window glass is amorphous.
+10000/0.05/1000=200
+
+@10-2d-5
+Қаныққан бу — толып тұрған зал сияқты: бір адам кірсе, бір адам шығады. Залды кішірейтсеңіз, артығы сыртқа, яғни сұйыққа кетеді, ал тығыздық сол күйі қалады.
+Saturated vapour is like a full hall: one goes in, one goes out. Make the hall smaller and the extra people leave, into the liquid, while the density stays the same.
+$25$ °C-та $p_0 = 3,17$ кПа. $1,6$ кПа бу $2$ л-де. Қай көлемде қанығады?
+At $25$ °C $p_0 = 3.17$ kPa. Vapour at $1.6$ kPa fills $2$ L. At what volume does it become saturated?
+$V = {1,6·2}/{3,17} ≈ 1$ л.
+$V = {1.6·2}/{3.17} ≈ 1$ L.
+Газ тұтандырғыштағы бутан — сұйық пен қаныққан будың тепе-теңдігі: сұйық таусылғанша қысым өзгермейді.
+The butane in a lighter is a liquid with its saturated vapour: the pressure stays the same until the liquid runs out.
+Бойль заңын қаныққан буға қолдануға болмайды: оның массасы өзгереді.
+Boyle’s law does not apply to saturated vapour, because its mass changes.
+1.6*2/3.17=1.01
+
+@10-3a-1
+Электр күші екі зарядтың көбейтіндісіне байланысты, сондықтан екеуінің рөлі тең. Диэлектрик молекулалары зарядтарды «қоршап», олардың әсерін бүркемелейді.
+The force depends on the product of the charges, so both play an equal part. In a dielectric the molecules crowd round the charges and screen them.
+$q_1 = q_2 = 40$ нКл, $r = 8$ см, керосин ($ε = 2$). Күш қандай?
+$q_1 = q_2 = 40$ nC, $r = 8$ cm, in kerosene ($ε = 2$). What is the force?
+$F = {9·10^9·(40·10^{-9})^2}/{2·0,08^2} ≈ 1,1$ мН.
+$F = {9·10^9·(40·10^{-9})^2}/{2·0.08^2} ≈ 1.1$ mN.
+Ас тұзы суда осы себепті ериді: су үшін $ε = 81$, иондар арасындағы тартылыс $81$ есе әлсірейді.
+This is why table salt dissolves: water has $ε = 81$ and the attraction between ions is $81$ times weaker.
+Заң нүктелік зарядтарға арналған: шарлар тым жақын болса, зарядтар бетке ығысып, күш ауытқиды.
+The law is for point charges: if the balls are too close, the charge shifts on their surfaces.
+9e9*(40e-9)**2/(2*0.08**2)*1000=1.125
+
+@10-3a-2
+Заряд кеңістікті өзгертеді, ал екінші заряд сол өзгерісті сезеді. Өріс — күшке қарағанда ыңғайлы ұғым, себебі оған сынақ заряды қажет емес.
+A charge changes the space around it and another charge feels the change. The field is handier than the force, because it does not need the test charge.
+$6$ нКл және $6$ нКл зарядтардың әрқайсысы нүктеден $0,3$ м, бағыттары $90°$. $E$ қандай?
+Two charges of $6$ nC are each $0.3$ m from a point, at right angles. Find $E$.
+$E_1 = {9·10^9·6·10^{-9}}/{0,09} = 600$ В/м, $E = 600√2 ≈ 850$ В/м.
+$E_1 = {9·10^9·6·10^{-9}}/{0.09} = 600$ V/m, so $E = 600√2 ≈ 850$ V/m.
+Сенсорлы экран саусақ өзгерткен электр өрісін сезеді, акулалар балықты оның әлсіз өрісінен табады.
+A touch screen senses the field changed by your finger, and sharks find fish by their weak fields.
+Екі бірдей зарядтың ортасында $E = 0$, бірақ бұл өріс жоқ деген сөз емес: потенциал нөл емес.
+Midway between equal charges $E = 0$, but the potential there is not zero.
+9e9*6e-9/0.09=600; 600*sqrt(2)=848
+
+@10-3a-3
+Потенциал — электр «биіктігі». Эквипотенциал сызықтар картадағы биіктік сызықтарындай: бойымен жүрсең жұмыс жоқ, олар жиі болса, өріс күшті.
+Potential is electric height. Equipotentials are like contour lines on a map: no work along them, and where they crowd the field is strong.
+$4$ нКл зарядтан $20$ см-де потенциал қандай?
+What is the potential $20$ cm from a charge of $4$ nC?
+$φ = {9·10^9·4·10^{-9}}/{0,2} = 180$ В.
+$φ = {9·10^9·4·10^{-9}}/{0.2} = 180$ V.
+ЭКГ жүрек тудырған потенциалдар айырмасын тері бетінен жазады. Сымда отырған құс аман, өйткені екі аяғының потенциалы бірдей.
+An ECG records potential differences made by the heart. A bird on a wire is safe because both its feet are at the same potential.
+Потенциал — скаляр: таңбасымен қосылады, бұрыштың қатысы жоқ.
+Potential is a scalar: add it with its sign, no angles are needed.
+9e9*4e-9/0.2=180
+
+@10-3a-4
+Ағынды «қанша сызық шығады» деп елестетуге болады. Заряд ішінде болса, оның барлық сызығы бетті тесіп өтеді, беттің пішіні қандай болса да.
+Think of the flux as the number of lines going out. If the charge is inside, all its lines pierce the surface, whatever its shape.
+Бет ішінде $+5$ және $-2$ нКл бар. Ағын қандай?
+A surface holds $+5$ and $-2$ nC. What is the flux?
+$Φ = {3·10^{-9}}/{8,85·10^{-12}} ≈ 339$ В·м.
+$Φ = {3·10^{-9}}/{8.85·10^{-12}} ≈ 339$ V·m.
+Осы теоремадан металл қорап ішінде өріс болмайтыны шығады: найзағай кезінде көлік іші қауіпсіз.
+The theorem explains why there is no field inside a metal box and why a car is safe in a thunderstorm.
+Ағын нөл болса, өріс нөл деген сөз емес: кірген сызық пен шыққан сызық тең болуы мүмкін.
+Zero flux does not mean zero field: as many lines may go in as come out.
+3e-9/8.85e-12=339
+
+@10-3a-5
+Өткізгіштегі электрондар өріс жоғалғанша жылжиды, сондықтан оның іші әрқашан «тыныш». Диэлектрикте электрон атомынан кете алмайды, тек сәл ығысады да, өрісті әлсіретеді.
+Electrons in a conductor keep moving until the field inside is gone. In a dielectric they cannot leave their atoms; they only shift a little and weaken the field.
+$E_0 = 12$ кВ/м, диэлектрик ішінде $3$ кВ/м. $ε$ қандай?
+$E_0 = 12$ kV/m and $3$ kV/m inside the dielectric. Find $ε$.
+$ε = 12/3 = 4$.
+$ε = 12/3 = 4$.
+Экрандалған кабель, микротолқынды пеш торы, лифттегі телефон байланысының жоғалуы — Фарадей торы.
+Shielded cables, the mesh in a microwave door and a lost phone signal in a lift are all Faraday cages.
+Өткізгіш ішінде өріс нөл болғанымен, потенциал нөл емес, барлық жерде бірдей.
+Inside a conductor the field is zero but the potential is not: it is the same everywhere.
+12/3=4
+
+@10-3b-1
+Конденсатор — зарядқа арналған ыдыс, ал сыйымдылық оның «түбінің ауданы». Пластиналар жақын болса, қарама-қарсы зарядтар бір-бірін ұстап, көбірек заряд сыяды.
+A capacitor is a vessel for charge and the capacitance is like the area of its bottom. When the plates are close, opposite charges hold each other and more of them fit in.
+$S = 0,02$ м², $d = 1$ мм, ауа. $C$ қандай?
+$S = 0.02$ m², $d = 1$ mm, in air. Find $C$.
+$C = {8,85·10^{-12}·0,02}/{10^{-3}} = 177$ пФ.
+$C = {8.85·10^{-12}·0.02}/{10^{-3}} = 177$ pF.
+Телефон микрофоны мен акселерометрі — пластинасы қозғалатын конденсаторлар.
+The microphone and the motion sensor in a phone are capacitors with a moving plate.
+Пластинаның бір бетінің ауданын ғана алыңыз, екеуін қоспаңыз.
+Use the area of one plate only; do not add the two.
+8.85e-12*0.02/1e-3*1e12=177
+
+@10-3b-2
+Параллель қосу пластиналар ауданын, тізбектей қосу аралықты үлкейткенмен бірдей. Сондықтан ереже резисторларға керісінше.
+Connecting in parallel is like making the plates larger; in series, like moving them apart. So the rules are the reverse of those for resistors.
+$6$ мкФ пен $3$ мкФ. Параллель және тізбектей $C$ қандай?
+$6$ μF and $3$ μF. What is $C$ in parallel and in series?
+Параллель $9$ мкФ, тізбектей $C = {6·3}/9 = 2$ мкФ.
+In parallel $9$ μF, in series $C = {6·3}/9 = 2$ μF.
+Жоғары кернеуге шыдату үшін конденсаторларды тізбектейді, көп энергия жинау үшін параллельдейді.
+Capacitors are put in series to stand a high voltage and in parallel to store more energy.
+Тізбектей қосқанда үлкен кернеу кіші конденсаторға түседі: дәл сол тесіліп кетуі мүмкін.
+In series the smaller capacitor gets the larger voltage, so it is the one that may break down.
+6*3/9=2
+
+@10-3b-3
+Су бағы толған сайын ағын баяулайтыны сияқты, кернеулер айырмасы азайған сайын ток кемиді. Өзгеріс жылдамдығы қалған айырмаға пропорционал — экспонента осыдан.
+As a tank fills up the flow slows down; in the same way the current falls as the difference of voltages gets smaller. The rate is proportional to what is left, hence the exponential.
+$R = 20$ кОм, $C = 100$ мкФ. $τ$ және разряд кезінде $4$ с-тан кейін $U$ неше есе кемиді?
+$R = 20$ kΩ, $C = 100$ μF. Find $τ$ and how many times $U$ falls after $4$ s of discharge.
+$τ = 2·10^4·10^{-4} = 2$ с, $4$ с $= 2τ$, $e^2 ≈ 7,4$ есе.
+$τ = 2·10^4·10^{-4} = 2$ s; $4$ s $= 2τ$, so $e^2 ≈ 7.4$ times.
+Кардиостимулятор, жыпылықтайтын бұрылу шамы, фото жарқылы уақытты $RC$ тізбегімен өлшейді.
+Pacemakers, flashing indicators and camera flashes keep time with an $RC$ circuit.
+Вольтметрдің де кедергісі бар: өте үлкен $R$ кезінде ол конденсаторды өзі разрядтайды.
+A voltmeter has a resistance too: with a very large $R$ it discharges the capacitor itself.
+2e4*1e-4=2; exp(2)=7.39
+
+@10-3b-4
+Алғашқы зарядты орналастыру оңай, ал кейінгісін бұрынғы зарядтар тебеді. Сондықтан энергия $qU$ емес, оның жартысы.
+The first charge is easy to place, but later ones are pushed away by those already there. So the energy is not $qU$ but half of it.
+$C = 0,1$ Ф, $U = 6$ В, ПӘК $40 "%"$. $0,2$ кг жүк қандай биіктікке көтеріледі?
+$C = 0.1$ F, $U = 6$ V, efficiency $40 "%"$. How high can it lift $0.2$ kg?
+$W = {0,1·36}/2 = 1,8$ Дж, $h = {0,4·1,8}/{0,2·9,8} ≈ 0,37$ м.
+$W = {0.1·36}/2 = 1.8$ J, so $h = {0.4·1.8}/{0.2·9.8} ≈ 0.37$ m.
+Дефибриллятор $200$–$300$ Дж энергияны бірнеше миллисекундта береді, аккумулятор мұндай жылдамдыққа жете алмайды.
+A defibrillator gives $200$–$300$ J in a few milliseconds, which no battery can do.
+Өшірілген аспап та қауіпті: конденсаторда заряд сақталып қалуы мүмкін.
+A device that is switched off can still be dangerous: its capacitors may be charged.
+0.1*36/2=1.8; 0.4*1.8/1.96=0.367
+
+@10-3c-1
+Графиктің көлбеулігі бір өлшеуден сенімдірек: кездейсоқ ауытқулар бір-бірін өтейді, ал аспаптың нөлі ығысқаны бірден көрінеді.
+The slope of a graph is safer than one reading: random deviations cancel out, and a shifted zero is seen at once.
+$2$ В-та $0,1$ А, $8$ В-та $0,4$ А. $R$ қандай?
+$0.1$ A at $2$ V and $0.4$ A at $8$ V. Find $R$.
+$R = {8 - 2}/{0,4 - 0,1} = 20$ Ом.
+$R = {8 - 2}/{0.4 - 0.1} = 20$ Ω.
+Мультиметр кедергіні осылай өлшейді: белгілі ток жіберіп, кернеуді оқиды.
+A multimeter measures resistance this way: it sends a known current and reads the voltage.
+$I(U)$ графигінде көлбеулік $R$ емес, $1/R$. Осьтерді тексеріңіз.
+On an $I(U)$ graph the slope is $1/R$, not $R$. Check the axes.
+6/0.3=20
+
+@10-3c-2
+Күрделі схеманы біртіндеп «жинаймыз»: параллель бөлікті бір резистормен алмастырамыз, содан кейін тізбек қарапайым болады. Соңынан кері қайтып, токтарды бөлеміз.
+We fold a complicated circuit step by step: replace the parallel part by one resistor and the rest is simple. Then we go back and share out the currents.
+$R_1 = 4$, $R_2 = 3$, $R_3 = 6$ Ом, $ℰ = 12$ В. $I$ мен $I_2$ қандай?
+$R_1 = 4$, $R_2 = 3$, $R_3 = 6$ Ω, $ℰ = 12$ V. Find $I$ and $I_2$.
+$R_{23} = 2$, $R = 6$ Ом, $I = 2$ А, $U_{23} = 4$ В, $I_2 = 4/3 ≈ 1,33$ А.
+$R_{23} = 2$ and $R = 6$ Ω, so $I = 2$ A, $U_{23} = 4$ V and $I_2 = 4/3 ≈ 1.33$ A.
+Пәтердегі сым кедергісі барлық аспаппен тізбектей: шаңсорғышты қосқанда шам сәл күңгірттенеді.
+The wires of a flat are in series with all its devices: the lamps dim slightly when a vacuum cleaner starts.
+Параллель тармақта токтың үлкені кіші кедергіден өтеді, керісінше емес.
+In parallel branches the larger current goes through the smaller resistance.
+12/6=2; 4/3=1.33
+
+@10-3c-3
+Нақты батарея — мінсіз көз бен оның ішіндегі шағын резистор. Ток артқан сайын осы резисторда көбірек кернеу «жоғалады».
+A real battery is an ideal source with a small resistor inside. The larger the current, the more voltage is lost in that resistor.
+$I = 0,5$ А-да $U = 1,3$ В, $I = 1$ А-да $1,1$ В. $ℰ$, $r$ қандай?
+$U = 1.3$ V at $0.5$ A and $1.1$ V at $1$ A. Find $ℰ$ and $r$.
+$r = {0,2}/{0,5} = 0,4$ Ом, $ℰ = 1,3 + 0,5·0,4 = 1,5$ В.
+$r = {0.2}/{0.5} = 0.4$ Ω, so $ℰ = 1.3 + 0.5·0.4 = 1.5$ V.
+Аязда аккумулятордың $r$-і өседі, сондықтан көлік от алмайды, вольтметр қалыпты кернеу көрсетсе де.
+In frost the $r$ of a car battery grows and the engine will not start, even though a voltmeter shows a normal voltage.
+Ескі батареяны жүктемесіз тексермеңіз: $I = 0$ кезінде ол да $1,5$ В көрсетеді.
+Do not test an old battery without a load: at $I = 0$ it still shows about $1.5$ V.
+0.2/0.5=0.4; 1.3+0.2=1.5
+
+@10-3c-4
+Меншікті кедергі — заттың «паспорты». Ұзындық, қалыңдық қандай болса да, ол материалды ажыратады.
+Resistivity is the passport of a substance: it identifies the material whatever the length and thickness.
+$d = 0,5$ мм, $L = 1$ м сым, $U = 1$ В, $I = 0,4$ А. $ρ$ қандай, қай металл?
+A wire of $d = 0.5$ mm, $L = 1$ m; $U = 1$ V, $I = 0.4$ A. Find $ρ$ and the metal.
+$R = 2,5$ Ом, $S = 0,196$ мм², $ρ = 0,49$ Ом·мм²/м — константан.
+$R = 2.5$ Ω, $S = 0.196$ mm², so $ρ = 0.49$ Ω·mm²/m: constantan.
+Топырақтың меншікті кедергісін өлшеп, геологтар жерасты суын, археологтар көмілген қабырғаларды табады.
+By measuring the resistivity of soil, geologists find water and archaeologists find buried walls.
+Диаметрді бірнеше жерден микрометрмен өлшеңіз: ол квадратталғандықтан қателікті екі еселейді.
+Measure the diameter in several places: it is squared, so its relative error counts twice.
+2.5*pi*0.25/4/1=0.49
+
+@10-3c-5
+Бірінші заң — зарядтың, екінші заң — энергияның сақталуы. Кез келген тізбек, тіпті миллиард транзисторлы чип те, осы екі ережемен есептеледі.
+The first law is conservation of charge, the second conservation of energy. Any circuit, even a chip with a billion transistors, is worked out with these two rules.
+Түйінге $0,3$ А мен $0,2$ А кіреді. $R_3 = 10$ Ом-дағы кернеу қандай?
+$0.3$ A and $0.2$ A flow into a junction. What is the voltage across $R_3 = 10$ Ω?
+$I_3 = 0,5$ А, $U_3 = 0,5·10 = 5$ В.
+$I_3 = 0.5$ A, so $U_3 = 0.5·10 = 5$ V.
+Энергетиктер бүкіл еліміздің электр желісіндегі ағындарды осы заңдармен бақылайды.
+Engineers follow the flows in the national power grid with these laws.
+Ток теріс шықса, қате іздемеңіз: ол тек таңдалған бағытқа қарсы жүр.
+A negative current is not a mistake: it simply flows against the direction you chose.
+0.3+0.2=0.5; 0.5*10=5
+
+@10-3c-6
+Электр өрісі электронды үдетеді, соқтығысу оны тежейді: энергия торға беріліп, сым қызады. Ток квадратталады, себебі электрон да көбейеді, әрқайсысы беретін энергия да артады.
+The field speeds electrons up and collisions slow them down, handing the energy to the lattice. The current is squared because there are more electrons and each gives up more energy.
+$I = 2$ А, $R = 6$ Ом, $5$ мин. $Q$ қандай?
+$I = 2$ A, $R = 6$ Ω, for $5$ min. Find $Q$.
+$Q = 4·6·300 = 7200$ Дж.
+$Q = 4·6·300 = 7200$ J.
+Нашар бекітілген контактіде $R$ үлкен, сондықтан розетка балқып, өрт шығуы мүмкін.
+A loose contact has a large $R$, so a socket can melt and start a fire.
+Тізбектей қосылғанда $Q ∼ R$, параллельде $Q ∼ 1/R$. Қай шама ортақ екенін алдымен анықтаңыз.
+In series $Q ∼ R$, in parallel $Q ∼ 1/R$. First decide which quantity is shared.
+4*6*300=7200
+
+@10-3d-1
+Сипаттама — элементтің «мінезі». Түзу сызық тұрақтылықты, иілу қызуды, ал бұрылыс бір жақты өткізуді көрсетеді.
+The curve is the character of an element: a straight line means steadiness, bending means heating and a sharp knee means one-way conduction.
+Шам $1$ В-та $0,1$ А, $6$ В-та $0,3$ А. Кедергісі қалай өзгерді?
+A lamp takes $0.1$ A at $1$ V and $0.3$ A at $6$ V. How does its resistance change?
+$10$ Ом-нан $6/{0,3} = 20$ Ом-ға, екі есе өсті.
+From $10$ Ω to $6/{0.3} = 20$ Ω: it doubles.
+Шамдар көбіне қосқан сәтте жанып кетеді: суық қылсым кедергісі аз, ток бірнеше есе үлкен.
+Lamps usually fail at switch-on, because a cold filament has a low resistance and takes several times the current.
+Диодты резисторсыз қоспаңыз: кернеу сәл артса, ток күрт өсіп, ол күйіп кетеді.
+Never connect a diode without a resistor: a slightly higher voltage makes the current soar and burns it out.
+1/0.1=10; 6/0.3=20
+
+@10-3d-2
+Электролиз атомдарды «санауға» мүмкіндік береді: таразы массаны, амперметр зарядты өлшейді, ал олардың қатынасы бір ионның зарядын береді.
+Electrolysis lets us count atoms: a balance measures the mass, an ammeter the charge, and their ratio gives the charge of one ion.
+$1$ А ток $30$ мин өтті. Қанша мыс бөлінеді? ($k = 0,329$ мг/Кл)
+A current of $1$ A flows for $30$ min. How much copper is deposited? ($k = 0.329$ mg/C)
+$m = 0,329·1·1800 ≈ 592$ мг $≈ 0,6$ г.
+$m = 0.329·1·1800 ≈ 592$ mg $≈ 0.6$ g.
+Алюминийді, таза мысты осылай алады, ал никельдеу мен алтын жалату бұйымды тоттан қорғайды.
+Aluminium and pure copper are made this way, and plating with nickel or gold protects things from rust.
+Электродты өлшер алдында жуып, құрғатыңыз: су тамшысы мыстан ауыр болуы мүмкін.
+Rinse and dry the electrode before weighing: a drop of water can weigh more than the copper.
+0.329*1800=592
+
+@10-3d-3
+Металда тасымалдаушы көп, кедергіні соқтығысулар анықтайды. Жартылай өткізгіште тасымалдаушы аз, жылу жаңаларын босатады — сондықтан екеуі температураға керісінше жауап береді.
+A metal has plenty of carriers and collisions decide the resistance. A semiconductor has few, and heat frees new ones, so the two respond to temperature in opposite ways.
+Термистор $300$ К-де $10$ кОм, $350$ К-де $1,6$ кОм. $B$ қандай?
+A thermistor has $10$ kΩ at $300$ K and $1.6$ kΩ at $350$ K. Find $B$.
+$B = {"ln" 6,25}/{1/300 - 1/350} = {1,833}/{4,76·10^{-4}} ≈ 3850$ К.
+$B = {"ln" 6.25}/{1/300 - 1/350} = {1.833}/{4.76·10^{-4}} ≈ 3850$ K.
+Электронды термометр, 3D-принтер, телефон аккумуляторының қорғанысы термистормен жұмыс істейді.
+Digital thermometers, 3D printers and phone batteries use thermistors.
+Өлшеу тогы үлкен болса, термистор өзі қызып, нәтиже бұрмаланады.
+If the measuring current is large, the thermistor heats itself and the result is wrong.
+log(6.25)/(1/300-1/350)=3849
+
+@10-3d-4
+Асқын өткізгіште электрондар жұптасып, тордың кедергісіз қозғалады. Бір рет жіберілген ток сақинада жылдар бойы сөнбей айналады.
+In a superconductor electrons pair up and move without being scattered. A current started once in a ring keeps going for years.
+Платина $0$ °C-та $100$ Ом, $α = 0,0039$ 1/°C. $100$ °C-та қандай?
+Platinum has $100$ Ω at $0$ °C, $α = 0.0039$ 1/°C. What is it at $100$ °C?
+$R = 100·(1 + 0,39) = 139$ Ом. Осылай платина термометрі жұмыс істейді.
+$R = 100·(1 + 0.39) = 139$ Ω. This is how a platinum thermometer works.
+МРТ аппараты мен маглев пойызының магниттері асқын өткізгіш, оларды сұйық гелий салқындатады.
+The magnets of MRI scanners and some maglev trains are superconducting and cooled with liquid helium.
+Асқын өткізгіштік «өте аз кедергі» емес, дәл нөл, әрі ол магнит өрісін ішінен ығыстырады.
+Superconductivity is not a very small resistance but exactly zero, and it also pushes out the magnetic field.
+100*(1+0.0039*100)=139
+
+@10-3d-5
+p–n ауысу — электр «клапаны». Сыртқы кернеу тосқауылды төмендетсе, тасымалдаушылар ағады, көтерсе, жол жабылады.
+A p–n junction is an electric valve. A voltage that lowers the barrier lets the carriers flow; one that raises it shuts the way.
+Диод $0,7$ В-та жұмыс істейді, көз $5$ В, ток $20$ мА. Қандай резистор керек?
+A diode works at $0.7$ V from a $5$ V source at $20$ mA. What resistor is needed?
+$R = {5 - 0,7}/{0,02} = 215$ Ом.
+$R = {5 - 0.7}/{0.02} = 215$ Ω.
+Күн батареясы мен жарықдиод — бір құрылғының екі режимі: бірі жарықтан ток, екіншісі токтан жарық алады.
+A solar cell and an LED are one device used two ways: light into current and current into light.
+Кремний мен германийдің ашылу кернеуі әртүрлі: $≈ 0,6$ В және $≈ 0,3$ В.
+Silicon and germanium open at different voltages: about $0.6$ V and $0.3$ V.
+4.3/0.02=215
+
+@10-3d-6
+Транзистор — кішкентай күшпен басқарылатын кран: базаға әлсіз ток берсеңіз, коллекторда үлкен ток ашылады. Энергия базадан емес, батареядан келеді.
+A transistor is a tap turned by a small force: a weak base current opens a large collector current. The energy comes from the battery, not from the base.
+$β = 100$, $I_B = 0,2$ мА. $I_C$ қандай?
+$β = 100$ and $I_B = 0.2$ mA. Find $I_C$.
+$I_C = 100·0,2 = 20$ мА.
+$I_C = 100·0.2 = 20$ mA.
+Телефон процессорында ондаған миллиард транзистор бар, әрқайсысы секундына миллиардтаған рет ашылып-жабылады.
+A phone processor has tens of billions of transistors, each switching billions of times a second.
+Қанығуда $I_C = βI_B$ орындалмайды: токты жүктеме шектейді.
+In saturation $I_C = βI_B$ no longer holds: the load limits the current.
+100*0.2=20
+
+@10-3d-7
+Ток үшін екі шарт керек: еркін заряд және өріс. Вакуумда зарядты қызған катод береді, газда оны сыртқы әсер немесе жылдам электрондардың өзі тудырады.
+A current needs free charges and a field. In a vacuum a hot cathode supplies the charges; in a gas they come from outside or are made by fast electrons themselves.
+Вакуумдық диодта $U$ $4$ есе артты. Ток неше есе өседі?
+The voltage of a vacuum diode grows $4$ times. How much does the current grow?
+$4^{3/2} = 8$ есе (қанығуға дейін).
+$4^{3/2} = 8$ times (before saturation).
+Найзағай, неон жарнама, плазмалық кескіш, дәнекерлеу доғасы — газдағы разрядтар.
+Lightning, neon signs, plasma cutters and welding arcs are discharges in gases.
+Газ разрядында Ом заңы жоқ: ток артқанда кернеу тіпті төмендеуі мүмкін.
+Ohm’s law does not hold in a discharge: the voltage may even fall as the current grows.
+4**1.5=8
+
+@10-4a-1
+Тілше екі өрістің «дауласуын» көрсетеді: бұрыш қайсысы күшті екенін айтады. $45°$-та олар тең, сондықтан белгілі өріспен белгісізді салыстыра аламыз.
+The needle shows a contest of two fields: the angle tells which is stronger. At $45°$ they are equal, so we can compare the unknown field with a known one.
+$N = 20$, $I = 0,16$ А, $R = 0,1$ м. Орам ортасындағы $B$ қандай?
+$N = 20$, $I = 0.16$ A, $R = 0.1$ m. What is $B$ at the centre of the coil?
+$B = {4π·10^{-7}·20·0,16}/{0,2} ≈ 20$ мкТл — Жер өрісінің көлденең бөлігімен шамалас.
+$B = {4π·10^{-7}·20·0.16}/{0.2} ≈ 20$ μT, about the horizontal field of the Earth.
+Геофизиктер осы өлшеулермен темір кенін іздейді. Темір ғимаратта компас қате көрсетеді.
+Geophysicists look for iron ore with such measurements. In a steel building a compass goes wrong.
+Маңайдағы телефон мен темір заттарды алып тастаңыз: олар бірнеше градусқа бұрады.
+Take phones and iron things away: they can turn the needle by several degrees.
+4e-7*pi*20*0.16/0.2*1e6=20.1
+
+@10-4a-2
+Ампер күші — қозғалыстағы барлық электронға түсетін Лоренц күштерінің қосындысы. Таразы магниттің салмағы «өзгергендей» етіп көрсетеді, себебі сым оны кері итереді.
+The Ampère force is the sum of the Lorentz forces on all the moving electrons. The balance shows a change as if the magnet had a different weight, because the wire pushes back.
+$I = 3$ А, $L = 5$ см, $Δm = 1,5$ г. $B$ қандай?
+$I = 3$ A, $L = 5$ cm, $Δm = 1.5$ g. Find $B$.
+$B = {0,0015·9,8}/{3·0,05} ≈ 0,098$ Тл.
+$B = {0.0015·9.8}/{3·0.05} ≈ 0.098$ T.
+Дыбыс зорайтқыш мембранасын осы күш тербетеді, рельсотрон снарядты осылай үдетеді.
+This force shakes the cone of a loudspeaker and drives a railgun.
+Сым өріске параллель болса, күш нөлге тең: $"sin" 0° = 0$.
+If the wire is parallel to the field there is no force: $"sin" 0° = 0$.
+0.0015*9.8/(3*0.05)=0.098
+
+@10-4a-3
+Магнит өрісі қашықтықпен өте тез әлсірейді, өйткені екі полюстің әсері алыстан бірін-бірі жояды. Алыста $B ∼ 1/{z^3}$.
+The field of a magnet falls off very quickly, because from afar its two poles nearly cancel. Far away $B ∼ 1/{z^3}$.
+$B_r = 1,2$ Тл, $L = 20$ мм, $R = 10$ мм. Полюс бетіндегі $B_0$ қандай?
+$B_r = 1.2$ T, $L = 20$ mm, $R = 10$ mm. Find $B_0$ at the pole face.
+$B_0 = 0,6·{20/{√{100 + 400}}}$ $= 0,6·0,894 ≈ 0,54$ Тл.
+$B_0 = 0.6·{20/{√{100 + 400}}}$ $= 0.6·0.894 ≈ 0.54$ T.
+Телефондағы компас, велосипед жылдамдық өлшегіші, қақпақты ноутбуктің ұйқы режимі Холл датчигін қолданады.
+The compass in a phone, a bicycle speedometer and the lid sensor of a laptop use the Hall effect.
+Датчикті өріске перпендикуляр ұстаңыз: көлбеу болса, тек проекциясын көрсетеді.
+Hold the probe at right angles to the field: if it is tilted, it shows only a component.
+0.6*20/sqrt(500)=0.537
+
+@10-4a-4
+Соленоид — көптеген сақина токтың қосындысы: ішінде өрістер қосылады, сыртында бірін-бірі жояды. Сондықтан іші біртекті, сырты әлсіз.
+A solenoid is a stack of ring currents: inside their fields add up, outside they cancel. So the field is uniform inside and weak outside.
+Түзу сымда $I = 10$ А, $r = 5$ см. $B$ қандай?
+A straight wire carries $I = 10$ A; $r = 5$ cm. Find $B$.
+$B = {4π·10^{-7}·10}/{2π·0,05} = 40$ мкТл — Жер өрісімен шамалас.
+$B = {4π·10^{-7}·10}/{2π·0.05} = 40$ μT, about as strong as the Earth’s field.
+Эрстед 1820 жылы дәл осыны байқады: ток қосылғанда компас бұрылды да, электр мен магнетизм біріктірілді.
+This is what Oersted saw in 1820: a compass turned when the current was switched on, and electricity and magnetism became one.
+$n$ — орамдар саны емес, бір метрдегі саны: катушканы созса, өріс әлсірейді.
+$n$ is the number of turns per metre: stretch the coil and the field gets weaker.
+4e-7*pi*10/(2*pi*0.05)*1e6=40
+
+@10-4a-5
+Магнит күші әрқашан жылдамдыққа перпендикуляр, сондықтан ол жұмыс істемейді: бөлшекті бұрады, бірақ жылдамдатпайды.
+The magnetic force is always at right angles to the velocity, so it does no work: it turns the particle but never speeds it up.
+$U = 200$ В-та үдетілген электрон, $B = 1$ мТл. $r$ қандай?
+An electron accelerated by $200$ V is in a field of $1$ mT. Find $r$.
+$v = √{{2·1,6·10^{-19}·200}/{9,1·10^{-31}}} = 8,4·10^6$ м/с, $r ≈ 4,8$ см.
+$v = √{{2·1.6·10^{-19}·200}/{9.1·10^{-31}}} = 8.4·10^6$ m/s, so $r ≈ 4.8$ cm.
+Жердің магнит өрісі күн желін полюстерге бұрып, шұғыла тудырады.
+The Earth’s field steers the solar wind towards the poles and lights the aurora.
+Сол қол ережесі оң зарядқа арналған. Электрон үшін бағытты кері алыңыз.
+The left-hand rule is for a positive charge. Reverse the direction for an electron.
+9.1e-31*8.386e6/(1.6e-19*1e-3)*100=4.77
+
+@10-4a-6
+Масс-спектрограф иондарды массасы бойынша «сұрыптайды»: ауыр ион кеңірек бұрылады. Циклотрон сол принципті үдету үшін қолданады: әр айналымда шағын итеру.
+A mass spectrograph sorts ions by mass: a heavier ion turns more widely. A cyclotron uses the same idea to accelerate: a small push on every turn.
+Протон, $B = 1$ Тл. Циклотрон жиілігі қандай?
+For a proton in $B = 1$ T, what is the cyclotron frequency?
+$f = {1,6·10^{-19}·1}/{2π·1,67·10^{-27}} ≈ 15$ МГц.
+$f = {1.6·10^{-19}·1}/{2π·1.67·10^{-27}} ≈ 15$ MHz.
+Алматыдағы Ядролық физика институтының циклотроны медициналық изотоптар шығарады. Масс-спектрометр допинг пен дәрі қалдығын табады.
+The cyclotron of the Institute of Nuclear Physics in Almaty makes medical isotopes. Mass spectrometers detect doping and traces of drugs.
+Плёнкадағы қашықтық радиус емес, диаметр: $x = 2r$.
+The distance on the plate is the diameter, not the radius: $x = 2r$.
+1.6e-19/(2*pi*1.67e-27)/1e6=15.2
+
+@10-4a-7
+Барлық зат магнит өрісіне жауап береді, тек көбінікі өте әлсіз. Диамагнетик өрістен ығысады, парамагнетик сәл тартылады, ферромагнетикте атомдар топтасып, әсер мыңдаған есе күшейеді.
+Every substance responds to a magnetic field, but mostly very weakly. Diamagnets are pushed out, paramagnets drawn in a little, and in ferromagnets the atoms act together, thousands of times stronger.
+Платина, $A = 1$ см², $B = 0,5$ Тл, $χ = 2,6·10^{-4}$. $Δm$ қандай?
+Platinum, $A = 1$ cm², $B = 0.5$ T, $χ = 2.6·10^{-4}$. Find $Δm$.
+$Δm = {2,6·10^{-4}·10^{-4}·0,25}/{2·4π·10^{-7}·9,8} ≈ 0,26$ г.
+$Δm = {2.6·10^{-4}·10^{-4}·0.25}/{2·4π·10^{-7}·9.8} ≈ 0.26$ g.
+Күшті өрісте су диамагнетик болғандықтан бақаны ауада ұстап тұруға болады; графит кәдімгі магнит үстінде қалықтайды.
+Water is diamagnetic, so a very strong field can even levitate a frog, and graphite floats over ordinary magnets.
+«Магнитке тартылмаса, магниттік қасиеті жоқ» деу қате: ол тек әлсіз.
+“It does not stick to a magnet, so it has no magnetic properties” is wrong: they are just weak.
+2.6e-4*1e-4*0.25/(2*4e-7*pi*9.8)*1000=0.264
+
+@10-4b-1
+Табиғат тұрақты өріске «бейжай», тек өзгеріске жауап береді. Ағынды үш жолмен өзгертуге болады: $B$, $S$ немесе бұрышты.
+A circuit ignores a constant field and answers only to change. The flux can be changed in three ways: through $B$, $S$ or the angle.
+$N = 500$, $S = 4$ см², $B$ $0,2$ с-та $0,1$ Тл-ға өзгерді. ЭҚК қандай?
+$N = 500$, $S = 4$ cm²; $B$ changes by $0.1$ T in $0.2$ s. What is the EMF?
+$ε = 500·{0,1·4·10^{-4}}/{0,2} = 0,1$ В.
+$ε = 500·{0.1·4·10^{-4}}/{0.2} = 0.1$ V.
+Төлем картасындағы чип батареясыз жұмыс істейді: терминалдың айнымалы өрісі оны индукциямен қоректендіреді.
+The chip in a bank card has no battery: the alternating field of the terminal powers it by induction.
+Үлкен ағын емес, жылдам өзгеріс маңызды: ағын максимум болғанда ЭҚК нөл болуы мүмкін.
+It is the rate of change that counts, not the flux: when the flux is greatest the EMF can be zero.
+500*0.1*4e-4/0.2=0.1
+
+@10-4b-2
+Ленц ережесі — энергияның сақталуы. Егер индукциялық ток қозғалысты күшейтсе, магнит өздігінен үдеп, энергия жоқтан пайда болар еді.
+Lenz’s rule is conservation of energy. If the induced current helped the motion, the magnet would speed up by itself and energy would come from nothing.
+$20$ г магнит $1$ м мыс түтікті $5$ с-та өтті. $v$ мен $k$ қандай?
+A $20$ g magnet takes $5$ s to fall through a $1$ m copper tube. Find $v$ and $k$.
+$v = 0,2$ м/с, $k = {0,02·9,8}/{0,2} = 0,98$ Н·с/м.
+$v = 0.2$ m/s, so $k = {0.02·9.8}/{0.2} = 0.98$ N·s/m.
+Жылдам пойыздар мен аттракциондар құйынды токпен тежейді: тозатын қалып жоқ.
+Fast trains and roller coasters brake with eddy currents, with no pads to wear out.
+Кесілген сақинада ЭҚК бар, бірақ ток жоқ, сондықтан ол магнитке қарсы тұрмайды.
+A ring with a gap has an EMF but no current, so it does not resist the magnet.
+0.02*9.8/0.2=0.98
+
+@10-4b-3
+Индуктивтілік — токтың «инерциясы». Ауыр маховикті бірден айналдыра да, тоқтата да алмайсыз; катушкадағы ток та солай.
+Inductance is the inertia of current. You cannot start or stop a heavy flywheel at once, and the same is true of the current in a coil.
+$L = 0,5$ Гн, $I = 2$ А, тізбек $0,01$ с-та ажыратылды. ЭҚК мен энергия қандай?
+$L = 0.5$ H, $I = 2$ A, and the circuit is opened in $0.01$ s. Find the EMF and the energy.
+$ε = 0,5·{2/{0,01}} = 100$ В, $W = {0,5·4}/2 = 1$ Дж.
+$ε = 0.5·{2/{0.01}} = 100$ V, and $W = {0.5·4}/2 = 1$ J.
+Көліктің от алдыру катушкасы $12$ В-тан $20 000$ В ұшқын алады, ажыратқыштағы ұшқын да осыдан.
+A car’s ignition coil makes a $20 000$ V spark from $12$ V; the spark in a switch has the same cause.
+Катушка токты «тоқтатпайды», тек өзгерісін кешіктіреді: орныққаннан кейін ол жай сым.
+A coil does not stop a current, it only delays the change: once steady, it is just a wire.
+0.5*2/0.01=100; 0.5*4/2=1
+
+@10-4b-4
+Генератор мен қозғалтқыш — бір машина. Білікті айналдырсаңыз, ток аласыз, ток берсеңіз, айналу аласыз.
+A generator and a motor are the same machine. Turn the shaft and you get current; supply current and you get rotation.
+$N = 100$, $B = 0,2$ Тл, $S = 0,01$ м², $5$ айн/с. Ең үлкен ЭҚК қандай?
+$N = 100$, $B = 0.2$ T, $S = 0.01$ m², $5$ turns per second. What is the greatest EMF?
+$ε = 100·0,2·0,01·2π·5 ≈ 6,3$ В.
+$ε = 100·0.2·0.01·2π·5 ≈ 6.3$ V.
+Электромобиль тежегенде қозғалтқышы генераторға айналып, батареяны зарядтайды.
+When an electric car brakes, its motor becomes a generator and charges the battery.
+ЭҚК ең үлкен болатын сәт — орам жазықтығы өріске параллель кез, ағын нөл болғанда.
+The EMF is greatest when the plane of the coil is parallel to the field, exactly when the flux is zero.
+100*0.2*0.01*2*pi*5=6.28
+
+@10-4b-5
+Трансформатор қозғалатын бөліксіз жұмыс істейді: айнымалы ағынның өзі «қозғалыс». Сондықтан тұрақты токта ол пайдасыз.
+A transformer has no moving parts: the alternating flux does the moving. That is why it is useless for direct current.
+$N_1 = 1000$, $N_2 = 50$, $U_1 = 220$ В. $U_2$ қандай?
+$N_1 = 1000$, $N_2 = 50$, $U_1 = 220$ V. Find $U_2$.
+$U_2 = 220·{50/1000} = 11$ В.
+$U_2 = 220·{50/1000} = 11$ V.
+Екібастұздан тараған $1150$ кВ желі — әлемдегі ең жоғары кернеуге жобаланған желілердің бірі.
+The line from Ekibastuz was designed for $1150$ kV, one of the highest voltages in the world.
+Кернеуді арттырған трансформатор энергияны арттырмайды: ток сонша есе азаяды.
+Raising the voltage does not raise the energy: the current falls by the same factor.
+220*50/1000=11
+
+@10-2a-1
+Молекулалар арасындағы күш серіппеге ұқсайды: созсаңыз тартады, қыссаңыз итереді. Қатты дененің пішінін сақтауы да, сығуға қарсыласуы да осыдан.
+The force between molecules is like a spring: pull them apart and they attract, squeeze them and they repel. That is why a solid keeps its shape and resists squeezing.
+Аргон: $σ = 0,34$ нм. Тепе-теңдік қашықтығы қандай?
+For argon $σ = 0.34$ nm. What is the equilibrium distance?
+$r_0 = 1,12·0,34 ≈ 0,38$ нм.
+$r_0 = 1.12·0.34 ≈ 0.38$ nm.
+Геккон шыны қабырғамен жүреді: табанындағы миллиондаған түкше молекулалық тартылыспен жабысады. Желім де осылай ұстайды.
+A gecko walks on glass because millions of tiny hairs on its feet stick by molecular attraction. Glue works the same way.
+Екі сынық шыныны қосып жабыстыра алмайсыз: беттері кедір-бұдыр, молекулалар $1$ нм-ге жақындай алмайды.
+You cannot join two pieces of broken glass by pressing: the surfaces are rough and the molecules never come within $1$ nm.
+2**(1/6)*0.34=0.3816
+
+@10-2a-2
+Қаладағы адамдардың бойы сияқты, молекулалар жылдамдығы да әртүрлі, бірақ үлестірімі тұрақты. Температура көтерілсе, қисық оңға жылжып, аласарады.
+Like the heights of people in a town, molecular speeds differ but their distribution is steady. As the temperature rises, the curve moves right and gets lower.
+Оттегі ($M = 0,032$ кг/моль), $300$ К. $v_"ық"$ қандай?
+Oxygen ($M = 0.032$ kg/mol) at $300$ K. What is $v_p$?
+$v = √{{2·8,31·300}/{0,032}} ≈ 395$ м/с.
+$v = √{{2·8.31·300}/{0.032}} ≈ 395$ m/s.
+Үлестірімнің «құйрығындағы» ең жылдам молекулалар реакцияларды бастайды және Жерден гелийдің ғарышқа ұшып кетуіне себеп болады.
+The fastest molecules in the tail start chemical reactions, and they let helium escape from the Earth into space.
+Графиктің ең биік нүктесі орташа жылдамдық емес, ең ықтимал жылдамдық. Орташасы сәл оң жақта.
+The top of the curve is the most probable speed, not the mean. The mean lies a little to the right.
+sqrt(2*8.31*300/0.032)=394.7
+
+@10-2a-3
+Бұл теңдеу екі дүниені жалғайды: көрінбейтін молекулалардың қозғалысы мен манометр көрсеткен қысым. Қысым — секундына триллиондаған соққының орташа нәтижесі.
+This equation joins two worlds: the motion of unseen molecules and the pressure on a gauge. Pressure is the average of countless blows each second.
+$n = 2,5·10^{25}$ м⁻³, $T = 293$ К. $p$ қандай?
+$n = 2.5·10^{25}$ m⁻³ and $T = 293$ K. Find $p$.
+$p = 2,5·10^{25}·1,38·10^{-23}·293 ≈ 101$ кПа — атмосфералық қысым.
+$p = 2.5·10^{25}·1.38·10^{-23}·293 ≈ 101$ kPa, atmospheric pressure.
+Осы теңдеумен вакуум сапасын бағалайды: ең жақсы вакуумда да әр см³-де мыңдаған молекула қалады.
+It is used to judge a vacuum: even in the best one thousands of molecules remain in every cm³.
+$‹v^2›$ пен $‹v›^2$ тең емес: алдымен квадраттап, содан кейін орташасын аласыз.
+$‹v^2›$ is not $‹v›^2$: square first, then take the mean.
+2.5e25*1.38e-23*293/1000=101
+
+@10-2a-4
+Атомның ұшу уақытын секундомермен өлшеу мүмкін емес. Штерн оны айналу бұрышына айналдырды: цилиндр сағат тілінің рөлін атқарады.
+No stopwatch can time a flying atom. Stern turned the time into an angle: the turning cylinder acts as the hand of a clock.
+$R = 8$ см, $r = 1$ см, $n = 40$ айн/с, $s = 2,2$ мм. $v$ қандай?
+$R = 8$ cm, $r = 1$ cm, $n = 40$ turns/s, $s = 2.2$ mm. Find $v$.
+$v = {2·3,14·40·0,08·0,07}/{0,0022} ≈ 640$ м/с.
+$v = {2·3.14·40·0.08·0.07}/{0.0022} ≈ 640$ m/s.
+Дәл осындай атом шоқтарымен бүгін микросхемаларға жұқа қабаттар салынады.
+Beams of atoms like this are used today to lay thin films on microchips.
+Ішінде вакуум болмаса, атомдар ауа молекулаларымен соқтығысып, жолақ пайда болмайды.
+Without a vacuum the atoms would hit air molecules and no strip would form.
+2*pi*40*0.08*0.07/0.0022=640

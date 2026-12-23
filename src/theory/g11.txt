@@ -1,0 +1,675 @@
+@11-1a-1
+Гармоникалық тербеліс — шеңбер бойымен бірқалыпты қозғалыстың «көлеңкесі». Сондықтан формулада $"cos"$ пен $2π$ пайда болады.
+A harmonic oscillation is the shadow of steady motion on a circle. That is where the $"cos"$ and the $2π$ come from.
+$m = 0,2$ кг, $k = 20$ Н/м, $A = 5$ см. $T$ мен $v_"max"$ қандай?
+$m = 0.2$ kg, $k = 20$ N/m, $A = 5$ cm. Find $T$ and $v_"max"$.
+$ω = √{20/{0,2}} = 10$ рад/с, $T = 0,63$ с, $v_"max" = 0,5$ м/с.
+$ω = √{20/{0.2}} = 10$ rad/s, so $T = 0.63$ s and $v_"max" = 0.5$ m/s.
+Кварц сағатында жүктің рөлін кристалдың өзі атқарады: ол секундына $32 768$ рет тербеледі.
+In a quartz watch the crystal itself is the oscillator: it vibrates $32 768$ times a second.
+Жылдамдық тепе-теңдікте ең үлкен, үдеу шеткі нүктеде ең үлкен: оларды шатастырмаңыз.
+The speed is greatest at the middle, the acceleration at the ends. Do not mix them up.
+2*pi/10=0.628; 0.05*10=0.5
+
+@11-1a-2
+Түтік — ауадан жасалған «ішек». Оған белгілі бір ұзындықтағы толқын ғана сыяды, сол сәтте дыбыс күшейеді. Сызғышпен өлшеп, өте жылдам нәрсенің жылдамдығын табамыз.
+The tube is a string made of air. Only waves of certain lengths fit, and then the sound gets loud. With a mere ruler we find the speed of something very fast.
+$f = 500$ Гц, резонанс $16$ см және $50,3$ см-де. $v$ қандай?
+At $f = 500$ Hz there are resonances at $16$ cm and $50.3$ cm. Find $v$.
+$v = 2·500·0,343 = 343$ м/с.
+$v = 2·500·0.343 = 343$ m/s.
+Сыбызғы, орган, саз сырнай осы заңмен үн шығарады: тесікті ашсаңыз, баған қысқарып, дыбыс жоғарылайды.
+Flutes and organ pipes make their notes this way: open a hole and the air column gets shorter and the note higher.
+Бірінші резонансты $λ/4$-ке тең деп алмаңыз: түтік ұшындағы түзету бірнеше миллиметр қосады. Екі резонанстың айырмасын қолданыңыз.
+Do not take the first resonance as exactly $λ/4$: the end correction adds some millimetres. Use the difference of two resonances.
+2*500*0.343=343
+
+@11-1a-3
+Әр тербелісте энергияның бірдей үлесі жоғалады, бірдей мөлшері емес. Сондықтан өшу экспонентамен жүреді: алдымен тез, кейін баяу.
+Each swing loses the same share of energy, not the same amount. That is why the fall is exponential: fast at first, then slow.
+Амплитуда $20$ с-та $8$ см-ден $4$ см-ге кеміді. $β$ қандай? ($"ln" 2 = 0,693$)
+The amplitude drops from $8$ to $4$ cm in $20$ s. Find $β$. ($"ln" 2 = 0.693$)
+$β = {0,693}/20 ≈ 0,035$ с⁻¹.
+$β = {0.693}/20 ≈ 0.035$ s⁻¹.
+Көлік амортизаторы тербелісті бір-екі рет шайқалғанда өшіруі керек. Тексеру оңай: капотты басып, жіберіңіз.
+Car shock absorbers should kill the bouncing in one or two swings. Press the bonnet down and let go to test them.
+Өшу периодты айтарлықтай өзгертпейді: амплитуда кеміді екен деп маятник «тездемейді».
+Damping hardly changes the period: a pendulum does not get quicker as its swings get smaller.
+log(2)/20=0.0347
+
+@11-1a-4
+Тұрғын толқын энергияны алға тасымайды, оны түйіндер арасында «қамап» ұстайды. Тек шеттері түйін болатын толқындар ғана өмір сүреді — ішектің дискретті үндері осыдан.
+A standing wave does not carry energy along; it keeps it trapped between the nodes. Only waves with nodes at both ends survive, so a string has separate notes.
+$L = 1,2$ м, $v = 24$ м/с. $n = 3$ үшін жиілік қандай?
+$L = 1.2$ m, $v = 24$ m/s. What is the frequency for $n = 3$?
+$f_3 = 3·{24/{2,4}} = 30$ Гц.
+$f_3 = 3·{24/{2.4}} = 30$ Hz.
+Домбырада пернені басқанда $L$ қысқарады, құлағын бұрағанда $F$ артады: екеуі де үнді көтереді.
+On a dombra pressing a fret shortens $L$ and turning a peg raises $F$: both make the note higher.
+Көрші түйіндер аралығы — жарты толқын, толық толқын емес.
+Neighbouring nodes are half a wavelength apart, not a whole one.
+3*24/2.4=30
+
+@11-1a-5
+Екі тербелістің нәтижесі тек амплитудаға емес, олардың «келісімділігіне» байланысты. Фаза сәйкес болса, бір-біріне көмектеседі, қарсы болса, жояды.
+The result of two oscillations depends on their agreement as well as on their size. In step they help each other, out of step they cancel.
+$f_1 = 440$ Гц, $f_2 = 443$ Гц. Соғу жиілігі мен периоды қандай?
+$f_1 = 440$ Hz and $f_2 = 443$ Hz. What are the beat frequency and period?
+$f_"с" = 3$ Гц, $T = 1/3 ≈ 0,33$ с.
+$f_b = 3$ Hz, so $T = 1/3 ≈ 0.33$ s.
+Күйші домбыраны соғу арқылы күйге келтіреді: «дірілдеу» жоғалса, ішектер үндес. Шуды басатын құлаққап қарсы фазалы дыбыс береді.
+Musicians tune by beats: when the wavering stops, the strings agree. Noise-cancelling headphones play the sound in opposite phase.
+Соғу кезінде жаңа төмен дыбыс емес, бір дыбыстың қаттылығының толқуы естіледі.
+In beats you do not hear a new low note but one note getting louder and softer.
+443-440=3; 1/3=0.333
+
+@11-1a-6
+Көз өз толқынын «қуып» келеді, сондықтан алдындағы жоталар жиілейді. Толқын жылдамдығы өзгермейді, өзгеретіні — толқын ұзындығы.
+The source chases its own waves, so the crests ahead crowd together. The speed of the waves does not change; the wavelength does.
+$f_0 = 1000$ Гц, көз $34$ м/с-пен жақындайды, $v = 340$ м/с. $f$ қандай?
+$f_0 = 1000$ Hz; the source approaches at $34$ m/s, $v = 340$ m/s. Find $f$.
+$f = 1000·{340/306} ≈ 1111$ Гц.
+$f = 1000·{340/306} ≈ 1111$ Hz.
+Доплер эффектісімен қан ағысы, дауыл ішіндегі жел, жұлдыз айналасындағы планета анықталады.
+The Doppler effect measures blood flow, wind in a storm and planets around other stars.
+Жақындағанда үн біртіндеп жоғарылай бермейді: тұрақты жылдамдықта ол бірқалыпты жоғары, қасыңыздан өткенде ғана төмендейді.
+The note does not keep rising as the source comes nearer: at a steady speed it stays high and drops only as the source passes.
+1000*340/306=1111
+
+@11-1b-1
+Контурда екі «қарсылас» бар: катушка токты кешіктіреді, конденсатор алға жылжытады. Резонансты жиілікте олар дәл теңесіп, тізбекте тек $R$ қалғандай болады.
+The circuit has two rivals: the coil makes the current lag, the capacitor makes it lead. At resonance they balance exactly and only $R$ seems to be left.
+$L = 0,1$ Гн, $C = 10$ мкФ, $R = 20$ Ом. $f_0$ мен $Q$ қандай?
+$L = 0.1$ H, $C = 10$ μF, $R = 20$ Ω. Find $f_0$ and $Q$.
+$f_0 = 1/{2π√{10^{-6}}} ≈ 159$ Гц, $Q = {1/20}·√{{0,1}/{10^{-5}}} = 5$.
+$f_0 = 1/{2π√{10^{-6}}} ≈ 159$ Hz, so $Q = {1/20}·√{{0.1}/{10^{-5}}} = 5$.
+Радио, сымсыз зарядтау, металл іздегіш, МРТ сигналды резонанспен бөліп алады.
+Radios, wireless chargers, metal detectors and MRI all pick out a signal by resonance.
+Резонанста конденсатордағы кернеу генератордікінен бірнеше есе үлкен болуы мүмкін: оның шекті кернеуін тексеріңіз.
+At resonance the capacitor can have several times the voltage of the generator: check its rating.
+1/(2*pi*sqrt(1e-6))=159; sqrt(0.1/1e-5)/20=5
+
+@11-1b-2
+Өзек — магнит ағынына арналған «жол». Темір арқылы ағын ауадан мыңдаған есе оңай өтеді, сондықтан ажыратылған өзек трансформаторды әлсіз етеді.
+The core is a road for magnetic flux. Iron carries it thousands of times more easily than air, so a gap in the core spoils a transformer.
+$N_1 = 600$, $N_2 = 30$, $U_1 = 24$ В. Бос жүрістегі $U_2$ қандай?
+$N_1 = 600$, $N_2 = 30$, $U_1 = 24$ V. What is $U_2$ at no load?
+$U_2 = 24·{30/600} = 1,2$ В.
+$U_2 = 24·{30/600} = 1.2$ V.
+Телефон зарядтағышы жоғары жиілікте ($≈ 100$ кГц) жұмыс істейді, сондықтан оның трансформаторы ырғай жаңғағындай ғана.
+A phone charger works at a high frequency ($≈ 100$ kHz), so its transformer is no bigger than a nut.
+Трансформаторды тұрақты токқа қоспаңыз: индукция жоқ, ток тек $R$-мен шектеліп, орам күйеді.
+Never connect a transformer to direct current: there is no induction, only $R$ limits the current, and the winding burns out.
+24*30/600=1.2
+
+@11-1b-3
+Энергия конденсатор мен катушка арасында әткеншектей ауысады. $L$ мен $C$ үлкен болса, энергияның «жолға шығуы» да ұзақ, период артады.
+Energy swings between the capacitor and the coil. Larger $L$ and $C$ make each trip take longer, so the period grows.
+$L = 2$ мГн, $C = 0,5$ нФ. $T$ мен $f$ қандай?
+$L = 2$ mH, $C = 0.5$ nF. Find $T$ and $f$.
+$T = 2π√{10^{-12}} = 6,28$ мкс, $f ≈ 159$ кГц.
+$T = 2π√{10^{-12}} = 6.28$ μs, so $f ≈ 159$ kHz.
+Әр радиостанцияның өз жиілігі бар: айналдырғышты бұрғанда $C$ өзгеріп, контур соған бапталады.
+Every radio station has its frequency: turning the knob changes $C$ until the circuit matches it.
+$C$-ні төрт есе арттырсаңыз, период екі есе ғана өседі: түбір бар.
+Make $C$ four times larger and the period only doubles, because of the square root.
+2*pi*sqrt(1e-12)*1e6=6.28; 1/(2*pi*1e-6)/1000=159
+
+@11-1b-4
+Катушка тез өзгеріске қарсы, сондықтан жоғары жиілікті «жақтырмайды». Конденсатор тез қайта зарядталуды жақсы көреді, баяу токты өткізбейді.
+A coil resists quick change and so dislikes high frequencies. A capacitor likes to be recharged quickly and blocks slow currents.
+$L = 0,1$ Гн, $C = 20$ мкФ, $f = 50$ Гц. $X_L$, $X_C$ қандай?
+$L = 0.1$ H, $C = 20$ μF, $f = 50$ Hz. Find $X_L$ and $X_C$.
+$X_L = 314·0,1 = 31,4$ Ом, $X_C = 1/{314·2·10^{-5}} ≈ 159$ Ом.
+$X_L = 314·0.1 = 31.4$ Ω, so $X_C = 1/{314·2·10^{-5}} ≈ 159$ Ω.
+Дыбыс бағанында катушка басты төмен динамикке, конденсатор жоғары үнді шағын динамикке жібереді.
+In a loudspeaker box a coil sends the bass to the big speaker and a capacitor sends the treble to the small one.
+$R$, $X_L$, $X_C$-ні жай қоса салмаңыз: фазалары әртүрлі, векторлық қосу керек.
+Do not simply add $R$, $X_L$ and $X_C$: their phases differ, so add them as vectors.
+2*pi*50*0.1=31.4; 1/(2*pi*50*20e-6)=159
+
+@11-1b-5
+Айнымалы ток бағытын өзгертсе де, резистор екі бағытта да қызады. Сондықтан «орташа ток» нөл болғанымен, орташа жылу нөл емес: әсерлік мән осыны сипаттайды.
+A resistor heats up whichever way the current flows. So the mean current is zero but the mean heat is not: the rms value describes this.
+$U_m = 17$ В, $R = 12$ Ом. $U$ мен $P$ қандай?
+$U_m = 17$ V, $R = 12$ Ω. Find $U$ and $P$.
+$U = 17/{1,414} ≈ 12$ В, $P = 144/12 = 12$ Вт.
+$U = 17/{1.414} ≈ 12$ V, so $P = 144/12 = 12$ W.
+Розеткадағы оқшаулау $220$ В-қа емес, $311$ В ең үлкен мәнге шыдауы тиіс.
+Insulation at home has to stand the $311$ V peak, not just $220$ V.
+Осциллографтағы биіктік — $U_m$, вольтметрдегі сан — $U$. Оларды салыстырғанда $√2$-ні ұмытпаңыз.
+An oscilloscope shows $U_m$, a voltmeter shows $U$. Remember the $√2$ when comparing them.
+17/sqrt(2)=12.02; 144/12=12
+
+@11-1b-6
+Сымдағы жылу токтың квадратына байланысты, ал бірдей қуатты аз токпен де жеткізуге болады — кернеуді көтерсе болғаны.
+The heat in the wires follows the square of the current, and the same power can be sent with a small current, provided the voltage is high.
+$P = 10$ МВт, $R = 10$ Ом. $U = 100$ кВ-тағы шығын қандай? $10$ кВ-та ше?
+$P = 10$ MW, $R = 10$ Ω. What is the loss at $100$ kV? And at $10$ kV?
+$100$ кВ: $I = 100$ А, $ΔP = 0,1$ МВт ($1 "%"$). $10$ кВ: $I = 1000$ А, $ΔP = 10$ МВт — бәрі жоғалады.
+At $100$ kV: $I = 100$ A, $ΔP = 0.1$ MW ($1 "%"$). At $10$ kV: $I = 1000$ A, $ΔP = 10$ MW: everything is lost.
+Екібастұз бен Алматы арасы мыңнан астам километр, сондықтан энергия $500$ кВ-пен беріледі.
+Ekibastuz and Almaty are over a thousand kilometres apart, so the power travels at $500$ kV.
+$ΔP = U^2/R$ формуласына станция кернеуін қоймаңыз: мұнда сымның өзіндегі кернеу түсуі керек.
+Do not put the station voltage into $U^2/R$: that formula needs the voltage drop along the wires.
+100**2*10/1e6=0.1; 1000**2*10/1e6=10
+
+@11-1c-1
+Үдей қозғалған заряд өрісті «сілкиді», сол сілкініс жарық жылдамдығымен таралады. Тыныш тұрған немесе бірқалыпты қозғалған заряд толқын шығармайды.
+An accelerating charge shakes its field and the shake travels away at the speed of light. A charge at rest or in steady motion sends out no waves.
+$f = 900$ МГц. Толқын ұзындығы мен жарты толқынды антенна қандай?
+$f = 900$ MHz. What are the wavelength and the length of a half-wave aerial?
+$λ = {3·10^8}/{9·10^8} = 0,33$ м, антенна $≈ 17$ см.
+$λ = {3·10^8}/{9·10^8} = 0.33$ m, so the aerial is about $17$ cm.
+Wi-Fi роутер антенналарын тік қойсаңыз, сигнал жан-жаққа жақсы таралады, ал осі бойымен, төбеге әлсіз.
+Stand the aerials of a router upright and the signal goes well to the sides but poorly along their axis, up and down.
+Қабылдағыш диполі таратқышқа параллель болмаса, арақашықтық аз болса да сигнал жоғалады.
+If the receiving dipole is not parallel to the sender, the signal vanishes even at a short distance.
+3e8/9e8=0.333; 33.3/2=16.7
+
+@11-1c-2
+Тасымалдаушы толқын — пошта көлігі, дыбыс — хат. Модуляция хатты көлікке салады, детектор түсіріп алады.
+The carrier is the mail van and the sound is the letter. Modulation loads the letter, the detector takes it out.
+$U_"max" = 6$ В, $U_"min" = 2$ В. $m$ қандай?
+$U_"max" = 6$ V, $U_"min" = 2$ V. Find $m$.
+$m = {6 - 2}/{6 + 2} = 0,5$.
+$m = {6 - 2}/{6 + 2} = 0.5$.
+AM радио найзағайдан сытырлайды, өйткені кедергі амплитудаға қосылады. FM жиілікті өзгертеді, сондықтан дыбысы таза.
+AM radio crackles in a thunderstorm because the noise adds to the amplitude. FM changes the frequency instead and sounds cleaner.
+$RC$ тым үлкен болса, детектор дыбыстың өзін де тегістеп жібереді, тым кіші болса, жоғары жиілік қалады.
+If $RC$ is too large the detector smooths away the sound itself; if too small, the carrier remains.
+4/8=0.5
+
+@11-1c-3
+Көлденең толқынның «бағдары» болады: арқанды тік немесе көлденең сілкуге болатыны сияқты. Дыбыс бойлық, сондықтан ол поляризацияланбайды.
+A transverse wave has an orientation, just as a rope can be shaken up and down or sideways. Sound is longitudinal and cannot be polarised.
+$I_0 = 80$ мкА, $φ = 60°$. Көрсеткіш қандай?
+$I_0 = 80$ μA, $φ = 60°$. What is the reading?
+$I = 80·"cos"^2 60° = 80·0,25 = 20$ мкА.
+$I = 80·"cos"^2 60° = 80·0.25 = 20$ μA.
+Спутниктік теледидар бір жиілікте екі бағдарламаны тік және көлденең поляризациямен қатар таратады.
+Satellite TV sends two channels on one frequency with vertical and horizontal polarisation.
+Тор сымдарға параллель өрісті өткізеді деген ой қате: керісінше, оны шағылдырады.
+It is wrong that the grid lets through the field along its wires: that is the part it reflects.
+80*cos(radians(60))**2=20
+
+@11-1c-4
+Радар — радиотолқынға арналған «жаңғырық». Жарық $1$ мкс-та $300$ м жүретіндіктен, уақытты наносекундпен өлшеу керек.
+Radar is an echo for radio waves. Light covers $300$ m in $1$ μs, so the time has to be measured in nanoseconds.
+Импульс $200$ мкс-та қайтты. Нысан қандай қашықтықта?
+The pulse comes back after $200$ μs. How far is the target?
+$s = {3·10^8·2·10^{-4}}/2 = 30 000$ м $= 30$ км.
+$s = {3·10^8·2·10^{-4}}/2 = 30 000$ m $= 30$ km.
+Жаңбыр картасы, автокөліктің қашықтық сақтау жүйесі, Шолпан бетінің картасы радармен жасалған.
+Rain maps, distance control in cars and the map of Venus all come from radar.
+Толқын барып-қайтады: $2$-ге бөлуді ұмытсаңыз, қашықтық екі есе артық шығады.
+The wave goes there and back: forget to divide by $2$ and the distance doubles.
+3e8*2e-4/2/1000=30
+
+@11-2a-1
+Үш құбылыс жарықтың толқын екенін әр қырынан дәлелдейді: интерференция қабаттасуды, дифракция бұрылуды, поляризация көлденеңдігін көрсетеді.
+Three effects prove from different sides that light is a wave: interference shows overlapping, diffraction bending, polarisation that it is transverse.
+$λ = 600$ нм, саңылау $a = 0,1$ мм, $L = 1$ м. Орталық жолақтың ені қандай?
+$λ = 600$ nm, a slit $a = 0.1$ mm, $L = 1$ m. How wide is the central band?
+${2λL}/a = {2·6·10^{-7}·1}/{10^{-4}} = 12$ мм.
+${2λL}/a = {2·6·10^{-7}·1}/{10^{-4}} = 12$ mm.
+Сабын көпіршігінің түсі — интерференция, шам маңындағы сәуле «шашақтары» — кірпіктегі дифракция, күн көзілдірігі — поляризация.
+The colours of a soap bubble are interference, streaks round a lamp seen through eyelashes are diffraction, and sunglasses use polarisation.
+Саңылауды тарылтса, жолақ та тарылады деу қате: керісінше кеңейеді.
+Narrowing the slit does not narrow the band; it widens it.
+2*6e-7/1e-4*1000=12
+
+@11-2a-2
+Торда мыңдаған саңылау бірдей «дауыспен» сөйлейді: тек белгілі бағыттарда бәрі үндеседі. Саңылау көп болған сайын сызықтар жіңішке әрі жарық.
+In a grating thousands of slits speak with one voice, and only in certain directions do all agree. The more slits, the sharper and brighter the lines.
+$500$ сызық/мм, $k = 1$, $λ = 550$ нм. $φ$ қандай?
+$500$ lines per mm, $k = 1$, $λ = 550$ nm. Find $φ$.
+$d = 2$ мкм, $"sin" φ = {0,55}/2 = 0,275$, $φ ≈ 16°$.
+$d = 2$ μm, so $"sin" φ = {0.55}/2 = 0.275$ and $φ ≈ 16°$.
+CD бетіндегі кемпірқосақ — дифракция: жолшықтары $1,6$ мкм қашықтықта. Астрономдар жұлдыз спектрін тормен алады.
+The rainbow on a CD is diffraction: its tracks are $1.6$ μm apart. Astronomers use gratings to get spectra of stars.
+Торда қызыл жарық күлгіннен көбірек ауытқиды. Призмада керісінше.
+A grating bends red more than violet. A prism does the opposite.
+degrees(asin(0.275))=15.96
+
+@11-2a-3
+Жарық пен жарық қосылып, қараңғылық шыққаны таңғалдырады. Энергия жоғалмайды: күңгірт жолақтан жарық жолаққа ауысады.
+It is surprising that light plus light can give darkness. The energy is not lost: it moves from the dark fringes to the bright ones.
+$d = 0,2$ мм, $L = 1,5$ м, $λ = 640$ нм. $Δx$ қандай?
+$d = 0.2$ mm, $L = 1.5$ m, $λ = 640$ nm. Find $Δx$.
+$Δx = {6,4·10^{-7}·1,5}/{2·10^{-4}} = 4,8$ мм.
+$Δx = {6.4·10^{-7}·1.5}/{2·10^{-4}} = 4.8$ mm.
+Осы тәжірибе бір-бірлеп жіберілген электрондармен де жасалған: олар да жолақ түзеді.
+The experiment has also been done with single electrons, and they too build up fringes.
+Екі бөлек шам жолақ бермейді: олардың толқындары когерентті емес.
+Two separate lamps give no fringes, because their waves are not coherent.
+6.4e-7*1.5/2e-4*1000=4.8
+
+@11-2a-4
+Сақиналар — ауа саңылауының «биіктік картасы»: әр сақина бірдей қалыңдықты көрсетеді. Осылай жарық толқынымен микрометрдің үлесін өлшейміз.
+The rings are a contour map of the air gap: each ring marks one thickness. So a light wave becomes a ruler for fractions of a micrometre.
+$R = 2$ м, $λ = 600$ нм. $4$-ші күңгірт сақина радиусы қандай?
+$R = 2$ m, $λ = 600$ nm. What is the radius of the 4th dark ring?
+$r = √{4·6·10^{-7}·2} ≈ 2,2$ мм.
+$r = √{4·6·10^{-7}·2} ≈ 2.2$ mm.
+Объективтің күлгін реңі — шағылуды өшіретін жұқа қабықша. Оптиктер линза сапасын сақина пішінімен тексереді.
+The purple tint of a camera lens is a thin film that cancels reflections. Opticians test lenses by the shape of the rings.
+Радиус емес, оның квадраты $k$-ға пропорционал: сақиналар сыртқа қарай жиілейді.
+It is the square of the radius that grows with $k$, so the rings crowd together outwards.
+sqrt(4*6e-7*2)*1000=2.19
+
+@11-2a-5
+Поляроид — өрістің бір ғана құраушысын өткізетін «қақпа». Амплитуда $"cos" φ$-ге, ал энергия амплитуданың квадратына байланысты, сондықтан заңда $"cos"^2$ тұр.
+A polaroid is a gate for one component of the field. The amplitude goes as $"cos" φ$ and the energy as its square, hence $"cos"^2$.
+$φ = 30°$, $I_0 = 40$ мкА. $I$ қандай?
+$φ = 30°$, $I_0 = 40$ μA. Find $I$.
+$I = 40·0,75 = 30$ мкА.
+$I = 40·0.75 = 30$ μA.
+Телефон мен ноутбук экраны — екі поляроид арасындағы сұйық кристалл: кернеу поляризацияны бұрып, пиксельді ашады.
+An LCD screen is a liquid crystal between two polaroids: a voltage turns the polarisation and opens the pixel.
+Табиғи жарық бірінші поляроидтан өткенде жартысы қалады: $I_0$ осы мән, лампаның толық жарығы емес.
+Natural light loses half in the first polaroid: $I_0$ is what is left, not the full light of the lamp.
+40*cos(radians(30))**2=30
+
+@11-2b-1
+Сыну көрсеткіші — жарықтың заттағы «баяулау коэффициенті»: $n = c/v$. Шыныда жарық секундына $300$ емес, $200$ мың километр ғана жүреді.
+The refractive index tells how much light slows down: $n = c/v$. In glass light covers only $200$ thousand kilometres a second instead of $300$.
+$AE = 36$ мм, $CD = 24$ мм. $n$ мен $v$ қандай?
+$AE = 36$ mm, $CD = 24$ mm. Find $n$ and $v$.
+$n = 36/24 = 1,5$, $v = {3·10^8}/{1,5} = 2·10^8$ м/с.
+$n = 36/24 = 1.5$, so $v = {3·10^8}/{1.5} = 2·10^8$ m/s.
+Зергер тастың шын-өтірігін $n$ арқылы тексереді: алмазда $2,42$, шыныда $1,5$.
+A jeweller tests a stone by $n$: diamond has $2.42$, glass about $1.5$.
+Шеңбер радиусы үлкен болса, кесінділер де ұзын, қателік аз. Тым кіші шеңбер салмаңыз.
+A larger circle gives longer segments and a smaller error. Do not draw it too small.
+36/24=1.5
+
+@11-2b-2
+Толық шағылуда айна қажет емес: шекараның өзі жарықтың $100 "%"$-ын қайтарады. Кәдімгі айна әр шағылуда бірнеше пайызын жоғалтады, сондықтан мыңдаған шағылуға жарамас еді.
+Total reflection needs no mirror: the boundary sends back $100 "%"$ of the light. An ordinary mirror loses a few per cent each time and would not survive thousands of reflections.
+$n_1 = 1,48$, $n_2 = 1,46$. $NA$ мен $θ_"max"$ қандай?
+$n_1 = 1.48$, $n_2 = 1.46$. Find $NA$ and $θ_"max"$.
+$NA = √{1,48^2 - 1,46^2} ≈ 0,24$, $θ ≈ 14°$.
+$NA = √{1.48^2 - 1.46^2} ≈ 0.24$, so $θ ≈ 14°$.
+Мұхит түбіндегі кабельдер интернеттің дерлік бәрін тасиды, ал эндоскоп дәрігерге асқазан ішін көрсетеді.
+Cables on the ocean floor carry nearly all of the internet, and an endoscope lets a doctor look into the stomach.
+Өзек пен қабықтың $n$-і бірдей болса, шағылу жоқ: айырма аз болса да, міндетті.
+If the core and the cladding had the same $n$, there would be no reflection: the difference may be small but must exist.
+sqrt(1.48**2-1.46**2)=0.2425; degrees(asin(0.2425))=14
+
+@11-2b-3
+Линза заттың әр нүктесінен шыққан сәулелерді қайта бір нүктеге жинайды. Кескін — осындай миллиондаған нүктенің жиынтығы, сондықтан линзаның жартысын жапсаңыз, кескін жоғалмайды, тек күңгірттенеді.
+A lens gathers the rays from each point of the object back into one point. The image is made of millions of such points, so covering half of the lens only makes it dimmer.
+$F = 10$ см, $d = 15$ см. $f$ пен $Γ$ қандай?
+$F = 10$ cm, $d = 15$ cm. Find $f$ and $Γ$.
+$1/f = 1/10 - 1/15 = 1/30$, $f = 30$ см, $Γ = 2$.
+$1/f = 1/10 - 1/15 = 1/30$, so $f = 30$ cm and $Γ = 2$.
+Проектор, фотоаппарат, көз, микроскоп — бәрі осы бір теңдеумен есептеледі.
+Projectors, cameras, eyes and microscopes are all worked out with this one equation.
+Шашыратқыш линза мен жалған кескін үшін $F$, $f$ теріс таңбамен алынады.
+For a diverging lens and for a virtual image $F$ and $f$ are negative.
+1/(1/10-1/15)=30
+
+@11-2b-4
+Аспап затты «үлкейтпейді», оны көзге үлкенірек бұрышпен көрсетеді. Ай тиынмен жабылатыны сияқты: өлшем емес, көру бұрышы маңызды.
+An instrument does not enlarge the object, it shows it to the eye at a larger angle. A coin can cover the Moon: what counts is the angle, not the size.
+Телескоп: $F_1 = 100$ см, $F_2 = 2$ см. Микроскоп: $Δ = 160$ мм, $F_1 = 8$ мм, $F_2 = 25$ мм. $Γ$ қандай?
+Telescope: $F_1 = 100$ cm, $F_2 = 2$ cm. Microscope: $Δ = 160$ mm, $F_1 = 8$ mm, $F_2 = 25$ mm. Find $Γ$.
+Телескоп $100/2 = 50$ есе; микроскоп ${160·250}/{8·25} = 200$ есе.
+Telescope: $100/2 = 50$ times; microscope: ${160·250}/{8·25} = 200$ times.
+Үлкен телескоптың басты артықшылығы — үлкейту емес, жинайтын жарығы: айна диаметрі $6$–$10$ м болады.
+The main gift of a big telescope is not magnification but light: its mirror can be $6$–$10$ m wide.
+Үлкейтуді шексіз арттыру пайдасыз: дифракция шегінен кейін тек бұлдыр үлкейеді.
+Endless magnification is useless: beyond the diffraction limit only the blur grows.
+100/2=50; 160*250/200=200
+
+@11-2b-5
+Призма сәулені екі рет те бір жаққа бұрады, ал жазық пластинада екі бұрылыс бірін-бірі өтейді. Айырмасы — беттердің параллель болмауында.
+A prism bends the ray the same way twice, while in a flat plate the two bends cancel. The difference is that its faces are not parallel.
+$A = 60°$, $δ_"min" = 40°$. $n$ қандай? ($"sin" 50° = 0,766$)
+$A = 60°$, $δ_"min" = 40°$. Find $n$. ($"sin" 50° = 0.766$)
+$n = {0,766}/{0,5} = 1,53$.
+$n = {0.766}/{0.5} = 1.53$.
+Бинокльдегі призмалар айна орнына толық шағылумен жұмыс істеп, кескінді түзейді және құралды қысқартады.
+The prisms in binoculars reflect the light totally; they turn the image upright and make the instrument shorter.
+Ең аз ауытқуды табу үшін призманы бұрып, дақ кері қайтатын сәтті күтіңіз.
+To find the least deviation, turn the prism until the spot stops and starts to move back.
+sin(radians(50))/0.5=1.532
+
+@11-2c-1
+Уақыт баяулауы — сағаттың ақауы емес, уақыттың өз қасиеті: жүрек соғысы да, атом тербелісі де бірдей баяулайды. Кемедегі адам ешнәрсе сезбейді.
+Time dilation is not a fault of clocks but a property of time: heartbeats and atoms slow down alike. People on the ship notice nothing.
+$v = 0,6c$, $Δt_0 = 4$ с, $l_0 = 100$ м. $Δt$ мен $l$ қандай?
+$v = 0.6c$, $Δt_0 = 4$ s, $l_0 = 100$ m. Find $Δt$ and $l$.
+$γ = 1/{√{1 - 0,36}} = 1,25$, $Δt = 5$ с, $l = 80$ м.
+$γ = 1/{√{1 - 0.36}} = 1.25$, so $Δt = 5$ s and $l = 80$ m.
+Мюондар $2,2$ мкс қана өмір сүреді, бірақ жылдам болғандықтан атмосфераның жоғарғы қабатынан жерге жетіп үлгереді. GPS те осы түзетумен жұмыс істейді.
+Muons live only $2.2$ μs, yet they are so fast that they reach the ground from the upper atmosphere. GPS needs the same correction.
+Тек қозғалыс бағытындағы өлшем қысқарады, ені мен биіктігі өзгермейді.
+Only the length along the motion shrinks; width and height stay the same.
+1/sqrt(1-0.36)=1.25; 100*0.8=80
+
+@11-2c-2
+Кеңістік пен уақыт қозғалысқа байланысты «созылатындықтан», жылдамдықтарды жай қосуға болмайды. Заң өзі $c$-дан асырмайтындай құрылған.
+Since space and time depend on motion, speeds cannot simply be added. The law is built so that $c$ is never passed.
+$u′ = 0,5c$, $v = 0,5c$. $u$ қандай?
+$u′ = 0.5c$, $v = 0.5c$. Find $u$.
+$u = {c}/{1 + 0,25} = 0,8c$, $1c$ емес.
+$u = {c}/{1 + 0.25} = 0.8c$, not $1c$.
+Үдеткіштегі протон $0,99999999c$ жылдамдыққа жетеді: қосымша энергия жылдамдыққа емес, импульске кетеді.
+In the big collider a proton reaches $0.99999999c$: extra energy goes into momentum, not speed.
+Көлік жылдамдықтарында айырма байқалмайды, сондықтан классикалық формула «қате» емес, шекті жағдай.
+At the speed of cars the difference cannot be noticed: the classical rule is not wrong, it is a limiting case.
+1/1.25=0.8
+
+@11-2c-3
+Масса — «қатып қалған» энергия. $c^2$ орасан үлкен болғандықтан, өте аз масса да үлкен энергияға тең, сондықтан күнделікті өмірде массаның өзгерісін байқамаймыз.
+Mass is frozen energy. $c^2$ is so huge that a tiny mass equals a great energy, which is why we never notice mass changing in daily life.
+$1$ г заттың тыныштық энергиясы қандай?
+What is the rest energy of $1$ g of matter?
+$E = 10^{-3}·9·10^{16} = 9·10^{13}$ Дж $= 25$ млн кВт·сағ.
+$E = 10^{-3}·9·10^{16} = 9·10^{13}$ J $= 25$ million kWh.
+Позитронды томография (ПЭТ) электрон мен позитронның толық жойылуын пайдаланады: масса түгел сәулеге айналады.
+PET scanners use the complete destruction of an electron with a positron: all the mass becomes radiation.
+«Масса энергияға айналады» дегенде нуклондар жоғалмайды: олардың байланысқандағы массасы азаяды.
+In a nuclear reaction the nucleons do not vanish: together they simply weigh less.
+1e-3*9e16/3.6e6/1e6=25
+
+@11-3a-1
+График түзу болғаны — фотон идеясының ең мықты дәлелі. Металды ауыстырсаңыз, түзу жылжиды, бірақ көлбеулігі өзгермейді, өйткені $h$ бүкіл табиғатқа ортақ.
+The straight line is the best proof of the photon. Change the metal and the line shifts, but its slope stays, because $h$ is the same for all nature.
+$Δν = 2·10^{14}$ Гц-те $ΔU = 0,83$ В. $h$ қандай?
+$ΔU = 0.83$ V for $Δν = 2·10^{14}$ Hz. Find $h$.
+$h = {1,6·10^{-19}·0,83}/{2·10^{14}} = 6,6·10^{-34}$ Дж·с.
+$h = {1.6·10^{-19}·0.83}/{2·10^{14}} = 6.6·10^{-34}$ J·s.
+Милликен бұл заңды терістемек болып он жыл өлшеді, бірақ нәтижесі Эйнштейнді растады.
+Millikan spent ten years trying to disprove this law and ended up confirming it.
+Токтың нөлге жеткен сәтін дәл табыңыз: әлсіз қараңғы ток $U_"т"$ мәнін ығыстырады.
+Find the exact point where the current vanishes: a small dark current shifts $U_"s"$.
+1.6e-19*0.83/2e14*1e34=6.64
+
+@11-3a-2
+Планк квантты «амалсыздан» енгізді: онсыз формула тәжірибеге сай келмеді. Жоғары жиілікті кванттар тым «қымбат», сондықтан дене оларды сирек шығарады да, апат болмайды.
+Planck brought in the quantum as an act of despair: nothing else fitted. High-frequency quanta are too expensive, so they are rarely emitted and the catastrophe disappears.
+$T = 1450$ К пеш. $λ_"max"$ мен $M$ қандай?
+A furnace is at $T = 1450$ K. Find $λ_"max"$ and $M$.
+$λ = {2,9·10^{-3}}/1450 = 2$ мкм, $M = 5,67·10^{-8}·1450^4 ≈ 251$ кВт/м².
+$λ = {2.9·10^{-3}}/1450 = 2$ μm, and $M = 5.67·10^{-8}·1450^4 ≈ 251$ kW/m².
+Әлемнің реликт сәулесі — $2,7$ К дененің мінсіз Планк спектрі.
+The afterglow of the Big Bang is a perfect Planck spectrum of a body at $2.7$ K.
+Қара дене міндетті түрде қара көрінбейді: Күн — дерлік қара дене.
+A black body need not look black: the Sun is almost one.
+2.9e-3/1450*1e6=2; 5.67e-8*1450**4/1000=251
+
+@11-3a-3
+Фотон бөлшекше соқтығысып, энергиясының бір бөлігін электронға береді. Энергиясы кеміген фотонның толқыны ұзарады.
+The photon collides like a particle and gives part of its energy to an electron. With less energy left, its wavelength is longer.
+$θ = 90°$, $λ = 71$ пм. $λ′$ қандай?
+$θ = 90°$ and $λ = 71$ pm. Find $λ′$.
+$Δλ = 2,43·(1 - 0) = 2,43$ пм, $λ′ ≈ 73,4$ пм.
+$Δλ = 2.43·(1 - 0) = 2.43$ pm, so $λ′ ≈ 73.4$ pm.
+Сәулелік терапияда γ-фотондар тінге энергиясын негізінен осы эффектімен береді.
+In radiation therapy gamma photons give their energy to tissue mostly by this effect.
+Көрінетін жарықта ығысу бар, бірақ $500 000$ пм-мен салыстырғанда байқалмайды.
+The shift exists for visible light too, but next to $500 000$ pm it cannot be seen.
+71+2.43=73.43
+
+@11-3a-4
+Массасы жоқ фотонның импульсі бар — бұл классикалық ойға қайшы, бірақ тәжірибе растаған. Айнадан шағылғанда импульс таңбасын ауыстырады, сондықтан қысым екі есе үлкен.
+A photon has no mass and yet has momentum. When it bounces off a mirror its momentum reverses, so the pressure is twice as large.
+$P = 3$ Вт лазер айнаға түсті ($ρ = 1$). $F$ қандай?
+A $P = 3$ W laser hits a mirror ($ρ = 1$). Find $F$.
+$F = {2·3}/{3·10^8} = 2·10^{-8}$ Н.
+$F = {2·3}/{3·10^8} = 2·10^{-8}$ N.
+Күн желкені отынсыз ұшады: жапондық IKAROS 2010 жылы осылай жылдамдық жинады. Комета шаңының құйрығын да жарық итереді.
+A solar sail needs no fuel: Japan’s IKAROS sped up this way in 2010. Light also pushes out the dust tail of a comet.
+Терезедегі айналатын «Крукс диірмені» жарық қысымынан емес, қалған газдың қызуынан айналады.
+The little “Crookes mill” in a glass bulb is turned by warm gas, not by light pressure.
+2*3/3e8*1e8=2
+
+@11-3b-1
+Спектр — атомның «саусақ ізі». Әр сызық белгілі бір секіруге сәйкес, сондықтан миллиард шақырымдағы жұлдыздың құрамын зертханадағыдай анықтай аламыз.
+A spectrum is the fingerprint of an atom. Each line belongs to one jump, so we can analyse a distant star as if it were in the laboratory.
+Фотон энергиясы $2,1$ эВ. $λ$ қандай, қай түс?
+A photon has $2.1$ eV. What are its wavelength and colour?
+$λ = 1240/{2,1} ≈ 590$ нм — натрийдің сары сызығы.
+$λ = 1240/{2.1} ≈ 590$ nm, the yellow line of sodium.
+Гелий алдымен Күн спектрінен (1868), кейін ғана Жерден табылды. Отшашу түстері де осы сызықтар.
+Helium was found in the spectrum of the Sun in 1868, before it was found on the Earth. The colours of fireworks are such lines too.
+Жұту және шығару сызықтары бір орында тұрады: деңгейлер арасындағы айырма бірдей.
+Absorption and emission lines stand in the same places, because the gaps between the levels are the same.
+1240/2.1=590
+
+@11-3b-2
+Электрон — баспалдақтағы адам сияқты: басқышта тұра алады, екі басқыштың арасында тұра алмайды. Секіргенде айырманы фотон алып кетеді.
+An electron is like a person on a staircase: it can stand on a step but not between steps. The photon carries away the difference.
+$m = 3$-тен $n = 2$-ге. $E_n = {-13,6 "эВ"}/{n^2}$. $λ$ қандай?
+From $m = 3$ to $n = 2$ with $E_n = {-13.6 "eV"}/{n^2}$. Find $λ$.
+$hν = 13,6·(1/4 - 1/9) = 1,89$ эВ, $λ = 1240/{1,89} ≈ 656$ нм (қызыл).
+$hν = 13.6·(1/4 - 1/9) = 1.89$ eV, so $λ = 1240/{1.89} ≈ 656$ nm (red).
+Осы қызыл сызықпен астрономдар ғаламдағы сутегі бұлттарын суретке түсіреді.
+Astronomers photograph clouds of hydrogen in space in this very red line.
+Бор моделі тек сутегі тәрізді атомдарға дәл. Электронның нақты «орбитасы» жоқ, ықтималдық бұлты бар.
+The Bohr model is exact only for hydrogen-like atoms. An electron has no real orbit but a cloud of probability.
+13.6*(1/4-1/9)=1.889; 1240/1.889=656
+
+@11-3b-3
+Бөлшек те, толқын да: электрон экранға нүкте болып түседі, бірақ мыңдаған нүкте бірге сақина түзеді. Толқын оның қайда түсу ықтималдығын басқарады.
+Both particle and wave: each electron makes a dot on the screen, but thousands of dots form a ring. The wave governs where it is likely to land.
+$U = 4$ кВ. $λ$ қандай? ($λ = {1,226}/{√U}$ нм)
+$U = 4$ kV. Find $λ$. ($λ = {1.226}/{√U}$ nm)
+$λ = {1,226}/{√4000} ≈ 0,0194$ нм — атомнан кіші.
+$λ = {1.226}/{√4000} ≈ 0.0194$ nm, smaller than an atom.
+Электронды микроскоп вирустар мен атомдарды көрсетеді, өйткені электрон толқыны жарықтан мыңдаған есе қысқа.
+An electron microscope shows viruses and atoms because electron waves are thousands of times shorter than light.
+Допта да толқын бар, бірақ $λ ∼ 10^{-34}$ м: оны ешқандай құрал байқай алмайды.
+A ball has a wave too, but with $λ ∼ 10^{-34}$ m no instrument can detect it.
+1.226/sqrt(4000)=0.01938
+
+@11-3b-4
+Атомға кез келген энергияны беруге болмайды: ол белгілі «порцияны» ғана алады. Аз энергиялы электрон атомнан серпіліп кетеді, жеткіліктісі дәл сол порцияны қалдырады.
+You cannot give an atom just any energy: it takes only fixed portions. An electron with too little bounces off, one with enough leaves exactly that portion behind.
+Максимумдар аралығы $4,9$ В. $15$ эВ электрон неше рет қоздыра алады?
+The maxima are $4.9$ V apart. How many times can a $15$ eV electron excite atoms?
+$15/{4,9} ≈ 3,06$, демек үш рет.
+$15/{4.9} ≈ 3.06$, so three times.
+Люминесцентті шамда сынап осылай қозып, $254$ нм ультракүлгін шығарады, ал люминофор оны көрінетін жарыққа айналдырады.
+In a fluorescent lamp mercury is excited like this and gives off $254$ nm ultraviolet, which the coating turns into visible light.
+Бірінші максимум $4,9$ В-та тұрмауы мүмкін: контактілік кернеу бүкіл қисықты жылжытады. Аралықты өлшеңіз.
+The first maximum need not be at $4.9$ V: the contact voltage shifts the whole curve. Measure the spacing.
+15/4.9=3.06; 1240/4.9=253
+
+@11-3b-5
+Кәдімгі шамда атомдар ретсіз «сөйлейді», лазерде хормен ән салады: әр жаңа фотон алдыңғысының дәл көшірмесі.
+In an ordinary lamp the atoms talk at random; in a laser they sing in chorus: each new photon is an exact copy of the one before.
+$P = 5$ мВт, $λ = 620$ нм. Секундына неше фотон шығады?
+$P = 5$ mW, $λ = 620$ nm. How many photons leave each second?
+$E = 1240/620 = 2$ эВ $= 3,2·10^{-19}$ Дж, $N = {0,005}/{3,2·10^{-19}} ≈ 1,6·10^{16}$.
+$E = 1240/620 = 2$ eV $= 3.2·10^{-19}$ J, so $N = {0.005}/{3.2·10^{-19}} ≈ 1.6·10^{16}$.
+Штрих-код, көз операциясы, талшықты интернет, Айға дейінгі қашықтықты сантиметрге дейін өлшеу — лазердің жұмысы.
+Bar codes, eye surgery, optical internet and measuring the distance to the Moon to a centimetre are all done by lasers.
+Лазерге тікелей немесе айнадан шағылғанын қарамаңыз: көз оны тор қабықта нүктеге жинап, күйдіреді.
+Never look into a laser or its reflection: the eye focuses it to a point and burns the retina.
+0.005/3.2e-19/1e16=1.56
+
+@11-3b-6
+Электронды қамаған сайын ол «мазасызданады»: шұңқыр тарылса, толқын қысқарып, энергиясы артады. Атомдардың ядроға құлап түспеуінің себебі де осы.
+The tighter you confine an electron, the more restless it gets: a narrower well means a shorter wave and more energy. That is why atoms do not collapse.
+$L = 1$ нм, $E_1 = 0,376$ эВ. $2 → 1$ ауысудағы $λ$ қандай?
+$L = 1$ nm, $E_1 = 0.376$ eV. What is $λ$ for the jump $2 → 1$?
+$ΔE = 3·0,376 = 1,13$ эВ, $λ = 1240/{1,13} ≈ 1100$ нм.
+$ΔE = 3·0.376 = 1.13$ eV, so $λ = 1240/{1.13} ≈ 1100$ nm.
+Кванттық нүкте теледидарының түсін бөлшек өлшемі береді: кішірейтсе, көгереді. 2023 жылғы химия Нобелі осы үшін берілді.
+In quantum-dot screens the size of the particle sets the colour: smaller is bluer. The 2023 Nobel Prize in Chemistry was for this.
+Деңгейлер бірдей аралықта емес: $E_n$ $n^2$-пен өседі, жоғары қарай аралық кеңейеді.
+The levels are not evenly spaced: $E_n$ grows as $n^2$, so the gaps widen upwards.
+1240/(3*0.376)=1099
+
+@11-3c-1
+Ядро «қартаймайды»: мың жыл тұрғаны мен кеше пайда болғанының ыдырау ықтималдығы бірдей. Осы жадысыздықтан экспонента шығады.
+A nucleus does not age: one that is a thousand years old is as likely to decay as one made yesterday. This lack of memory gives the exponential.
+$T = 6$ сағ. $24$ сағаттан кейін белсенділік $800$ Бк-ден нешеге түседі?
+$T = 6$ h. To what does an activity of $800$ Bq fall after $24$ h?
+$24/6 = 4$, $A = 800/{2^4} = 50$ Бк.
+$24/6 = 4$, so $A = 800/{2^4} = 50$ Bq.
+Технеций-99m ($6$ сағ) ауруханаларда күн сайын мыңдаған адамды тексеруге қолданылады.
+Technetium-99m ($6$ h) is used every day to examine thousands of patients.
+Аз санақта ауытқу үлкен: $N$ санақтың кездейсоқ қателігі $√N$. Ұзағырақ санаңыз.
+Small counts scatter widely: the random error of $N$ counts is $√N$. Count for longer.
+800/16=50
+
+@11-3c-2
+Байланыс энергиясының қисығы — жұлдыздар мен реакторлардың «картасы»: темірге қарай қозғалған сайын энергия бөлінеді.
+The curve of binding energy is a map of stars and reactors: every step towards iron gives off energy.
+Темір-56: $Δm = 0,5285$ м.а.б. $ε$ қандай?
+Iron-56: $Δm = 0.5285$ u. Find $ε$.
+$E = 0,5285·931,5 ≈ 492$ МэВ, $ε = 492/56 ≈ 8,8$ МэВ.
+$E = 0.5285·931.5 ≈ 492$ MeV, so $ε = 492/56 ≈ 8.8$ MeV.
+Темірден ауыр элементтер (алтын, уран) жұлдыз жарылғанда немесе нейтрон жұлдыздар соқтығысқанда түзіледі.
+Elements heavier than iron, such as gold and uranium, are made when stars explode or neutron stars collide.
+Атом массасын қолдансаңыз, протонның орнына сутегі атомының массасын алыңыз, сонда электрондар қысқарады.
+If you use atomic masses, take the mass of a hydrogen atom instead of a proton, so that the electrons cancel.
+0.5285*931.5=492.3; 492.3/56=8.79
+
+@11-3c-3
+Бөлшекті көру үшін оның әсерін күшейту керек: Гейгер санауышында бір электрон миллиондаған серігін ертеді, Вильсон камерасында бір ион бір тамшыға айналады.
+To see a particle its effect must be amplified: in a Geiger counter one electron starts an avalanche of millions, in a cloud chamber one ion becomes a drop.
+$B = 0,2$ Тл, $r = 5$ см. Электрон импульсі қандай? ($pc = 300Br$ МэВ)
+$B = 0.2$ T, $r = 5$ cm. What is the momentum of an electron? ($pc = 300Br$ MeV)
+$pc = 300·0,2·0,05 = 3$ МэВ.
+$pc = 300·0.2·0.05 = 3$ MeV.
+Дозиметр, әуежай тексерісі, ЦЕРН детекторлары осы идеяның ұрпақтары.
+Dosimeters, airport scanners and the detectors at CERN descend from these ideas.
+Санауыш әр бөлшекті тіркей алмайды: разрядтан кейін шамамен $10^{-4}$ с «соқыр» болады.
+A counter misses some particles: after each discharge it is blind for about $10^{-4}$ s.
+300*0.2*0.05=3
+
+@11-3c-4
+Ядролық реакция — қатаң «бухгалтерия»: нуклон саны, заряд, энергия, импульс — бәрі теңесуі тиіс. Белгісіз бөлшекті осы теңдіктен табады.
+A nuclear reaction is strict bookkeeping: nucleons, charge, energy and momentum must all balance. That is how an unknown particle is identified.
+${}_7^{14}"N" + {}_2^4"He" → {}_8^{17}"O" + X$. $X$ не?
+${}_7^{14}"N" + {}_2^4"He" → {}_8^{17}"O" + X$. What is $X$?
+$A = 14 + 4 - 17 = 1$, $Z = 7 + 2 - 8 = 1$: протон. Резерфорд 1919 жылы оны осылай ашты.
+$A = 14 + 4 - 17 = 1$ and $Z = 7 + 2 - 8 = 1$: a proton. Rutherford discovered it this way in 1919.
+Медициналық изотоптарды, жаңа ауыр элементтерді осындай реакциялармен алады.
+Medical isotopes and new heavy elements are made by such reactions.
+$Q < 0$ болса, реакция мүмкін емес деген сөз емес: жетіспейтін энергияны ұшып келген бөлшек әкелуі керек.
+$Q < 0$ does not make a reaction impossible: the incoming particle has to bring the missing energy.
+14+4-17=1; 7+2-8=1
+
+@11-3c-5
+Бөліну — үлкен ядроны бұзу, синтез — кішілерді біріктіру. Екеуі де нуклондарды тығызырақ «отырғызады». Синтезге қиындық — оң зарядты ядроларды жақындату.
+Fission breaks big nuclei, fusion joins small ones; both seat the nucleons more tightly. The difficulty of fusion is to bring positive nuclei close together.
+Реактор $200$ МэВ/бөліну, қуаты $32$ МВт. Секундына неше бөліну?
+A reactor gives $200$ MeV per fission and $32$ MW. How many fissions per second?
+$200$ МэВ $= 3,2·10^{-11}$ Дж, $N = {3,2·10^7}/{3,2·10^{-11}} = 10^{18}$.
+$200$ MeV $= 3.2·10^{-11}$ J, so $N = {3.2·10^7}/{3.2·10^{-11}} = 10^{18}$.
+Курчатовта (Қазақстан) токамак КТМ жұмыс істейді: онда болашақ синтез реакторларының материалдары сыналады.
+The KTM tokamak in Kurchatov, Kazakhstan, tests materials for future fusion reactors.
+$k = 1$ қуат аз дегенді білдірмейді: ол қуат тұрақты екенін ғана көрсетеді.
+$k = 1$ does not mean low power; it only means that the power is steady.
+3.2e7/3.2e-11/1e18=1
+
+@11-3c-6
+Радиоактивті изотоп — ешқашан тоқтамайтын сағат: оған жылу да, қысым да әсер етпейді. Тек бастапқы мөлшерін білу керек.
+A radioactive isotope is a clock that never stops: neither heat nor pressure affects it. You only need to know how much there was at the start.
+Ағаштағы $""^{14}C$ белсенділігі тірісінен $4$ есе аз. Жасы қанша?
+The $""^{14}C$ activity of a piece of wood is $4$ times less than that of living wood. How old is it?
+$t = 2T = 2·5730 = 11 460$ жыл.
+$t = 2T = 2·5730 = 11 460$ years.
+Есік қорғанындағы сақ «Алтын адамының» дәуірін, мұздықтардың, Жердің өз жасын ($4,54$ млрд жыл) осы әдістер береді.
+Such methods date the Saka burial mounds of the steppe, glaciers and the Earth itself ($4.54$ billion years).
+Динозаврды көміртекпен өлшеуге болмайды: $65$ млн жылда $""^{14}C$ түгел жойылған.
+You cannot date a dinosaur with carbon: after $65$ million years no $""^{14}C$ is left.
+2*5730=11460
+
+@11-4a-1
+Стандартты модель — материяның «әліпбиі»: алты кварк пен алты лептон. Кәдімгі зат небәрі үш «әріптен» — $u$, $d$ және электроннан құралған.
+The Standard Model is the alphabet of matter: six quarks and six leptons. Ordinary matter uses only three letters: $u$, $d$ and the electron.
+Нейтрон — $udd$. Заряды қандай? ($u = +2/3$, $d = -1/3$)
+The neutron is $udd$. What is its charge? ($u = +2/3$, $d = -1/3$)
+$2/3 - 1/3 - 1/3 = 0$. Протон $uud$: $+1$.
+$2/3 - 1/3 - 1/3 = 0$. The proton $uud$ has $+1$.
+2012 жылы ЦЕРН-де Хиггс бозоны табылып, модельдің соңғы бөлшегі орнына келді. Бүкіләлемдік желі де сонда туған.
+In 2012 the Higgs boson was found at CERN and the last piece of the model fell into place. The World Wide Web was born there too.
+Кваркты жеке бөліп алу мүмкін емес: оларды созса, жаңа кварк жұбы туады.
+A single quark cannot be pulled out: stretch the bond and a new pair of quarks appears.
+2/3+2/3-1/3=1
+
+@11-4a-2
+Антибөлшек — айнадағы көшірме: массасы бірдей, заряды кері. Кездескенде екеуі де жойылып, энергиясы сәулеге айналады.
+An antiparticle is a mirror copy with the same mass and opposite charge. When the two meet, both disappear and their energy becomes radiation.
+$E_γ = 3$ МэВ фотон жұп тудырды. Екі бөлшектің кинетикалық энергиясы қанша?
+A photon of $E_γ = 3$ MeV makes a pair. How much kinetic energy do the two particles share?
+$3 - 1,022 ≈ 1,98$ МэВ.
+$3 - 1.022 ≈ 1.98$ MeV.
+Бананның өзі құрамындағы калий-40-тан анда-санда позитрон шығарады: антизат айналамызда бар, бірақ бірден жойылады.
+Even a banana gives off a positron now and then from its potassium-40: antimatter is around us, but it vanishes at once.
+Жұп бос кеңістікте тумайды: импульс сақталуы үшін жанында ядро болуы керек.
+A pair cannot be made in empty space: a nucleus nearby has to take part of the momentum.
+3-1.022=1.978
+
+@11-4b-1
+Диаграмма — жұлдыздардың «отбасылық альбомы»: бір жұлдыздың өмірін емес, әр жастағы көп жұлдызды бірге көреміз де, олардың тағдырын қалпына келтіреміз.
+The diagram is a family album of stars: we do not watch one star live but see many of all ages at once and work out their story.
+$λ_"max" = 290$ нм. $T$ қандай? $R = 2R_☉$, $T = 2T_☉$ болса, $L$ ше?
+$λ_"max" = 290$ nm. Find $T$. And $L$ if $R = 2R_☉$ and $T = 2T_☉$?
+$T = {2,9·10^6}/290 = 10 000$ К. $L = 2^2·2^4 = 64L_☉$.
+$T = {2.9·10^6}/290 = 10 000$ K. $L = 2^2·2^4 = 64L_☉$.
+Күн шамамен $5$ млрд жылдан кейін қызыл алыпқа, содан ақ ергежейліге айналады.
+In about $5$ billion years the Sun will become a red giant and then a white dwarf.
+Ақ ергежейлі ыстық, бірақ күңгірт: жарқырау температураға ғана емес, өлшемге де байланысты.
+A white dwarf is hot yet dim: luminosity depends on size as well as temperature.
+2.9e6/290=10000; 4*16=64
+
+@11-4b-2
+Астрономия қашықтықты «баспалдақпен» өлшейді: радар, параллакс, цефеидалар, жаңа жұлдыздар. Әр саты келесісін калибрлейді.
+Astronomers climb a ladder of distances: radar, parallax, Cepheids, supernovae. Each rung calibrates the next.
+$m = 10$, $M = 0$. Қашықтық қандай? ($d = 10^{{m - M + 5}/5}$ пк)
+$m = 10$, $M = 0$. How far is the star? ($d = 10^{{m - M + 5}/5}$ pc)
+$d = 10^{15/5} = 1000$ пк $= 3260$ жарық жылы.
+$d = 10^{15/5} = 1000$ pc $= 3260$ light years.
+Цефеидалар арқылы Хаббл 1920-жылдары Андромеда тұманы біздің галактикадан тыс екенін дәлелдеді.
+With Cepheids Hubble showed in the 1920s that the Andromeda nebula lies outside our Galaxy.
+Жұлдыздық шама кері шкала: сан кіші болса, жұлдыз жарық. Ең жарықтарында ол теріс.
+Magnitudes run backwards: a smaller number means a brighter star, and the brightest are negative.
+10**3=1000
+
+@11-4b-3
+Планеталар бір тұман дискісінен туған: Күнге жақын жерде ыстық болғандықтан тек тас пен металл қалды, алыста мұз бен газ жиналды.
+The planets formed from one disc: near the hot Sun only rock and metal could stay solid, farther out ice and gas gathered.
+$M = 5,97·10^{24}$ кг, $R = 6,37·10^6$ м. Жердің тығыздығы қандай?
+$M = 5.97·10^{24}$ kg, $R = 6.37·10^6$ m. What is the density of the Earth?
+$V = 1,08·10^{21}$ м³, $ρ ≈ 5500$ кг/м³ — ішінде темір ядро бар.
+$V = 1.08·10^{21}$ m³, so $ρ ≈ 5500$ kg/m³: there is iron inside.
+Сатурнның тығыздығы $690$ кг/м³ — судан жеңіл. Газ алыптары жерсеріктерімен шағын «жүйелер» құрайды.
+Saturn has a density of $690$ kg/m³, less than water. The giants with their moons are small systems of their own.
+Жыл мезгілдері Күнге дейінгі қашықтықтан емес, ось көлбеулігінен: Жер қаңтарда Күнге ең жақын.
+Seasons come from the tilt of the axis, not from the distance: the Earth is nearest to the Sun in January.
+5.97e24/(4/3*pi*6.37e6**3)=5514
+
+@11-4b-4
+Галактикалар кеңістікте «ұшпайды», олардың арасындағы кеңістік ұлғаяды. Ашып жатқан қамырдағы мейіз сияқты: әрқайсысынан қалғандары қашып бара жатқандай көрінеді.
+Galaxies do not fly through space; the space between them grows. Like raisins in rising dough, each sees all the others moving away.
+$z = 0,02$. $v$ мен $d$ қандай? ($H_0 = 70$)
+$z = 0.02$. Find $v$ and $d$. ($H_0 = 70$)
+$v = 0,02·300 000 = 6000$ км/с, $d = 6000/70 ≈ 86$ Мпк.
+$v = 0.02·300 000 = 6000$ km/s, so $d = 6000/70 ≈ 86$ Mpc.
+Ғалам тек ұлғайып қана қоймай, үдей ұлғаяды: 1998 жылғы осы жаңалық 2011 жылы Нобель алды. Себебі әлі белгісіз — «қараңғы энергия».
+The expansion is speeding up: this discovery of 1998 won a Nobel Prize in 2011. The cause, “dark energy”, is still unknown.
+Заң жақын галактикаларға жарамайды: Андромеда бізге жақындап келеді.
+The law fails for close neighbours: the Andromeda galaxy is coming towards us.
+6000/70=85.7
+
+@11-4b-5
+Экзопланетаны тікелей көру қиын, бірақ ол жұлдыздың аздап күңгірттенуінен білінеді. Жарықтың пайыздың үлесіне кемуі бүтін бір әлемді ашады.
+An exoplanet is hard to see directly, but its star dims a little. A fraction of a per cent of light can reveal a whole world.
+$δ = 1 "%"$, $R_* = R_☉$ ($696 000$ км). $R_p$ қандай?
+$δ = 1 "%"$, $R_* = R_☉$ ($696 000$ km). Find $R_p$.
+$R_p = 696 000·√{0,01} = 69 600$ км — Юпитердей.
+$R_p = 696 000·√{0.01} = 69 600$ km, the size of Jupiter.
+Қазір $6000$-ға жуық экзопланета белгілі. Джеймс Уэбб телескопы олардың атмосферасынан су буы мен көмірқышқыл газын тапты.
+About $6000$ exoplanets are known. The James Webb telescope has found water vapour and carbon dioxide in some of their atmospheres.
+Транзит көрінбесе, планета жоқ деуге болмайды: орбитасы бізге қырынан тұрмауы мүмкін.
+No transit does not mean no planet: its orbit may not be edge-on to us.
+696000*0.1=69600

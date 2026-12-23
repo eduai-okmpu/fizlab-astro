@@ -1,0 +1,725 @@
+@7-1-1
+Құбылысты тану үшін екі сұрақ қойыңыз: не өзгерді және жаңа зат пайда болды ма? Мұз еріп суға айналса, молекулалары сол күйінде қалады — бұл физикалық құбылыс. Қағаз жанса, күл мен түтін пайда болады — бұл химиялық құбылыс.
+To recognise a phenomenon, ask two questions: what has changed, and has a new substance appeared? When ice melts, its molecules stay the same, so the phenomenon is physical. When paper burns, ash and smoke appear, so it is chemical.
+Мына құбылыстардың қайсысы физикалық: су қайнады, темір тот басты, қоңырау соғылды, сүт ашыды?
+Which of these are physical phenomena: water boils, iron rusts, a bell rings, milk turns sour?
+Судың қайнауы (жылулық) мен қоңыраудың соғылуы (дыбыстық) — физикалық. Тот пен ашыған сүтте жаңа зат түзілді, олар химиялық құбылысқа жатады.
+Boiling (thermal) and ringing (sound) are physical. In rust and sour milk new substances have formed, so these are chemical.
+Бір оқиғада бірнеше құбылыс қатар жүреді. Найзағайда электр разряды, жарық, дыбыс және ауаның қызуы бірден байқалады.
+One event often holds several phenomena. In a thunderstorm you meet an electric discharge, light, sound and heating of the air all at once.
+«Заттың түрі өзгерсе, құбылыс химиялық» деп ойлау қате: су буға айналғанда түрі өзгереді, бірақ ол су болып қалады.
+It is wrong to think that any change of appearance is chemical: water turning into steam looks different, yet it is still water.
+
+@7-1-2
+Дұрыс тәжірибеде бір уақытта тек бір шама өзгереді. Жіп ұзындығы мен шар массасын қатар өзгертсеңіз, периодқа қайсысы әсер еткенін біле алмайсыз. Болжам расталмаса да, тәжірибе сәтті: ол да жаңа білім береді.
+In a fair test only one quantity changes at a time. If you change both the thread and the ball, you cannot tell which of them affected the period. An experiment that disproves the hypothesis is still a success: it tells you something new.
+Маятник $20$ тербелісті $36$ с ішінде жасады. Периоды қандай?
+A pendulum makes $20$ swings in $36$ s. What is its period?
+$T = t/N = 36/20 = 1,8$ с. Көп тербелісті санаған сайын секундомерді қосу мен тоқтату қателігі бір периодқа аз тиеді.
+$T = t/N = 36/20 = 1.8$ s. The more swings you count, the smaller the share of the start and stop error in one period.
+Дәрігерлер жаңа дәріні де осылай тексереді: екі топтың айырмасы тек біреуінде, яғни дәрі берілген-берілмегенінде болады.
+Doctors test new medicines in the same way: two groups differ in one thing only, whether they were given the medicine.
+Бір ғана өлшеуден қорытынды шығару — жиі қате. Кемінде үш рет қайталап, орташа мәнін алыңыз.
+A common mistake is to draw a conclusion from a single measurement. Repeat at least three times and take the mean.
+36/20=1.8
+
+@7-1-3
+Қауіпсіздік ережесі — тыйым тізімі емес, себебі бар талап. Су электр тогын өткізеді, сондықтан ылғал қолмен аспап ұстамайды. Ыстық шыны суық шыныдай көрінеді, сондықтан қыздырылған ыдысты бірден ұстамайды.
+Each safety rule has a reason behind it. Water conducts electricity, so you never touch equipment with wet hands. Hot glass looks exactly like cold glass, so you never grab a vessel that has just been heated.
+Спирт шамы төңкеріліп, жанған спирт үстелге төгілді. Не істеу керек?
+A spirit lamp tips over and burning spirit spills on the desk. What should you do?
+Мұғалімге бірден айтып, отты өрт көрпесімен немесе құммен жабады: ауа келмесе, жану тоқтайды. Су құюға болмайды, өйткені ол жанған спиртті жайып жібереді.
+Tell the teacher at once and cover the flame with a fire blanket or sand: without air the burning stops. Do not pour water on it, because water spreads the burning spirit.
+Дәл осы ережелер үйде де керек: май жанса, табаның қақпағын жабады, ал суланған розеткаға тиіспейді.
+The same rules work at home: cover a pan of burning oil with its lid, and never touch a wet socket.
+Сынған шыныны қолмен жинауға болмайды. Оны щётка мен қалақшаға сыпырып алады.
+Never pick up broken glass with your hands. Sweep it up with a brush and a dustpan.
+
+@7-2-1
+Бұл әдіс көп затты бірге өлшеп, қателікті бөліп тастауға негізделген. Сызғыштың қателігі $0,5$ мм бойынша қалады, бірақ ол бір дәнге емес, бүкіл қатарға тиесілі.
+The method measures many objects at once and shares the error between them. The error of the ruler stays $0.5$ mm, but it belongs to the whole row, not to a single grain.
+$25$ бұршақтан тұратын қатардың ұзындығы $150$ мм. Бір бұршақтың диаметрі мен өлшеу қателігі қандай?
+A row of $25$ peas is $150$ mm long. Find the diameter of one pea and its uncertainty.
+$d = 150/25 = 6$ мм, қателігі $Δd = {0,5}/25 = 0,02$ мм. Бір бұршақты жеке өлшесек, қателік $0,5$ мм болар еді.
+$d = 150/25 = 6$ mm with an uncertainty $Δd = {0.5}/25 = 0.02$ mm. Measuring one pea alone would give an error of $0.5$ mm.
+Кітап парағының қалыңдығын да солай табады: $100$ парақты бірге өлшеп, $100$-ге бөледі.
+The thickness of a page is found in the same way: measure $100$ sheets together and divide by $100$.
+Дәндердің арасында саңылау қалса, қатар ұзарып, нәтиже үлкен шығады. Дәндерді тығыз тізіңіз.
+If gaps are left between the grains, the row gets longer and the result comes out too large. Keep the row tight.
+150/25=6; 0.5/25=0.02
+
+@7-2-2
+Өлшеу дегеніміз — шаманы сол тектес бірлікпен салыстыру. «Үстел ұзындығы $1,2$ м» деген сөз үстелге метр $1,2$ рет сыяды дегенді білдіреді. Сондықтан бірлігі жазылмаған сан физикалық шама бола алмайды.
+To measure is to compare a quantity with a unit of the same kind. “The desk is $1.2$ m long” means that a metre fits into it $1.2$ times. That is why a number without a unit is not a physical quantity.
+Термометрде $20$ және $30$ сандарының арасында $5$ бөлік бар. Тіл $20$-дан кейінгі үшінші сызықта тұр. Температура қандай?
+A thermometer has $5$ divisions between $20$ and $30$. The column stands at the third line after $20$. What is the temperature?
+Бөлік құны $c = {30 - 20}/5 = 2$ °C, көрсеткіш $20 + 3·2 = 26$ °C. Жауабы: $26 ± 1$ °C.
+The division is $c = {30 - 20}/5 = 2$ °C, so the reading is $20 + 3·2 = 26$ °C. The answer is $26 ± 1$ °C.
+Дәріханашы, аспаз және құрылысшы күн сайын өлшейді. Олардың әрқайсысы өз ісіне сай бөлік құны бар аспап таңдайды.
+A chemist, a cook and a builder all measure every day, and each picks an instrument whose division suits the job.
+Сызық пен бөлікті шатастырмаңыз: екі санның арасында $4$ кіші сызық болса, бөлік саны $5$.
+Do not mix up lines and divisions: $4$ small lines between two numbers make $5$ divisions.
+(30-20)/5=2; 20+3*2=26
+
+@7-2-3
+Бөлік құны неғұрлым кіші болса, аспап соғұрлым дәл өлшейді, бірақ оның шегі әдетте тар болады. Сондықтан аспап таңдағанда екі нәрсеге қарайды: күтілген мән шкалаға сыя ма және бөлік құны жеткілікті ұсақ па?
+The smaller the division, the finer the instrument, but its range is usually narrower. So when you choose an instrument, check two things: does the expected value fit on the scale, and is the division fine enough?
+Вольтметрде $0$ мен $3$ В аралығында $15$ бөлік бар. Тіл $8$-бөлікте. Кернеу қандай?
+A voltmeter has $15$ divisions between $0$ and $3$ V. The pointer is at division $8$. What is the voltage?
+$c = 3/15 = 0,2$ В, сонда $U = 8·0,2 = 1,6$ В.
+$c = 3/15 = 0.2$ V, so $U = 8·0.2 = 1.6$ V.
+Автомобиль спидометрі, газ есептегіш, ас үй таразысы — бәрінің шкаласын оқу ережесі бірдей.
+A car speedometer, a gas meter and kitchen scales are all read by the same rule.
+Көрсеткішті алдымен бөлік құнын таппай оқымаңыз: бірдей көрінетін екі шкаланың бөлігі әртүрлі болуы мүмкін.
+Never read a value before finding the division: two scales that look alike can have different divisions.
+3/15=0.2; 8*0.2=1.6
+
+@7-2-4
+Абсолют қателік қаншаға қателесуіміз мүмкін екенін, ал салыстырмалы қателік өлшеудің сапасын көрсетеді. $1$ мм қателік дәптер үшін елеусіз, ал сым жуандығы үшін тым үлкен.
+Absolute uncertainty tells how far off we may be; relative uncertainty tells how good the measurement is. An error of $1$ mm hardly matters for a notebook but is huge for the thickness of a wire.
+Брусок ұзындығы $L = 50$ мм, $ΔL = 0,5$ мм. Салыстырмалы қателік неше пайыз?
+A block is $L = 50$ mm long with $ΔL = 0.5$ mm. What is the relative uncertainty in per cent?
+$ε = {0,5}/50·100 "%" = 1 "%"$. Мектеп зертханасы үшін бұл жақсы нәтиже.
+$ε = {0.5}/50·100 "%" = 1 "%"$. That is a good result for a school lab.
+Ғылыми мақалада нәтиже міндетті түрде қателігімен бірге беріледі, әйтпесе екі өлшеуді салыстыру мүмкін емес.
+In science a result is always given with its uncertainty; without it two measurements cannot be compared.
+Калькулятордағы барлық цифрды жазбаңыз. $L = 49,8333 ± 0,5$ емес, $49,8 ± 0,5$ мм деп жазу дұрыс.
+Do not copy every digit from the calculator. Write $49.8 ± 0.5$ mm, not $49.8333 ± 0.5$ mm.
+0.5/50*100=1
+
+@7-2-5
+Екі дене бір орынды қатар ала алмайды, сондықтан батқан дене өз көліміндей суды ығыстырады. Бұл әдіс пішініне қарамайды: тас та, кілт те, шеге де өлшенеді.
+Two bodies cannot take up the same place, so a sinking body pushes aside exactly its own volume of water. Shape does not matter: a stone, a key or a nail can all be measured.
+Мензуркада $60$ мл су бар. Кілт батқанда деңгей $68$ мл болды. Кілттің көлемі қандай?
+A cylinder holds $60$ mL of water. With a key in it the level is $68$ mL. What is the volume of the key?
+$V = 68 - 60 = 8$ мл $= 8$ см³.
+$V = 68 - 60 = 8$ mL $= 8$ cm³.
+Аңыз бойынша Архимед тәж көлемін осылай тапқан: ваннаға түскенде су деңгейінің көтерілгенін байқаған.
+Legend says that Archimedes found the volume of the crown this way, after seeing the water rise as he got into his bath.
+Денеде ауа көпіршігі ілініп қалса, көлем артық шығады. Денені жіпке байлап, ақырын батырыңыз.
+Air bubbles sticking to the body make the volume come out too large. Lower the body slowly on a thread.
+68-60=8
+
+@7-2-6
+Нониус көз ажырата алмайтын ұсақ айырманы көрінетін белгіге айналдырады. Оның бөлігі $1$ мм емес, $0,9$ мм, сондықтан дененің артық әр $0,1$ мм-і келесі сызықты дәл беттестіреді.
+A vernier turns a tiny difference into something the eye can see. Its division is $0.9$ mm instead of $1$ mm, so every extra $0.1$ mm of the object makes the next line coincide.
+Нониустың нөлі $23$ пен $24$ мм аралығында, $6$-сызығы негізгі шкала сызығымен беттесті. Ұзындық қандай?
+The vernier zero lies between $23$ and $24$ mm, and its line $6$ coincides with a line of the main scale. What is the length?
+$L = 23 + 6·0,1 = 23,6$ мм.
+$L = 23 + 6·0.1 = 23.6$ mm.
+Токарь мен механик бөлшек диаметрін дәл осы екі аспаппен тексереді: мотор поршені үшін $0,01$ мм де маңызды.
+Machinists check parts with these two tools: for an engine piston even $0.01$ mm matters.
+Микрометр барабанының жиегінен $0,5$ мм сызығы көрінсе, оны қосуды ұмытпаңыз, әйтпесе нәтиже жарты миллиметрге кем шығады.
+If the $0.5$ mm line shows beside the micrometer thimble, remember to add it, or the result will be half a millimetre short.
+23+6*0.1=23.6
+
+@7-2-7
+Бірлікті ауыстырғанда шаманың өзі өзгермейді, тек оны сипаттайтын сан өзгереді. Сенімді тәсіл: бірліктің орнына оның мәнін қойыңыз. Мысалы, $5 "км" = 5·1000 "м"$.
+Changing units does not change the quantity itself, only the number that describes it. A safe method is to replace the unit by its value: $5 "km" = 5·1000 "m"$.
+Автомобиль жылдамдығы $72$ км/сағ. Оны м/с-пен өрнектеңіз.
+A car goes at $72$ km/h. Express this in m/s.
+$72 "км/сағ" = {72·1000 "м"}/{3600 "с"} = 20$ м/с. Қысқаша: $3,6$-ға бөлу жеткілікті.
+$72 "km/h" = {72·1000 "m"}/{3600 "s"} = 20$ m/s. In short, divide by $3.6$.
+1999 жылы Mars Climate Orbiter ғарыш аппараты бірліктердің шатасуынан жоғалды: бір топ ньютонмен, екіншісі фунт-күшпен есептеген.
+In 1999 the Mars Climate Orbiter was lost because units were mixed up: one team worked in newtons and the other in pound-force.
+Аудан мен көлемде көбейткіш те дәрежеленеді: $1$ м² — $100$ емес, $10 000$ см².
+For areas and volumes the factor is raised to a power too: $1$ m² is $10 000$ cm², not $100$ cm².
+72*1000/3600=20
+
+@7-3-1
+График — қозғалыстың толық жазбасы. Одан кез келген сәттегі орынды, жылдамдықты және екі дененің кездесетін уақытын табуға болады: кездесу нүктесінде екі сызық қиылысады.
+A graph is a full record of the motion. It gives the position at any moment, the speed, and even the meeting time of two bodies: that is where their lines cross.
+Дене $t_1 = 2$ с-та $x_1 = 4$ м, $t_2 = 6$ с-та $x_2 = 12$ м нүктесінде болды. Жылдамдығы қандай?
+A body is at $x_1 = 4$ m when $t_1 = 2$ s and at $x_2 = 12$ m when $t_2 = 6$ s. What is its velocity?
+$v = {12 - 4}/{6 - 2} = 8/4 = 2$ м/с.
+$v = {12 - 4}/{6 - 2} = 8/4 = 2$ m/s.
+Пойыз диспетчерлері қозғалыс кестесін дәл осындай графикпен құрады, сонда бір жолда екі пойыз соқтығыспайды.
+Railway controllers plan timetables with exactly such graphs, so that two trains never meet on one track.
+График — жолдың суреті емес. Көтерілген сызық дененің төбеге шыққанын емес, координатасы артқанын білдіреді.
+The graph is not a picture of the road. A rising line means that the position grows, not that the body climbs a hill.
+(12-4)/(6-2)=2
+
+@7-3-2
+Арба үйкелісі аз рельсте тұрақты дерлік жылдамдықпен жүреді. Қақпалар арасын екі есе ұзартсаңыз, уақыт та екі есе артуы керек. $s/t$ қатынасы өзгермесе, қозғалыс шынымен бірқалыпты.
+On a rail with little friction the cart keeps almost the same speed. Double the distance between the gates and the time should double too. If the ratio $s/t$ does not change, the motion really is uniform.
+Арба $1,2$ м жолды $2,4$ с-та жүрді. Жылдамдығын табыңыз.
+A cart covers $1.2$ m in $2.4$ s. Find its speed.
+$v = s/t = {1,2}/{2,4} = 0,5$ м/с.
+$v = s/t = {1.2}/{2.4} = 0.5$ m/s.
+Жолдағы жылдамдық өлшейтін камералар да осылай жұмыс істейді: екі нүкте арасындағы жолды өту уақытына бөледі.
+Average-speed cameras on roads work in the same way: they divide the distance between two points by the travel time.
+Қақпаны итерген жерге тым жақын қоймаңыз: онда арба әлі жылдамдап келе жатады.
+Do not put the first gate too close to the start: the cart is still speeding up there.
+1.2/2.4=0.5
+
+@7-3-3
+Орташа жылдамдық — «осы жолды осы уақытта бірқалыпты жүріп өтер едік» деген жылдамдық. Баяу бөлік көп уақыт алады, сондықтан ол орташа мәнге жылдам бөліктен күштірек әсер етеді.
+Average speed is the steady speed that would cover the same distance in the same time. A slow part takes more time, so it pulls the average down more than a fast part pulls it up.
+Велосипедші $6$ км жолды $12$ км/сағ, қалған $6$ км-ді $24$ км/сағ жылдамдықпен өтті. Орташа жылдамдығы қандай?
+A cyclist rides $6$ km at $12$ km/h and another $6$ km at $24$ km/h. What is the average speed?
+Уақыттар: $6/12 = 0,5$ сағ және $6/24 = 0,25$ сағ. $v = 12/{0,75} = 16$ км/сағ, ал $18$ емес.
+The times are $6/12 = 0.5$ h and $6/24 = 0.25$ h. So $v = 12/{0.75} = 16$ km/h, not $18$.
+Навигатор келу уақытын жол бөліктерінің жылдамдығын осылай ескеріп есептейді.
+A navigator works out your arrival time by taking the speed on each part of the road into account.
+Жылдамдықтардың арифметикалық орташасы тек әр бөлікке бірдей уақыт кеткенде дұрыс болады.
+The plain mean of the speeds is right only when each part takes the same time.
+12/0.75=16
+
+@7-3-4
+Қозғалыс туралы айтқанда әрқашан «неге қатысты?» деп сұраңыз. Вагондағы үстел жолаушы үшін қозғалмайды, ал платформадағы адам үшін пойызбен бірге жүреді. Екеуі де дұрыс айтады.
+Whenever you speak of motion, ask “relative to what?” A table in the carriage is at rest for a passenger but moves with the train for a person on the platform. Both are right.
+Пойыз $20$ м/с жылдамдықпен келеді. Жолаушы пойыздың жүрісіне қарсы $1,5$ м/с-пен жүрді. Жерге қатысты жылдамдығы қандай?
+A train goes at $20$ m/s. A passenger walks towards its rear at $1.5$ m/s. What is the passenger’s velocity relative to the ground?
+$v = 20 - 1,5 = 18,5$ м/с, бағыты пойыздың бағытымен бірдей.
+$v = 20 - 1.5 = 18.5$ m/s, in the direction of the train.
+Ұшақ әуеде жанармай алғанда екі ұшақтың Жерге қатысты жылдамдығы зор, ал бір-біріне қатысты жылдамдығы нөлге жуық.
+When a plane refuels in the air, both planes fly very fast over the ground, but relative to each other they hardly move.
+Жылдамдықтың таңбасын ұмытпаңыз: қарама-қарсы бағыттар үшін мәндер қосылмайды, азайтылады.
+Mind the sign: for opposite directions the values are subtracted, not added.
+20-1.5=18.5
+
+@7-3-5
+Жол — қадам есептегіш көрсететін шама, ал орын ауыстыру — картадағы «қайдан қайда» деген түзу бағыт. Екеуі тек түзу сызық бойымен бір бағытта жүргенде тең болады.
+Distance is what a step counter shows; displacement is the straight arrow on the map from start to finish. The two are equal only when you walk straight ahead without turning back.
+Оқушы $300$ м шығысқа, содан кейін $400$ м солтүстікке жүрді. Жол мен орын ауыстыруды табыңыз.
+A pupil walks $300$ m east and then $400$ m north. Find the distance and the displacement.
+Жол: $300 + 400 = 700$ м. Орын ауыстыру: $√{300^2 + 400^2} = 500$ м.
+Distance: $300 + 400 = 700$ m. Displacement: $√{300^2 + 400^2} = 500$ m.
+Такси ақысы жолға, ал тікұшақтың ұшу уақыты орын ауыстыруға байланысты.
+A taxi charges for distance, while the flight time of a helicopter depends on displacement.
+Стадионды толық айналып шықсаңыз, орын ауыстыру $400$ м емес, нөл.
+After one full lap of a stadium the displacement is zero, not $400$ m.
+sqrt(300**2+400**2)=500
+
+@7-4-1
+Тығыздық — заттың «төлқұжаты»: ол дененің өлшеміне емес, неден жасалғанына байланысты. Алюминий қасық пен алюминий қанаттың массасы әртүрлі, ал тығыздығы бірдей.
+Density is the “passport” of a substance: it depends on what the body is made of, not on its size. An aluminium spoon and an aluminium wing have different masses but the same density.
+Көлемі $20$ см³ дененің массасы $54$ г. Тығыздығы қандай және ол не болуы мүмкін?
+A body of volume $20$ cm³ has a mass of $54$ g. Find its density. What could it be?
+$ρ = 54/20 = 2,7$ г/см³ $= 2700$ кг/м³. Кесте бойынша бұл — алюминий.
+$ρ = 54/20 = 2.7$ g/cm³ $= 2700$ kg/m³. The table says it is aluminium.
+Ұшақтарды алюминий мен титан қорытпасынан жасайды, себебі олар берік әрі тығыздығы болаттан әлдеқайда аз.
+Aircraft are built of aluminium and titanium alloys because these are strong yet far less dense than steel.
+«Ауыр дене тығыз» деген дұрыс емес: үлкен бөрене шегеден ауыр, бірақ ағаштың тығыздығы темірден аз.
+“Heavy means dense” is wrong: a log is heavier than a nail, yet wood is less dense than iron.
+54/20=2.7
+
+@7-4-2
+Иінді таразы екі денені салыстырады, сондықтан ол Айда да дұрыс массаны көрсетер еді. Электронды таразы басу күшін өлшеп, оны массаға айналдырады, сондықтан ол Жерге бапталған.
+A lever balance compares two bodies, so it would show the right mass even on the Moon. An electronic balance measures the pressing force and turns it into mass, so it is set for the Earth.
+Таразыны $50$ г, $20$ г, $2$ г және $500$ мг кір тастары теңестірді. Дененің массасы қандай?
+The balance is levelled by weights of $50$ g, $20$ g, $2$ g and $500$ mg. What is the mass of the body?
+$m = 50 + 20 + 2 + 0,5 = 72,5$ г, өйткені $500$ мг $= 0,5$ г.
+$m = 50 + 20 + 2 + 0.5 = 72.5$ g, because $500$ mg $= 0.5$ g.
+Зергер алтынды, дәріханашы ұнтақты таразының осы екі түрімен өлшейді: оларға миллиграмм да маңызды.
+Jewellers and chemists use both kinds of balance: for them even a milligram matters.
+Кір тастарын қолмен ұстамаңыз: саусақтағы май мен ылғал олардың массасын өзгертеді. Пинцет қолданыңыз.
+Do not touch the weights with your fingers: grease and moisture change their mass. Use tweezers.
+50+20+2+0.5=72.5
+
+@7-4-3
+Су шыныға жұғады да, шетінде сәл көтеріледі, сондықтан беті ойыс болады. Дұрыс деңгей — ортасы, себебі судың негізгі бөлігі сол биіктікте тұр.
+Water clings to glass and climbs a little at the edge, so its surface is curved. The true level is the middle, because that is where most of the water stands.
+Мензуркада $40$ пен $50$ мл аралығында $5$ бөлік бар, су $40$-тан кейінгі $3$-сызықта. Көлемі қандай?
+A cylinder has $5$ divisions between $40$ and $50$ mL, and the water is at the third line after $40$. What is the volume?
+$c = {50 - 40}/5 = 2$ мл, $V = 40 + 3·2 = 46$ мл.
+$c = {50 - 40}/5 = 2$ mL, so $V = 40 + 3·2 = 46$ mL.
+Мейірбике шприцтегі дәріні де көз деңгейінде ұстап оқиды: параллакс дозаны бұзуы мүмкін.
+A nurse also holds a syringe at eye level to read it: parallax could spoil the dose.
+Сынап шыныға жұқпайды, оның беті дөңес болады. Ондай сұйықта жоғарғы нүктені оқиды.
+Mercury does not cling to glass and its surface bulges up. For such a liquid you read the highest point.
+(50-40)/5=2; 40+3*2=46
+
+@7-4-4
+Дұрыс емес пішінді дененің көлемін формуламен есептей алмаймыз, бірақ су оның әр ойығын толтырады. Сол себепті ығыстырылған су көлемді дәл «көшіріп» береді.
+There is no formula for the volume of an irregular body, but water fills every hollow of it. That is why the displaced water copies the volume exactly.
+Массасы $135$ г тас $50$ мл су ығыстырды. Тастың тығыздығын табыңыз.
+A stone of mass $135$ g pushes out $50$ mL of water. Find the density of the stone.
+$ρ = 135/50 = 2,7$ г/см³ $= 2700$ кг/м³. Гранит үшін бұл қалыпты мән.
+$ρ = 135/50 = 2.7$ g/cm³ $= 2700$ kg/m³, a usual value for granite.
+Геологтар минералды тығыздығынан ажыратады: пирит алтынға ұқсайды, бірақ одан төрт еседей жеңіл.
+Geologists tell minerals apart by density: pyrite looks like gold but is about four times less dense.
+Алдымен массаны, содан кейін көлемді өлшеңіз: ылғал тас таразыда ауыр шығады.
+Measure the mass first and the volume second: a wet stone weighs more.
+135/50=2.7
+
+@7-4-5
+Қорытпаның тығыздығы екі металл тығыздығының жай орташасы емес. Массалары тең болса, жеңіл металдың көлемі үлкен болады да, нәтиже соған қарай жылжиды.
+The density of an alloy is not the simple mean of the two densities. With equal masses the lighter metal takes more room, so the result shifts towards it.
+$190$ г алтын ($19$ г/см³) мен $105$ г күміс ($10,5$ г/см³) қорытылды. Қорытпа тығыздығы қандай?
+$190$ g of gold ($19$ g/cm³) is melted with $105$ g of silver ($10.5$ g/cm³). What is the density of the alloy?
+Көлемдер: $190/19 = 10$ см³ және $105/{10,5} = 10$ см³. $ρ = {190 + 105}/{10 + 10} = 14,75$ г/см³.
+Volumes: $190/19 = 10$ cm³ and $105/{10.5} = 10$ cm³. So $ρ = {190 + 105}/{10 + 10} = 14.75$ g/cm³.
+Зергерлік $585$ сынамалы алтында таза алтын $58,5 "%"$ ғана. Қалғаны — оны қатайтатын мыс пен күміс.
+Jewellery gold of $585$ fineness holds only $58.5 "%"$ of pure gold. The rest is copper and silver, which make it harder.
+Көлемдердің қосылуы — жуық ереже: кейбір сұйықтарды араластырғанда көлем сәл кемиді, мысалы, спирт пен су.
+Adding volumes is an approximation: when some liquids mix, such as alcohol and water, the total volume shrinks a little.
+(190+105)/20=14.75
+
+@7-5-1
+Серіппе созылғанда металл атомдары бір-бірінен сәл алшақтап, оларды кері тартатын күштер пайда болады. Ұзару аз болса, бұл күш ұзаруға пропорционал — Гук заңының мәні осында.
+When a spring stretches, the atoms of the metal move slightly apart and forces appear that pull them back. For small stretches these forces are proportional to the extension: that is what Hooke’s law says.
+Серіппе $2$ Н күштің әсерінен $4$ см-ге ұзарды. Қатаңдығын және $5$ Н күштегі ұзаруын табыңыз.
+A spring stretches by $4$ cm under a force of $2$ N. Find its stiffness and its extension under $5$ N.
+$k = F/x = 2/{0,04} = 50$ Н/м. $5$ Н үшін $x = 5/50 = 0,1$ м $= 10$ см.
+$k = F/x = 2/{0.04} = 50$ N/m. For $5$ N, $x = 5/50 = 0.1$ m $= 10$ cm.
+Автомобиль аспасы, матрас, қаламның түймесі — қатаңдығы өз ісіне сай таңдалған серіппелер.
+Car suspension, a mattress and the button of a pen all use springs whose stiffness suits the job.
+$x$ — серіппенің толық ұзындығы емес, ұзаруы: $x = L - L_0$. Оны метрге айналдыруды да ұмытпаңыз.
+$x$ is the extension, not the full length of the spring: $x = L - L_0$. Remember to turn it into metres.
+2/0.04=50; 5/50=0.1
+
+@7-5-2
+Тегіс көрінетін беттерде де ұсақ кедір-бұдыр бар. Беттер бір-біріне қатты басылған сайын олар көбірек ілінеді, сондықтан үйкеліс тірек ауданына емес, басу күшіне байланысты.
+Even smooth-looking surfaces have tiny bumps. The harder the surfaces are pressed together, the more the bumps catch, so friction depends on the pressing force and hardly on the area.
+Массасы $0,5$ кг брусокты $1,47$ Н күшпен бірқалыпты тартты. Үйкеліс коэффициенті қандай?
+A block of $0.5$ kg is pulled steadily with $1.47$ N. What is the coefficient of friction?
+$N = mg = 0,5·9,8 = 4,9$ Н, $μ = F/N = {1,47}/{4,9} = 0,3$.
+$N = mg = 0.5·9.8 = 4.9$ N, so $μ = F/N = {1.47}/{4.9} = 0.3$.
+Үйкеліс зиян да, пайда да: мотор бөлшегін май жағып қорғайды, ал мұзды жолға құм себеді.
+Friction can harm and help: engine parts are oiled to reduce it, while icy roads are sprinkled with sand to raise it.
+Динамометрді жұлқып тартса, тіл үйкелістен үлкен мән көрсетеді. Тек бірқалыпты қозғалыс кезінде оқыңыз.
+If you jerk the spring balance, it reads more than the friction. Take the reading only while the motion is steady.
+1.47/4.9=0.3
+
+@7-5-3
+Динамометр күшті тікелей емес, серіппенің ұзаруы арқылы өлшейді. Гук заңы бойынша бірдей күш бірдей ұзару береді, сондықтан шкаласының бөліктері тең.
+A spring balance measures force indirectly, through the stretch of its spring. By Hooke’s law equal forces give equal stretches, so the divisions of its scale are equal.
+Шкаласы $5$ Н-ға дейін, $1$ мен $2$ Н аралығында $10$ бөлік бар. Тіл $2$ Н-нан кейінгі $4$-бөлікте. Күш қандай?
+The scale goes up to $5$ N with $10$ divisions between $1$ and $2$ N. The pointer is $4$ divisions past $2$ N. What is the force?
+$c = {2 - 1}/10 = 0,1$ Н, $F = 2 + 4·0,1 = 2,4$ Н, қателігі $0,05$ Н.
+$c = {2 - 1}/10 = 0.1$ N, so $F = 2 + 4·0.1 = 2.4$ N with an uncertainty of $0.05$ N.
+Қол динамометрі спортшы саусағының күшін, ал тартқыш динамометр трактордың тарту күшін өлшейді.
+A hand dynamometer measures an athlete’s grip, and a large one measures the pull of a tractor.
+Өлшеуден бұрын тіл нөлде тұрғанын тексеріңіз. Нөлі жылжыған аспап барлық нәтижені бірдей қателікке ұшыратады.
+Check that the pointer stands at zero before you start. A shifted zero spoils every reading by the same amount.
+2+4*0.1=2.4
+
+@7-5-4
+$g$ — әр килограмға қанша ньютон ауырлық күші келетінін көрсететін сан. Жер бетінде ол барлық денеге бірдей: темір мен ағаштың массасы тең болса, ауырлық күші де тең.
+$g$ tells how many newtons of gravity act on each kilogram. Near the ground it is the same for every body: iron and wood of equal mass feel equal gravity.
+Массасы $300$ г алмаға әрекет ететін ауырлық күшін табыңыз.
+Find the force of gravity on an apple of mass $300$ g.
+$m = 0,3$ кг, $F = 0,3·9,8 = 2,94$ Н.
+$m = 0.3$ kg, so $F = 0.3·9.8 = 2.94$ N.
+Тік қабырға тұрғызғанда құрылысшы тіктеуіш қолданады: ауырлық күші жіпті дәл тік бағыттайды.
+Builders use a plumb line for straight walls: gravity pulls the thread exactly downwards.
+Масса мен ауырлық күшін шатастырмаңыз: масса килограммен, күш ньютонмен өлшенеді.
+Do not mix up mass and the force of gravity: mass is in kilograms, force is in newtons.
+0.3*9.8=2.94
+
+@7-5-5
+Металдың атомдары торда реттеліп орналасады, ал резеңкенің ұзын молекулалары шумақталып жатады. Резеңкені созғанда шумақтар жазылады, сондықтан ол бірнеше есе ұзарып, қайта жиырыла алады.
+Atoms of a metal sit in a regular lattice, while the long molecules of rubber lie in tangles. Stretching rubber straightens the tangles, so it can become several times longer and still return.
+Болат серіппе $4$ Н-да $10$ см, $8$ Н-да $20$ см ұзарды. Бұл аймақта Гук заңы орындала ма?
+A steel spring stretches by $10$ cm under $4$ N and by $20$ cm under $8$ N. Does Hooke’s law hold here?
+$4/{0,1} = 40$ Н/м және $8/{0,2} = 40$ Н/м. Қатынас бірдей, демек заң орындалады.
+$4/{0.1} = 40$ N/m and $8/{0.2} = 40$ N/m. The ratio is the same, so the law holds.
+Көпір арқандары мен альпинист жібін серпімділік шегінен бірнеше есе төмен жүктемеге есептейді.
+Bridge cables and climbing ropes are designed for loads several times below their elastic limit.
+Серпімділік шегінен асқан үлгіні қайта пайдаланбаңыз: оның бастапқы ұзындығы өзгеріп кетті.
+Do not reuse a sample stretched beyond its elastic limit: its starting length has changed.
+4/0.1=40; 8/0.2=40
+
+@7-5-6
+Күш — бағыты бар шама, сондықтан $3$ Н мен $2$ Н қосындысы $5$ Н да, $1$ Н да бола алады. Қайсысы екенін тек бағыт шешеді.
+Force has a direction, so $3$ N and $2$ N can add up to $5$ N or to $1$ N. Only the directions decide which.
+Арқан тартыста бір топ $800$ Н, екіншісі $750$ Н күшпен тартты. Тең әрекетті күш қандай?
+In a tug of war one team pulls with $800$ N and the other with $750$ N. What is the resultant?
+$R = 800 - 750 = 50$ Н, бірінші топқа қарай бағытталған.
+$R = 800 - 750 = 50$ N towards the first team.
+Бірқалыпты ұшқан ұшаққа төрт күш әрекет етеді, бірақ олардың тең әрекетті күші нөл.
+A plane in level steady flight has four forces on it, yet their resultant is zero.
+Тең әрекетті күш нөл болса, дене міндетті түрде тыныштықта тұрады деу қате: ол бірқалыпты қозғалуы да мүмкін.
+A zero resultant does not always mean rest: the body may also move at a steady speed.
+800-750=50
+
+@7-5-7
+Дене жылдамдығын өздігінен өзгертпейді: оған басқа дене әрекет етуі керек. Арба кенет тоқтағанда брусокты ұстап тұрған жалғыз күш — үйкеліс. Ол жетпесе, брусок бұрынғы жылдамдығымен кете береді.
+A body does not change its velocity by itself: another body has to act on it. When the trolley stops suddenly, friction is the only force holding the block. If it is too weak, the block carries on at its old speed.
+Арба $2$ м/с жылдамдықтан $0,5$ с ішінде тоқтады, $μ = 0,3$. Брусок сырғи ма?
+A trolley stops from $2$ m/s in $0.5$ s; $μ = 0.3$. Will the block slide?
+$a = 2/{0,5} = 4$ м/с², ал $a_"max" = 0,3·9,8 = 2,94$ м/с². $4 > 2,94$, демек брусок сырғиды.
+$a = 2/{0.5} = 4$ m/s², while $a_"max" = 0.3·9.8 = 2.94$ m/s². As $4 > 2.94$, the block slides.
+Қауіпсіздік белдігі мен бас тірегі дәл инерцияға қарсы жасалған: автомобиль тоқтаса да, адам алға ұмтылады.
+Seat belts and head rests exist because of inertia: the car stops, but the person keeps moving forward.
+«Инерция күші денені итереді» деген дұрыс емес. Инерция — күш емес, қасиет.
+“The force of inertia pushes the body” is wrong. Inertia is a property, not a force.
+2/0.5=4; 0.3*9.8=2.94
+
+@7-5-8
+Салмақ — дененің тірекке түсіретін күші, ол планетаға байланысты. Масса дененің өзіндегі зат мөлшерімен анықталады, сондықтан ол сапарға шыққанда өзгермейді.
+Weight is the force on the support, and it depends on the planet. Mass is set by the body itself, so it does not change when the body travels.
+Массасы $70$ кг ғарышкердің Жердегі және Айдағы салмағын табыңыз.
+Find the weight of a $70$ kg astronaut on the Earth and on the Moon.
+Жерде $P = 70·9,8 = 686$ Н, Айда $P = 70·1,6 = 112$ Н, яғни шамамен $6$ есе аз.
+On the Earth $P = 70·9.8 = 686$ N, on the Moon $P = 70·1.6 = 112$ N, about $6$ times less.
+Айда ғарышкерлер ауыр скафандрмен де секіріп жүрді: салмағы аз, бірақ массасы сол қалпы болғандықтан тоқтау қиын болды.
+On the Moon astronauts could hop even in heavy suits. Yet stopping was hard: their weight was small, but their mass was the same.
+«Менің салмағым $50$ кг» деп айту физика тұрғысынан қате: $50$ кг — масса.
+“My weight is $50$ kg” is wrong in physics: $50$ kg is a mass.
+70*9.8=686; 70*1.6=112
+
+@7-6-1
+Сұйық қысымы тереңдікпен артады, сондықтан дененің төменгі жағын жоғарғысынан қаттырақ итереді. Осы айырма — Архимед күші. Ол дененің массасына емес, батқан көлеміне ғана байланысты.
+Pressure in a liquid grows with depth, so the liquid pushes the bottom of a body harder than its top. The difference is the buoyant force. It depends on the submerged volume, not on the mass of the body.
+Көлемі $200$ см³ дене суға толық батты. Архимед күші қандай?
+A body of volume $200$ cm³ is fully under water. What is the buoyant force?
+$V = 200 "см³" = 0,0002 "м³"$. $F_A = 1000·9,8·0,0002 = 1,96$ Н.
+$V = 200 "cm³" = 0.0002 "m³"$. $F_A = 1000·9.8·0.0002 = 1.96$ N.
+Сүңгуір қайық балласт цистернасына су алса батады, суды сығылған ауамен шығарса қалқып шығады.
+A submarine sinks when it lets water into its tanks and rises when compressed air pushes the water out.
+Тереңірек батқан дененің Архимед күші артпайды: толық батқаннан кейін ол өзгермейді.
+The buoyant force does not grow as the body goes deeper: once the body is fully under, it stays the same.
+1000*9.8*0.0002=1.96
+
+@7-6-2
+Дененің жүзуі оның ауырлығына емес, орташа тығыздығына байланысты. Болат кеменің іші ауаға толы, сондықтан орташа тығыздығы судан аз.
+Whether a body floats depends on its average density, not on how heavy it is. A steel ship is full of air, so its average density is less than that of water.
+Тығыздығы $900$ кг/м³ мұз тығыздығы $1000$ кг/м³ суда жүзіп жүр. Оның қандай бөлігі су астында?
+Ice of density $900$ kg/m³ floats in water of density $1000$ kg/m³. What part of it is under water?
+$h/a = 900/1000 = 0,9$, яғни мұздың $90 "%"$-ы су астында.
+$h/a = 900/1000 = 0.9$, so $90 "%"$ of the ice is under water.
+Теңізде мұзтаудың көрінген ұшы ғана қауіпті емес: оның негізгі бөлігі су астында жасырынған.
+At sea the visible tip of an iceberg is only a small part: most of it hides under water.
+Жүзіп жүрген денеге Архимед күші ауырлықтан үлкен деп ойламаңыз: жүзгенде олар тең.
+Do not think that a floating body is pushed up harder than it is pulled down: while it floats, the two forces are equal.
+900/1000=0.9
+
+@7-6-3
+Түтіктің түбіндегі сұйық екі жақтан бірдей қысылғанда ғана тыныш тұрады. Қысым $ρgh$ көлемге емес, биіктікке байланысты, сондықтан жіңішке түтік те жуан түтікпен теңеседі.
+The liquid at the bottom stays at rest only when it is pressed equally from both sides. The pressure $ρgh$ depends on height, not on volume, so a thin tube balances a wide one.
+Бір түтікке биіктігі $10$ см май ($900$ кг/м³) құйылды. Екінші түтікте су бағаны май шекарасынан қанша биік?
+A $10$ cm column of oil ($900$ kg/m³) is poured into one arm. How high does the water stand above the boundary in the other arm?
+$h_2 = {ρ_1 h_1}/ρ_2 = {900·10}/1000 = 9$ см.
+$h_2 = {ρ_1 h_1}/ρ_2 = {900·10}/1000 = 9$ cm.
+Шәйнектің шүмегі, су мұнарасы, шлюз — бәрі қатынас ыдыстар. Су мұнарасы биік болмаса, жоғарғы қабатқа су шықпайды.
+A teapot spout, a water tower and a canal lock are all connected vessels. Without a high tower water would not reach the top floors.
+Биіктікті екі сұйықтың шекарасынан өлшеңіз, ыдыстың түбінен емес.
+Measure the heights from the boundary of the two liquids, not from the bottom of the vessel.
+900*10/1000=9
+
+@7-6-4
+Біз атмосфералық қысымды сезбейміз, өйткені ағзаның ішінде де сондай қысым бар. Бір жағындағы ауаны алып тастасаңыз, екінші жақтағы қысым бірден байқалады.
+We do not feel the pressure of the air because the same pressure acts inside our bodies. Remove the air from one side, and the push from the other side shows at once.
+Поршень ауданы $2$ см². Қысым $100$ кПа болса, ауа поршеньді қандай күшпен басады?
+A piston has an area of $2$ cm². With what force does air at $100$ kPa press on it?
+$S = 0,0002$ м², $F = pS = 100 000·0,0002 = 20$ Н. Бұл — $2$ кг жүктің салмағындай.
+$S = 0.0002$ m², so $F = pS = 100 000·0.0002 = 20$ N, about the weight of a $2$ kg load.
+Сорғыш, шаңсорғыш, шприц — ауа «сорылмайды», оны сырттағы қысым ішке итереді.
+A suction cup, a vacuum cleaner and a syringe do not “suck”: the pressure outside pushes.
+Саңылау тығыз жабылмаса, ауа ішке кіріп, өлшенген күш кем шығады.
+If the nozzle is not tightly closed, air leaks in and the measured force comes out too small.
+100000*0.0002=20
+
+@7-6-5
+Бірдей күш кіші ауданға түссе, әр шаршы сантиметрге көбірек жүк келеді. Сондықтан ине матаны теседі, ал саусақ теспейді.
+When the same force falls on a smaller area, each square centimetre carries more. That is why a needle goes through cloth and a finger does not.
+Массасы $4$ кг кірпіш ауданы $200$ см² қырымен жатыр. Қысымы қандай?
+A brick of mass $4$ kg rests on a face of $200$ cm². What is the pressure?
+$F = 4·9,8 = 39,2$ Н, $S = 0,02$ м², $p = {39,2}/{0,02} = 1960$ Па.
+$F = 4·9.8 = 39.2$ N, $S = 0.02$ m², so $p = {39.2}/{0.02} = 1960$ Pa.
+Шаңғы мен шынжыр табан ауданды үлкейтіп, қарға батырмайды. Пышақты қайрағанда аудан кішірейіп, қысым артады.
+Skis and caterpillar tracks spread the load so that you do not sink. Sharpening a knife makes the area smaller and the pressure larger.
+Қысым мен қысым күшін шатастырмаңыз: күш ньютонмен, қысым паскальмен өлшенеді.
+Do not mix up pressure and force: force is in newtons, pressure is in pascals.
+4*9.8/0.02=1960
+
+@7-6-6
+Төменгі қабатты үстіндегі бүкіл су басып тұр. Тереңдік екі есе артса, үстіндегі баған да екі есе биік, сондықтан қысым екі есе артады. Ыдыстың кеңдігі әсер етпейді.
+Each layer is pressed by all the water above it. Twice the depth means a column twice as high and so twice the pressure. The width of the vessel makes no difference.
+Көлдің $5$ м тереңдігіндегі су қысымын табыңыз (атмосфераны ескермей).
+Find the pressure of the water at a depth of $5$ m in a lake (not counting the atmosphere).
+$p = ρgh = 1000·9,8·5 = 49 000$ Па $= 49$ кПа. Әр $10$ м тереңдік шамамен бір атмосфера қосады.
+$p = ρgh = 1000·9.8·5 = 49 000$ Pa $= 49$ kPa. Every $10$ m of depth adds about one atmosphere.
+Бөгеттің түбі жоғарғы жағынан әлдеқайда қалың салынады, себебі қысым төменде ең үлкен.
+A dam is built much thicker at the bottom, because the pressure is greatest there.
+Датчикті басқа жаққа бұрғанда көрсеткіш өзгермесе, таңғалмаңыз: Паскаль заңы дәл осыны айтады.
+Do not be surprised that turning the sensor does not change the reading: that is exactly Pascal’s law.
+1000*9.8*5=49000
+
+@7-6-7
+Сұйық іс жүзінде сығылмайды, сондықтан қысымды барлық жаққа бірдей жеткізеді. Кіші поршеньдегі аз күш жоғары қысым тудырады, ал сол қысым үлкен ауданға түсіп, үлкен күш береді.
+A liquid hardly compresses, so it passes pressure on equally in all directions. A small force on the small piston makes a high pressure, and that pressure on a large area gives a large force.
+$S_1 = 5$ см², $S_2 = 200$ см², $F_1 = 100$ Н. $F_2$-ні табыңыз.
+$S_1 = 5$ cm², $S_2 = 200$ cm², $F_1 = 100$ N. Find $F_2$.
+$F_2 = {100·200}/5 = 4000$ Н. Күш $40$ есе артты, бірақ үлкен поршень $40$ есе аз көтеріледі.
+$F_2 = {100·200}/5 = 4000$ N. The force is $40$ times larger, but the large piston moves $40$ times less.
+Автомобиль тежегіші, домкрат, экскаватор шөміші — гидравликалық машиналар.
+Car brakes, a jack and the bucket of an excavator are all hydraulic machines.
+Жүйеге ауа кірсе, ол сығылып, қысымның бір бөлігін «жеп қояды». Сондықтан тежегіштен ауаны шығарады.
+If air gets into the system, it compresses and part of the pressure is lost. That is why brakes are bled of air.
+100*200/5=4000
+
+@7-6-8
+Ауаны жер бетіне тартылыс ұстап тұр, сондықтан ол төменде тығыз, жоғарыда сирек. Сол себепті қысым биіктікпен түзу емес, қисық сызықпен кемиді.
+Gravity holds the air down, so it is dense near the ground and thin higher up. That is why pressure falls with height along a curve, not a straight line.
+Төбе етегінде қысым $760$, төбесінде $745$ мм с.б. Төбенің биіктігі шамамен қандай?
+The pressure is $760$ mmHg at the foot of a hill and $745$ mmHg at the top. About how high is the hill?
+$Δp = 15$ мм с.б., $h ≈ 15·12 = 180$ м.
+$Δp = 15$ mmHg, so $h ≈ 15·12 = 180$ m.
+Ұшақтың биіктік өлшегіші — шкаласы метрмен белгіленген барометр. Алматыда қысым теңіз деңгейінен шамамен $70$ мм с.б. төмен.
+An aircraft altimeter is a barometer with its scale marked in metres. In Almaty the pressure is about $70$ mmHg below that at sea level.
+$12$ м ережесін биік тауға қолдануға болмайды: ол тек жер бетіне жақын жерде дұрыс.
+The $12$ m rule does not work for high mountains: it is right only near the ground.
+15*12=180
+
+@7-7-1
+Графиктің астындағы ауданды шағын жолақтарға бөлсеңіз, әр жолақ — $F·Δs$, яғни кішкентай жұмыс. Барлығын қоссақ, толық жұмыс шығады. Сондықтан бұл тәсіл күш қалай өзгерсе де жарайды.
+Cut the area under the graph into thin strips and each strip is $F·Δs$, a small bit of work. Together they give the whole work, so the method works for any changing force.
+Күш $4$ м жолда $6$ Н, келесі $2$ м жолда $3$ Н болды. Жұмысты табыңыз.
+The force is $6$ N over $4$ m and then $3$ N over the next $2$ m. Find the work.
+$A = 6·4 + 3·2 = 24 + 6 = 30$ Дж.
+$A = 6·4 + 3·2 = 24 + 6 = 30$ J.
+Инженерлер мотордың жұмысын да қысым–көлем графигінің ауданынан табады.
+Engineers find the work of an engine in the same way, from the area of its pressure–volume graph.
+Шаршап тұрсаңыз да, қозғалмаған шкафты итеру — физикада нөл жұмыс, өйткені $s = 0$.
+Pushing a wardrobe that does not move is zero work in physics, however tired you get, because $s = 0$.
+6*4+3*2=30
+
+@7-7-2
+Ауырлық күші — «есте сақтайтын» күш: жоғары көтергенде алған энергияны түскенде толық қайтарады. Үйкеліс қайтармайды, оның жұмысы жылуға кетеді.
+Gravity gives back on the way down all the energy it took on the way up. Friction gives nothing back: its work turns into heat.
+Массасы $2$ кг дене $3$ м биіктіктен ұзындығы $5$ м көлбеумен түсті, үйкеліс күші $4$ Н. Екі күштің жұмысын табыңыз.
+A $2$ kg body slides down from $3$ m along a $5$ m slope with $4$ N of friction. Find the work of both forces.
+Ауырлық: $2·9,8·3 = 58,8$ Дж. Үйкеліс: $-4·5 = -20$ Дж.
+Gravity: $2·9.8·3 = 58.8$ J. Friction: $-4·5 = -20$ J.
+Тау жолдарын ирек етіп салады: көтерілу жұмысы сол күйі қалады, бірақ қажет күш азаяды.
+Mountain roads wind to and fro: the work of climbing stays the same, but the force needed gets smaller.
+Ауырлық жұмысын есептегенде жол ұзындығын емес, биіктік айырмасын алыңыз.
+For the work of gravity use the difference in height, not the length of the path.
+2*9.8*3=58.8
+
+@7-7-3
+Қуат жұмыстың қаншалықты тез істелгенін көрсетеді. Велосипедші де, жүк көлігі де бір жүкті төбеге шығара алады, айырма — уақытта.
+Power tells how quickly the work is done. A cyclist and a truck can both take a load up a hill; the difference is in the time.
+Автомобиль $1500$ Н тарту күшімен $20$ м/с жылдамдықпен бірқалыпты келеді. Қуаты қандай?
+A car moves steadily at $20$ m/s with a pulling force of $1500$ N. What is its power?
+$N = Fv = 1500·20 = 30 000$ Вт $= 30$ кВт.
+$N = Fv = 1500·20 = 30 000$ W $= 30$ kW.
+Көлік паспортында қуатты ат күшімен де береді: $1$ а.к. $≈ 736$ Вт. Төбеге шығарда жүргізуші жылдамдықты азайтып, тарту күшін арттырады.
+Engine power is also given in horsepower: $1$ hp $≈ 736$ W. On a hill the driver goes slower to get a larger pulling force.
+Қуаты үлкен машина көп жұмыс істейді деу толық емес: ол сол жұмысты тезірек істейді.
+A more powerful engine does not simply “do more work”: it does the same work faster.
+1500*20=30000
+
+@7-7-4
+Бірқалыпты көтергенде тарту күші ауырлыққа тең, артық күш керек емес. Тез көтерсеңіз де, баяу көтерсеңіз де жұмыс бірдей, тек қуат өзгереді.
+In steady lifting the pull equals the force of gravity, no more. Fast or slow, the work is the same; only the power changes.
+$0,5$ кг жүкті $0,8$ м биіктікке $2$ с ішінде көтерді. Жұмысы мен қуатын табыңыз.
+A $0.5$ kg load is lifted $0.8$ m in $2$ s. Find the work and the power.
+$A = 0,5·9,8·0,8 = 3,92$ Дж, $N = {3,92}/2 = 1,96$ Вт.
+$A = 0.5·9.8·0.8 = 3.92$ J, $N = {3.92}/2 = 1.96$ W.
+Кран мен лифттің электр қозғалтқышын таңдағанда дәл осы екі санды есептейді: жүктің салмағы мен көтеру жылдамдығы.
+The motor of a crane or a lift is chosen from just these two numbers: the weight of the load and the lifting speed.
+Жүкті жұлқып көтерсеңіз, динамометр $mg$-дан үлкен мән көрсетеді де, жұмыс артық шығады.
+If you jerk the load, the balance reads more than $mg$ and the work comes out too large.
+0.5*9.8*0.8=3.92; 3.92/2=1.96
+
+@7-7-5
+Баспалдақпен жүгіріп шықсаңыз да, жай шықсаңыз да ауырлыққа қарсы жұмыс бірдей, бірақ жүгіргенде уақыт аз, сондықтан қуат үлкен.
+Whether you run or walk upstairs, the work against gravity is the same. Running takes less time, so the power is larger.
+Массасы $60$ кг адам биіктігі $5$ м баспалдақпен $10$ с-та шықты. Қуаты қандай?
+A $60$ kg person climbs a $5$ m high staircase in $10$ s. What is the power?
+$N = {60·9,8·5}/10 = 294$ Вт.
+$N = {60·9.8·5}/10 = 294$ W.
+Адам ұзақ уақыт бойы шамамен $75$–$100$ Вт қуатпен жұмыс істей алады, ал қысқа спринтте $1000$ Вт-тан асыра алады.
+A person can keep up about $75$–$100$ W for a long time but can pass $1000$ W in a short sprint.
+Баспалдақтың көлбеу ұзындығын емес, тік биіктігін алыңыз.
+Use the vertical height of the stairs, not their sloping length.
+60*9.8*5/10=294
+
+@7-8-1
+Соғылғанда шар майысып, серіппе тәрізді қайта түзеледі. Бірақ деформацияның бір бөлігі материалды қыздыруға кетеді, сондықтан әр секіріс алдыңғысынан аласа.
+When the ball hits, it squashes and springs back like a spring. Part of the energy of squashing heats the material, so each bounce is lower than the one before.
+Шар $80$ см-ден түсіп, $60$ см-ге көтерілді. Энергияның неше пайызы жоғалды?
+A ball falls from $80$ cm and rises to $60$ cm. What per cent of the energy is lost?
+$(1 - 60/80)·100 "%" = 25 "%"$.
+$(1 - 60/80)·100 "%" = 25 "%"$.
+Спорт федерациялары доптың секіру биіктігін ережеге енгізген: үстел теннисі шары $30$ см-ден түскенде $24$–$26$ см-ге көтерілуі тиіс.
+Sports rules fix the bounce: a table-tennis ball dropped from $30$ cm must rise $24$–$26$ cm.
+Биіктікті доптың түбінен өлшеңіз: түсіргенде де, көтерілгенде де бір нүктені алу керек.
+Measure to the bottom of the ball both when you drop it and when it rises.
+(1-60/80)*100=25
+
+@7-8-2
+Энергия шардан шарға емес, түрден түрге өтеді: биіктік азайған сайын жылдамдық артады. Ең төменгі нүктеде жылдамдық ең үлкен, ең жоғарғы нүктеде ол нөл.
+Energy changes from one form to the other: as the height falls, the speed grows. The speed is greatest at the lowest point and zero at the highest one.
+Массасы $0,5$ кг шар $0,8$ м биіктіктен үйкеліссіз домалады. Төменгі нүктедегі толық кинетикалық энергиясы қандай?
+A $0.5$ kg ball rolls down from $0.8$ m without friction. What is its kinetic energy at the lowest point?
+$E_k = mgh = 0,5·9,8·0,8 = 3,92$ Дж.
+$E_k = mgh = 0.5·9.8·0.8 = 3.92$ J.
+Американдық таулар аттракционында мотор тек бірінші төбеге шығарады, қалғанын энергияның түрленуі атқарады.
+On a roller coaster the motor only pulls the cars up the first hill; energy conversion does the rest.
+Келесі төбе біріншісінен биік болса, шар оған жете алмайды: энергия өздігінен көбеймейді.
+The ball cannot reach a hill higher than the first one: energy never grows by itself.
+0.5*9.8*0.8=3.92
+
+@7-8-3
+Серіппе энергиясы сығылудың квадратына тәуелді. Екі есе көп сықсаңыз, күш екі есе, ал жол да екі есе артады, сондықтан энергия төрт есе көбейеді.
+The energy of a spring depends on the square of the compression. Squeeze it twice as far and both the force and the distance double, so the energy becomes four times larger.
+Қатаңдығы $200$ Н/м серіппені $3$ см-ге сықты. Энергиясы қандай?
+A spring of $200$ N/m is squeezed by $3$ cm. What is its energy?
+$E = {200·0,03^2}/2 = 0,09$ Дж.
+$E = {200·0.03^2}/2 = 0.09$ J.
+Садақ, батут, қолсағат серіппесі энергияны баяу жинап, керек кезде береді.
+A bow, a trampoline and the spring of a watch store energy slowly and give it back when needed.
+Сантиметрді метрге айналдырмасаңыз, нәтиже $10 000$ есе қате шығады, себебі ұзару квадратталады.
+If you forget to turn centimetres into metres, the result is wrong by a factor of $10 000$, because the compression is squared.
+200*0.03**2/2=0.09
+
+@7-8-4
+Қысқа мерзімде шар шамамен бірқалыпты өтеді, сондықтан диаметрді уақытқа бөлу төменгі нүктедегі лездік жылдамдықты жақсы жуықтап береді.
+During the short time in the gate the ball moves almost steadily, so diameter over time gives its speed at the lowest point quite well.
+Диаметрі $2$ см шар сәулені $20$ мс жапты. Жылдамдығы мен бастапқы биіктігі қандай?
+A $2$ cm ball blocks the beam for $20$ ms. Find its speed and the starting height.
+$v = {0,02}/{0,02} = 1$ м/с. $h = v^2/{2g} = 1/{19,6} ≈ 0,051$ м.
+$v = {0.02}/{0.02} = 1$ m/s. $h = v^2/{2g} = 1/{19.6} ≈ 0.051$ m.
+Сақталу заңы қиын қозғалысты бір теңдеумен шешеді: аралық жолды білудің қажеті жоқ, бастапқы және соңғы күй жеткілікті.
+The conservation law solves a complicated motion with one equation: only the start and the finish matter.
+Биіктікті жіптің ұзындығынан емес, шардың ең төменгі орнынан бастап өлшеңіз.
+Measure the height from the lowest position of the ball, not from the length of the thread.
+0.02/0.02=1; 1/19.6=0.051
+
+@7-8-5
+Тізбек ұзарған сайын жалпы ПӘК азаяды, өйткені әр буынның ПӘК-тері көбейтіледі. Екі буынның әрқайсысы $50 "%"$ болса, нәтиже $25 "%"$ ғана.
+The longer the chain, the lower the overall efficiency, because the efficiencies multiply. Two links of $50 "%"$ each give only $25 "%"$.
+Электр станциясы $1000$ Дж энергиядан $400$ Дж электр энергиясын алды. ПӘК-і қандай?
+A power station turns $1000$ J into $400$ J of electrical energy. What is its efficiency?
+$η = 400/1000·100 "%" = 40 "%"$. Қалған $600$ Дж ауа мен суды қыздырды.
+$η = 400/1000·100 "%" = 40 "%"$. The other $600$ J warmed the air and water.
+Қыздыру шамы энергияның шамамен $5 "%"$-ын ғана жарыққа айналдырады, жарықдиодты шам $30$–$40 "%"$-ға дейін.
+A filament lamp turns only about $5 "%"$ of its energy into light; an LED lamp up to $30$–$40 "%"$.
+«Энергия жұмсалып бітті» деу дәл емес: ол жоғалмады, пайдалану қиын жылуға айналды.
+“The energy is used up” is not accurate: it has not vanished but turned into heat that is hard to use.
+400/1000*100=40
+
+@7-9-1
+Ілінген дене еркін бұрыла алады, сондықтан ауырлық центрі ең төменгі орынға келгенше тербеледі. Сол сәтте ол дәл ілу нүктесінің астында тұрады.
+A hung body turns freely until its centre of mass is as low as possible. At that moment it lies exactly under the pin.
+Қабырғалары $20$ және $30$ см біртекті тіктөртбұрыштың ауырлық центрі қайда?
+Where is the centre of mass of a uniform rectangle of $20$ by $30$ cm?
+Диагональдардың қиылысында: шеттерінен $20/2 = 10$ см және $30/2 = 15$ см қашықтықта.
+Where the diagonals cross: $20/2 = 10$ cm and $30/2 = 15$ cm from the sides.
+Жарыс машинасын аласа жасайды: ауырлық центрі төмен болса, бұрылыста аударылмайды.
+Racing cars are built low: a low centre of mass keeps them from tipping over in bends.
+Ауырлық центрі міндетті түрде дененің ішінде деп ойламаңыз: сақина мен «Г» пішінінде ол сыртта жатуы мүмкін.
+The centre of mass is not always inside the body: for a ring or an L-shape it can lie outside.
+20/2=10
+
+@7-9-2
+Моменттер ережесі «ауыр жүкті жақын, жеңілді алыс қой» деген тәжірибені дәл сипаттайды. Иін ұзарған сайын кіші күш те үлкен күшпен теңесе алады.
+The rule of moments puts into numbers what everyone knows from a seesaw: heavy close, light far. With a long arm a small force can balance a large one.
+Сол жақта $6$ Н күш $20$ см иінде. Оң жақта $4$ Н күшті қай қашықтыққа қою керек?
+A force of $6$ N acts on a $20$ cm arm on the left. Where should a $4$ N force act on the right?
+$l_2 = {6·20}/4 = 30$ см.
+$l_2 = {6·20}/4 = 30$ cm.
+Қайшы, шеге суырғыш, қол арба, біздің білегіміз — бәрі иінтірек.
+Scissors, a crowbar, a wheelbarrow and your own forearm are all levers.
+Иінді иінтіректің шетінен емес, айналу осінен өлшеңіз.
+Measure the arm from the pivot, not from the end of the lever.
+6*20/4=30
+
+@7-9-3
+Көлбеу жазықтық күштен ұттырады, бірақ үйкеліс салдарынан жұмыстан ұтылтады. Көлбеу неғұрлым жатық болса, жол ұзарып, үйкеліске көбірек энергия кетеді.
+A slope lets you use a smaller force but costs extra work because of friction. The gentler the slope, the longer the path and the more energy friction takes.
+$10$ Н жүкті $0,3$ м биіктікке ұзындығы $1$ м көлбеумен $4$ Н күшпен шығарды. ПӘК-і қандай?
+A $10$ N load is pulled up to $0.3$ m along a $1$ m slope with $4$ N. What is the efficiency?
+$η = {10·0,3}/{4·1}·100 "%" = 75 "%"$.
+$η = {10·0.3}/{4·1}·100 "%" = 75 "%"$.
+Пандус, бұранда, ирек тау жолы — көлбеу жазықтықтың түрлері. Бұранда — цилиндрге оралған көлбеу.
+A ramp, a screw and a winding mountain road are all inclined planes. A screw is a slope wrapped round a cylinder.
+ПӘК $100 "%"$-дан асса, өлшеуде қате бар: күш немесе биіктік дұрыс алынбаған.
+If the efficiency comes out above $100 "%"$, there is a mistake in the force or in the height.
+10*0.3/(4*1)*100=75
+
+@7-9-4
+Күшті оське жақындатқан сайын, сол моментті беру үшін ол артуы керек. Сондықтан $F(l)$ графигі түзу емес, гипербола болады.
+The closer the force is to the pivot, the larger it must be to give the same moment. So the graph $F(l)$ is a hyperbola, not a straight line.
+$5$ Н жүк осьтен $12$ см-де. Динамометр $30$ см-де қандай күш көрсетеді?
+A $5$ N load hangs $12$ cm from the pivot. What does a spring balance show at $30$ cm?
+$F = {5·12}/30 = 2$ Н.
+$F = {5·12}/30 = 2$ N.
+Есіктің тұтқасын топсадан алыс орнатады, сонда оны жеңіл ашамыз. Топсаның жанынан итеріп көріңіз — айырмасын сезесіз.
+A door handle is placed far from the hinges so that the door opens easily. Try pushing near the hinge to feel the difference.
+Динамометр иінтірекке перпендикуляр тұруы керек, әйтпесе иін көрінгеннен қысқа болады.
+Keep the spring balance at right angles to the lever, or the true arm is shorter than it looks.
+5*12/30=2
+
+@7-9-5
+Жылжымалы блокта жүкті арқанның екі тармағы ұстайды, әрқайсысына салмақтың жартысы түседі. Есесіне $1$ м көтеру үшін екі тармақты да $1$ м қысқарту, яғни $2$ м арқан тарту керек.
+With a movable pulley two strands hold the load, and each carries half the weight. In return, to lift it $1$ m both strands must shorten by $1$ m, so you pull $2$ m of rope.
+Жүк $18$ Н, блок $2$ Н. Қандай күш керек және жүкті $10$ см көтеру үшін арқанды қанша тарту керек?
+The load is $18$ N and the pulley $2$ N. What force is needed, and how much rope must be pulled to lift the load $10$ cm?
+$F = {18 + 2}/2 = 10$ Н, $s = 2·10 = 20$ см.
+$F = {18 + 2}/2 = 10$ N, $s = 2·10 = 20$ cm.
+Кран мен желкенді қайықта бірнеше блоктан тұратын полиспаст қолданылады: төрт тармақ күштен төрт есе ұттырады.
+Cranes and sailing boats use a block and tackle: four strands make the force four times smaller.
+Жылжымайтын блок күштен ұттырмайды. Ол тек ыңғайлы бағытқа тартуға мүмкіндік береді.
+A fixed pulley gives no gain in force. It only lets you pull in a handier direction.
+(18+2)/2=10
+
+@7-9-6
+Механиканың алтын ережесі — энергияның сақталу заңының салдары. Егер машина күштен де, жолдан да ұттырса, ол энергияны ештеңеден жасаған болар еді.
+The golden rule follows from the conservation of energy. A machine that gained both in force and in distance would be making energy out of nothing.
+Механизм күштен $5$ есе ұттырады. $200$ Н жүкті $0,1$ м көтеру үшін қандай күш және жол керек?
+A machine makes the force $5$ times smaller. What force and what distance are needed to lift $200$ N by $0.1$ m?
+$F = 200/5 = 40$ Н, $s = 5·0,1 = 0,5$ м. Жұмыс екі жағдайда да $20$ Дж.
+$F = 200/5 = 40$ N, $s = 5·0.1 = 0.5$ m. The work is $20$ J either way.
+Велосипедтің төменгі берілісінде педаль жеңіл айналады, бірақ сол жолға көбірек айналдыру керек.
+In a low bicycle gear the pedals turn easily, but you have to turn them more times.
+Нақты машинада үйкеліс бар, сондықтан жұмыстан әрқашан аздап ұтыламыз.
+Every real machine has friction, so in work we always lose a little.
+200/5=40; 40*0.5=20
+
+@7-10-1
+Алыс планета Күнге әлсіз тартылады, сондықтан баяу қозғалады, оның үстіне жолы да ұзын. Осы екі себеп оның жылын бірнеше есе ұзартады.
+A distant planet is pulled weakly by the Sun, so it moves slowly, and its path is longer as well. Both reasons make its year much longer.
+Күннен $4$ а.б. қашықтықтағы дененің айналу периоды қандай?
+What is the period of a body $4$ AU from the Sun?
+$T^2 = 4^3 = 64$, $T = 8$ жыл.
+$T^2 = 4^3 = 64$, so $T = 8$ years.
+Ғарыш аппаратын Марсқа ұшыру үшін планеталардың қолайлы орналасуын күтеді: мұндай «терезе» шамамен $26$ айда бір рет ашылады.
+A spacecraft to Mars has to wait for the right position of the planets: such a “window” opens about every $26$ months.
+Сызбаларда планеталар жақын көрінеді. Шын масштабта Күн футбол добындай болса, Жер одан $25$ метрдей жерде тұрған тары дәніндей болар еді.
+Drawings show the planets close together. In true scale, if the Sun were a football, the Earth would be a small seed about $25$ m away.
+sqrt(4**3)=8
+
+@7-10-2
+Жаздың жылы болуы Күнге жақындықтан емес, сәуленің тік түсуі мен күннің ұзақтығынан. Жер Күнге ең жақын нүктеге қаңтардың басында келеді.
+Summer is warm not because we are closer to the Sun but because its rays fall more steeply and the day is longer. The Earth is in fact closest to the Sun in early January.
+Астананың ендігі $51,2°$. Маусымның $21$-інде Күннің түскі биіктігі қандай?
+Astana lies at latitude $51.2°$. How high is the Sun at noon on 21 June?
+$h = 90° - |51,2° - 23,4°| = 62,2°$.
+$h = 90° - |51.2° - 23.4°| = 62.2°$.
+Күн панелінің көлбеулігін, үй терезесі мен күнқағарды осы бұрышқа қарап есептейді.
+The tilt of solar panels and the size of window shades are worked out from this angle.
+Қыс Қазақстанда болғанда, Австралияда жаз: оңтүстік жартышар Күнге қарай көлбейді.
+When it is winter in Kazakhstan it is summer in Australia: the southern half of the Earth leans towards the Sun.
+90-abs(51.2-23.4)=62.2
+
+@7-10-3
+Ай фазасы Жердің көлеңкесінен болмайды. Біз Айдың жарық жартысын әр күні басқа қырынан көреміз. Жердің көлеңкесі Айға түссе, ол — тұтылу, ондай сирек болады.
+The phases are not caused by the Earth’s shadow. We simply see the lit half of the Moon from a different side each day. When the shadow of the Earth does fall on the Moon, it is an eclipse, and that is rare.
+Жаңа айдан бірінші ширекке дейін неше тәулік өтеді?
+How many days pass from the new moon to the first quarter?
+Толық цикл $29,5$ тәулік, ширегі ${29,5}/4 ≈ 7,4$ тәулік.
+The full cycle is $29.5$ days, so a quarter is ${29.5}/4 ≈ 7.4$ days.
+Мұсылман күнтізбесі Ай фазаларына негізделген, ал теңіздегі ең үлкен тасулар жаңа ай мен толған айда болады.
+The Islamic calendar follows the phases of the Moon, and the highest sea tides come at new and full moon.
+Ай бізге әрқашан бір жағын көрсетеді, бірақ «қараңғы жағы» да Күнмен жарықтанады.
+The Moon always shows us the same side, but its “dark side” gets sunlight too.
+29.5/4=7.375
+
+@7-10-4
+Қай модель дұрыс? Екеуі де аспанды сипаттай алады, бірақ ғылым азырақ болжаммен көбірек түсіндіретінін таңдайды. Галилей көрген Шолпан фазалары Күн орталықтағы модельді қуаттады.
+Which model is right? Both can describe the sky, but science prefers the one that explains more with fewer assumptions. The phases of Venus seen by Galileo supported the Sun-centred model.
+Жер Күнді $1$ жылда, Марс $1,88$ жылда айналады. Жер Марсты қанша уақытта бір рет басып озады?
+The Earth goes round the Sun in $1$ year and Mars in $1.88$ years. How often does the Earth overtake Mars?
+$1/S = 1/1 - 1/{1,88}$, бұдан $S ≈ 2,14$ жыл. Марстың ілмегі шамамен осындай аралықпен көрінеді.
+$1/S = 1/1 - 1/{1.88}$, so $S ≈ 2.14$ years. That is about how often Mars makes its loop.
+Тас жолда басып озған көлігіңіз алыстағы ағаштарға қатысты кері кеткендей көрінеді — дәл сол әсер.
+A car that you overtake seems to slide backwards against the distant trees: it is the same effect.
+Планета шынымен кері жүрмейді. Кері қозғалыс — біздің өз қозғалысымыздан туатын көрініс.
+The planet never really moves backwards. The loop is an appearance caused by our own motion.
+1/(1-1/1.88)=2.14

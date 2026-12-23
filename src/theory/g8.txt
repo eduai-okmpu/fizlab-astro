@@ -1,0 +1,711 @@
+@8-1-1
+Ыстық судың молекулалары жылдам қозғалады. Суық сумен араласқанда олар соқтығысып, энергиясының бір бөлігін береді. Температуралар теңескенше бір жағының жоғалтқан жылуы екінші жағының алған жылуына тең.
+Molecules of hot water move fast. When mixed with cold water they collide and pass on part of their energy. Until the temperatures are equal, the heat lost by one part equals the heat gained by the other.
+$0,2$ кг $80$ °C су мен $0,3$ кг $20$ °C су араласты. Соңғы температура қандай?
+$0.2$ kg of water at $80$ °C is mixed with $0.3$ kg at $20$ °C. What is the final temperature?
+$θ = {m_1t_1 + m_2t_2}/{m_1 + m_2}$ $= {0,2·80 + 0,3·20}/{0,5}$ $= 44$ °C.
+$θ = {m_1t_1 + m_2t_2}/{m_1 + m_2}$ $= {0.2·80 + 0.3·20}/{0.5}$ $= 44$ °C.
+Ванна дайындағанда да осы есепті іштей шығарамыз: ыстық пен суықты дұрыс қатынаста қосамыз.
+You solve this problem every time you run a bath, mixing hot and cold in the right proportion.
+Температуралардың арифметикалық орташасы тек массалар тең болғанда дұрыс.
+The plain mean of the temperatures is right only when the masses are equal.
+(0.2*80+0.3*20)/0.5=44
+
+@8-1-2
+Меншікті жылу сыйымдылық заттың жылуды қаншалықты «сыйдыра алатынын» көрсетеді. Металдардікі аз: оларды қыздыру оңай, бірақ тез суиды. Судікі — кең тараған заттардың ішіндегі ең үлкендерінің бірі.
+Specific heat capacity tells how much heat a substance can take in. Metals have small values: they heat easily and cool quickly. Water has one of the largest values of all common substances.
+$0,1$ кг цилиндр $100$ °C-тан $0,2$ кг, $20$ °C суға салынды, $θ = 23,5$ °C болды. $c$-ні табыңыз.
+A $0.1$ kg cylinder at $100$ °C is put into $0.2$ kg of water at $20$ °C, and $θ = 23.5$ °C. Find $c$.
+$c = {4200·0,2·3,5}/{0,1·76,5} ≈ 384$ Дж/(кг·°C), бұл мысқа жақын.
+$c = {4200·0.2·3.5}/{0.1·76.5} ≈ 384$ J/(kg·°C), close to copper.
+Мыс табаның түбі тез қызады, ал сумен толтырылған жылу батареясы жылуды ұзақ сақтайды.
+A copper pan heats up fast, while a radiator full of water keeps its heat for a long time.
+Денені қайнаған судан калориметрге баяу апарсаңыз, ол жолда суып, $c$ кем шығады.
+If you carry the body slowly from the boiling water, it cools on the way and $c$ comes out too small.
+4200*0.2*3.5/(0.1*76.5)=384
+
+@8-1-3
+Массасы екі есе көп суда молекула саны да екі есе көп. Әр молекулаға бірдей энергия беру керек, сондықтан жалпы жылу да екі есе артады.
+Twice the mass of water means twice as many molecules. Each of them needs the same extra energy, so the total heat doubles.
+$0,5$ кг суды $20$ °C-тан $70$ °C-қа дейін қыздыруға қанша жылу керек?
+How much heat warms $0.5$ kg of water from $20$ °C to $70$ °C?
+$Q = 4200·0,5·50 = 105 000$ Дж $= 105$ кДж.
+$Q = 4200·0.5·50 = 105 000$ J $= 105$ kJ.
+Шәйнекке тек керек мөлшерде су құйыңыз: артық судың жылуы босқа кетеді.
+Put only as much water in the kettle as you need: the heat for the rest is wasted.
+Уақытты салыстырғанда температура өзгерісін бірдей етіп алу қажет, әйтпесе массаның әсері көрінбейді.
+When you compare times, keep the change of temperature the same, or the effect of mass is hidden.
+4200*0.5*50=105000
+
+@8-1-4
+Қыздырғыш әр секундта бірдей энергия береді. Сондықтан уақыт осін жылу осі деп оқуға болады, ал графиктің көлбеулігі дененің «қызуға көнгіштігін» көрсетеді.
+The heater gives the same energy every second. So the time axis can be read as a heat axis, and the slope of the graph shows how easily the body warms up.
+Қуаты $100$ Вт қыздырғыш $0,2$ кг суды $84$ с қыздырды. Температура қаншаға көтеріледі?
+A $100$ W heater warms $0.2$ kg of water for $84$ s. By how much does the temperature rise?
+$Q = 100·84 = 8400$ Дж, $Δt = Q/{cm} = 8400/{4200·0,2} = 10$ °C.
+$Q = 100·84 = 8400$ J, so $Δt = Q/{cm} = 8400/{4200·0.2} = 10$ °C.
+Теңіз жағасында жаз салқын, қыс жұмсақ: су көп жылу алса да, температурасы аз өзгереді.
+Summers by the sea are cool and winters mild: water takes in a lot of heat while its temperature changes little.
+Суды араластырмасаңыз, термометр тек өз тұсындағы температураны көрсетеді.
+Without stirring, the thermometer shows only the temperature of the water right next to it.
+100*84/(4200*0.2)=10
+
+@8-1-5
+Отын жанғанда молекулалар қайта құрылып, химиялық энергия жылуға айналады. Спирт шамында оның көбі айналадағы ауаға кетеді, сондықтан ПӘК төмен болады.
+When fuel burns, its molecules rearrange and chemical energy turns into heat. With a spirit lamp most of it goes into the air, so the efficiency is low.
+$2$ г спирт жанып ($27$ МДж/кг), $0,2$ кг су $30$ °C-қа қызды. ПӘК қандай?
+$2$ g of alcohol ($27$ MJ/kg) burn and $0.2$ kg of water warms by $30$ °C. What is the efficiency?
+$Q_f = 27·10^6·0,002 = 54 000$ Дж, $Q_u = 4200·0,2·30 = 25 200$ Дж, $η = {25200}/{54000}·100 "%" ≈ 47 "%"$.
+$Q_f = 27·10^6·0.002 = 54 000$ J, $Q_u = 4200·0.2·30 = 25 200$ J, so $η = {25200}/{54000}·100 "%" ≈ 47 "%"$.
+Конденсациялық газ қазаны түтіннің жылуын да пайдаланады, сондықтан отынды аз жұмсайды.
+A condensing gas boiler uses the heat of the flue gas too, so it burns less fuel.
+Шамды жанып біткен соң бірден өлшеңіз: спирт өздігінен де буланып, массасы кемиді.
+Weigh the lamp right after the flame is out: alcohol also evaporates and its mass drops.
+4200*0.2*30/(27e6*0.002)*100=46.7
+
+@8-1-6
+Табиғатта үш тәсіл бір мезгілде жүреді. Шәйнек түбінен жылу өткізгіштікпен өтеді, су ішінде конвекциямен таралады, ал ыстық шәйнектің қызуын қолға тигізбей-ақ сәуле арқылы сеземіз.
+In real life the three ways work together. Heat passes through the bottom of a kettle by conduction, spreads in the water by convection, and you feel the hot kettle without touching it thanks to radiation.
+Термос қабырғаларының арасында вакуум, беті айнадай. Бұл қандай жылу берілуді тоқтатады?
+A thermos flask has a vacuum between its walls and mirror-like surfaces. Which kinds of heat transfer do these stop?
+Вакуум жылу өткізгіштік пен конвекцияны тоқтатады, айна беті сәулені кері шағылдырады.
+The vacuum stops conduction and convection, and the mirror surface reflects radiation.
+Қос терезенің арасындағы ауа жылуды нашар өткізеді, ал тар саңылау конвекцияға да мүмкіндік бермейді.
+The air between two window panes conducts poorly, and the narrow gap leaves no room for convection.
+Тон «жылытпайды»: ол тек дене жылуының кетуін баяулатады.
+A fur coat does not “warm” you: it only slows the loss of your own heat.
+
+@8-1-7
+Бір ғана молекуланың жолы болжанбайды, бірақ олардың миллиардтары бірге ережеге бағынады: көп жерден аз жерге қарай таралады. Диффузия — осы кездейсоқтықтың нәтижесі.
+The path of one molecule cannot be foreseen, but billions of them follow a rule: they spread from where there are many to where there are few. Diffusion is the result of this randomness.
+Азоттың ($M = 0,028$ кг/моль) $300$ К-дегі орташа квадраттық жылдамдығын табыңыз.
+Find the root-mean-square speed of nitrogen ($M = 0.028$ kg/mol) at $300$ K.
+$v = √{{3·8,31·300}/{0,028}} ≈ 517$ м/с — дыбыстан жылдам.
+$v = √{{3·8.31·300}/{0.028}} ≈ 517$ m/s, faster than sound.
+Иіс таралуы, шәй демдеу, тұздалған қияр, өкпеде оттегінің қанға өтуі — бәрі диффузия.
+The spread of a smell, brewing tea, pickling cucumbers and oxygen passing into your blood are all diffusion.
+Молекула жылдам болса, иіс неге баяу жетеді? Молекула секунд сайын миллиардтаған рет соқтығысып, жолын өзгертіп отырады.
+If molecules are so fast, why does a smell spread slowly? A molecule collides billions of times a second and keeps changing direction.
+sqrt(3*8.31*300/0.028)=517
+
+@8-1-8
+Температура — молекулалар қозғалысының өлшемі. Кельвин шкаласының нөлі шартты емес: ол — молекулалардың жылулық қозғалысы ең аз болатын шек, одан төмен температура жоқ.
+Temperature measures the motion of molecules. The zero of the Kelvin scale is not a matter of choice: it is the limit at which thermal motion is least, and nothing can be colder.
+$25$ °C-ты кельвинмен және Фаренгейтпен өрнектеңіз.
+Express $25$ °C in kelvins and in degrees Fahrenheit.
+$T = 25 + 273 = 298$ К, $t_F = 1,8·25 + 32 = 77$ °F.
+$T = 25 + 273 = 298$ K and $t_F = 1.8·25 + 32 = 77$ °F.
+АҚШ-та ауа райы Фаренгейтпен беріледі, ал ғалымдар дүние жүзінде кельвинді қолданады.
+The weather in the USA is given in Fahrenheit, while scientists all over the world use kelvins.
+Температура айырмасына $273$ қосылмайды: $10$ °C-қа қызу мен $10$ К-ге қызу бірдей.
+Do not add $273$ to a difference of temperatures: warming by $10$ °C is the same as warming by $10$ K.
+25+273=298; 1.8*25+32=77
+
+@8-2-1
+Мұз еріген кезде жылу температураны көтеруге емес, молекулаларды тордан босатуға жұмсалады. Сондықтан $0$ °C мұз $0$ °C суға қарағанда әлдеқайда жақсы салқындатады.
+While ice melts, heat goes into freeing the molecules from the lattice, not into raising the temperature. That is why ice at $0$ °C cools a drink far better than water at $0$ °C.
+$0,5$ кг $0$ °C мұзды еріту үшін қанша жылу керек?
+How much heat melts $0.5$ kg of ice at $0$ °C?
+$Q = λm = 340 000·0,5 = 170 000$ Дж. Осы жылумен сол суды $80$ °C-қа дейін қыздыруға болар еді.
+$Q = λm = 340 000·0.5 = 170 000$ J. The same heat could warm this water to about $80$ °C.
+Көктемде қар баяу ериді, себебі оған орасан көп жылу керек. Әйтпесе тасқын әлдеқайда қауіпті болар еді.
+In spring snow melts slowly because it needs so much heat. Otherwise floods would be far worse.
+Мұзды сүртпей салсаңыз, бетіндегі су массасы қосылып, $λ$ кем шығады.
+If you do not dry the ice, the water on its surface is weighed as ice and $λ$ comes out too small.
+340000*0.5=170000; 170000/(4200*0.5)=81
+
+@8-2-2
+Графиктегі көлденең бөліктер ең қызық жері: жылу берілуде, ал термометр орнында тұр. Энергия молекулалардың жылдамдығына емес, олардың орналасуын өзгертуге кетеді.
+The flat parts of the graph are the most interesting: heat keeps coming, yet the thermometer stands still. The energy changes how the molecules are arranged, not how fast they move.
+$0,1$ кг суды $100$ °C-та түгел буға айналдыруға қанша жылу кетеді?
+How much heat turns $0.1$ kg of water at $100$ °C into steam?
+$Q = Lm = 2,3·10^6·0,1 = 230 000$ Дж, бұл мұзды ерітуден шамамен $7$ есе көп.
+$Q = Lm = 2.3·10^6·0.1 = 230 000$ J, about $7$ times more than melting the same ice.
+Бу күйігі қайнаған су күйігінен қауіпті: бу теріде конденсацияланғанда осы үлкен жылуды береді.
+A steam burn is worse than one from boiling water, because condensing steam gives up this large heat to the skin.
+Су қатты қайнаса да, температурасы көтерілмейді. Отты азайтсаңыз, тағам сол жылдамдықпен піседі.
+Water that boils harder is not hotter. Turn the flame down and the food cooks just as fast.
+2.3e6*0.1=230000
+
+@8-2-3
+Тұз иондары су молекулаларын өзіне байлап, мұз торына қайта қосылуына кедергі жасайды. Сондықтан тепе-теңдік төменірек температурада орнайды.
+Salt ions hold on to water molecules and stop them from rejoining the ice lattice. So the balance between melting and freezing moves to a lower temperature.
+$0,2$ кг суда $0,2$ моль тұз ерітілді. Балқу температурасы қаншаға төмендейді?
+$0.2$ mol of salt is dissolved in $0.2$ kg of water. By how much does the melting point fall?
+$Δt = 1,86·{2·0,2}/{0,2} = 3,72$ °C, яғни мұз шамамен $-3,7$ °C-та ериді.
+$Δt = 1.86·{2·0.2}/{0.2} = 3.72$ °C, so the ice melts at about $-3.7$ °C.
+Теңіз суы шамамен $-1,9$ °C-та қатады, ал автомобиль антифризі $-40$ °C-та да сұйық қалады.
+Sea water freezes at about $-1.9$ °C, and car antifreeze stays liquid even at $-40$ °C.
+Тұз мұзды «қыздырмайды», керісінше қоспа суып кетеді. $-21$ °C-тан төмен аязда тұз көмектеспейді.
+Salt does not “heat” the ice: the mixture gets colder. Below $-21$ °C salt no longer helps.
+1.86*2*0.2/0.2=3.72
+
+@8-2-4
+Сұйықтан ең жылдам молекулалар ғана ұшып шығады, қалғандарының орташа энергиясы азаяды. Сондықтан булану әрқашан салқындатады.
+Only the fastest molecules leave a liquid, so the average energy of those that stay drops. That is why evaporation always cools.
+Табақшадағы су массасы $30$ мин ішінде $160$ г-нан $151$ г-ға кеміді. Булану жылдамдығы қандай?
+The mass of water in a dish drops from $160$ g to $151$ g in $30$ min. What is the rate of evaporation?
+$v = {160 - 151}/30 = 0,3$ г/мин.
+$v = {160 - 151}/30 = 0.3$ g/min.
+Терлеу ағзаны қызып кетуден сақтайды. Желде салқын сезілуі де осыдан: жел буды алып кетеді.
+Sweating keeps the body from overheating. A breeze feels cool for the same reason: it carries the vapour away.
+Булану тек қайнағанда болады деу қате: ол кез келген температурада жүреді, тіпті мұз да буланады.
+It is wrong to think that a liquid evaporates only when it boils. It happens at any temperature; even ice evaporates.
+(160-151)/30=0.3
+
+@8-2-5
+Заттың күйін екі «қарсылас» шешеді: молекулалардың тартылуы оларды біріктіреді, жылулық қозғалыс ажыратады. Температура көтерілсе, екіншісі жеңеді.
+Two rivals decide the state of matter: attraction holds the molecules together and thermal motion pulls them apart. As the temperature rises, the second one wins.
+Спирт $-114$ °C-та балқып, $78$ °C-та қайнайды. $20$ °C-та ол қандай күйде?
+Alcohol melts at $-114$ °C and boils at $78$ °C. What state is it in at $20$ °C?
+$-114 < 20 < 78$, демек сұйық.
+Since $-114 < 20 < 78$, it is a liquid.
+$1$ л су буланса, шамамен $1700$ л бу шығады: газ молекулалары бір-бірінен өте алыс орналасады.
+$1$ litre of water makes about $1700$ litres of steam: molecules of a gas are very far apart.
+Балқығанда молекулалардың өзі еріп кетпейді және өзгермейді. Тек олардың орналасуы өзгереді.
+The molecules themselves do not melt or change. Only their arrangement does.
+
+@8-2-6
+Психрометр ауаның «шөлін» өлшейді: ауа құрғақ болса, ылғал матадан су көбірек буланып, термометр қаттырақ суиды.
+A psychrometer measures how “thirsty” the air is: in dry air more water evaporates from the cloth and the wet thermometer cools more.
+$20$ °C-та қаныққан бу қысымы $2,33$ кПа, ал ауадағысы $1,4$ кПа. Ылғалдылық қандай?
+At $20$ °C the saturated vapour pressure is $2.33$ kPa and the vapour in the air is at $1.4$ kPa. What is the humidity?
+$φ = {1,4}/{2,33}·100 "%" ≈ 60 "%"$.
+$φ = {1.4}/{2.33}·100 "%" ≈ 60 "%"$.
+Адамға $40$–$60 "%"$ ылғалдылық жайлы. Қыста жылытылған бөлмеде ол $20 "%"$-ға дейін түсіп, тамақ құрғайды.
+People feel best at $40$–$60 "%"$. In a heated room in winter it can drop to $20 "%"$, and your throat feels dry.
+Кестенің бағаны — ылғал термометрдің көрсеткіші емес, екі термометрдің айырмасы.
+The column of the table is the difference of the two readings, not the reading of the wet thermometer.
+1.4/2.33*100=60
+
+@8-2-7
+Су ішіндегі көпіршікті сырттан қысым басып тұрады. Қысым азайса, көпіршікке өсу оңай, сондықтан су төменірек температурада қайнайды.
+A bubble in water is squeezed from outside. When the pressure falls, the bubble grows more easily and the water boils at a lower temperature.
+Ыдыста $60$ °C су бар. Ол қайнауы үшін қысымды нешеге дейін азайту керек?
+A flask holds water at $60$ °C. To what pressure must the air be pumped down for it to boil?
+$60$ °C-та қаныққан бу қысымы $19,9$ кПа. Демек қысым $19,9$ кПа-ға дейін, яғни ${101,3}/{19,9} ≈ 5$ есе төмендеуі керек.
+At $60$ °C the saturated vapour pressure is $19.9$ kPa. So the pressure must fall to $19.9$ kPa, that is ${101.3}/{19.9} ≈ 5$ times.
+Скороваркада қысым жоғары, су $120$ °C-та қайнап, ет тез піседі. Дәріханада сезімтал дәрілерді керісінше төмен қысымда буландырады.
+In a pressure cooker water boils at $120$ °C and meat cooks fast. Heat-sensitive medicines are dried the opposite way, at low pressure.
+«Қайнаған су әрқашан $100$ °C» деген дұрыс емес, ол қысымға байланысты.
+“Boiling water is always at $100$ °C” is wrong: it depends on the pressure.
+101.3/19.9=5.09
+
+@8-3-1
+Газ кеңейгенде молекулалары шегініп бара жатқан поршеньге соғылып, баяуырақ кері ұшады. Осылай газ энергиясын жұмысқа жұмсап, өзі суиды.
+When a gas expands, its molecules hit a retreating piston and bounce back more slowly. So the gas spends its energy on work and cools down.
+Газ $100$ кПа тұрақты қысымда ауданы $0,01$ м² поршеньді $0,2$ м көтерді. Жұмысы қандай?
+At a constant $100$ kPa a gas lifts a piston of $0.01$ m² by $0.2$ m. How much work does it do?
+$A = pSΔh = 100 000·0,01·0,2 = 200$ Дж.
+$A = pSΔh = 100 000·0.01·0.2 = 200$ J.
+Бу турбинасы, мотор, зеңбірек, тіпті попкорн да ішкі энергияны механикалық энергияға айналдырады.
+A steam turbine, an engine, a cannon and even popcorn turn internal energy into mechanical energy.
+Берілген жылудың бәрі жұмысқа айналмайды: бір бөлігі газдың өзін қыздырады.
+Not all the heat turns into work: part of it warms the gas itself.
+100000*0.01*0.2=200
+
+@8-3-2
+Калориметр ыдысының өзі де жылу алады. Оны ескермесек, энергияның бір бөлігі «жоғалғандай» көрінеді. Дәл тәжірибе барлық қатысушыны есепке алады.
+The calorimeter cup takes in heat too. Ignore it and part of the energy seems to vanish. A careful experiment counts every body that takes part.
+Ыстық су $8400$ Дж берді, суық су мен ыдыс $7980$ Дж алды. Шығын неше пайыз?
+Hot water gives $8400$ J; the cold water and the cup take in $7980$ J. What per cent is lost?
+$δ = {8400 - 7980}/8400·100 "%" = 5 "%"$.
+$δ = {8400 - 7980}/8400·100 "%" = 5 "%"$.
+Үйдің жылу шығынын да осылай есептейді: қазан берген жылу мен бөлмеде қалған жылудың айырмасы — қабырға мен терезе арқылы кеткені.
+The heat loss of a house is found in the same way: what the boiler gives minus what stays inside has gone through the walls and windows.
+Қақпақты ашық қалдырсаңыз, булану салдарынан шығын күрт өседі.
+Leave the lid off and evaporation makes the loss much larger.
+(8400-7980)/8400*100=5
+
+@8-3-3
+Төрт тактінің тек біреуі жұмыс істейді. Қалған үшеуін поршень маховиктің инерциясымен жасайды. Көп цилиндрлі моторда жұмыс тактілері кезектесіп, қозғалыс бірқалыпты болады.
+Only one stroke out of four does useful work. The flywheel’s inertia carries the piston through the other three. In an engine with several cylinders the power strokes take turns, so it runs smoothly.
+Мотор минутына $3000$ айналым жасайды. Бір цилиндрде секундына неше жұмыс тактісі болады?
+An engine makes $3000$ turns a minute. How many power strokes per second are there in one cylinder?
+$3000/60 = 50$ айн/с. Бір цикл — $2$ айналым, демек $50/2 = 25$ жұмыс тактісі.
+$3000/60 = 50$ turns per second. One cycle takes $2$ turns, so there are $50/2 = 25$ power strokes.
+Дизельде шам жоқ: ауа $15$–$20$ есе сығылғанда қызып, отынды өзі тұтандырады.
+A diesel engine has no spark plug: air squeezed $15$–$20$ times gets so hot that it lights the fuel by itself.
+Бір цикл — бір айналым емес, екі айналым.
+One cycle takes two turns of the shaft, not one.
+3000/60/2=25
+
+@8-3-4
+Салқындатқыш — артық бөлшек емес, қажеттілік. Газды бастапқы күйіне қайтару үшін жылудың бір бөлігін беру керек, сондықтан ПӘК $100 "%"$ бола алмайды.
+The cooler is not a waste but a necessity. To bring the gas back to its starting state some heat must be given away, so the efficiency can never reach $100 "%"$.
+Машина қыздырғыштан $1000$ Дж алып, салқындатқышқа $700$ Дж берді. ПӘК-і қандай?
+An engine takes $1000$ J from the heater and gives $700$ J to the cooler. What is its efficiency?
+$η = {1000 - 700}/1000·100 "%" = 30 "%"$.
+$η = {1000 - 700}/1000·100 "%" = 30 "%"$.
+Жылу электр станциясының салқындатқыш мұнарасынан шыққан бу — сол $Q_2$. Оны қалаға жылу ретінде берсе, отын тиімді пайдаланылады.
+The cloud above the cooling tower of a power station is this very $Q_2$. Sending it to heat homes makes far better use of the fuel.
+Температураны ПӘК формуласына Цельсиймен қоймаңыз, тек кельвинмен.
+Never put Celsius temperatures into the formula for the greatest efficiency; use kelvins only.
+(1000-700)/1000*100=30
+
+@8-4-1
+Шарлар алшақтағанда жіптер көлбейді де, тартылу күші электр күшін теңестіреді. Бұрышты өлшеп, көзге көрінбейтін күшті таба аламыз.
+As the balloons move apart the threads tilt until the tension balances the electric force. So by measuring an angle we find a force that nobody can see.
+Массасы $2$ г шардың жібі $10°$ ауытқыды. Электр күші қандай? ($"tg" 10° = 0,176$)
+The thread of a $2$ g balloon tilts by $10°$. What is the electric force? ($"tan" 10° = 0.176$)
+$F = mg"tg" α$ $= 0,002·9,8·0,176$ $≈ 0,0035$ Н $= 3,5$ мН.
+$F = mg"tan" α$ $= 0.002·9.8·0.176$ $≈ 0.0035$ N $= 3.5$ mN.
+Шашыңызды тарақпен тарағанда талдары бір-бірінен тебіледі: олар бірдей зарядталады.
+When you comb dry hair, the hairs push each other away: they all carry the same charge.
+Зарядталған шар бейтарап қабырғаға да жабысады. Тартылу екі дене де зарядталған деген сөз емес, ал тебілу — сенімді белгі.
+A charged balloon also sticks to a neutral wall. Attraction does not prove that both bodies are charged; repulsion does.
+0.002*9.8*0.176*1000=3.45
+
+@8-4-2
+Металл жапырақшалардың екеуі бірдей заряд алып, бірін-бірі тебеді. Аспап зарядтың бар-жоғын ғана емес, таңбасын да анықтай алады: белгілі зарядты жақындатып, жапырақшаларға қарайды.
+Both leaves get the same charge and push each other apart. The device can show not only whether there is a charge but also its sign: bring up a known charge and watch the leaves.
+Теріс зарядталған электроскопқа таяқша жақындағанда жапырақшалар түсті. Таяқшаның таңбасы қандай?
+An electroscope is charged negatively. A rod comes near and the leaves drop. What is the sign of the rod?
+Оң. Ол электрондарды жоғарыға, шарға қарай тартады, жапырақшалардағы заряд азаяды.
+Positive. It pulls electrons up to the knob, so there is less charge on the leaves.
+Осындай қарапайым аспаппен ғалымдар 1912 жылы ғарыштан келетін сәулелерді ашты: зарядталған электроскоп биікте тезірек разрядталды.
+With such a simple device cosmic rays were discovered in 1912: a charged electroscope lost its charge faster high above the ground.
+Ылғал ауада заряд тез ағып кетеді. Тәжірибені құрғақ бөлмеде жасаңыз.
+In damp air the charge leaks away quickly. Do the experiment in a dry room.
+
+@8-4-3
+Үйкелгенде заряд жасалмайды, тек бір денеден екіншісіне ауысады. Протондар ядрода берік отыр, орын ауыстыратын — тек электрондар.
+Rubbing does not create charge, it only moves it. Protons sit firmly in the nuclei; only electrons change places.
+Таяқша $-8$ нКл заряд алды. Оған неше электрон өтті?
+A rod gains a charge of $-8$ nC. How many electrons did it receive?
+$N = {8·10^{-9}}/{1,6·10^{-19}} = 5·10^{10}$, яғни елу миллиард.
+$N = {8·10^{-9}}/{1.6·10^{-19}} = 5·10^{10}$, fifty billion.
+Көшірме аппарат пен лазерлік принтер бояуды қағазға статикалық зарядпен тартады.
+Photocopiers and laser printers use static charge to pull the toner onto the paper.
+«Оң зарядталды — протон алды» деу қате: ол электрон жоғалтты.
+“It became positive, so it gained protons” is wrong: it lost electrons.
+8e-9/1.6e-19/1e10=5
+
+@8-4-4
+Заңның пішіні тартылыс заңына ұқсайды, бірақ электр күші орасан күшті және тебе де алады. Квадраттық тәуелділік күштің кеңістікке жан-жаққа таралуынан шығады.
+The law looks like the law of gravitation, but electric forces are enormously stronger and can also repel. The inverse square comes from the way the force spreads out in space.
+$20$ нКл және $30$ нКл зарядтар $6$ см қашықтықта. Күшті табыңыз.
+Charges of $20$ nC and $30$ nC are $6$ cm apart. Find the force.
+$F = {9·10^9·20·10^{-9}·30·10^{-9}}/{0,06^2} = 0,0015$ Н $= 1,5$ мН.
+$F = {9·10^9·20·10^{-9}·30·10^{-9}}/{0.06^2} = 0.0015$ N $= 1.5$ mN.
+Атомдарды, молекулаларды және барлық қатты денелерді ұстап тұрған — осы күш.
+This force holds together atoms, molecules and every solid body.
+Қашықтықты шарлардың бетінен емес, центрлерінен өлшеңіз.
+Measure the distance between the centres of the balls, not between their surfaces.
+9e9*20e-9*30e-9/0.06**2*1000=1.5
+
+@8-4-5
+Өріс сызықтары — кеңістікке салынған «жол белгілері»: оң сынақ заряд әр нүктеде сызық бойымен итеріледі. Сызықтар ешқашан қиылыспайды, өйткені бір нүктеде екі бағыт бола алмайды.
+Field lines are like road signs in space: a positive test charge is pushed along them. They never cross, because at one point the force cannot have two directions.
+$5$ нКл зарядтан $30$ см қашықтықтағы кернеулік қандай?
+What is the field strength $30$ cm from a charge of $5$ nC?
+$E = {9·10^9·5·10^{-9}}/{0,3^2} = 500$ Н/Кл.
+$E = {9·10^9·5·10^{-9}}/{0.3^2} = 500$ N/C.
+Найзағайтартқыштың ұшы үшкір болады: үшкір жерде сызықтар жиілеп, өріс күшейеді де, заряд жерге қауіпсіз кетеді.
+A lightning rod is pointed: at a sharp tip the lines crowd together, the field grows and the charge goes safely into the ground.
+Сызық — бөлшектің траекториясы емес, күштің бағыты. Қозғалып келе жатқан бөлшек басқа жолмен жүруі мүмкін.
+A field line shows the direction of the force, not the path of a particle. A moving particle may take another way.
+9e9*5e-9/0.3**2=500
+
+@8-5-1
+Ток тек тұйық тізбекте жүреді: заряд көзден шығып, қайта оралуы керек. Амперметр зарядты «санап» тұратындықтан жолдың үстіне, ал вольтметр екі нүктені салыстыратындықтан қатарына қосылады.
+Current flows only in a closed circuit: the charge must leave the source and come back. An ammeter counts the charge, so it stands in the path; a voltmeter compares two points, so it goes alongside.
+Шам арқылы $20$ с-та $6$ Кл заряд өтті. Ток күші қандай?
+A charge of $6$ C passes through a lamp in $20$ s. What is the current?
+$I = q/t = 6/20 = 0,3$ А.
+$I = q/t = 6/20 = 0.3$ A.
+Үйдегі әр розетка мен шам параллель қосылған, сондықтан біреуін сөндіргенде қалғандары жана береді.
+At home every socket and lamp is connected in parallel, so switching one off leaves the rest working.
+Амперметрді көздің өзіне тікелей қоспаңыз: оның кедергісі өте аз, қысқа тұйықталу болады.
+Never connect an ammeter straight across the source: its resistance is tiny and you get a short circuit.
+6/20=0.3
+
+@8-5-2
+Кернеу — электрондарды итеретін «қысым», ток — олардың ағыны. Қысым екі есе артса, сол өткізгіштегі ағын да екі есе артады.
+Voltage is the “pressure” that pushes electrons, current is their flow. Double the pressure and the flow through the same conductor doubles.
+$3$ В кернеуде ток $0,25$ А. $4,8$ В кернеуде қандай болады?
+At $3$ V the current is $0.25$ A. What will it be at $4.8$ V?
+$R = 3/{0,25} = 12$ Ом, $I = {4,8}/12 = 0,4$ А.
+$R = 3/{0.25} = 12$ Ω, so $I = {4.8}/12 = 0.4$ A.
+Бөлме шамының жарығын реттегіш кернеуді өзгертіп, ток пен жарықты бірге азайтады.
+A light dimmer lowers the voltage, and the current and brightness fall with it.
+Кедергі кернеуге тәуелді деп ойламаңыз: $R = U/I$ формуласында екеуі бірге өзгеріп, қатынасы тұрақты қалады.
+Do not think that resistance depends on voltage: in $R = U/I$ both change together and their ratio stays the same.
+3/0.25=12; 4.8/12=0.4
+
+@8-5-3
+Тізбектей қосылуда электрондардың бір ғана жолы бар, сондықтан ток барлық жерде бірдей. Кернеу кедергілерге пропорционал бөлінеді: үлкен кедергіге үлкен үлес тиеді.
+In series the electrons have only one path, so the current is the same everywhere. The voltage is shared in proportion to the resistances: the larger one gets the larger share.
+$4$ Ом мен $8$ Ом тізбектей қосылып, $6$ В көзге жалғанды. Ток пен кернеулерді табыңыз.
+$4$ Ω and $8$ Ω are in series across $6$ V. Find the current and the voltages.
+$I = 6/{4 + 8} = 0,5$ А, $U_1 = 2$ В, $U_2 = 4$ В.
+$I = 6/{4 + 8} = 0.5$ A, $U_1 = 2$ V, $U_2 = 4$ V.
+Ескі шырша шамдары тізбектей қосылған: біреуі жанып кетсе, бәрі сөнеді.
+Old Christmas lights were wired in series: when one lamp failed, all went out.
+Бірінші шам токтың бір бөлігін «жейді» деу қате: ток кеміп қалмайды.
+The first lamp does not “use up” any current: the same current passes through the second.
+6/12=0.5; 0.5*8=4
+
+@8-5-4
+Параллель тармақтар — токқа ашылған қосымша жолдар. Жол көбейген сайын жалпы ток артады, яғни жалпы кедергі азаяды.
+Parallel branches are extra roads for the current. The more roads, the larger the total current, which means a smaller total resistance.
+$6$ Ом мен $3$ Ом параллель қосылды. Жалпы кедергі мен $6$ В-тағы жалпы ток қандай?
+$6$ Ω and $3$ Ω are in parallel. Find the total resistance and the total current at $6$ V.
+$R = {6·3}/{6 + 3} = 2$ Ом, $I = 6/2 = 3$ А.
+$R = {6·3}/{6 + 3} = 2$ Ω, so $I = 6/2 = 3$ A.
+Бір розеткаға көп аспап қосса, жалпы ток артып, сым қызады. Сақтандырғыш осыдан қорғайды.
+Plug many devices into one socket and the total current grows until the wire heats up. A fuse protects against this.
+Параллель қосқанда кедергілерді қоспаңыз: нәтиже ең кіші кедергіден де аз болуы тиіс.
+Do not add resistances in parallel: the answer must be smaller than the smallest of them.
+6*3/9=2; 6/2=3
+
+@8-5-5
+Қуат — энергияның секундтық шығыны, жұмыс — жалпы шығын. Есептегіш біз үшін ақшаға айналатын жұмысты өлшейді: $1 "кВт·сағ" = 3,6·10^6$ Дж.
+Power is the energy used each second, work is the total. An electricity meter counts work, which turns into money: $1 "kWh" = 3.6·10^6$ J.
+Шам $4,5$ В, $0,2$ А-мен $5$ мин жанды. Қуаты мен жұмысы қандай?
+A lamp runs at $4.5$ V and $0.2$ A for $5$ min. Find its power and the work.
+$P = 4,5·0,2 = 0,9$ Вт, $A = 0,9·300 = 270$ Дж.
+$P = 4.5·0.2 = 0.9$ W, $A = 0.9·300 = 270$ J.
+Қуаты $2$ кВт шәйнек $3$ минутта $0,1$ кВт·сағ жұмсайды, ал $10$ Вт шамға бұл $10$ сағатқа жетеді.
+A $2$ kW kettle uses $0.1$ kWh in $3$ minutes, enough for a $10$ W lamp for $10$ hours.
+Уақытты минутпен қойсаңыз, джоуль шықпайды: $5$ мин $= 300$ с.
+Minutes do not give joules: $5$ min $= 300$ s.
+4.5*0.2*300=270; 2*3/60=0.1
+
+@8-5-6
+Электрондар тор иондарымен соқтығысып, жылдамдығын жоғалтады. Ұзын сымда соқтығыс көп, жуан сымда жол кең, ал материал тордың құрылысын анықтайды.
+Electrons lose speed in collisions with the ions of the lattice. A long wire means more collisions, a thick one gives more room, and the material sets the kind of lattice.
+Ұзындығы $10$ м, қимасы $0,5$ мм² мыс сымның кедергісі қандай?
+What is the resistance of a copper wire $10$ m long with a cross-section of $0.5$ mm²?
+$R = {0,017·10}/{0,5} = 0,34$ Ом.
+$R = {0.017·10}/{0.5} = 0.34$ Ω.
+Сымды мыстан, қыздырғышты нихромнан жасайды: нихром кедергісі мыстан шамамен $65$ есе үлкен.
+Wires are made of copper and heaters of nichrome, whose resistivity is about $65$ times that of copper.
+Диаметр екі есе артса, аудан төрт есе артады, сондықтан кедергі төрт есе кемиді.
+Double the diameter and the area is four times larger, so the resistance is four times smaller.
+0.017*10/0.5=0.34; 1.1/0.017=64.7
+
+@8-5-7
+Шамның жарықтығын кедергі емес, нақты қуат анықтайды. Бірдей екі шам әртүрлі қосылуда басқаша жанады, өйткені не токтары, не кернеулері тең болады.
+Brightness depends on the actual power, not on the resistance alone. The same two lamps shine differently in series and in parallel, because either the current or the voltage is what they share.
+$10$ Ом мен $20$ Ом шам $6$ В-қа параллель қосылды. Қуаттары қандай?
+Lamps of $10$ Ω and $20$ Ω are in parallel across $6$ V. What are their powers?
+$P_1 = 36/10 = 3,6$ Вт, $P_2 = 36/20 = 1,8$ Вт: кедергісі азы жарығырақ.
+$P_1 = 36/10 = 3.6$ W and $P_2 = 36/20 = 1.8$ W: the lamp with less resistance is brighter.
+Сол шамдар тізбектей қосылса, керісінше болады. Сондықтан тұрмыстық шамдарды әрқашан параллель қосады.
+In series it is the other way round. That is why household lamps are always wired in parallel.
+Шам қорабындағы қуат тек номинал кернеуде дұрыс.
+The power printed on a lamp is right only at its rated voltage.
+36/10=3.6; 36/20=1.8
+
+@8-5-8
+Реостат энергияны «үнемдемейді»: артық кернеу соның өзінде жылуға айналады. Оның артықшылығы — токты біртіндеп, үзбей өзгертуі.
+A rheostat does not save energy: the extra voltage turns into heat inside it. Its advantage is that the current changes smoothly, without a break.
+$6$ В көзге $10$ Ом резистор мен реостат қосылған. Ток $0,3$ А болуы үшін реостат қандай болуы керек?
+A $10$ Ω resistor and a rheostat are connected to $6$ V. What rheostat resistance gives $0.3$ A?
+$R_"жалпы" = 6/{0,3} = 20$ Ом, $R_"рео" = 20 - 10 = 10$ Ом.
+$R_"total" = 6/{0.3} = 20$ Ω, so $R_"rh" = 20 - 10 = 10$ Ω.
+Дыбыс күшейткіштің бұрама тетігі де — шағын айнымалы резистор.
+The volume knob of an amplifier is a small variable resistor too.
+Тізбекті қосар алдында жылжытпаны ең үлкен кедергіге қойыңыз, сонда ток кенет артып кетпейді.
+Before closing the switch, set the slider to the largest resistance so that the current does not jump.
+6/0.3-10=10
+
+@8-5-9
+Кедергі — өткізгіштің өз қасиеті. Кернеуді қанша өзгертсеңіз де, $U/I$ қатынасы сол күйінде қалады: Ом заңының басты мәні осы.
+Resistance belongs to the conductor itself. Whatever voltage you apply, the ratio $U/I$ stays the same: that is the point of Ohm’s law.
+Адам денесінің кедергісі $2000$ Ом делік. $220$ В-та қандай ток өтеді?
+Suppose the resistance of a human body is $2000$ Ω. What current flows at $220$ V?
+$I = 220/2000 = 0,11$ А. $0,1$ А токтың өзі өлімге әкелуі мүмкін.
+$I = 220/2000 = 0.11$ A. Even $0.1$ A can be fatal.
+Инженер шамға резистор таңдағанда, телефон зарядтағышын жобалағанда осы заңнан бастайды.
+An engineer choosing a resistor for an LED or designing a phone charger starts from this law.
+Қызған шам қылсымы мен диод Ом заңына бағынбайды: олардың кедергісі жұмыс кезінде өзгереді.
+A hot lamp filament and a diode do not follow Ohm’s law: their resistance changes as they work.
+220/2000=0.11
+
+@8-5-10
+Токтың жұмысы түгел жылуға айналады, бірақ бәрі суға түспейді. ПӘК қыздырғыштың емес, бүкіл құрылғының сапасын көрсетеді: оқшаулау жақсы болса, ол артады.
+All the work of the current turns into heat, but not all of it reaches the water. The efficiency describes the whole set-up: better insulation raises it.
+$12$ В, $4$ А қыздырғыш $0,2$ кг суды $10$ минутта $30$ °C-қа қыздырды. ПӘК қандай?
+A heater at $12$ V and $4$ A warms $0.2$ kg of water by $30$ °C in $10$ min. What is the efficiency?
+$A = 12·4·600 = 28 800$ Дж, $Q = 4200·0,2·30 = 25 200$ Дж, $η = 25200/28800·100 "%" = 87,5 "%"$.
+$A = 12·4·600 = 28 800$ J, $Q = 4200·0.2·30 = 25 200$ J, so $η = 25200/28800·100 "%" = 87.5 "%"$.
+Шәйнектегі қақ жылуды нашар өткізеді, сондықтан ПӘК төмендейді. Оны тазалап тұру — үнем.
+Limescale conducts heat poorly and lowers the efficiency of a kettle. Removing it saves money.
+Су ұзақ қызған сайын ауаға көбірек жылу береді, сондықтан ПӘК уақыт өте кемиді.
+The hotter the water, the more heat it loses to the air, so the efficiency falls with time.
+4200*0.2*30/(12*4*600)*100=87.5
+
+@8-5-11
+Сымды тарқатпай-ақ ұзындығын табуға болады: оның кедергісі ұзындыққа пропорционал. Электр өлшеуі сызғыштың орнын басады.
+You can find the length of a wire without unwinding it, because its resistance is proportional to the length. An electrical measurement replaces the ruler.
+Мыс сымның диаметрі $0,2$ мм, $U = 2$ В, $I = 0,4$ А. Ұзындығы қандай?
+A copper wire has a diameter of $0.2$ mm; $U = 2$ V, $I = 0.4$ A. How long is it?
+$R = 5$ Ом, $S = {3,14·0,2^2}/4 = 0,0314$ мм², $L = {5·0,0314}/{0,017} ≈ 9,2$ м.
+$R = 5$ Ω, $S = {3.14·0.2^2}/4 = 0.0314$ mm², so $L = {5·0.0314}/{0.017} ≈ 9.2$ m.
+Байланыс инженерлері жерасты кабелінің үзілген жерін де осылай, қазбай-ақ анықтайды.
+Engineers find the place where an underground cable is damaged in the same way, without digging.
+Диаметр квадратталады: $0,01$ мм қателік жіңішке сымда ұзындықты $10 "%"$-ға бұрмалайды.
+The diameter is squared: for a thin wire an error of $0.01$ mm shifts the length by $10 "%"$.
+5*3.1416*0.04/4/0.017=9.24
+
+@8-6-1
+Магнитті қақ бөлсеңіз, жеке полюстер шықпайды, әр бөлігі өз алдына N және S полюсі бар магнит болады. Себебі магнетизм әр атомдағы электрондардың қозғалысынан туады.
+Cut a magnet in half and you do not get separate poles: each piece is a magnet with its own N and S. Magnetism comes from the motion of electrons in every atom.
+Компас тілшесі Жер өрісінен $45°$ бұрылды. Магнит өрісі қандай? ($B_"Ж" = 20$ мкТл)
+A compass needle turns $45°$ from the Earth’s field. What is the field of the magnet? ($B_E = 20$ μT)
+$B = B_"Ж""tg" 45° = 20·1 = 20$ мкТл.
+$B = B_E"tan" 45° = 20·1 = 20$ μT.
+Жердің өзі де үлкен магнит. Оның өрісі күн желінен қорғайды, ал полюс маңында солтүстік шұғыласын тудырады.
+The Earth itself is a giant magnet. Its field shields us from the solar wind and lights up the aurora near the poles.
+Компастың N ұшы солтүстікке қарайды, демек Жердің солтүстігінде магниттік S полюс орналасқан.
+The N end of a compass points north, which means that a magnetic S pole lies near the geographic north.
+20*tan(radians(45))=20
+
+@8-6-2
+Электромагниттің артықшылығы — оны қосып-өшіруге және күшін реттеуге болады. Жұмсақ темір өзек ток тоқтағанда магниттілігін бірден жоғалтады.
+The great advantage of an electromagnet is that it can be switched on and off and its strength adjusted. A soft iron core loses its magnetism as soon as the current stops.
+$100$ орам, $0,6$ А және $150$ орам, $0,3$ А. Қай электромагнит күшті?
+Which electromagnet is stronger: $100$ turns at $0.6$ A or $150$ turns at $0.3$ A?
+$NI$: $100·0,6 = 60$ А·орам, $150·0,3 = 45$ А·орам. Біріншісі күштірек.
+$NI$: $100·0.6 = 60$ and $150·0.3 = 45$ ampere-turns. The first is stronger.
+Металл сынықтарын тиейтін кран, электр қоңырауы, реле, МРТ аппараты — электромагниттер.
+Scrapyard cranes, electric bells, relays and MRI scanners all use electromagnets.
+Орамдардың бәрін бір бағытта ораңыз: кері оралған бөлік өрісті әлсіретеді.
+Wind all the turns the same way: turns in the opposite direction weaken the field.
+100*0.6=60; 150*0.3=45
+
+@8-6-3
+Инедегі домендер магниттің соңынан бұрылып, бір бағытқа реттеледі. Болат бұл ретті сақтайды, сондықтан ине тұрақты магнитке айналады.
+The domains in the needle turn after the magnet and line up one way. Steel keeps this order, so the needle becomes a permanent magnet.
+Магнит өрісі $B = 34,6$ мкТл, Жердікі $20$ мкТл, олар перпендикуляр. Ине қандай бұрышқа бұрылады?
+The field of a magnet is $34.6$ μT at right angles to the Earth’s $20$ μT. Through what angle does the needle turn?
+$"tg" α = {34,6}/20 = 1,73$, $α = 60°$.
+$"tan" α = {34.6}/20 = 1.73$, so $α = 60°$.
+Қытай теңізшілері мың жыл бұрын су бетіндегі магниттелген инемен бағдарлаған.
+Chinese sailors found their way with a magnetised needle on water a thousand years ago.
+Инені алға-артқа ысқыласаңыз, магниттелмейді: әр өткен сайын магнитті ауадан қайтарыңыз.
+Rubbing to and fro does not magnetise the needle: lift the magnet back through the air each time.
+degrees(atan(34.6/20))=60
+
+@8-6-4
+Темір өріс сызықтарына «жеңіл жол» ашады: олар ауадан гөрі темір арқылы өтеді. Сондықтан темір қорап ішіндегі аспап сыртқы өрістен қорғалады.
+Iron offers the field lines an easy road: they prefer it to air. So a device inside an iron box is shielded from outside fields.
+Болатсыз өріс $40$ мТл, болат қаңылтыр артында $10$ мТл. Өріс неше есе әлсіреді?
+The field is $40$ mT without a sheet and $10$ mT behind a steel sheet. How many times weaker is it?
+$k = 10/40 = 0,25$, яғни $4$ есе әлсіреді.
+$k = 10/40 = 0.25$, so it is $4$ times weaker.
+Дәл аспаптар мен қол сағаттарын жұмсақ темір қаптамамен қорғайды.
+Precise instruments and some watches are protected by a case of soft iron.
+«Барлық металл магнит өрісін тоқтатады» деу қате: алюминий мен мыс оған кедергі емес.
+“Every metal stops a magnetic field” is wrong: aluminium and copper let it through.
+10/40=0.25
+
+@8-6-5
+Магнит темірді уақытша магниттейді: жақын жаққа қарама-қарсы полюс пайда болып, тартылу туады. Мыста мұндай домендер жоқ, сондықтан ол бейтарап қалады.
+A magnet turns iron into a temporary magnet: the opposite pole appears on the near side, so they attract. Copper has no such domains and stays indifferent.
+Массасы $5$ г болат тиынның үстелмен үйкеліс коэффициенті $0,2$. Орнынан жылжыту үшін қандай күш керек?
+A steel coin of $5$ g has a friction coefficient of $0.2$ with the table. What force moves it?
+$F = μmg = 0,2·0,005·9,8 ≈ 0,0098$ Н $≈ 10$ мН.
+$F = μmg = 0.2·0.005·9.8 ≈ 0.0098$ N $≈ 10$ mN.
+Сауда автоматтары тиынды магниттік қасиетінен, массасы мен диаметрінен таниды.
+Vending machines recognise coins by their magnetic properties, mass and diameter.
+Тиынның түсіне сенбеңіз: сары тиынның ішінде болат, күміс түстісінің ішінде магниттелмейтін қорытпа болуы мүмкін.
+Do not trust the colour: a yellow coin can have a steel core, and a silvery one may be non-magnetic.
+0.2*0.005*9.8*1000=9.8
+
+@8-6-6
+Магниттелу шексіз өспейді: барлық домендер бұрылып біткенде қанығу болады, одан әрі ысқылаудың пайдасы жоқ. Соққы мен қызу домендерді қайта шашыратады.
+Magnetisation does not grow for ever: once all the domains have turned, the steel is saturated and more stroking does nothing. A blow or heat scatters the domains again.
+$5$ рет ысқылағанда компас $30°$, $20$ рет ысқылағанда $45°$ бұрылды. Өріс неше есе артты? ($"tg" 30° = 0,577$)
+After $5$ strokes the compass turns $30°$, after $20$ strokes $45°$. How many times stronger is the field? ($"tan" 30° = 0.577$)
+$1/{0,577} ≈ 1,73$ есе. Ысқылау $4$ есе артса да, өріс екі есеге де жетпеді — қанығу жақын.
+$1/{0.577} ≈ 1.73$ times. Four times as many strokes did not even double the field: saturation is near.
+Бұрауыштың ұшын магнитпен ысқылап алса, ол ұсақ бұрандаларды ұстап тұрады.
+Stroke the tip of a screwdriver with a magnet and it will hold small screws.
+Магнитті еденге түсірмеңіз: әр соққы оны әлсіретеді.
+Do not drop magnets: every knock makes them weaker.
+1/0.57735=1.732
+
+@8-6-7
+Температура — реттіліктің жауы. Атомдар қатты тербелген сайын магнит моменттерінің бір бағытта тұруы қиындайды, ал Кюри нүктесінде рет мүлдем бұзылады.
+Temperature is the enemy of order. The harder the atoms vibrate, the harder it is for their magnetic moments to stay lined up, and at the Curie point the order breaks down completely.
+Феррит магнит $20$ °C-та $40$ мТл береді. $70$ °C-та қандай болады? (градусына $0,2 "%"$ кемиді)
+A ferrite magnet gives $40$ mT at $20$ °C. What will it give at $70$ °C? (it loses $0.2 "%"$ per degree)
+Кему $50·0,2 "%" = 10 "%"$, $B = 40·0,9 = 36$ мТл.
+The loss is $50·0.2 "%" = 10 "%"$, so $B = 40·0.9 = 36$ mT.
+Күріш пісіргіште Кюри нүктесі шамамен $103$ °C қорытпа бар: су таусылғанда ол магниттен ажырап, қыздыруды өшіреді.
+A rice cooker has an alloy with a Curie point of about $103$ °C: when the water is gone, it drops off its magnet and switches off the heat.
+Салқындатқанда әлсіреген магнит толық қалпына келмеуі мүмкін.
+A magnet weakened by strong heating may not recover fully after it cools.
+40*(1-0.002*50)=36
+
+@8-6-8
+Орамның екі қабырғасында ток қарама-қарсы бағытта, сондықтан күштер де қарама-қарсы: бірі жоғары, бірі төмен итереді. Коллектор әр жарты айналымда токты ауыстырып, айналуды тоқтатпайды.
+The current runs in opposite directions along the two sides of the coil, so the forces are opposite too: one pushes up, the other down. The commutator swaps the current every half turn and keeps the coil turning.
+$50$ орам, $B = 0,2$ Тл, $I = 0,5$ А, қабырғасы $4$ см. Бір қабырғаға түсетін күш қандай?
+A coil has $50$ turns; $B = 0.2$ T, $I = 0.5$ A, side $4$ cm. What is the force on one side?
+$F = NBIl = 50·0,2·0,5·0,04 = 0,2$ Н.
+$F = NBIl = 50·0.2·0.5·0.04 = 0.2$ N.
+Шаңсорғыш, желдеткіш, электромобиль — бәрі осы принциппен жұмыс істейді. Электр қозғалтқышының ПӘК-і $90 "%"$-дан асады.
+A vacuum cleaner, a fan and an electric car all work this way. The efficiency of an electric motor can exceed $90 "%"$.
+Қозғалтқыш білігін қолмен ұстап тоқтатпаңыз: кері ЭҚК жоғалып, ток күрт артады да, орам күйіп кетуі мүмкін.
+Do not hold a running motor still: the back EMF vanishes, the current jumps and the coil may burn out.
+50*0.2*0.5*0.04=0.2
+
+@8-6-9
+Ток магниттің күшіне емес, өрістің өзгеру жылдамдығына байланысты. Катушка ішінде қозғалмай тұрған ең күшті магнит те ток тудырмайды.
+The current depends on how fast the field changes, not on how strong it is. Even the strongest magnet at rest inside the coil gives no current.
+$200$ орамды катушкада магнит ағыны $0,1$ с-та $0,002$ Вб-ға өзгерді. ЭҚК қандай?
+The flux through a $200$-turn coil changes by $0.002$ Wb in $0.1$ s. What is the EMF?
+$ε = 200·{0,002}/{0,1} = 4$ В.
+$ε = 200·{0.002}/{0.1} = 4$ V.
+Электр станцияларындағы генераторлардың бәрі, сымсыз зарядтау мен индукциялық плита осы құбылысқа негізделген.
+Every generator in a power station, wireless charging and induction hobs are based on this effect.
+Индукциялық ток әрқашан өзін тудырған қозғалысқа кедергі жасайды, сондықтан магнитті итеру үшін жұмыс істеу керек.
+The induced current always opposes the motion that makes it, so you must do work to push the magnet in.
+200*0.002/0.1=4
+
+@8-7-1
+Жарық шыныда баяуырақ таралады. Шоқтың бір шеті шыныға ерте кіріп баяулайды да, бүкіл шоқ бұрылады — құмға бір дөңгелегімен кірген арба сияқты.
+Light travels more slowly in glass. One edge of the beam enters first and slows down, so the whole beam turns, like a cart whose one wheel runs onto sand.
+$α = 45°$, $β = 28°$. Сыну көрсеткішін табыңыз. ($"sin" 45° = 0,707$, $"sin" 28° = 0,469$)
+$α = 45°$, $β = 28°$. Find the refractive index. ($"sin" 45° = 0.707$, $"sin" 28° = 0.469$)
+$n = {0,707}/{0,469} ≈ 1,51$ — кәдімгі шыны.
+$n = {0.707}/{0.469} ≈ 1.51$, ordinary glass.
+Стақандағы қасық «сынғандай» көрінеді, ал бассейн шын мәнінен таяз болып көрінеді.
+A spoon in a glass looks broken, and a pool looks shallower than it is.
+Бұрышты шынының бетінен емес, нормальдан өлшеңіз.
+Measure the angles from the normal, not from the surface of the glass.
+sin(radians(45))/sin(radians(28))=1.506
+
+@8-7-2
+Линзаның ортасы шетінен қалың, сондықтан шеткі сәулелер көбірек бұрылады да, бәрі бір нүктеге жиналады. Алыс заттан келген сәулелер параллель болғандықтан кескін дәл фокуста түседі.
+A converging lens is thicker in the middle, so the outer rays bend more and all of them meet at one point. Rays from a distant object are parallel, so its image forms exactly at the focus.
+$d = 30$ см, $f = 15$ см. $F$ пен $D$-ні табыңыз.
+$d = 30$ cm and $f = 15$ cm. Find $F$ and $D$.
+$F = {30·15}/{30 + 15} = 10$ см $= 0,1$ м, $D = 1/{0,1} = 10$ дптр.
+$F = {30·15}/{30 + 15} = 10$ cm $= 0.1$ m, so $D = 1/{0.1} = 10$ D.
+Көзілдірік рецептіндегі «$+2$» — оптикалық күш, яғни фокус аралығы $0,5$ м линза.
+“$+2$” in a prescription for glasses is the optical power of a lens with a focal length of $0.5$ m.
+Кескін анық болған аралықтың екі шетін белгілеп, ортасын алыңыз: көз аздаған бұлдырды байқамайды.
+Mark both ends of the range where the image looks sharp and take the middle: the eye misses slight blur.
+30*15/45=10; 1/0.1=10
+
+@8-7-3
+Бір айна бейнені төңкереді, екінші айна қайта түзейді. Сондықтан перископта екі параллель айна қолданылады.
+One mirror turns the picture over and the second puts it right again. That is why a periscope has two parallel mirrors.
+Айналар $45°$ және $43°$ бұрышпен қойылған. Шыққан сәуле қанша ауытқиды?
+The mirrors are set at $45°$ and $43°$. By how much is the outgoing ray turned?
+$δ = 2·(45° - 43°) = 4°$.
+$δ = 2·(45° - 43°) = 4°$.
+Сүңгуір қайық экипажы су бетін, ал көрермендер көпшіліктің артынан сахнаны перископпен көреді.
+Submarine crews watch the surface, and spectators look over a crowd, through a periscope.
+Айналар дәл параллель болмаса, қателік екі еселенеді.
+If the mirrors are not quite parallel, the error is doubled.
+2*(45-43)=4
+
+@8-7-4
+Екінші айна бірінші айнадағы кескінді де зат деп «қабылдап», оны қайта шағылдырады. Бұрыш азайған сайын шағылулар көбейеді.
+The second mirror treats the image in the first as another object and reflects it again. The smaller the angle, the more reflections there are.
+Айналар арасындағы бұрыш $45°$. Неше кескін көрінеді?
+The angle between the mirrors is $45°$. How many images are seen?
+$N = 360/45 - 1 = 7$.
+$N = 360/45 - 1 = 7$.
+Киім дүкеніндегі қос айнада өзіңізді бүйірден және арттан көресіз. Калейдоскоп мата өрнектерін жасауға да қолданылған.
+Double mirrors in a shop show you from the side and the back. Kaleidoscopes have also been used to design fabric patterns.
+Формула $360°/θ$ жұп бүтін сан болғанда ғана дәл, басқа бұрыштарда кескін саны орынға байланысты.
+The formula is exact only when $360°/θ$ is an even whole number; otherwise the count depends on where you stand.
+360/45-1=7
+
+@8-7-5
+Айна сәулелерді тек бағытын өзгертіп қайтарады. Ми сәуле түзу келді деп есептейді де, затты айнаның ар жағына «орналастырады».
+A mirror only turns the rays back. The brain assumes that light has come straight and places the object behind the mirror.
+Айнадан $1,5$ м жерде тұрған адам өз кескінінен қандай қашықтықта?
+A person stands $1.5$ m from a mirror. How far is the person from the image?
+$1,5 + 1,5 = 3$ м.
+$1.5 + 1.5 = 3$ m.
+Жедел жәрдем көлігінің алдындағы жазу кері жазылады, сонда алдағы жүргізуші оны айнадан дұрыс оқиды.
+The word on the front of an ambulance is written in reverse so that the driver ahead can read it in the mirror.
+Айна оң мен солды ауыстырмайды: ол алды мен артты ауыстырады.
+A mirror does not swap left and right: it swaps front and back.
+1.5+1.5=3
+
+@8-7-6
+Ойыс айнаның әр кішкентай бөлігі — жеке жазық айна. Олардың көлбеулігі біртіндеп өзгеретіндіктен параллель сәулелер бір нүктеде қиылысады.
+Each small piece of a concave mirror is a tiny plane mirror. Their tilt changes gradually, so parallel rays meet at one point.
+$R = 40$ см, $d = 60$ см. Кескін қайда түседі?
+$R = 40$ cm and $d = 60$ cm. Where is the image?
+$F = 20$ см, $f = {dF}/{d - F} = {60·20}/{60 - 20} = 30$ см.
+$F = 20$ cm, so $f = {dF}/{d - F} = {60·20}/{60 - 20} = 30$ cm.
+Телескоп айнасы, фара рефлекторы, спутниктік антенна, тіс дәрігерінің айнасы — бәрі ойыс.
+Telescope mirrors, headlight reflectors, satellite dishes and dentists’ mirrors are all concave.
+Зат фокустан жақын болса, экранда кескін шықпайды: ол жалған, тек айнаның ішінен көрінеді.
+If the object is closer than the focus, no image forms on a screen: it is virtual and seen only in the mirror.
+60*20/40=30
+
+@8-7-7
+Линзаны көп ұсақ призма деп қарауға болады: жинағыш линзада олардың қалың жағы ортаға, шашыратқышта сыртқа қараған.
+Think of a lens as many small prisms: in a converging lens their thick sides face the middle, in a diverging one they face outwards.
+Диаметрі $20$ мм параллель шоқ $F = 10$ см линзаға түсті. Линзадан $5$ см жерде дақ диаметрі қандай?
+A parallel beam $20$ mm wide falls on a lens with $F = 10$ cm. How wide is the spot $5$ cm behind the lens?
+$D = 20·{10 - 5}/10 = 10$ мм.
+$D = 20·{10 - 5}/10 = 10$ mm.
+Алысты көрмейтіндерге шашыратқыш, жақынды көрмейтіндерге жинағыш линза керек.
+Short-sighted people need diverging lenses, long-sighted people need converging ones.
+Суға батырылған шыны линза әлсірейді: сыну екі ортаның айырмасына байланысты.
+A glass lens becomes weaker under water, because refraction depends on the difference between the two media.
+20*5/10=10
+
+@8-7-8
+Фотоаппарат анықтықты линзаны жылжытып, ал көз көзбұршақтың қисықтығын өзгертіп реттейді. Екеуінде де кескін төңкерілген, миымыз оны түзу деп қабылдайды.
+A camera focuses by moving its lens; the eye changes the curvature of its lens instead. In both the image is upside down, and the brain takes it as upright.
+Линза $F = 50$ мм, зат $0,55$ м жерде. Кескінге дейінгі қашықтық қандай?
+A lens has $F = 50$ mm and the object is $0.55$ m away. How far is the image?
+$f = {dF}/{d - F} = {550·50}/{550 - 50} = 55$ мм.
+$f = {dF}/{d - F} = {550·50}/{550 - 50} = 55$ mm.
+Қалыпты көз үшін ең жақсы көру қашықтығы $25$ см. Экраннан көз алмай отыру бұлшықетті шаршатады, сондықтан әр $20$ минут сайын алысқа қараңыз.
+The best viewing distance for a normal eye is $25$ cm. Staring at a screen tires the eye muscle, so look into the distance every $20$ minutes.
+Диафрагма анықтық емес, ең алдымен жарық мөлшерін реттейді, көзде бұл рөлді қарашық атқарады.
+The aperture first of all controls the amount of light; in the eye this is the job of the pupil.
+550*50/500=55
+
+@8-7-9
+Жарық көзі нүкте болса, көленкенің шеті анық шығады. Көздің өлшемі бар болса, кейбір жерлерге оның бір бөлігі ғана көрінеді — шала көлеңке осыдан пайда болады.
+A point source gives a sharp shadow. If the source has a size, some places see only part of it, and that is how a penumbra appears.
+Нүктелік көзден $30$ см жерде диаметрі $4$ см шар, экран $90$ см-де. Көлеңке диаметрі қандай?
+A ball $4$ cm wide is $30$ cm from a point source and the screen is at $90$ cm. How wide is the shadow?
+Ұқсас үшбұрыштардан $D = {4·90}/30 = 12$ см.
+From similar triangles $D = {4·90}/30 = 12$ cm.
+Күн тұтылғанда Ай көлеңкесі түскен жерде күн толық, шала көлеңкеде жартылай тұтылады.
+In a solar eclipse people in the Moon’s shadow see a total eclipse, and those in the penumbra a partial one.
+Күнге жай көзбен қарамаңыз, тұтылу кезінде де: арнайы сүзгі керек.
+Never look at the Sun with the naked eye, even during an eclipse: you need a special filter.
+4*90/30=12
+
+@8-7-10
+Заң өте дәл болғандықтан, айнаны бұру арқылы сәулені кез келген нүктеге бағыттауға болады. Айна $1°$ бұрылса, сәуле $2°$ бұрылады, өйткені түсу бұрышы да, шағылу бұрышы да өзгереді.
+The law is so exact that a mirror can send light to any chosen point. Turn the mirror by $1°$ and the ray turns by $2°$, because both angles change.
+Сәуле айна бетімен $30°$ бұрыш жасайды. Шағылу бұрышы қандай?
+A ray makes $30°$ with the surface of a mirror. What is the angle of reflection?
+Түсу бұрышы нормальдан: $90° - 30° = 60°$, шағылу бұрышы да $60°$.
+From the normal the angle of incidence is $90° - 30° = 60°$, so the angle of reflection is $60°$ too.
+Велосипедтің шағылдырғышы үш өзара перпендикуляр айнадан тұрады, сондықтан жарықты әрқашан келген жағына қайтарады.
+A bicycle reflector is made of mirrors at right angles to each other, so it always sends light back where it came from.
+Кедір-бұдыр қағаз да осы заңға бағынады, бірақ әр бөлігі әр жаққа қарағандықтан жарық шашырайды.
+Rough paper obeys the same law, but its tiny surfaces face all ways, so the light is scattered.
+90-30=60
+
+@8-7-11
+Жарық тығыз ортадан шыққанда нормальдан алшақтайды. Бұрыш үлкейе берсе, сынған сәуле бетпен сырғып, соңында мүлдем шықпайды да, шекара мінсіз айнаға айналады.
+Leaving a denser medium, light bends away from the normal. As the angle grows the refracted ray slides along the surface and then disappears: the boundary becomes a perfect mirror.
+Су үшін ($n = 1,33$) шекті бұрыш қандай?
+What is the critical angle for water ($n = 1.33$)?
+$"sin" α_0 = 1/{1,33} = 0,752$, $α_0 ≈ 48,8°$.
+$"sin" α_0 = 1/{1.33} = 0.752$, so $α_0 ≈ 48.8°$.
+Интернет талшықты кабельмен осының арқасында жетеді. Алмаздың жылтырауы да содан: оның шекті бұрышы небәрі $24°$.
+This is how the internet reaches us along optical fibres. A diamond sparkles for the same reason: its critical angle is only $24°$.
+Ауадан шыныға түскенде толық шағылу болмайды, ол тек тығыз ортадан сирек ортаға өткенде пайда болады.
+There is no total reflection when light goes from air into glass: it needs to pass from a denser medium to a less dense one.
+degrees(asin(1/1.33))=48.75

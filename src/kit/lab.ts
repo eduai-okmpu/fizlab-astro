@@ -18,6 +18,7 @@ import { labSounds } from './soundtrack';
 import { onReal, realOn, reseed, setReal } from './real';
 import { decodeTask, readSaved, writeSaved } from './task';
 import { buzz, forHand, isTouch, onDevice, watchDevice } from './device';
+import type { Theory } from '../theory/parse';
 import type { Lang, LabModule, MountOptions } from './types';
 
 /** The written part of a lab. Strings may hold $…$ formulas (see math.ts). */
@@ -31,7 +32,7 @@ export interface Sheet {
 
 const WORDS = {
   kk: {
-    aim: 'Жұмыстың мақсаты', equipment: 'Құрал-жабдықтар', theory: 'Қысқаша теория', steps: 'Жұмыс барысы',
+    aim: 'Жұмыстың мақсаты', equipment: 'Құрал-жабдықтар', theory: 'Теория', why: 'Мәні неде', sample: 'Есеп мысалы', solve: 'Шешуін көрсету', life: 'Өмірде қайда кездеседі', slip: 'Жиі кететін қате', steps: 'Жұмыс барысы',
     work: 'Тәжірибе', results: 'Нәтижелер кестесі', empty: 'Өлшеу нәтижелері осында жазылады',
     copy: 'Excel-ге көшіру', copied: 'Көшірілді', clear: 'Тазалау', copyFail: 'Көшіру болмады: кестені белгілеп, Ctrl+C басыңыз',
     chart: 'График', concl: 'Қорытынды және сұрақтар', yours: 'Қорытындыңыз', placeholder: 'Өлшеулерден не байқадыңыз? Қорытындыңызды осында жазыңыз. Ол осы браузерде сақталады.',
@@ -41,7 +42,7 @@ const WORDS = {
     realOn: 'Аспап қателігі қосулы: көрсеткіштер нақты өлшеудегідей шамамен 1 %-ға дейін ауытқиды. Бірнеше рет өлшеп, орташа мәнін табыңыз.', nameTip: 'Бөлшекті бір рет түртсеңіз, оның аты шығады.', task: 'Тапсырма', back: 'Тапсырмаға оралу', recs: (n: number, m: number) => `Өлшеулер: ${n} / ${m}`, exitFull: 'Толық экраннан шығу', rotate: 'Суретті үлкейту үшін телефонды көлденеңінен ұстаңыз.',
   },
   en: {
-    aim: 'Aim', equipment: 'Equipment', theory: 'Theory in brief', steps: 'Procedure',
+    aim: 'Aim', equipment: 'Equipment', theory: 'Theory', why: 'What it means', sample: 'Worked example', solve: 'Show the solution', life: 'Where you meet it', slip: 'Common mistake', steps: 'Procedure',
     work: 'Experiment', results: 'Results table', empty: 'Your measurements are recorded here',
     copy: 'Copy for Excel', copied: 'Copied', clear: 'Clear', copyFail: 'Copy failed: select the table and press Ctrl+C',
     chart: 'Graph', concl: 'Conclusion and questions', yours: 'Your conclusion', placeholder: 'What did your measurements show? Write your conclusion here. It is saved in this browser.',
@@ -87,6 +88,11 @@ export interface Ctx {
   result(values: Record<string, number | string>): void;
 }
 
+/** The long part of the theory, put into the page at build time (src/theory). */
+function longTheory(): Theory | null {
+  try { return JSON.parse(document.getElementById('fz-theory')?.textContent ?? 'null'); } catch { return null; }
+}
+
 function sheetEl(s0: Sheet, w: Words): HTMLElement {
   const s: Sheet = { ...s0, steps: s0.steps.map(forHand) };
   const list = (items: string[], ordered = false) => {
@@ -97,12 +103,18 @@ function sheetEl(s0: Sheet, w: Words): HTMLElement {
   const para = (t: string) => { const p = h('p'); p.append(rich(t)); return p; };
   const theory = h('div', { class: 'kit-theory' });
   for (const t of s.theory) theory.append(para(t));
+  const cell = (title: string, ...kids: Node[]) => h('div', {}, h('h4', { text: title }), ...kids);
+  const m = longTheory();
+  const more = m && h('div', { class: 'kit-more' },
+    cell(w.why, para(m.why)), cell(w.sample, para(m.q), h('details', { class: 'kit-solve' }, h('summary', { text: w.solve }), para(m.a))),
+    cell(w.life, para(m.life)), cell(w.slip, para(m.slip)));
   return h('section', { class: 'kit-sheet' },
     h('div', { class: 'kit-sheet-a' },
       h('div', {}, h('h3', { text: w.aim }), para(s.aim)),
       h('div', {}, h('h3', { text: w.equipment }), list(s.equipment)),
     ),
     h('div', { class: 'kit-sheet-b' }, h('h3', { text: w.theory }), theory),
+    more,
     h('details', { class: 'kit-steps', open: true }, h('summary', {}, h('h3', { text: w.steps })), list(s.steps, true)),
   );
 }

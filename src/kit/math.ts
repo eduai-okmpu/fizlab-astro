@@ -7,7 +7,7 @@
  *   fx('η = {A_п}/{A_т}·100%')   braces group a numerator or denominator
  *   fx('E_k = {mv^2}/2')         ^ and _ add a superscript or subscript
  *   fx('T = 2π√{l/g}')           √{…} is a square root
- *   fx('"const"')                quotes give upright text
+ *   fx('"const"')                quotes give upright text; "sin", "ln" … get a thin gap
  *
  * Latin and Greek letters become italic variables; a run of Cyrillic letters
  * (a word such as "пайд") stays upright as one name.
@@ -80,13 +80,18 @@ class Parser {
       const gap = this.i > 0 && this.s[this.i - 1] === ' ' ? '\u2009' : '';
       const j = this.s.indexOf('"', this.i + 1);
       const text = this.s.slice(this.i + 1, j < 0 ? undefined : j);
+      const before = this.s[this.i - 1] ?? '';
       this.i = j < 0 ? this.s.length : j + 1;
+      // a function name keeps a thin gap on both sides: g sin α, not gsinα
+      if (/^(sin|cos|tan|tg|ctg|ln|lg)$/.test(text)) return el('mtext', (gap || /[A-Za-zα-ωΑ-Ω0-9})]/.test(before) ? '\u2009' : '') + text + (this.peek() === ' ' ? '\u2009' : ''));
       return el('mtext', gap + text);
     }
     if (isDigit(c)) {
       let j = this.i;
       while (j < this.s.length && (isDigit(this.s[j]) || ((this.s[j] === ',' || this.s[j] === '.') && isDigit(this.s[j + 1] ?? '')))) j++;
-      const t = this.s.slice(this.i, j); this.i = j;
+      // 27 000 is one number: keep its groups of three together with a thin space
+      if (!/[.,]/.test(this.s.slice(this.i, j))) while (/^ \d{3}(?!\d)/.test(this.s.slice(j, j + 5))) j += 4;
+      const t = this.s.slice(this.i, j).replace(/ /g, '\u2009'); this.i = j;
       return el('mn', t);
     }
     if (isCyr(c)) {
@@ -125,11 +130,20 @@ export function fx(src: string, block = false): Element {
 export function rich(text: string): DocumentFragment {
   const f = document.createDocumentFragment();
   const parts = text.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/);
-  for (const part of parts) {
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
     if (!part) continue;
     if (part.startsWith('$$')) f.append(fx(part.slice(2, -2), true));
-    else if (part.startsWith('$')) f.append(fx(part.slice(1, -1)));
-    else f.append(part);
+    else if (part.startsWith('$')) {
+      // a bracket before the formula and a full stop after it stay on its line
+      const tail = /^[.,:;!?)»”″%]+/.exec(parts[i + 1] ?? '')?.[0] ?? '';
+      if (tail) parts[i + 1] = parts[i + 1].slice(tail.length);
+      const last = f.lastChild, open = last?.nodeType === 3 && /[(«“]$/.test(last.textContent!) ? last.textContent!.slice(-1) : '';
+      if (open) last!.textContent = last!.textContent!.slice(0, -1);
+      if (!tail && !open) { f.append(fx(part.slice(1, -1))); continue; }
+      const keep = document.createElement('span'); keep.className = 'kit-keep';
+      keep.append(open, fx(part.slice(1, -1)), tail); f.append(keep);
+    } else f.append(part);
   }
   return f;
 }

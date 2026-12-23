@@ -93,7 +93,7 @@ a.open:hover{color:var(--ac)}
 .lab-body{margin-top:28px;max-width:70ch}
 .lab-body:empty{display:none}
 .pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);padding-top:18px;margin-top:28px;font-size:15px}
-.pager a{text-decoration:none;max-width:48%}
+.pager a{min-width:0;overflow-wrap:anywhere;text-decoration:none;max-width:48%}
 .pager small{display:block;color:var(--mute);font-size:13px}
 .pager .nx{text-align:right;margin-left:auto}
 .nf{padding-block:80px}

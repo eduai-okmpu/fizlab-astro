@@ -1,0 +1,688 @@
+@9-1a-1
+Үдеу жылдамдықтың әр секундта қаншаға өзгеретінін көрсетеді. $a = 0,5$ м/с² болса, дене әр секунд сайын $0,5$ м/с жылдамдық қосады. Сондықтан жол уақыттың өзіне емес, квадратына тәуелді.
+Acceleration tells how much the velocity changes each second. With $a = 0.5$ m/s² a body gains $0.5$ m/s every second. That is why the distance depends on the square of the time, not on the time itself.
+Шар $0,9$ м науаны $2$ с-та өтті. Үдеуі мен соңғы жылдамдығы қандай?
+A ball covers a $0.9$ m chute in $2$ s. Find its acceleration and final speed.
+$a = {2·0,9}/2^2 = 0,45$ м/с², $v = at = 0,45·2 = 0,9$ м/с.
+$a = {2·0.9}/2^2 = 0.45$ m/s², so $v = at = 0.45·2 = 0.9$ m/s.
+Галилей еркін түсу тым жылдам болғандықтан оны көлбеу науада «баяулатып» зерттеген.
+Galileo studied falling on a gentle slope because free fall was too fast for the clocks of his time.
+$s/t$ бұл жерде лездік емес, орташа жылдамдықты береді. Соңғы жылдамдық одан екі есе үлкен.
+Here $s/t$ is the average speed, not the final one. The final speed is twice as large.
+2*0.9/4=0.45
+
+@9-1a-2
+Көлденең және тік қозғалыс бір-біріне кедергі жасамайды. Үстелден жай итерілген шар мен қатты лақтырылған шар еденге бір мезгілде түседі, тек әр жерге.
+The sideways and the downward motion do not disturb each other. A ball rolled gently off a table and one thrown hard land at the same moment, only in different places.
+Биіктігі $0,8$ м үстелден шар $1,2$ м жерге түсті. Бастапқы жылдамдығын табыңыз.
+A ball leaves a $0.8$ m high table and lands $1.2$ m away. Find its launch speed.
+$t = √{{2·0,8}/{9,8}} = 0,4$ с, $v_0 = {1,2}/{0,4} ≈ 3$ м/с.
+$t = √{{2·0.8}/{9.8}} = 0.4$ s, so $v_0 = {1.2}/{0.4} ≈ 3$ m/s.
+Ұшақтан тасталған жүк дәл астына түспейді: ол ұшақпен бірге алға ұшады, сондықтан жүкті алдын ала тастайды.
+A parcel dropped from a plane does not fall straight down: it keeps moving forward with the plane, so it must be released early.
+Биіктікті үстел бетінен емес, шардың ұшып шыққан нүктесінен өлшеңіз.
+Measure the height from the point where the ball leaves the chute, not from the table top if they differ.
+sqrt(1.6/9.8)=0.404; 1.2/0.404=2.97
+
+@9-1a-3
+Есепті шығару тәртібі: берілгенін жазу, осьті таңдау, таңбаларды қою, белгісіз шама ғана қалатын формуланы табу. Уақыт сұралмаса және берілмесе, уақытсыз формуланы алыңыз.
+A plan for problems: write down what is given, choose an axis, put in the signs and pick the formula where only one quantity is unknown. If the time is neither given nor asked, use the formula without time.
+Автомобиль $20$ м/с жылдамдықтан $5$ м/с² үдеумен тежелді. Тоқтау жолы қандай?
+A car brakes from $20$ m/s with a deceleration of $5$ m/s². What is the stopping distance?
+$s = v_0^2/{2|a|} = 400/10 = 40$ м.
+$s = v_0^2/{2|a|} = 400/10 = 40$ m.
+Жылдамдық екі есе артса, тежелу жолы төрт есе ұзарады. Қаладағы жылдамдық шектеуі осы үшін керек.
+Double the speed and the braking distance is four times longer. That is why towns have speed limits.
+Тежелуде үдеу теріс екенін ұмытсаңыз, дене «үдеп» кетеді: $v = v_0 - |a|t$.
+Forget the minus sign in braking and the body “speeds up”: use $v = v_0 - |a|t$.
+400/10=40
+
+@9-1a-4
+Өзеннен өту уақыты тек жағаға перпендикуляр жылдамдыққа байланысты. Ағыс қайықты төмен ығыстырады, бірақ өтуін тездетпейді де, баяулатпайды да.
+The time to cross a river depends only on the velocity straight across. The current carries the boat downstream, but it neither helps nor hinders the crossing.
+Ені $60$ м өзенде қайық $2$ м/с-пен тік бағытталды, ағыс $1,5$ м/с. Ығысуы мен жағаға қатысты жылдамдығы қандай?
+A boat heads straight across a $60$ m river at $2$ m/s; the current is $1.5$ m/s. Find the drift and the speed relative to the bank.
+$t = 60/2 = 30$ с, $x = 1,5·30 = 45$ м, $v = √{2^2 + 1,5^2} = 2,5$ м/с.
+$t = 60/2 = 30$ s, $x = 1.5·30 = 45$ m, $v = √{2^2 + 1.5^2} = 2.5$ m/s.
+Ұшқыш бүйір желді осылай есепке алып, ұшақ тұмсығын желге қарай сәл бұрады.
+A pilot allows for a side wind in the same way, turning the nose of the plane slightly into the wind.
+Перпендикуляр жылдамдықтарды жай қоспаңыз: $2 + 1,5 = 3,5$ емес, Пифагор теоремасы керек.
+Do not simply add perpendicular velocities: use Pythagoras, not $2 + 1.5 = 3.5$.
+sqrt(4+2.25)=2.5; 1.5*30=45
+
+@9-1a-5
+Векторларды қосу — орын ауыстыруларды бірінен соң бірін орындау. Проекция әдісі осы сызбаны екі қарапайым санға айналдырады: көлденең бөлігі бөлек, тік бөлігі бөлек қосылады.
+Adding vectors means making one displacement after another. The method of components turns the drawing into plain numbers: the horizontal parts are added separately and so are the vertical ones.
+$a = (3; 1)$, $b = (1; 2)$. $R = a + b$ векторын және ұзындығын табыңыз.
+$a = (3; 1)$ and $b = (1; 2)$. Find $R = a + b$ and its length.
+$R = (4; 3)$, $R = √{4^2 + 3^2} = 5$.
+$R = (4; 3)$, so $R = √{4^2 + 3^2} = 5$.
+Компьютер ойындары мен робот-манипуляторлар әр қозғалысты осындай проекциялармен есептейді.
+Computer games and robot arms work out every movement with such components.
+Векторлардың ұзындықтарын қосуға болмайды: $3$ пен $4$ бірлік бұрышқа қарай $1$-ден $7$-ге дейінгі кез келген қосынды бере алады.
+Lengths of vectors do not add: $3$ and $4$ units can give any sum from $1$ to $7$, depending on the angle.
+sqrt(16+9)=5
+
+@9-1a-6
+Ауыр денеге күш көп түседі, бірақ оны үдету де қиын. Екі әсер дәл теңесіп, барлық дене бірдей үдеумен түседі. Қауырсынды баяулататын — тек ауа.
+A heavier body is pulled harder but is also harder to accelerate. The two effects cancel exactly, so all bodies fall alike. Only the air slows a feather down.
+Тас көпірден суға $2$ с түсті. Көпірдің биіктігі мен тастың соңғы жылдамдығы қандай?
+A stone falls from a bridge into the water in $2$ s. How high is the bridge, and how fast is the stone at the end?
+$h = {9,8·2^2}/2 = 19,6$ м, $v = 9,8·2 = 19,6$ м/с $≈ 71$ км/сағ.
+$h = {9.8·2^2}/2 = 19.6$ m, $v = 9.8·2 = 19.6$ m/s $≈ 71$ km/h.
+1971 жылы Айда ғарышкер Скотт балға мен қауырсынды қатар тастап жіберді: олар бірге түсті.
+In 1971 the astronaut Scott dropped a hammer and a feather together on the Moon, and they landed at the same time.
+Екі есе уақытта дене екі есе емес, төрт есе көп жол жүреді.
+In twice the time a body falls four times as far, not twice.
+9.8*4/2=19.6; 19.6*3.6=70.6
+
+@9-1a-7
+Шеңбер бойымен бірқалыпты қозғалыс — үдемелі қозғалыс, өйткені жылдамдық бағыты өзгереді. Осы үдеуді тудыру үшін центрге бағытталған күш керек: жіп, үйкеліс немесе тартылыс.
+Uniform circular motion is accelerated motion, because the direction of the velocity changes. This acceleration needs a force towards the centre: a thread, friction or gravity.
+Радиусы $0,2$ м шеңберде дене $T = 2$ с периодпен айналады. $v$ мен $a$ қандай?
+A body moves on a circle of radius $0.2$ m with a period of $2$ s. Find $v$ and $a$.
+$v = {2·3,14·0,2}/2 = 0,63$ м/с, $a = {0,63^2}/{0,2} ≈ 1,97$ м/с².
+$v = {2·3.14·0.2}/2 = 0.63$ m/s, so $a = {0.63^2}/{0.2} ≈ 1.97$ m/s².
+Кір жуғыш машина сығу кезінде киімге $1000g$-ге дейін үдеу береді, су тесіктен ұшып шығады.
+A washing machine gives the clothes an acceleration of up to $1000g$ when spinning, and the water flies out through the holes.
+Жіп үзілсе, дене центрден тура сыртқа емес, жанама бойымен ұшады.
+If the thread breaks, the body flies off along the tangent, not straight outwards.
+2*pi*0.2/2=0.628; 0.628**2/0.2=1.97
+
+@9-1a-8
+Бір график екінші графиктен шығады: $v(t)$-ның көлбеулігі $a(t)$-ны, ал ауданы $x(t)$-ның өсімін береді. Осыны білсеңіз, формуласыз да көп нәрсе табасыз.
+One graph follows from another: the slope of $v(t)$ gives $a(t)$, and the area under it gives the growth of $x(t)$. Knowing this, you can find a lot without formulas.
+Жылдамдық $4$ с-та $2$-ден $10$ м/с-ке бірқалыпты өсті. Үдеуі мен орын ауыстыруы қандай?
+The velocity grows steadily from $2$ to $10$ m/s in $4$ s. Find the acceleration and the displacement.
+$a = {10 - 2}/4 = 2$ м/с², $s = {(2 + 10)·4}/2 = 24$ м.
+$a = {10 - 2}/4 = 2$ m/s², $s = {(2 + 10)·4}/2 = 24$ m.
+Метро пойызының қозғалысы — нағыз трапеция: үдеу, бірқалыпты жүру, тежелу.
+The trip of a metro train is a perfect trapezium: speeding up, steady motion, braking.
+$v(t)$ сызығы төмендесе, дене кері жүрді деу қате: ол тек баяулады. Кері жүру $v < 0$ болғанда басталады.
+A falling $v(t)$ line does not mean moving backwards, only slowing down. The body goes back when $v < 0$.
+(10-2)/4=2; 12*4/2=24
+
+@9-1b-1
+Картадағы сопақ терезе — сіздің ендігіңіздегі көкжиек. Аспан Полярис маңын айнала қозғалатындай көрінетіндіктен, картаны айналдыру нағыз аспанның бұрылуын қайталайды.
+The oval window on the map is the horizon at your latitude. The sky seems to turn about Polaris, so turning the map repeats what the real sky does.
+Ендігі $51°$ қалада қай жұлдыздар ешқашан батпайды?
+Which stars never set in a town at latitude $51°$?
+Көлбеуі $δ > 90° - 51° = 39°$ болатындар, мысалы, Жетіқарақшы жұлдыздары.
+Those with $δ > 90° - 51° = 39°$, for example the stars of the Big Dipper.
+Көшпенділер Темірқазық арқылы бағыт, Үркер арқылы мезгіл анықтаған.
+Nomads of the steppe found their way by Polaris and told the season by the Pleiades.
+Полярис аспандағы ең жарық жұлдыз емес, жарықтығы бойынша елуінші шамасында. Оның ерекшелігі — орнында тұруында.
+Polaris is not the brightest star; it is only about the fiftieth. What makes it special is that it stays in place.
+90-51=39
+
+@9-1b-2
+Аспан сферасы шын мәнінде жоқ, ол — бағыттарды белгілеуге ыңғайлы глобус. Жердегі ендік пен бойлық сияқты, аспанда көлбеу мен тік шарықтау бар.
+The celestial sphere does not really exist; it is a handy globe for marking directions. Just as the Earth has latitude and longitude, the sky has declination and right ascension.
+$φ = 43,2°$ ендікте (Алматы) Веганың ($δ = 38,8°$) ең үлкен биіктігі қандай?
+What is the greatest altitude of Vega ($δ = 38.8°$) at latitude $43.2°$ (Almaty)?
+$h = 90° - φ + δ$ $= 90° - 43,2° + 38,8° = 85,6°$, зенитке жақын.
+$h = 90° - φ + δ$ $= 90° - 43.2° + 38.8° = 85.6°$, almost overhead.
+Телескоптар нысанды осы екі санмен табады: компьютер оларды қазіргі биіктік пен азимутке айналдырады.
+Telescopes find an object from these two numbers; a computer turns them into the current altitude and azimuth.
+Аспан полюсінің биіктігі әрқашан ендікке тең. Осы ережені ұмытпасаңыз, есептің жартысы шешілді.
+The altitude of the celestial pole always equals the latitude. Remember this and half the problem is solved.
+90-43.2+38.8=85.6
+
+@9-1b-3
+Кеплер заңдары — тартылыстың салдары. Планета Күнге жақындағанда потенциалдық энергиясы кеміп, жылдамдығы артады, алыстағанда керісінше.
+Kepler’s laws follow from gravity. As a planet comes nearer to the Sun, its potential energy falls and its speed grows; going away, the opposite happens.
+Марстың жарты осі $1,52$ а.б. Жылының ұзақтығы қандай?
+The semi-major axis of Mars is $1.52$ AU. How long is its year?
+$T = √{1,52^3} = √{3,51} ≈ 1,87$ жыл.
+$T = √{1.52^3} = √{3.51} ≈ 1.87$ years.
+Осы заңмен жұлдыз маңындағы көзге көрінбейтін планеталар мен қара құрдымның массасы анықталады.
+The same law reveals unseen planets around other stars and the masses of black holes.
+Жер орбитасы шеңберге өте жақын ($e = 0,017$). Оқулықтағы созылған эллипс тек көрнекілік үшін салынады.
+The orbit of the Earth is almost a circle ($e = 0.017$). The long ellipse in textbooks is drawn only to make the idea clear.
+sqrt(1.52**3)=1.874
+
+@9-1b-4
+Саусағыңызды созып, бір көзіңізді кезек жұмсаңыз, саусақ фонға қатысты секіреді. Қол жақын болса, секіру үлкен. Астрономдар екі көздің орнына Жер орбитасының екі шетін алады.
+Stretch out a finger and close one eye, then the other: the finger jumps against the background. The nearer it is, the bigger the jump. Astronomers use two ends of the Earth’s orbit instead of two eyes.
+Жұлдыздың параллаксы $0,2″$. Қашықтығы неше парсек және неше жарық жылы?
+A star has a parallax of $0.2″$. How far is it in parsecs and in light years?
+$d = 1/{0,2} = 5$ пк $= 5·3,26 = 16,3$ жарық жылы.
+$d = 1/{0.2} = 5$ pc $= 5·3.26 = 16.3$ light years.
+Gaia телескопы осылай екі миллиардқа жуық жұлдыздың картасын жасады.
+The Gaia telescope has mapped nearly two billion stars in this way.
+Параллакс кіші болса, жұлдыз жақын емес, керісінше алыс.
+A smaller parallax means a farther star, not a nearer one.
+1/0.2=5; 5*3.26=16.3
+
+@9-1b-5
+Күн бір мезетте барлық жерде түс болмайды: Жер бұрылған сайын түс батысқа қарай жылжиды. Әр қаланың өз уақыты ыңғайсыз болғандықтан белдеулер енгізілді.
+It is never noon everywhere at once: as the Earth turns, noon moves westwards. A separate time for every town would be a nuisance, so time zones were introduced.
+$λ = 76,9°$ бойлықта (Алматы) UTC$+5$ бойынша жергілікті орташа түс сағат нешеде?
+At what UTC$+5$ time does mean local noon come at longitude $76.9°$ (Almaty)?
+$T = 12 + 5 - {76,9}/15 = 17 - 5,13 = 11,87$ сағ $≈ 11:52$.
+$T = 12 + 5 - {76.9}/15 = 17 - 5.13 = 11.87$ h $≈ 11:52$.
+Ұшақ билетінде уақыт әрқашан сол қаланың белдеулік уақытымен жазылады, сондықтан ұшу ұзақтығын есептегенде айырманы ескеріңіз.
+Air tickets always show the zone time of each city, so allow for the difference when working out the flight time.
+Шығысқа қарай уақыт алда, батысқа қарай артта: таңбаны шатастырмаңыз.
+Clocks to the east are ahead and to the west behind: mind the sign.
+17-76.9/15=11.87
+
+@9-2a-1
+Күшті тікелей көрмейміз, тек салдарын көреміз: дене деформацияланады немесе үдейді. Барлық күш өлшегіш осы екі белгінің біріне сүйенеді.
+We never see a force itself, only what it does: a body changes shape or accelerates. Every force meter relies on one of these two signs.
+$100$ г жүк серіппені $2,5$ см-ге ұзартты. Белгісіз дене $6$ см-ге ұзартса, оның массасы қандай?
+A $100$ g mass stretches a spring by $2.5$ cm. An unknown body stretches it by $6$ cm. What is its mass?
+$k = {0,981}/{0,025} = 39,2$ Н/м, $m = {kx}/g = {39,2·0,06}/{9,81} = 0,24$ кг.
+$k = {0.981}/{0.025} = 39.2$ N/m, so $m = {kx}/g = {39.2·0.06}/{9.81} = 0.24$ kg.
+Электронды таразының ішінде тензодатчик бар: жүктен сәл майысып, электр кедергісін өзгертеді.
+Inside an electronic balance is a strain gauge: it bends slightly under the load and changes its electrical resistance.
+Серіппе тербеліп тұрғанда көрсеткішті оқымаңыз: онда үдеу бар да, $F ≠ mg$.
+Do not take a reading while the spring is bouncing: the body accelerates and $F ≠ mg$.
+0.981/0.025=39.24; 39.24*0.06/9.81=0.24
+
+@9-2a-2
+Парабола — екі қарапайым қозғалыстың қосындысы. $45°$-та тік жылдамдық ұшу уақытын, көлденең жылдамдық жолды ең тиімді тепе-теңдікке келтіреді.
+A parabola is the sum of two simple motions. At $45°$ there is the best balance between a long flight time and a fast sideways motion.
+Доп жерден $10$ м/с-пен $30°$ бұрышпен тебілді. Қанша жерге ұшады? ($"sin" 60° = 0,866$)
+A ball is kicked from the ground at $10$ m/s at $30°$. How far does it fly? ($"sin" 60° = 0.866$)
+$L = {v_0^2 "sin" 2α}/g = {100·0,866}/{9,81} ≈ 8,8$ м. $60°$-та да дәл сондай жерге түсер еді.
+$L = {v_0^2 "sin" 2α}/g = {100·0.866}/{9.81} ≈ 8.8$ m. At $60°$ it would land at the same place.
+Баскетболшы, өрт сөндіруші, артиллерия — бәрі осы есепті шешеді. Нақты өмірде ауа кедергісі жолды қысқартады.
+Basketball players, firefighters and gunners all solve this problem. In real life air resistance shortens the range.
+Ең жоғарғы нүктеде жылдамдық нөл емес: оның көлденең бөлігі сақталады.
+At the highest point the velocity is not zero: its horizontal part remains.
+100*sin(radians(60))/9.81=8.83
+
+@9-2a-3
+Маятник — үйде-ақ жасауға болатын планета таразысы. Период ұзындық пен $g$-ге ғана тәуелді болғандықтан, сағат пен сызғыш жеткілікті.
+A pendulum is a “scale for planets” that you can build at home. The period depends only on the length and on $g$, so a watch and a ruler are enough.
+$l = 0,9$ м, $10$ тербеліс $19$ с. $g$-ні табыңыз.
+$l = 0.9$ m and $10$ swings take $19$ s. Find $g$.
+$T = 1,9$ с, $g = {4·9,87·0,9}/{1,9^2} ≈ 9,84$ м/с².
+$T = 1.9$ s, so $g = {4·9.87·0.9}/{1.9^2} ≈ 9.84$ m/s².
+Геологтар $g$-нің өте аз ауытқуынан жерасты кен мен мұнайды іздейді.
+Geologists look for ore and oil under the ground by tiny changes in $g$.
+Ұзындықты шардың үстіне емес, центріне дейін өлшеңіз.
+Measure the length to the centre of the ball, not to its top.
+4*pi**2*0.9/1.9**2=9.84
+
+@9-2a-4
+Масса — дененің жылдамдық өзгерісіне қарсылығы. Бір күш жеңіл арбаны тез, ауыр арбаны баяу жылдамдатады. Күш қозғалыстың өзіне емес, өзгерісіне керек.
+Mass is how strongly a body resists a change of velocity. The same force speeds up a light cart quickly and a heavy one slowly. A force is needed to change motion, not to keep it going.
+$0,5$ кг арбаны $0,02$ кг жүк тартады. Үдеуі қандай?
+A $0.5$ kg glider is pulled by a $0.02$ kg hanging mass. What is the acceleration?
+$F = 0,02·9,81 = 0,196$ Н, $a = {0,196}/{0,52} ≈ 0,38$ м/с².
+$F = 0.02·9.81 = 0.196$ N, so $a = {0.196}/{0.52} ≈ 0.38$ m/s².
+Зымыран отынын жаққан сайын жеңілдейді, сондықтан бірдей тартуда үдеуі өсе береді.
+As a rocket burns its fuel it gets lighter, so the same thrust gives a growing acceleration.
+Үдейтін массаға ілінген жүкті де қосыңыз: ол арбамен бірге қозғалады.
+Include the hanging mass in the moving mass: it accelerates together with the glider.
+0.02*9.81/0.52=0.377
+
+@9-2a-5
+Күш ешқашан жалғыз болмайды, ол — екі дененің өзара әрекеті. Сіз қабырғаны итерсеңіз, қабырға да сізді дәл сондай күшпен итереді, сондықтан роликпен тұрсаңыз кері кетесіз.
+A force never comes alone: it is an interaction of two bodies. Push a wall and it pushes you back just as hard; on roller skates you would roll away.
+$0,4$ кг және $0,8$ кг арбаларды серіппе итерді. Біріншісінің жылдамдығы $0,6$ м/с. Екіншісінікі қандай?
+A spring pushes apart carts of $0.4$ kg and $0.8$ kg. The first moves at $0.6$ m/s. How fast is the second?
+$v_2 = {0,4·0,6}/{0,8} = 0,3$ м/с, қарама-қарсы бағытта.
+$v_2 = {0.4·0.6}/{0.8} = 0.3$ m/s in the opposite direction.
+Зымыран ауаға емес, өзінен шыққан газға тіреледі, сондықтан вакуумда да ұшады.
+A rocket pushes against its own gas, not against the air, so it works in a vacuum too.
+Екі күш бірін-бірі теңестірмейді: олар әртүрлі денелерге түседі.
+The two forces do not cancel out, because they act on different bodies.
+0.4*0.6/0.8=0.3
+
+@9-2a-6
+Алманы түсіретін де, Айды орбитада ұстайтын да — бір күш. Ньютонның ұлы ойы осында: Жердегі және аспандағы заңдар бірдей.
+The same force makes an apple fall and keeps the Moon in its orbit. That was Newton’s great idea: the laws on the Earth and in the sky are the same.
+Массасы $60$ кг екі адам $1$ м қашықтықта. Тартылыс күші қандай?
+Two people of $60$ kg stand $1$ m apart. How strongly do they attract each other?
+$F = 6,67·10^{-11}·{60·60}/1 ≈ 2,4·10^{-7}$ Н — құмырсқаның салмағынан да аз.
+$F = 6.67·10^{-11}·{60·60}/1 ≈ 2.4·10^{-7}$ N, less than the weight of an ant.
+Кавендиш осы әлсіз күшті өлшеп, Жердің массасын тапқан: $6·10^{24}$ кг.
+By measuring this weak force Cavendish found the mass of the Earth: $6·10^{24}$ kg.
+Қашықтықты шарлардың бетінен емес, центрлерінен алыңыз.
+Take the distance between the centres of the balls, not between their surfaces.
+6.67e-11*3600*1e7=2.4
+
+@9-2a-7
+Біз ауырлық күшін емес, тіректің итеруін сезінеміз. Тірек төмен қаша бастаса, қысым азаяды; толық қашса, салмақсыздық орнайды.
+What we feel is not gravity but the push of the floor. If the floor drops away, the push gets smaller; if it falls freely, we become weightless.
+Массасы $50$ кг адам $2$ м/с² үдеумен жоғары көтеріле бастаған лифтте. Салмағы қандай?
+A $50$ kg person is in a lift that starts upwards at $2$ m/s². What is the weight?
+$P = 50·(9,81 + 2) ≈ 590$ Н, тыныштықтағы $490$ Н-нан артық.
+$P = 50·(9.81 + 2) ≈ 590$ N, more than the $490$ N at rest.
+Ғарышкерлерді параболамен ұшатын ұшақта жаттықтырады: әр «төбеде» $25$ с салмақсыздық болады.
+Astronauts train in planes that fly along a parabola: every arc gives about $25$ s of weightlessness.
+Орбитада ауырлық күші жоқ деу қате: $400$ км биіктікте ол Жердегінің $89 "%"$-ы.
+It is wrong to say that there is no gravity in orbit: at $400$ km it is still $89 "%"$ of its value on the ground.
+50*11.81=590; (6371/6771)**2*100=88.5
+
+@9-2a-8
+Серік те тас сияқты Жерге құлап барады, бірақ жылдамдығы соншалық, Жер беті оның астынан дөңгеленіп қашып үлгереді. Сондықтан ол ешқашан жетпейді.
+A satellite falls towards the Earth like a stone, but it is so fast that the ground curves away beneath it. So it never lands.
+$400$ км биіктіктегі серіктің жылдамдығын табыңыз ($GM = 3,99·10^{14}$ м³/с²).
+Find the speed of a satellite at $400$ km ($GM = 3.99·10^{14}$ m³/s²).
+$v = √{{3,99·10^{14}}/{6,771·10^6}} ≈ 7680$ м/с $= 7,7$ км/с.
+$v = √{{3.99·10^{14}}/{6.771·10^6}} ≈ 7680$ m/s $= 7.7$ km/s.
+Геостационар серік $36 000$ км биіктікте тәулігіне бір айналады, сондықтан антеннаны бұрудың қажеті жоқ.
+A geostationary satellite at $36 000$ km goes round once a day, so its dish on the roof never has to turn.
+Биік орбитада жылдамдық үлкен емес, керісінше кіші болады.
+On a higher orbit the speed is smaller, not larger.
+sqrt(3.99e14/6.771e6)=7676
+
+@9-3a-1
+Соқтығысу өте қысқа уақытта өтеді, күштері белгісіз. Бірақ импульс сақталатындықтан, «дейін» мен «кейінді» салыстыру жеткілікті.
+A collision is over in a flash and its forces are unknown. But momentum is kept, so it is enough to compare “before” and “after”.
+$0,4$ кг арба $0,6$ м/с-пен тыныш тұрған $0,2$ кг арбаға соғылып, жабысты. Ортақ жылдамдық қандай?
+A $0.4$ kg cart at $0.6$ m/s hits a $0.2$ kg cart at rest and sticks to it. What is their common speed?
+$v = {0,4·0,6}/{0,6} = 0,4$ м/с. Энергия $0,072$-ден $0,048$ Дж-ға кеміді.
+$v = {0.4·0.6}/{0.6} = 0.4$ m/s. The energy dropped from $0.072$ to $0.048$ J.
+Автомобильдің алды әдейі мыжылатындай жасалады: энергия адамға емес, металды майыстыруға кетеді.
+The front of a car is designed to crumple: the energy goes into bending metal, not into the people.
+Қарсы бағыттағы жылдамдықты теріс таңбамен қойыңыз.
+Put a minus sign on a velocity in the opposite direction.
+0.24/0.6=0.4; 0.5*0.6*0.16=0.048
+
+@9-3a-2
+Жұмыс — энергияның берілуі. Күш жол бойы денеге энергия «құяды», ол кинетикалық энергияға айналады. Уақыт бұл теңдеуге кірмейді.
+Work is a transfer of energy. Along the way the force pours energy into the body as kinetic energy. Time does not enter the equation at all.
+$0,3$ кг арбаны $0,5$ Н күш $0,6$ м тартты. Соңғы жылдамдығы қандай?
+A force of $0.5$ N pulls a $0.3$ kg glider over $0.6$ m. What is its final speed?
+$A = 0,3$ Дж, $v = √{{2·0,3}/{0,3}} = 1,41$ м/с.
+$A = 0.3$ J, so $v = √{{2·0.3}/{0.3}} = 1.41$ m/s.
+Садақтан атылған жебе де осылай: адырна неғұрлым ұзақ жолда итерсе, жебе соғұрлым жылдам.
+An arrow works the same way: the longer the string pushes it, the faster it flies.
+Күш екі есе артса, жылдамдық екі есе емес, $√2$ есе артады.
+Double the force and the speed grows $√2$ times, not twice.
+0.5*0.6=0.3; sqrt(2)=1.414
+
+@9-3a-3
+Импульстің сақталуы Ньютонның үшінші заңынан шығады: күштер тең әрі қарама-қарсы болғандықтан, бір дененің жоғалтқаны екіншісінің тапқанына тең.
+Conservation of momentum follows from Newton’s third law: equal and opposite forces mean that what one body loses the other gains.
+$0,2$ кг және $0,3$ кг арбаларды серіппе итерді, біріншісі $0,6$ м/с алды. Екіншісінің жылдамдығы қандай?
+A spring pushes apart gliders of $0.2$ kg and $0.3$ kg; the first gets $0.6$ m/s. How fast is the second?
+$v_2 = {0,2·0,6}/{0,3} = 0,4$ м/с, қарама-қарсы жаққа.
+$v_2 = {0.2·0.6}/{0.3} = 0.4$ m/s the other way.
+Қайықтан жағаға секіргенде қайық кері кетеді, мылтық атқанда иыққа тебеді.
+When you jump ashore the boat moves back, and a gun kicks the shoulder.
+Энергия сақталмаса да, импульс сақтала береді. Екеуін шатастырмаңыз.
+Momentum is kept even when kinetic energy is not. Do not mix up the two laws.
+0.2*0.6/0.3=0.4
+
+@9-3a-4
+Зымыран өзінің бір бөлігін артқа лақтыру арқылы алға ұмтылады. Газ неғұрлым жылдам шықса, соғұрлым аз отын керек.
+A rocket goes forward by throwing part of itself backward. The faster the gas leaves, the less fuel is needed.
+$M_0 = 1000$ кг, отыны $600$ кг, $u = 3000$ м/с. Соңғы жылдамдық қандай? ($"ln" 2,5 = 0,916$)
+$M_0 = 1000$ kg including $600$ kg of fuel, $u = 3000$ m/s. What is the final speed? ($"ln" 2.5 = 0.916$)
+$v = 3000·"ln" {1000/400} = 3000·0,916 ≈ 2750$ м/с.
+$v = 3000·"ln" {1000/400} = 3000·0.916 ≈ 2750$ m/s.
+Орбитаға $7,9$ км/с керек, сондықтан зымыранды сатылы етеді: босаған бакты тастап отырады. Байқоңырдан ұшатын «Союз» үш сатылы.
+Orbit needs $7.9$ km/s, so rockets have stages and drop their empty tanks. The Soyuz launched from Baikonur has three.
+Зымыран ауаға тіреледі деп ойламаңыз, ауа керісінше кедергі ғана.
+Do not think that a rocket pushes against the air: the air only gets in the way.
+3000*log(2.5)=2749
+
+@9-3a-5
+Энергияны ақшаға ұқсатуға болады: ол қалтадан қалтаға ауысады, бірақ жалпы сомасы өзгермейді. Үйкеліс оны «жылу» қалтасына салады да, қайтарып алу қиын болады.
+Energy is like money moved between pockets: the total stays the same. Friction puts some into the “heat” pocket, and it is hard to get back.
+$60$ кг шаңғышы $5$ м төбеден түсіп, төменде $9$ м/с болды. Қанша энергия жылуға кетті?
+A $60$ kg skier comes down a $5$ m hill and reaches $9$ m/s. How much energy went into heat?
+$E_p = 60·9,8·5 = 2940$ Дж, $E_k = {60·81}/2 = 2430$ Дж, $Q = 510$ Дж.
+$E_p = 60·9.8·5 = 2940$ J, $E_k = {60·81}/2 = 2430$ J, so $Q = 510$ J.
+Су электр станциясы да осы тізбек: су биіктігі, турбина айналуы, электр энергиясы.
+A hydroelectric station is the same chain: height of water, turning of the turbine, electrical energy.
+Үйкеліссіз түскенде соңғы жылдамдық массаға байланысты емес: $v = √{2gh}$.
+Without friction the final speed does not depend on the mass: $v = √{2gh}$.
+60*9.8*5-60*81/2=510
+
+@9-3b-1
+Маятник тепе-теңдіктен өткенде ең жылдам болады, сондықтан уақытты дәл сол сәтте бастаған дұрыс: қателік аз. Амплитуда кішірейсе де, период өзгермейді.
+A pendulum is fastest at the lowest point, so that is the best moment to start the stopwatch. The amplitude may shrink, but the period stays the same.
+$l = 0,64$ м. Жердегі период қандай?
+$l = 0.64$ m. What is the period on the Earth?
+$T = 2·3,14·√{{0,64}/{9,81}} ≈ 1,6$ с.
+$T = 2·3.14·√{{0.64}/{9.81}} ≈ 1.6$ s.
+Ғимараттарды жер сілкінісінен қорғау үшін ішіне алып маятник іледі: ол тербелісті басып отырады.
+Tall buildings are protected from earthquakes by a giant pendulum inside, which damps the swaying.
+Бір тербеліс — барып-қайту. Тек бір жаққа баруды санасаңыз, период екі есе кем шығады.
+One swing means there and back. Counting only one way halves the period.
+2*pi*sqrt(0.64/9.81)=1.605
+
+@9-3b-2
+Толқын затты емес, энергияны тасиды: су бетіндегі тығын орнында тербеледі, ал толқын әрі қарай кетеді.
+A wave carries energy, not water: a cork bobs in place while the wave moves on.
+Жиілік $10$ Гц, көрші жоталар арасы $2,4$ см. Толқын жылдамдығы қандай?
+The frequency is $10$ Hz and neighbouring crests are $2.4$ cm apart. What is the wave speed?
+$v = λν = 0,024·10 = 0,24$ м/с.
+$v = λν = 0.024·10 = 0.24$ m/s.
+Цунами терең мұхитта $700$ км/сағ жылдамдықпен келіп, таяз жағалауда баяулайды да, биіктеп кетеді.
+A tsunami crosses the deep ocean at $700$ km/h, slows down in shallow water and grows into a wall.
+Дәлірек болу үшін бірнеше толқын ұзындығын бірге өлшеп, санына бөліңіз.
+For a better result measure several wavelengths together and divide by their number.
+0.024*10=0.24
+
+@9-3b-3
+Шардың массасы неге әсер етпейді? Ауыр шарға күш көп түседі, бірақ оны қозғалту да қиын. Бұл — еркін түсудегі сияқты заңдылық.
+Why does the mass not matter? A heavy ball is pulled harder but is also harder to move, exactly as in free fall.
+Периоды $2$ с болатын «секундтық» маятниктің ұзындығы қандай?
+How long is a pendulum with a period of $2$ s?
+$l = {gT^2}/{4π^2} = {9,81·4}/{39,5} ≈ 0,99$ м.
+$l = {gT^2}/{4π^2} = {9.81·4}/{39.5} ≈ 0.99$ m.
+Осы себепті метрді алғашында маятник арқылы анықтау ұсынылған, ал ұзын сағат корпусының биіктігі де осыдан.
+That is why a pendulum was once proposed to define the metre, and why grandfather clocks are so tall.
+Жазда маятникті сағат қалады: металл таяқ ұзарып, период артады.
+In summer a pendulum clock runs slow: its metal rod gets longer and so does the period.
+9.81*4/39.478=0.994
+
+@9-3b-4
+Әткеншекті итергенде өз ырғағына сай итерсеңіз, аз күшпен-ақ биіктейді. Резонанс осы: әр итеру энергияны дәл уақытында қосады.
+Push a swing in time with its own rhythm and small pushes make it go high. That is resonance: each push adds energy at just the right moment.
+$k = 40$ Н/м, $m = 1$ кг. Меншікті жиілік қандай?
+$k = 40$ N/m and $m = 1$ kg. What is the natural frequency?
+$ν_0 = {1/{6,28}}·√{40/1} ≈ 1$ Гц.
+$ν_0 = {1/{6.28}}·√{40/1} ≈ 1$ Hz.
+Солдаттар көпірден қадам ырғағын бұзып өтеді, радио керек станцияны резонанспен таңдайды.
+Soldiers break step on a bridge, and a radio picks its station by resonance.
+Жиілікті өзгерткеннен кейін бірден өлшемеңіз: алдымен бұрынғы еркін тербеліс өшуі керек.
+Do not measure right after changing the frequency: the old free oscillation has to die out first.
+sqrt(40)/(2*pi)=1.007
+
+@9-3b-5
+Жылдамдықты орта, жиілікті көз анықтайды, ал толқын ұзындығы — екеуінің нәтижесі. Сондықтан жиілікті арттырсаңыз, толқын жылдамдамайды, қысқарады.
+The medium sets the speed, the source sets the frequency, and the wavelength is the result of both. Raise the frequency and the wave gets shorter, not faster.
+$F = 4$ Н, $μ = 0,2$ кг/м, $ν = 2$ Гц. $λ$ қандай?
+$F = 4$ N, $μ = 0.2$ kg/m, $ν = 2$ Hz. Find $λ$.
+$v = √{4/{0,2}} = 4,47$ м/с, $λ = {4,47}/2 ≈ 2,2$ м.
+$v = √{4/{0.2}} = 4.47$ m/s, so $λ = {4.47}/2 ≈ 2.2$ m.
+Домбыраның ішегін қатты тартса, толқын жылдамдап, дыбыс жоғарылайды.
+Tighten a dombra string and the wave runs faster, so the note goes up.
+Бау бөлшектері толқынмен бірге алға жүрмейді, олар тек жоғары-төмен тербеледі.
+The parts of the cord do not travel with the wave: they only move up and down.
+sqrt(4/0.2)=4.47; 4.472/2=2.236
+
+@9-3b-6
+Цифрлық сигнал — сандар тізімі. Шу сәл бұзса да, қабылдағыш $0$ мен $1$-ді ажырата алады, сондықтан көшірмесі түпнұсқадай болады. Аналог сигналда шу мәңгі қалады.
+A digital signal is a list of numbers. Even with some noise the receiver can still tell $0$ from $1$, so the copy is as good as the original. In an analogue signal the noise stays for good.
+$ν_s = 8000$ Гц, $n = 8$ бит. Секундына неше бит жіберіледі?
+$ν_s = 8000$ Hz and $n = 8$ bits. How many bits are sent per second?
+$R = 8000·8 = 64 000$ бит/с $= 64$ кбит/с.
+$R = 8000·8 = 64 000$ bit/s $= 64$ kbit/s.
+Музыка файлы $44 100$ Гц-пен алынады, өйткені құлақ $20 000$ Гц-ке дейін естиді, ал теорема екі есе артық талап етеді.
+Music is sampled at $44 100$ Hz because we hear up to $20 000$ Hz and the theorem asks for at least twice that.
+Бит саны бір бірлікке артса, деңгейлер саны бірге емес, екі есе артады.
+One extra bit doubles the number of levels; it does not add just one.
+8000*8=64000
+
+@9-3b-7
+Морзе әліпбиі — алғашқы цифрлық байланыс: ток бар немесе жоқ. Жиі кездесетін әріптерге қысқа код берілген, мысалы, E — бір ғана нүкте. Қазіргі сығу алгоритмдері де осы идеяны қолданады.
+Morse code was the first digital communication: current on or off. Common letters got short codes; E is a single dot. Modern compression uses the same idea.
+$τ = 0,08$ с. «SOS» ($27$ бірлік) қанша уақытта беріледі?
+$τ = 0.08$ s. How long does “SOS” ($27$ units) take?
+$t = 27·0,08 = 2,16$ с.
+$t = 27·0.08 = 2.16$ s.
+Морзе әлсіз сигналда да танылады, сондықтан радиоәуесқойлар мен навигациялық маяктар оны әлі қолданады.
+Morse can be read even when the signal is very weak, so radio amateurs and beacons still use it.
+Әріптер арасындағы үзілісті қысқартсаңыз, екі әріп бір белгіге қосылып кетеді.
+If you shorten the gaps between letters, two letters run together into one sign.
+27*0.08=2.16
+
+@9-3b-8
+Серіппе мен масса үнемі «тартысады»: серіппе кері қайтарғысы, масса сол жылдамдықпен жүре бергісі келеді. Қатты серіппе тез, ауыр жүк баяу тербеледі.
+The spring and the mass are always at odds: the spring pulls back, the mass wants to keep going. A stiff spring makes it quick, a heavy load makes it slow.
+$0,1$ кг жүк серіппені $4$ см ұзартты. Периоды қандай?
+A $0.1$ kg load stretches a spring by $4$ cm. What is the period?
+$k = {0,1·9,81}/{0,04} = 24,5$ Н/м, $T = 2π√{{0,1}/{24,5}} ≈ 0,4$ с.
+$k = {0.1·9.81}/{0.04} = 24.5$ N/m, so $T = 2π√{{0.1}/{24.5}} ≈ 0.4$ s.
+Ғарыш станциясында таразы жұмыс істемейді, сондықтан ғарышкер массасын серіппедегі тербеліс периодынан табады.
+Scales do not work on a space station, so astronauts find their mass from the period of oscillation on a spring.
+Маятниктен айырмасы: мұнда период $g$-ге емес, массаға тәуелді.
+Unlike a pendulum, here the period depends on the mass and not on $g$.
+0.981/0.04=24.5; 2*pi*sqrt(0.1/24.525)=0.401
+
+@9-3b-9
+Дыбыс — қысымның ұсақ тербелістері. Жиілік биіктікті, амплитуда қаттылықты береді, ал екі аспаптың дауысын тербеліс пішіні ажыратады.
+Sound is a tiny trembling of pressure. Frequency gives the pitch, amplitude the loudness, and the shape of the vibration lets us tell one instrument from another.
+Экранда период $2,5$ мс. Жиілік пен толқын ұзындығын табыңыз ($v = 340$ м/с).
+The period on the screen is $2.5$ ms. Find the frequency and the wavelength ($v = 340$ m/s).
+$ν = 1/{0,0025} = 400$ Гц, $λ = 340/400 = 0,85$ м.
+$ν = 1/{0.0025} = 400$ Hz, so $λ = 340/400 = 0.85$ m.
+Ультрадыбыспен дәрігер ішкі ағзаларды көреді, ал жарғанат қараңғыда жол табады.
+Doctors see organs with ultrasound, and bats use it to fly in the dark.
+Вакуумда дыбыс таралмайды: фильмдегі ғарыш жарылыстары шын мәнінде үнсіз болар еді.
+Sound does not travel in a vacuum: explosions in space would really be silent.
+1/0.0025=400; 340/400=0.85
+
+@9-3b-10
+LC контуры серіппелі маятникке ұқсайды: заряд — ауытқу, ток — жылдамдық, индуктивтілік — масса, ал $1/C$ — қатаңдық.
+An LC circuit is like a mass on a spring: charge is the displacement, current the velocity, inductance the mass, and $1/C$ the stiffness.
+$L = 0,4$ Гн, $C = 100$ мкФ. Периоды қандай?
+$L = 0.4$ H and $C = 100$ μF. What is the period?
+$T = 2π√{0,4·10^{-4}} ≈ 0,04$ с, жиілігі $25$ Гц.
+$T = 2π√{0.4·10^{-4}} ≈ 0.04$ s, a frequency of $25$ Hz.
+Радиоқабылдағышта $C$-ні өзгертіп, контурды керек станцияның жиілігіне келтіреді.
+In a radio you change $C$ to tune the circuit to the frequency of the station.
+Конденсатор разрядталған сәтте тербеліс тоқтамайды: дәл сол кезде ток ең үлкен.
+The oscillation does not stop when the capacitor is empty: that is when the current is largest.
+2*pi*sqrt(0.4*1e-4)=0.0397
+
+@9-3b-11
+Радио, жарық, рентген — бір құбылыстың әртүрлі жиіліктері. Көзіміз осы орасан шкаланың бір ғана тар жолағын көреді.
+Radio, light and X-rays are one phenomenon at different frequencies. Our eyes see only a narrow strip of this huge scale.
+Wi-Fi жиілігі $2,4$ ГГц. Толқын ұзындығы қандай?
+Wi-Fi works at $2.4$ GHz. What is the wavelength?
+$λ = {3·10^8}/{2,4·10^9} = 0,125$ м $= 12,5$ см.
+$λ = {3·10^8}/{2.4·10^9} = 0.125$ m $= 12.5$ cm.
+Микротолқынды пеште де тұрғын толқын пайда болады: түйіндерде тағам қызбайды, сондықтан табақша айналады.
+A standing wave forms in a microwave oven too: food at the nodes stays cold, so the plate turns.
+Көрші түйіндер арасы $λ$ емес, $λ/2$.
+Neighbouring nodes are $λ/2$ apart, not $λ$.
+3e8/2.4e9*100=12.5
+
+@9-3b-12
+Ақ жарық — қоспа. Призма түс «жасамайды», тек араласқан түстерді әр бағытқа ажыратады. Ньютон екінші призмамен түстерді қайта жинап, мұны дәлелдеген.
+White light is a mixture. A prism does not make colours, it only sends the mixed ones in different directions. Newton proved it by joining the colours again with a second prism.
+$A = 60°$, $δ_{min} = 38,9°$. $n$ қандай? ($"sin" 49,45° = 0,760$)
+$A = 60°$, $δ_{min} = 38.9°$. Find $n$. ($"sin" 49.45° = 0.760$)
+$n = {0,760}/{0,5} = 1,52$.
+$n = {0.760}/{0.5} = 1.52$.
+Кемпірқосақ — миллиондаған тамшының дисперсиясы. Астрономдар жұлдыздың құрамын осы спектрден оқиды.
+A rainbow is dispersion in millions of drops. Astronomers read the composition of a star from its spectrum.
+Күлгін жарық көбірек бұрылады, өйткені ол шыныда баяуырақ таралады.
+Violet light bends more because it travels more slowly in glass.
+sin(radians(49.45))/0.5=1.52
+
+@9-4a-1
+Жарық энергияны үлестермен береді. Бір электрон бір фотон ғана жұтады, сондықтан әлсіз күлгін жарық электрон жұлып шығарады, ал жарқыраған қызыл жарық шығара алмайды.
+Light gives its energy in portions. One electron absorbs one photon, so weak violet light can knock electrons out while bright red light cannot.
+Натрийге ($A = 2,3$ эВ) $400$ нм жарық түсті. Тежеуші кернеу қандай?
+Light of $400$ nm falls on sodium ($A = 2.3$ eV). What is the stopping voltage?
+$E = 1240/400 = 3,1$ эВ, $E_k = 3,1 - 2,3 = 0,8$ эВ, $U = 0,8$ В.
+$E = 1240/400 = 3.1$ eV, $E_k = 3.1 - 2.3 = 0.8$ eV, so $U = 0.8$ V.
+Автоматты есік, күн батареясы, фотокамера матрицасы жарықты токқа айналдырады.
+Automatic doors, solar cells and camera sensors all turn light into current.
+Толқын ұзындығы үлкейсе, фотон энергиясы кемиді. Қызыл шекара — ең үлкен $λ$.
+A longer wave means a weaker photon. The red limit is the largest $λ$ that still works.
+1240/400=3.1; 3.1-2.3=0.8
+
+@9-4a-2
+Қызған темір алдымен қызарады, содан сарғаяды, соңында ағарады: спектр максимумы қысқа толқынға жылжиды. Түс — температураның белгісі.
+Heated iron first glows red, then yellow, then white: the peak of the spectrum moves to shorter waves. Colour is a sign of temperature.
+Күн бетінің температурасы $5800$ К. Максимум қай толқын ұзындығында?
+The surface of the Sun is at $5800$ K. At what wavelength is the peak?
+$λ = {2,9·10^{-3}}/5800 = 5·10^{-7}$ м $= 500$ нм — көрінетін жарықтың ортасы.
+$λ = {2.9·10^{-3}}/5800 = 5·10^{-7}$ m $= 500$ nm, the middle of visible light.
+Тепловизор адам денесінің $9$–$10$ мкм сәулесін көреді. Контактісіз термометр де осыны өлшейді.
+A thermal camera sees the $9$–$10$ μm radiation of the human body. A no-touch thermometer measures it too.
+Қызыл жұлдыз ыстық, көк жұлдыз суық емес, керісінше: көк — ең ыстығы.
+Red stars are the cool ones and blue stars the hot ones, not the other way round.
+2.9e-3/5800*1e9=500
+
+@9-4a-3
+Толқындық теория әлсіз жарық электронды ұзақ «тербетіп» жұлады деп болжады. Тәжірибеде электрон бірден шығады немесе мүлдем шықпайды. Осы қайшылықты Эйнштейн фотонмен шешті.
+Wave theory said that weak light would rock an electron loose after a while. In fact electrons come out at once or never. Einstein resolved this with the photon.
+Цезий үшін $A = 2,1$ эВ. Қызыл шекарасы қандай?
+For caesium $A = 2.1$ eV. What is its red limit?
+$λ_0 = 1240/{2,1} ≈ 590$ нм: сары жарықтан ұзын толқын әсер етпейді.
+$λ_0 = 1240/{2.1} ≈ 590$ nm: waves longer than yellow light do nothing.
+1921 жылғы Нобель сыйлығын Эйнштейн салыстырмалылық теориясы үшін емес, осы заң үшін алды.
+Einstein’s Nobel Prize for 1921 was for this law, not for relativity.
+Жарықты күшейтсеңіз, электрондар жылдамдамайды, тек саны көбейеді.
+Brighter light gives more electrons, not faster ones.
+1240/2.1=590
+
+@9-4a-4
+Резерфорд нәтижені «$15$ дюймдік снаряд қағаздан кері серпілгендей» деп сипаттаған. Атом стадиондай болса, ядро ортасындағы бұршақтай ғана.
+Rutherford said it was as if a $15$-inch shell had bounced back from tissue paper. If the atom were a stadium, the nucleus would be a pea in the middle.
+Энергиясы $5,3$ МэВ α-бөлшек алтынға ($Z = 79$) қанша жақындай алады?
+How close can a $5.3$ MeV α particle get to a gold nucleus ($Z = 79$)?
+$d = {1,44·2·79}/{5,3} ≈ 43$ фм.
+$d = {1.44·2·79}/{5.3} ≈ 43$ fm.
+Осы әдіс бүгін де қолданылады: Марс роверлері тау жынысының құрамын α-бөлшектің шашырауынан анықтаған.
+The method is still used: Mars rovers have found the composition of rocks from scattered α particles.
+Бөлшек ядроға соғылып емес, электр күшімен тебіліп бұрылады.
+The particle does not hit the nucleus: electric repulsion turns it away.
+1.44*158/5.3=42.9
+
+@9-4a-5
+Рентген сәулесі ядродан емес, электронның кенет тежелуінен туады. Кернеуді арттырсаңыз, фотондар «қатаңырақ» болып, тереңірек өтеді.
+X-rays come from electrons that stop suddenly, not from nuclei. Raise the voltage and the photons get harder and go deeper.
+Түтік кернеуі $50$ кВ. Ең қысқа толқын қандай?
+The tube voltage is $50$ kV. What is the shortest wavelength?
+$λ_"min" = 1240/50000 = 0,0248$ нм.
+$λ_"min" = 1240/50000 = 0.0248$ nm.
+Сүйек кальцийі рентгенді көбірек жұтады, сондықтан суретте ақ болып шығады. Әуежайдағы тексеру де осыған негізделген.
+Calcium in bones absorbs more X-rays, so bones look white in the picture. Airport scanners work the same way.
+Түтік өшірілсе, сәуле бірден тоқтайды: ол радиоактивті көз емес.
+When the tube is switched off, the radiation stops at once: it is not a radioactive source.
+1240/50000=0.0248
+
+@9-4a-6
+Үш сәуле әртүрлі денелерге ұқсайды: α — ауыр, баяу, бірден тоқтайды; β — жеңіл, жылдам; γ — зарядсыз жарық, алысқа өтеді.
+The three rays are very different: α is heavy and stops at once, β is light and fast, γ is light without charge and goes far.
+$L = 10$ см қашықтықта β сәулесі $y = 5$ см ауытқыды. Доға радиусы қандай?
+A β ray is shifted by $y = 5$ cm at a distance $L = 10$ cm. What is the radius of its arc?
+$r = {10^2 + 5^2}/{2·5} = 12,5$ см.
+$r = {10^2 + 5^2}/{2·5} = 12.5$ cm.
+Түтін датчигінде әлсіз α-көз бар, γ сәулесімен медициналық құралдарды зарарсыздандырады, ісікті емдейді.
+Some smoke detectors hold a weak α source; γ rays sterilise medical tools and treat tumours.
+α сыртта қауіпсіз дерлік, бірақ дем алумен ішке түссе, ең қауіптісі сол.
+Outside the body α rays are almost harmless, but if the source is inhaled they are the most dangerous.
+125/10=12.5
+
+@9-4b-1
+Бір ядроның қашан ыдырайтынын ешкім айта алмайды, бірақ миллиардтаған ядроның тағдыры дәл болжанады. Бұл монета лақтыруға ұқсайды: бір рет — кездейсоқ, мың рет — жартысы.
+Nobody can say when one nucleus will decay, but the fate of billions is predicted exactly. It is like tossing coins: one toss is chance, a thousand give about half.
+Йод-131-дің периоды $8$ тәулік. $24$ тәуліктен кейін қанша бөлігі қалады?
+Iodine-131 has a half-life of $8$ days. What part is left after $24$ days?
+$24/8 = 3$ период, $1/2^3 = 1/8 = 12,5 "%"$.
+$24/8 = 3$ half-lives, so $1/2^3 = 1/8 = 12.5 "%"$.
+Медицинада периоды қысқа изотоптар таңдалады: олар зерттеуден кейін тез жоғалады.
+Medicine uses short-lived isotopes, which soon disappear after the test.
+Екі периодтан кейін зат толық бітпейді, ширегі қалады.
+After two half-lives the substance has not run out: a quarter remains.
+100/8=12.5
+
+@9-4b-2
+Протон саны элементтің «атын», нейтрон саны оның тұрақтылығын белгілейді. Нейтрондар бір-бірін тебетін протондардың арасына «желім» болып енеді.
+The number of protons gives the element its name; the neutrons decide its stability. They act as glue between protons that repel each other.
+Уран-238 ядросында ($Z = 92$) неше нейтрон бар?
+How many neutrons are there in uranium-238 ($Z = 92$)?
+$N = 238 - 92 = 146$.
+$N = 238 - 92 = 146$.
+Қазақстан — уран өндіруде әлемде бірінші орында. Отын үшін табиғи ураннан сирек $""^{235}U$ изотопын байытады.
+Kazakhstan is the world’s largest uranium producer. For fuel the rare isotope $""^{235}U$ has to be enriched.
+Изотоптар — әртүрлі элемент емес: химиялық қасиеттері бірдей.
+Isotopes are not different elements: their chemistry is the same.
+238-92=146
+
+@9-4b-3
+Ядро бөлшектерінен «арзанырақ»: қосылғанда артық масса энергия болып бөлінеді. Осы энергияны қайта бермейінше, ядроны бөлшектей алмайсыз.
+A nucleus is “cheaper” than its parts: the spare mass is given off as energy when they join. You cannot take the nucleus apart without paying it back.
+Гелий-4 үшін $Δm = 0,0304$ м.а.б. Бір нуклонға шаққандағы энергия қандай?
+For helium-4 $Δm = 0.0304$ u. What is the binding energy per nucleon?
+$E = 0,0304·931,5 = 28,3$ МэВ, $ε = {28,3}/4 ≈ 7,1$ МэВ.
+$E = 0.0304·931.5 = 28.3$ MeV, so $ε = {28.3}/4 ≈ 7.1$ MeV.
+Күн әр секунд сайын $4$ млн тонна массасын жоғалтып, оны жарыққа айналдырады.
+Every second the Sun turns $4$ million tonnes of its mass into light.
+Байланыс энергиясы — ядрода сақталған қор емес, оны бөлшектеуге қажет «баға».
+Binding energy is not a store inside the nucleus; it is the price of taking it apart.
+0.0304*931.5=28.3; 28.3/4=7.08
+
+@9-4b-4
+Тізбекті реакция — көбею есебі. $k$ бірден сәл ғана артық болса да, ұрпақтар секундына мыңдап ауысатындықтан, саны орасан тез өседі.
+A chain reaction is a problem of growth. Even if $k$ is only slightly above one, generations change thousands of times a second and the number soars.
+$k = 2$, басында $1$ нейтрон. $10$ ұрпақтан кейін нешеу болады?
+$k = 2$ and there is $1$ neutron at the start. How many are there after $10$ generations?
+$N = 2^{10} = 1024$. $80$ ұрпақта саны $10^{24}$-тен асады.
+$N = 2^{10} = 1024$. After $80$ generations there are over $10^{24}$.
+$1$ г уран-235 толық бөлінсе, шамамен $3$ тонна көмірдің энергиясын береді.
+Complete fission of $1$ g of uranium-235 gives as much energy as about $3$ tonnes of coal.
+Уран кесегі өздігінен жарылмайды: табиғи уранның $0,7 "%"$-ы ғана $""^{235}U$ және массасы шекті мәнге жетуі тиіс.
+A piece of uranium does not explode by itself: only $0.7 "%"$ of natural uranium is $""^{235}U$, and the critical mass has to be reached.
+2**10=1024
+
+@9-4b-5
+Реакторда басты мақсат — $k = 1$ теңдігін ұстау. Стерженьдер — «тежегіш», баяулатқыш — «көмекші», ал теріс кері байланыс табиғи сақтандырғыш болады.
+The main task in a reactor is to keep $k = 1$. The rods are the brake, the moderator is the helper, and negative feedback is a natural safety device.
+Су ағыны $100$ кг/с, температурасы $40$ °C-тан $90$ °C-қа көтерілді. Қуаты қандай?
+Water flows at $100$ kg/s and warms from $40$ °C to $90$ °C. What is the power?
+$P = 4200·100·50 = 2,1·10^7$ Вт $= 21$ МВт.
+$P = 4200·100·50 = 2.1·10^7$ W $= 21$ MW.
+Бір АЭС блогы ($1000$ МВт) миллионнан астам үйді электрмен қамтиды және жұмыс кезінде CO₂ шығармайды.
+One nuclear unit ($1000$ MW) supplies over a million homes and gives off no CO₂ while running.
+Реактор атом бомбасы сияқты жарыла алмайды: отыны әлсіз байытылған.
+A reactor cannot explode like an atomic bomb: its fuel is only slightly enriched.
+4200*100*50/1e6=21
+
+@9-4b-6
+Қорғаныштың үш құралы бар: уақыт, қашықтық және қалқан. Көз жанында аз болыңыз, алыс тұрыңыз, арасына материал қойыңыз.
+There are three means of protection: time, distance and shielding. Stay near the source for a short time, stand far away and put material in between.
+Жартылай әлсірету қабаты $1$ см. $4$ см қорғасын γ-сәулені неше есе азайтады?
+The half-value thickness is $1$ cm. How many times do $4$ cm of lead weaken γ rays?
+$2^4 = 16$ есе.
+$2^4 = 16$ times.
+Рентген кабинетінде дәрігер қорғасынды шынының артында тұрады, ал сізге қорғасын алжапқыш береді.
+In an X-ray room the operator stands behind lead glass and you get a lead apron.
+β үшін бірден қорғасын қоймаңыз: алдымен пластик немесе алюминий, әйтпесе тежелу рентгені туады.
+For β rays do not start with lead: use plastic or aluminium first, or braking X-rays appear.
+2**4=16
+
+@9-4b-7
+Бөлшектерді өзін емес, ізін көріп танимыз: қисықтың радиусы импульсті, бұрылу бағыты зарядты, тамшы қалыңдығы иондауын көрсетеді.
+We recognise particles by their tracks: the radius shows the momentum, the bend shows the charge, and the density of drops shows the ionisation.
+$B = 0,1$ Тл өрісте $v = 10^6$ м/с протонның ($m = 1,67·10^{-27}$ кг) радиусы қандай?
+In a field of $0.1$ T a proton ($m = 1.67·10^{-27}$ kg) flies at $10^6$ m/s. What is the radius of its path?
+$r = {1,67·10^{-27}·10^6}/{1,6·10^{-19}·0,1} ≈ 0,1$ м.
+$r = {1.67·10^{-27}·10^6}/{1.6·10^{-19}·0.1} ≈ 0.1$ m.
+Позитрон 1932 жылы дәл осылай ашылды: ізі электрондікіндей, бірақ кері бұрылған.
+The positron was found this way in 1932: a track like an electron’s, but bent the other way.
+Ізі жоқ бөлшек «жоқ» деген сөз емес: нейтрон мен фотон із қалдырмайды.
+No track does not mean no particle: neutrons and photons leave none.
+1.67e-27*1e6/(1.6e-19*0.1)*100=10.4
+
+@9-4c-1
+Технологияны бір қырынан бағалауға болмайды: өндіру, пайдалану және қалдық кезеңдерінің бәрі есепке алынады. Бұл «өмірлік цикл» талдауы деп аталады.
+A technology cannot be judged by one side alone: making it, using it and disposing of it all count. This is called life-cycle analysis.
+$60$ Вт шамды $9$ Вт жарықдиодқа ауыстырды, жылына $1460$ сағ. Қанша CO₂ үнемделеді?
+A $60$ W lamp is replaced by a $9$ W LED used $1460$ h a year. How much CO₂ is saved?
+$W = 0,051·1460 = 74,5$ кВт·сағ, $m = 0,82·74,5 ≈ 61$ кг.
+$W = 0.051·1460 = 74.5$ kWh, so $m = 0.82·74.5 ≈ 61$ kg.
+Қаладағы миллион шамды ауыстыру шағын электр станциясын салумен тең.
+Changing a million lamps in a city is worth as much as building a small power station.
+Ватт жарықтықты емес, жұмсалатын қуатты көрсетеді. Шам таңдағанда люменге қараңыз.
+Watts show the power used, not the brightness. When choosing a lamp, look at the lumens.
+0.051*1460*0.82=61
+
+@9-4c-2
+Ғылымның күші — тексерілетіндігінде. Эратосфен Жерді айналып шықпай-ақ өлшеді, ал сіз сол тәжірибені таяқ пен сызғышпен қайталай аласыз.
+The strength of science is that it can be checked. Eratosthenes measured the Earth without going round it, and you can repeat his experiment with a stick and a ruler.
+Екі қалада бұрыштар $7,2°$-қа айырылады, арасы $800$ км. Жер шеңбері қандай?
+The angles in two towns differ by $7.2°$ and the towns are $800$ km apart. What is the Earth’s circumference?
+$C = {360/{7,2}}·800 = 50·800 = 40 000$ км.
+$C = {360/{7.2}}·800 = 50·800 = 40 000$ km.
+GPS жүйесі де біздің дүниетанымымыздың жемісі: онда салыстырмалылық теориясының түзетулері бар.
+GPS is a child of our picture of the world too: it includes corrections from the theory of relativity.
+Қалалар бір меридианда жатуы керек, әйтпесе түс уақыты әртүрлі болып, есеп бұзылады.
+The towns must lie on one meridian, or noon comes at different times and the calculation fails.
+360/7.2*800=40000

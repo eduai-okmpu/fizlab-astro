@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import '../../../kit/kit.css';
 import { LANGS, t, fmt, otherLang, type Lang } from '../../../i18n';
+import { parseTheory } from '../../../theory/parse';
 import { getLabs, title, moduleName, labHref, catalogueHref, anchor, type Lab } from '../../../lib/labs';
 
 export async function getStaticPaths() {
@@ -27,6 +28,9 @@ const { Content } = await render(lab);
 const kind = u.types[d.type][0];
 const gradeName = fmt(u.grade, { n: d.grade });
 const cat = catalogueHref(lang);
+// The long theory (src/theory/g7.txt … g11.txt): only this lab's entry goes into the page.
+const texts = import.meta.glob<string>('../../../theory/g*.txt', { query: '?raw', import: 'default', eager: true });
+const more = parseTheory(texts[`../../../theory/g${d.grade}.txt`])[lab.id]?.[lang];
 ---
 <Base lang={lang} title={`${title(lab, lang)} · ${u.title}`} description={`${kind} · ${gradeName} · ${d.module} ${moduleName(lab, lang)}`} altHref={labHref(otherLang(lang), lab.id)}>
   <main class="wrap">
@@ -49,6 +53,7 @@ const cat = catalogueHref(lang);
           </div>
         </section>
         <div class="lab-body"><Content /></div>
+        {more && <script type="application/json" id="fz-theory" set:html={JSON.stringify(more).replace(/</g, '\\u003c')} />}
         {(prev || next) && (
           <nav class="pager" aria-label={u.modulesTitle}>
             {prev && <a href={labHref(lang, prev.id)}><small>← {u.prev}</small>{title(prev, lang)}</a>}

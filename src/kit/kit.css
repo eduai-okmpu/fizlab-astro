@@ -43,6 +43,13 @@
 .kit-sheet-a{display:grid;gap:16px;align-content:start}
 .kit-theory{padding:12px 16px;background:var(--soft);border-radius:6px}
 .kit-theory p:last-child{margin-bottom:0}
+.kit-more{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 36px;border-top:1px solid var(--rule);padding-top:16px}
+.kit-more h4{font-size:15px;font-weight:600;margin:0 0 4px}
+.kit-more p{margin:0;line-height:1.6}
+.kit-keep{white-space:nowrap}
+.kit-solve{margin-top:6px}
+.kit-solve summary{cursor:pointer;color:var(--ac);font-weight:600;width:max-content;max-width:100%;padding:8px 0}
+.kit-solve p{padding:10px 14px;background:var(--soft);border-radius:6px;overflow-x:auto}
 .kit-steps{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:12px}
 .kit-steps summary{cursor:pointer;list-style:none}
 .kit-steps summary::-webkit-details-marker{display:none}
@@ -62,7 +69,7 @@
 .kit-lab math[display=block]{margin:6px 0}
 .kit-lab math mfrac{math-style:normal}
 .kit-canvas.is-drag{cursor:grab}
-@media(max-width:700px){.kit-sheet{grid-template-columns:1fr}}
+@media(max-width:700px){.kit-sheet,.kit-more{grid-template-columns:minmax(0,1fr)}}
 /* Full screen experiment (kit/lab.ts) */
 .kit-work-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .kit-work-top .kit-work-h{margin:0}
