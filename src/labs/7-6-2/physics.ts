@@ -4,7 +4,7 @@ export const SOLIDS = [
   { id: 'pine', kk: 'қарағай', en: 'pine', rho: 500, color: '#e4c48a' },
   { id: 'oak', kk: 'емен', en: 'oak', rho: 800, color: '#a77b47' },
   { id: 'ice', kk: 'мұз', en: 'ice', rho: 900, color: '#e6f4fb' },
-  { id: 'plexi', kk: 'оргшыны', en: 'perspex', rho: 1200, color: '#d0e8f0' },
+  { id: 'plexi', kk: 'органикалық шыны', en: 'perspex', rho: 1200, color: '#d0e8f0' },
   { id: 'al', kk: 'алюминий', en: 'aluminium', rho: 2700, color: '#c9ced6' },
   { id: 'steel', kk: 'болат', en: 'steel', rho: 7800, color: '#8d939e' },
 ];

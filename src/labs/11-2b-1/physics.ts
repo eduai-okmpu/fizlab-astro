@@ -6,7 +6,7 @@ export const PLATES = [
   { id: 'crown', kk: 'Крон шыны', en: 'Crown glass', n: 1.52, tint: 'rgba(170,215,225,0.45)' },
   { id: 'flint', kk: 'Флинт шыны', en: 'Flint glass', n: 1.62, tint: 'rgba(185,200,235,0.5)' },
   { id: 'acryl', kk: 'Органикалық шыны', en: 'Acrylic', n: 1.49, tint: 'rgba(200,225,240,0.45)' },
-  { id: 'x', kk: 'Белгісіз пластинка', en: 'Unknown plate', n: 0, tint: 'rgba(190,230,210,0.45)' },
+  { id: 'x', kk: 'Белгісіз пластина', en: 'Unknown plate', n: 0, tint: 'rgba(190,230,210,0.45)' },
 ] as const;
 
 /** Angle of refraction β, degrees, for light entering a medium n from air at α degrees. */

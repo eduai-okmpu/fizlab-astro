@@ -1,3 +1,5 @@
+import { indexed } from './sub';
+
 /**
  * A Canvas 2D stage with a fixed logical size (e.g. 900×420) that scales to
  * the width of its box and stays sharp on high-DPI screens. Draw in logical
@@ -26,7 +28,7 @@ export function createStage(parent: HTMLElement, w: number, h: number, label: st
   canvas.style.aspectRatio = `${w} / ${h}`;
   canvas.style.setProperty('--ar', String(w / h));
   parent.append(canvas);
-  const ctx = canvas.getContext('2d')!;
+  const ctx = indexed(canvas.getContext('2d')!);
   let scale = 1;
   const fit = () => {
     const cw = canvas.clientWidth || w;

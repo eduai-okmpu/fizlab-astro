@@ -22,7 +22,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'Массаны өзгертіп, өлшеулерді қайталаңыз. Соңында глицеринде тәжірибе жасап, қозғалыс сипатын бақылаңыз.',
     ],
     questions: [
-      'Бір ортада әр түрлі максимумдар бойынша табылған $β$ мәндері бірдей ме? Бұл нені дәлелдейді?',
+      'Бір ортада әртүрлі максимумдар бойынша табылған $β$ мәндері бірдей ме? Бұл нені дәлелдейді?',
       'Ортаның тұтқырлығы артқанда өшу коэффициенті мен период қалай өзгереді?',
       'Неліктен глицеринде жүк тербелмейді? Мұндай қозғалыс қай жерде пайдалы (амортизатор, өлшеу аспабының тілшесі)?',
       'Масса артқанда өшу баяулай ма, жылдамдай ма? Неліктен?',
@@ -63,7 +63,7 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Қалақшасы сұйыққа батырылған серіппелі маятник, қозғалыс датчигі, x(t) графигі және ұлғайтқыш', med: 'Орта', m: 'Жүктің массасы m', go: 'Жүкті жіберу', n: 'Максимум нөмірі n', tn: 'Уақыт tₙ', A: 'Амплитуда Aₙ', need: 'Алдымен жүкті жіберіп, датчик осы максимумды жазып болғанша күтіңіз, сосын tₙ (с) мен Aₙ (см) мәндерін енгізіңіз.', wait: 'Датчик бұл максимумды әлі жазған жоқ', press: '«Жүкті жіберу» батырмасын басыңыз', far: 'Бұл максимум графиктен тыс. Кішірек n алыңыз.', aper: 'Глицеринде тербеліс жоқ — қозғалыс апериодты. Максимумдар болмайды.', ok: 'Дұрыс оқылды!', bad: (t: string, v: string) => `Алшақ: tₙ ≈ ${t} с, Aₙ ≈ ${v} см.`, zoom: 'Ұлғайтылған график', xl: 't, с', yl: 'x, см', col: { n: '№', med: 'Орта', m: 'm, кг', k: 'n', t: 'tₙ, с', A: 'Aₙ, см', ln: 'ln(A₀/Aₙ)', b: 'β, 1/с', ch: 'Тексеру' }, chart: 'Максимумдар амплитудасының уақытқа тәуелділігі' },
+      { scene: 'Қалақшасы сұйыққа батырылған серіппелі маятник, қозғалыс датчигі, x(t) графигі және ұлғайтқыш', med: 'Орта', m: 'Жүктің массасы m', go: 'Жүкті жіберу', n: 'Максимум нөмірі n', tn: 'Уақыт tₙ', A: 'Амплитуда Aₙ', need: 'Алдымен жүкті жіберіп, датчик осы максимумды жазып болғанша күтіңіз, сосын tₙ (с) мен Aₙ (см) мәндерін енгізіңіз.', wait: 'Датчик бұл максимумды әлі жазған жоқ', press: '«Жүкті жіберу» батырмасын басыңыз', far: 'Бұл максимум графиктен тыс. Кішірек n алыңыз.', aper: 'Глицеринде тербеліс жоқ — қозғалыс апериодты. Максимумдар болмайды.', ok: 'Дұрыс оқылды!', bad: (t: string, v: string) => `Дәл емес: tₙ ≈ ${t} с, Aₙ ≈ ${v} см.`, zoom: 'Ұлғайтылған график', xl: 't, с', yl: 'x, см', col: { n: '№', med: 'Орта', m: 'm, кг', k: 'n', t: 'tₙ, с', A: 'Aₙ, см', ln: 'ln(A₀/Aₙ)', b: 'β, 1/с', ch: 'Тексеру' }, chart: 'Максимумдар амплитудасының уақытқа тәуелділігі' },
       { scene: 'A mass on a spring with its vane in a liquid, a motion sensor, the x(t) graph and a magnifier', med: 'Medium', m: 'Mass of the load m', go: 'Release the load', n: 'Number of the maximum n', tn: 'Time tₙ', A: 'Amplitude Aₙ', need: 'First release the load and wait until the sensor has recorded this maximum, then enter tₙ in s and Aₙ in cm.', wait: 'The sensor has not recorded this maximum yet', press: 'Press "Release the load"', far: 'This maximum is off the graph. Take a smaller n.', aper: 'In glycerol there are no oscillations: the motion is aperiodic and has no maxima.', ok: 'Read correctly!', bad: (t: string, v: string) => `Too far off: tₙ ≈ ${t} s, Aₙ ≈ ${v} cm.`, zoom: 'Magnified graph', xl: 't, s', yl: 'x, cm', col: { n: 'No.', med: 'Medium', m: 'm, kg', k: 'n', t: 'tₙ, s', A: 'Aₙ, cm', ln: 'ln(A₀/Aₙ)', b: 'β, 1/s', ch: 'Check' }, chart: 'Amplitude of the maxima against time' },
     );
     const st = c.stage(W, H, S.scene);

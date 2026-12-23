@@ -12,7 +12,7 @@ The plain mean of the temperatures is right only when the masses are equal.
 (0.2*80+0.3*20)/0.5=44
 
 @8-1-2
-Меншікті жылу сыйымдылық заттың жылуды қаншалықты «сыйдыра алатынын» көрсетеді. Металдардікі аз: оларды қыздыру оңай, бірақ тез суиды. Судікі — кең тараған заттардың ішіндегі ең үлкендерінің бірі.
+Меншікті жылусыйымдылық заттың жылуды қаншалықты «сыйдыра алатынын» көрсетеді. Металдардікі аз: оларды қыздыру оңай, бірақ тез суиды. Судікі — кең тараған заттардың ішіндегі ең үлкендерінің бірі.
 Specific heat capacity tells how much heat a substance can take in. Metals have small values: they heat easily and cool quickly. Water has one of the largest values of all common substances.
 $0,1$ кг цилиндр $100$ °C-тан $0,2$ кг, $20$ °C суға салынды, $θ = 23,5$ °C болды. $c$-ні табыңыз.
 A $0.1$ kg cylinder at $100$ °C is put into $0.2$ kg of water at $20$ °C, and $θ = 23.5$ °C. Find $c$.
@@ -64,11 +64,11 @@ Weigh the lamp right after the flame is out: alcohol also evaporates and its mas
 4200*0.2*30/(27e6*0.002)*100=46.7
 
 @8-1-6
-Табиғатта үш тәсіл бір мезгілде жүреді. Шәйнек түбінен жылу өткізгіштікпен өтеді, су ішінде конвекциямен таралады, ал ыстық шәйнектің қызуын қолға тигізбей-ақ сәуле арқылы сеземіз.
+Табиғатта үш тәсіл бір мезгілде жүреді. Шәйнек түбінен жылуөткізгіштікпен өтеді, су ішінде конвекциямен таралады, ал ыстық шәйнектің қызуын қолға тигізбей-ақ сәуле арқылы сеземіз.
 In real life the three ways work together. Heat passes through the bottom of a kettle by conduction, spreads in the water by convection, and you feel the hot kettle without touching it thanks to radiation.
 Термос қабырғаларының арасында вакуум, беті айнадай. Бұл қандай жылу берілуді тоқтатады?
 A thermos flask has a vacuum between its walls and mirror-like surfaces. Which kinds of heat transfer do these stop?
-Вакуум жылу өткізгіштік пен конвекцияны тоқтатады, айна беті сәулені кері шағылдырады.
+Вакуум жылуөткізгіштік пен конвекцияны тоқтатады, айна беті сәулені кері шағылдырады.
 The vacuum stops conduction and convection, and the mirror surface reflects radiation.
 Қос терезенің арасындағы ауа жылуды нашар өткізеді, ал тар саңылау конвекцияға да мүмкіндік бермейді.
 The air between two window panes conducts poorly, and the narrow gap leaves no room for convection.
@@ -672,7 +672,7 @@ The aperture first of all controls the amount of light; in the eye this is the j
 550*50/500=55
 
 @8-7-9
-Жарық көзі нүкте болса, көленкенің шеті анық шығады. Көздің өлшемі бар болса, кейбір жерлерге оның бір бөлігі ғана көрінеді — шала көлеңке осыдан пайда болады.
+Жарық көзі нүкте болса, көлеңкенің шеті анық шығады. Көздің өлшемі бар болса, кейбір жерлерге оның бір бөлігі ғана көрінеді — жартылай көлеңке осыдан пайда болады.
 A point source gives a sharp shadow. If the source has a size, some places see only part of it, and that is how a penumbra appears.
 Нүктелік көзден $30$ см жерде диаметрі $4$ см шар, экран $90$ см-де. Көлеңке диаметрі қандай?
 A ball $4$ cm wide is $30$ cm from a point source and the screen is at $90$ cm. How wide is the shadow?

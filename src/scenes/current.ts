@@ -48,7 +48,7 @@ export default {
     return (_, t) => {
       const s = get(); if (s.li !== was) { was = s.li; if (c) { g.remove(c); c.geometry.dispose(); } const n = [10, 16, 24][s.li]; c = k.coil(0, 0, 0, .4, 1.15, n, 'x', k.m.copper, g, .024); } rot.rotation.z = (180 - s.ang) * PI / 180;
       const T = B3.thomson(s.L, s.C), nu = 1 / T; o.plot([{ f: (u) => .85 * sin(2 * PI * (u * 4e-6 / T) + t) * Math.exp(-u * .25) }]);
-      return { rows: [[k.t('Сыйымдылық C', 'Capacitance C'), `${k.n(s.C * 1e12, 0)} ${k.t('пФ', 'pF')}`], [k.t('Индуктивтік L', 'Inductance L'), `${k.n(s.L * 1e6, 0)} ${k.t('мкГн', 'µH')}`], [k.t('Период T', 'Period T'), `${k.n(T * 1e6, 2)} ${k.t('мкс', 'µs')}`], [k.t('Жиілік ν', 'Frequency f'), `${k.n(nu / 1e3, 0)} ${k.t('кГц', 'kHz')}`]] };
+      return { rows: [[k.t('Сыйымдылық C', 'Capacitance C'), `${k.n(s.C * 1e12, 0)} ${k.t('пФ', 'pF')}`], [k.t('Индуктивтілік L', 'Inductance L'), `${k.n(s.L * 1e6, 0)} ${k.t('мкГн', 'µH')}`], [k.t('Период T', 'Period T'), `${k.n(T * 1e6, 2)} ${k.t('мкс', 'µs')}`], [k.t('Жиілік ν', 'Frequency f'), `${k.n(nu / 1e3, 0)} ${k.t('кГц', 'kHz')}`]] };
     };
   },
   '11-1b-4': (k, get) => {

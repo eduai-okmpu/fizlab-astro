@@ -174,7 +174,7 @@ $100$ г жүк серіппені $2,5$ см-ге ұзартты. Белгіс�
 A $100$ g mass stretches a spring by $2.5$ cm. An unknown body stretches it by $6$ cm. What is its mass?
 $k = {0,981}/{0,025} = 39,2$ Н/м, $m = {kx}/g = {39,2·0,06}/{9,81} = 0,24$ кг.
 $k = {0.981}/{0.025} = 39.2$ N/m, so $m = {kx}/g = {39.2·0.06}/{9.81} = 0.24$ kg.
-Электронды таразының ішінде тензодатчик бар: жүктен сәл майысып, электр кедергісін өзгертеді.
+Электрондық таразының ішінде тензодатчик бар: жүктен сәл майысып, электр кедергісін өзгертеді.
 Inside an electronic balance is a strain gauge: it bends slightly under the load and changes its electrical resistance.
 Серіппе тербеліп тұрғанда көрсеткішті оқымаңыз: онда үдеу бар да, $F ≠ mg$.
 Do not take a reading while the spring is bouncing: the body accelerates and $F ≠ mg$.
@@ -248,7 +248,7 @@ Take the distance between the centres of the balls, not between their surfaces.
 @9-2a-7
 Біз ауырлық күшін емес, тіректің итеруін сезінеміз. Тірек төмен қаша бастаса, қысым азаяды; толық қашса, салмақсыздық орнайды.
 What we feel is not gravity but the push of the floor. If the floor drops away, the push gets smaller; if it falls freely, we become weightless.
-Массасы $50$ кг адам $2$ м/с² үдеумен жоғары көтеріле бастаған лифтте. Салмағы қандай?
+Массасы $50$ кг адам $2$ м/с² үдеумен жоғары көтеріле бастаған лифтіде. Салмағы қандай?
 A $50$ kg person is in a lift that starts upwards at $2$ m/s². What is the weight?
 $P = 50·(9,81 + 2) ≈ 590$ Н, тыныштықтағы $490$ Н-нан артық.
 $P = 50·(9.81 + 2) ≈ 590$ N, more than the $490$ N at rest.

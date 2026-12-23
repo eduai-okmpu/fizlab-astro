@@ -1,6 +1,7 @@
 import { h, newId } from './dom';
 import { num, clamp } from './format';
 import { forHand } from './device';
+import { lowered } from './sub';
 import type { Lang } from './types';
 
 export interface Slider {
@@ -90,5 +91,5 @@ export function button(text: string, onClick: () => void, cls = ''): HTMLButtonE
 /** A polite live region: screen readers hear short status lines. */
 export function status(): { el: HTMLElement; say(text: string): void } {
   const el = h('p', { class: 'kit-status', role: 'status', 'aria-live': 'polite' });
-  return { el, say(text) { el.textContent = forHand(text); } };
+  return { el, say(text) { el.replaceChildren(...lowered(forHand(text))); } };
 }

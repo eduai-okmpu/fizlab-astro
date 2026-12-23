@@ -7,7 +7,7 @@ import { C_WATER, LAMBDA_ICE, finalTemp, latentHeat } from './physics';
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
     aim: 'Калориметр көмегімен мұздың меншікті балқу жылуын анықтау.',
-    equipment: ['Калориметр', 'Термометр', 'Электронды таразы', 'Жылы су', 'Балқып жатқан мұз кесектері ($0$ °C)', 'Сүлгі'],
+    equipment: ['Калориметр', 'Термометр', 'Электрондық таразы', 'Жылы су', 'Балқып жатқан мұз кесектері ($0$ °C)', 'Сүлгі'],
     theory: [
       'Балқу температурасындағы $1$ кг кристалл затты сұйыққа айналдыру үшін қажет жылу мөлшері меншікті балқу жылуы деп аталады: $Q = λ m$.',
       '$0$ °C-тағы мұз жылы суда балқиды. Жылы судың берген жылуы $Q_1 = c m_с (t_1 - θ)$ мұзды балқытуға $λ m_м$ және одан пайда болған суды $θ$-ға дейін жылытуға $c m_м θ$ жұмсалады.',
@@ -59,7 +59,7 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Электронды таразыдағы мұз кесектері, жылы суы бар калориметр және термометр', mw: 'Судың массасы mс', mi: 'Мұздың массасы', add: 'Мұзды салу', t1: 'Бастапқы температура t₁', th: 'Соңғы температура θ', zoom: 'Ұлғайтқыш', ready: 'Жылы судың температурасын оқып, мұзды салыңыз.', melt: 'Мұз балқып жатыр, термометрді бақылаңыз…', read: 'Мұз толық еріді, температура тұрақталды. θ-ны оқыңыз.', need: 'Алдымен мұзды салып, ол толық ерігенше күтіңіз. t₁ мен θ-ны енгізіңіз.', ok: (l: string) => `Дұрыс оқылды! λ = ${l} Дж/кг.`, bad: (a: string, b: string) => `Оқуда қате бар: t₁ = ${a} °C, θ = ${b} °C.`, col: { n: '№', mw: 'mс, г', mi: 'mм, г', t1: 't₁, °C', th: 'θ, °C', l: 'λ, кДж/кг', ch: 'Тексеру' }, chart: 'Калориметрдегі судың температурасы', g: 'г', ice: 'мұз 0 °C' },
+      { scene: 'Электрондық таразыдағы мұз кесектері, жылы суы бар калориметр және термометр', mw: 'Судың массасы mс', mi: 'Мұздың массасы', add: 'Мұзды салу', t1: 'Бастапқы температура t₁', th: 'Соңғы температура θ', zoom: 'Ұлғайтқыш', ready: 'Жылы судың температурасын оқып, мұзды салыңыз.', melt: 'Мұз балқып жатыр, термометрді бақылаңыз…', read: 'Мұз толық еріді, температура тұрақталды. θ-ны оқыңыз.', need: 'Алдымен мұзды салып, ол толық ерігенше күтіңіз. t₁ мен θ-ны енгізіңіз.', ok: (l: string) => `Дұрыс оқылды! λ = ${l} Дж/кг.`, bad: (a: string, b: string) => `Оқуда қате бар: t₁ = ${a} °C, θ = ${b} °C.`, col: { n: '№', mw: 'mс, г', mi: 'mм, г', t1: 't₁, °C', th: 'θ, °C', l: 'λ, кДж/кг', ch: 'Тексеру' }, chart: 'Калориметрдегі судың температурасы', g: 'г', ice: 'мұз 0 °C' },
       { scene: 'Pieces of ice on an electronic balance, a calorimeter with warm water and a thermometer', mw: 'Mass of water mw', mi: 'Mass of ice', add: 'Add the ice', t1: 'Starting temperature t₁', th: 'Final temperature θ', zoom: 'Magnifier', ready: 'Read the temperature of the warm water, then add the ice.', melt: 'The ice is melting, watch the thermometer…', read: 'All the ice has melted and the temperature is steady. Read θ.', need: 'First add the ice and wait until it has all melted. Type in t₁ and θ.', ok: (l: string) => `Read correctly! λ = ${l} J/kg.`, bad: (a: string, b: string) => `A reading is wrong: t₁ = ${a} °C, θ = ${b} °C.`, col: { n: 'No.', mw: 'mw, g', mi: 'mi, g', t1: 't₁, °C', th: 'θ, °C', l: 'λ, kJ/kg', ch: 'Check' }, chart: 'Temperature of the water in the calorimeter', g: 'g', ice: 'ice 0 °C' },
     );
     const st = c.stage(W, H, S.scene);

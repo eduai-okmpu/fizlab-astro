@@ -57,7 +57,7 @@ export const SECTIONS: Section[] = [
     F(10, 'Циолковский формуласы', 'Rocket equation', 'Δv = u "ln" {m_0/m}', '$u$ — газ ағынының жылдамдығы', '$u$ is the exhaust speed', '10-1e-3'),
   ] },
   { id: 'heat', t: ['Жылу құбылыстары', 'Heat'], list: [
-    F(8, 'Қыздыруға кеткен жылу', 'Heat for warming', 'Q = cm(t_2 - t_1)', '$c$ — меншікті жылу сыйымдылық, Дж/(кг·°C)', '$c$ is specific heat capacity, J/(kg·°C)', '8-1-2'),
+    F(8, 'Қыздыруға кеткен жылу', 'Heat for warming', 'Q = cm(t_2 - t_1)', '$c$ — меншікті жылусыйымдылық, Дж/(кг·°C)', '$c$ is specific heat capacity, J/(kg·°C)', '8-1-2'),
     F(8, 'Отынның жану жылуы', 'Heat of combustion', 'Q = qm', '$q$ — меншікті жану жылуы, Дж/кг', '$q$ is the heat of combustion, J/kg', '8-1-5'),
     F(8, 'Балқу жылуы', 'Heat of fusion', 'Q = λm', '$λ$ — Дж/кг', '$λ$ in J/kg', '8-2-1'),
     F(8, 'Булану жылуы', 'Heat of vaporisation', 'Q = Lm', '$L$ — Дж/кг', '$L$ in J/kg', '8-2-2'),
@@ -119,7 +119,7 @@ export const SECTIONS: Section[] = [
     F(9, 'Период пен жиілік', 'Period and frequency', 'T = 1/ν', '$ν$ — Гц', '$ν$ in Hz', '9-3b-4'),
     F(9, 'Математикалық маятник', 'Simple pendulum', 'T = 2π√{l/g}', 'кіші бұрыштар үшін', 'for small angles', '9-3b-3'),
     F(9, 'Серіппелі маятник', 'Mass on a spring', 'T = 2π√{m/k}', '', '', '9-3b-8'),
-    F(11, 'Гармоникалық тербеліс', 'Harmonic motion', 'x = A"cos"(ωt + φ_0)', '$ω = 2πν$', '$ω = 2πν$', '11-1a-1'),
+    F(11, 'Гармониялық тербеліс', 'Harmonic motion', 'x = A"cos"(ωt + φ_0)', '$ω = 2πν$', '$ω = 2πν$', '11-1a-1'),
     F(9, 'Толқын жылдамдығы', 'Speed of a wave', 'v = λν', '$λ$ — толқын ұзындығы, м', '$λ$ is the wavelength, m', '9-3b-2'),
     F(9, 'Томсон формуласы', 'Thomson’s formula', 'T = 2π√{LC}', '', '', '11-1b-3'),
     F(11, 'Реактивті кедергілер', 'Reactances', 'X_L = ωL, X_C = 1/{ωC}', '', '', '11-1b-4'),
@@ -194,7 +194,7 @@ export const PREFIXES: [sym: T2, name: T2, v: string][] = [[['Т', 'T'], ['те�
 /** Tables of properties: title, unit, rows. */
 export const TABLES: { id: string; t: T2; u: T2; rows: [kk: string, en: string, v: string][] }[] = [
   { id: 'rho', t: ['Заттардың тығыздығы', 'Density'], u: ['кг/м³', 'kg/m³'], rows: [['Тығын', 'Cork', '240'], ['Қарағай', 'Pine', '500'], ['Спирт', 'Alcohol', '790'], ['Мұз', 'Ice', '917'], ['Өсімдік майы', 'Vegetable oil', '920'], ['Су', 'Water', '1000'], ['Глицерин', 'Glycerine', '1260'], ['Шыны', 'Glass', '2500'], ['Алюминий', 'Aluminium', '2700'], ['Темір, болат', 'Iron, steel', '7800'], ['Мыс', 'Copper', '8900'], ['Күміс', 'Silver', '10 500'], ['Қорғасын', 'Lead', '11 300'], ['Сынап', 'Mercury', '13 600'], ['Алтын', 'Gold', '19 300'], ['Ауа (0 °C)', 'Air (0 °C)', '1,29']] },
-  { id: 'c', t: ['Меншікті жылу сыйымдылық', 'Specific heat capacity'], u: ['Дж/(кг·°C)', 'J/(kg·°C)'], rows: [['Су', 'Water', '4200'], ['Спирт', 'Alcohol', '2500'], ['Мұз', 'Ice', '2100'], ['Алюминий', 'Aluminium', '920'], ['Шыны', 'Glass', '840'], ['Болат', 'Steel', '500'], ['Мыс', 'Copper', '400'], ['Күміс', 'Silver', '250'], ['Қорғасын', 'Lead', '140']] },
+  { id: 'c', t: ['Меншікті жылусыйымдылық', 'Specific heat capacity'], u: ['Дж/(кг·°C)', 'J/(kg·°C)'], rows: [['Су', 'Water', '4200'], ['Спирт', 'Alcohol', '2500'], ['Мұз', 'Ice', '2100'], ['Алюминий', 'Aluminium', '920'], ['Шыны', 'Glass', '840'], ['Болат', 'Steel', '500'], ['Мыс', 'Copper', '400'], ['Күміс', 'Silver', '250'], ['Қорғасын', 'Lead', '140']] },
   { id: 'melt', t: ['Балқу температурасы мен меншікті балқу жылуы', 'Melting point and heat of fusion'], u: ['°C; кДж/кг', '°C; kJ/kg'], rows: [['Мұз', 'Ice', '0; 340'], ['Қалайы', 'Tin', '232; 59'], ['Қорғасын', 'Lead', '327; 25'], ['Алюминий', 'Aluminium', '660; 390'], ['Күміс', 'Silver', '962; 87'], ['Мыс', 'Copper', '1085; 210'], ['Темір', 'Iron', '1538; 270']] },
   { id: 'vap', t: ['Қайнау температурасы мен меншікті булану жылуы', 'Boiling point and heat of vaporisation'], u: ['°C; МДж/кг', '°C; MJ/kg'], rows: [['Су', 'Water', '100; 2,3'], ['Спирт', 'Alcohol', '78; 0,9'], ['Эфир', 'Ether', '35; 0,4'], ['Сынап', 'Mercury', '357; 0,3']] },
   { id: 'q', t: ['Отынның меншікті жану жылуы', 'Heat of combustion'], u: ['МДж/кг', 'MJ/kg'], rows: [['Құрғақ отын', 'Dry wood', '10'], ['Спирт', 'Alcohol', '27'], ['Тас көмір', 'Coal', '27'], ['Табиғи газ', 'Natural gas', '44'], ['Бензин', 'Petrol', '46'], ['Сутегі', 'Hydrogen', '120']] },

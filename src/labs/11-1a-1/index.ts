@@ -7,7 +7,7 @@ import { SPRINGS, MASSES, period, position, velocity, energy, kFromPeriod } from
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
     aim: 'Серіппелі маятниктің гармониялық тербелісін зерделеу: қозғалыс датчигінің графигінен периодты және амплитуданы өлшеп, циклдік жиілікті, ең үлкен жылдамдықты, тербеліс энергиясын және серіппенің қатаңдығын анықтау.',
-    equipment: ['Штатив', 'Қатаңдығы әр түрлі серіппелер', 'Массасы $100$–$400$ г жүктер', 'Ультрадыбыстық қозғалыс датчигі және компьютер (цифрлық зертхана)'],
+    equipment: ['Штатив', 'Қатаңдығы әртүрлі серіппелер', 'Массасы $100$–$400$ г жүктер', 'Ультрадыбыстық қозғалыс датчигі және компьютер (цифрлық зертхана)'],
     theory: [
       'Тепе-теңдік күйінен ауытқытып жіберілген жүк гармониялық тербеледі: $$x = A cos ωt$$ мұндағы $A$ — амплитуда, $ω$ — циклдік жиілік.',
       'Серіппелі маятниктің циклдік жиілігі мен периоды: $$ω = √{k/m}, T = {2π}/ω = 2π√{m/k}$$',
@@ -59,7 +59,7 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Штативке ілінген серіппелі маятник, қозғалыс датчигі, x(t) графигі және энергия бағандары', k: 'Серіппе қатаңдығы k', m: 'Жүктің массасы m', pull: 'Тартып жіберу', stop: 'Тоқтату', T: 'Период T', A: 'Амплитуда A', need: 'Алдымен жүкті тербелтіп, периодты (с) және амплитуданы (см) енгізіңіз.', ok: 'Дұрыс өлшедіңіз!', badT: (v: string) => `Период алшақ: T ≈ ${v} с. Курсорларды өркештерге дәлірек қойыңыз.`, badA: (v: string) => `Амплитуда алшақ: A ≈ ${v} см.`, drag: 'Жүкті тінтуірмен төмен тартып жіберіңіз', sensor: 'Датчик', xl: 't, с', yl: 'x, см', col: { n: '№', k: 'k, Н/м', m: 'm, кг', A: 'A, см', T: 'T, с', T2: 'T², с²', w: 'ω, рад/с', v: 'vmax, м/с', E: 'E, мДж', kc: 'k = 4π²m/T², Н/м', ch: 'Тексеру' }, chart: 'Период квадратының массаға тәуелділігі' },
+      { scene: 'Штативке ілінген серіппелі маятник, қозғалыс датчигі, x(t) графигі және энергия бағандары', k: 'Серіппе қатаңдығы k', m: 'Жүктің массасы m', pull: 'Тартып жіберу', stop: 'Тоқтату', T: 'Период T', A: 'Амплитуда A', need: 'Алдымен жүкті тербелтіп, периодты (с) және амплитуданы (см) енгізіңіз.', ok: 'Дұрыс өлшедіңіз!', badT: (v: string) => `Период дәл емес: T ≈ ${v} с. Курсорларды өркештерге дәлірек қойыңыз.`, badA: (v: string) => `Амплитуда дәл емес: A ≈ ${v} см.`, drag: 'Жүкті тінтуірмен төмен тартып жіберіңіз', sensor: 'Датчик', xl: 't, с', yl: 'x, см', col: { n: '№', k: 'k, Н/м', m: 'm, кг', A: 'A, см', T: 'T, с', T2: 'T², с²', w: 'ω, рад/с', v: 'vmax, м/с', E: 'E, мДж', kc: 'k = 4π²m/T², Н/м', ch: 'Тексеру' }, chart: 'Период квадратының массаға тәуелділігі' },
       { scene: 'A mass on a spring hanging from a clamp stand, a motion sensor, the x(t) graph and energy bars', k: 'Spring stiffness k', m: 'Mass of the load m', pull: 'Pull and release', stop: 'Stop', T: 'Period T', A: 'Amplitude A', need: 'First set the load oscillating, then enter the period (s) and the amplitude (cm).', ok: 'Measured correctly!', badT: (v: string) => `The period is off: T ≈ ${v} s. Put the cursors on the crests more exactly.`, badA: (v: string) => `The amplitude is off: A ≈ ${v} cm.`, drag: 'Drag the load down with the mouse and let go', sensor: 'Sensor', xl: 't, s', yl: 'x, cm', col: { n: 'No.', k: 'k, N/m', m: 'm, kg', A: 'A, cm', T: 'T, s', T2: 'T², s²', w: 'ω, rad/s', v: 'vmax, m/s', E: 'E, mJ', kc: 'k = 4π²m/T², N/m', ch: 'Check' }, chart: 'Square of the period against mass' },
     );
     const st = c.stage(W, H, S.scene);

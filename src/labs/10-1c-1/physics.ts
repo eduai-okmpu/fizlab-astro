@@ -7,9 +7,9 @@ export const rad = (deg: number): number => (deg * Math.PI) / 180;
 
 /** Blocks sliding on a wooden chute: sliding (μ) and static (μs) friction coefficients. */
 export const BLOCKS = [
-  { id: 'wood', kk: 'Ағаш брусок', en: 'Wooden block', mu: 0.30, mus: 0.36, color: '#c8a272' },
-  { id: 'al', kk: 'Алюминий брусок', en: 'Aluminium block', mu: 0.22, mus: 0.27, color: '#c9ced6' },
-  { id: 'pl', kk: 'Пластмасса брусок', en: 'Plastic block', mu: 0.16, mus: 0.20, color: '#74c0fc' },
+  { id: 'wood', kk: 'Ағаш білеуше', en: 'Wooden block', mu: 0.30, mus: 0.36, color: '#c8a272' },
+  { id: 'al', kk: 'Алюминий білеуше', en: 'Aluminium block', mu: 0.22, mus: 0.27, color: '#c9ced6' },
+  { id: 'pl', kk: 'Пластмасса білеуше', en: 'Plastic block', mu: 0.16, mus: 0.20, color: '#74c0fc' },
 ];
 
 /** Whether a block at rest starts to slide: tan α > μs. */

@@ -7,10 +7,10 @@ export const BALANCE = 0.1;
 
 /** Blocks: edges a, b, c in mm, density in kg/m³. */
 export const BLOCKS = [
-  { id: 'wood', kk: 'Қарағай брусок', en: 'Pine block', a: 62, b: 41, c: 28, rho: 520, color: '#d9b77e' },
-  { id: 'al', kk: 'Алюминий брусок', en: 'Aluminium block', a: 48, b: 32, c: 19, rho: 2700, color: '#c9ced6' },
-  { id: 'brass', kk: 'Жез брусок', en: 'Brass block', a: 36, b: 23, c: 14, rho: 8500, color: '#d4b04c' },
-  { id: 'pl', kk: 'Оргшыны пластина', en: 'Acrylic plate', a: 74, b: 53, c: 9, rho: 1190, color: '#b9dcef' },
+  { id: 'wood', kk: 'Қарағай білеуше', en: 'Pine block', a: 62, b: 41, c: 28, rho: 520, color: '#d9b77e' },
+  { id: 'al', kk: 'Алюминий білеуше', en: 'Aluminium block', a: 48, b: 32, c: 19, rho: 2700, color: '#c9ced6' },
+  { id: 'brass', kk: 'Жез білеуше', en: 'Brass block', a: 36, b: 23, c: 14, rho: 8500, color: '#d4b04c' },
+  { id: 'pl', kk: 'Органикалық шыны пластина', en: 'Acrylic plate', a: 74, b: 53, c: 9, rho: 1190, color: '#b9dcef' },
 ];
 
 /** Volume of a rectangular block, cm³, from its edges in mm: V = abc. */

@@ -9,7 +9,7 @@ export const BLOCK = 0.12;
 export const SURFACES = [
   { id: 'wood', kk: 'Ағаш тақтай', en: 'Wooden board', mu: 0.30, mus: 0.38, color: '#d9b77e' },
   { id: 'glass', kk: 'Шыны', en: 'Glass', mu: 0.18, mus: 0.24, color: '#d0ebff' },
-  { id: 'paper', kk: 'Наждак қағаз', en: 'Sandpaper', mu: 0.55, mus: 0.66, color: '#b0a089' },
+  { id: 'paper', kk: 'Зімпара қағазы', en: 'Sandpaper', mu: 0.55, mus: 0.66, color: '#b0a089' },
 ];
 
 /** Faces of the block it can lie on: contact area cm² and visible height px. */

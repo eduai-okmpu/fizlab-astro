@@ -16,7 +16,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Керілу күшін $F$, тербеткіш жиілігін $ν$ және баудың ұшын «жұтқыш» етіп таңдаңыз. «Іске қосу» батырмасын басыңыз.',
-      'Толқын бүкіл бауға таралғанда «Кідірту» батырмасын басыңыз. Қызыл сызықтарды тышқанмен екі өркешке қойыңыз (олардың арасында $N$ толқын болсын). Ұлғайтқыштар арқылы олардың орындарын $x_1$ және $x_2$ ($1$ см дәлдікпен) оқыңыз.',
+      'Толқын бүкіл бауға таралғанда «Кідірту» батырмасын басыңыз. Қызыл сызықтарды тінтуірмен екі өркешке қойыңыз (олардың арасында $N$ толқын болсын). Ұлғайтқыштар арқылы олардың орындарын $x_1$ және $x_2$ ($1$ см дәлдікпен) оқыңыз.',
       '$x_1$, $x_2$ және $N$ мәндерін жазып, «Кестеге жазу» батырмасын басыңыз: $λ = {x_2 - x_1}/N$ және $v = λν$ есептеліп, $√{F/μ}$ мәнімен салыстырылады.',
       'Басқа жиіліктер мен керілу күштері үшін қайталаңыз. Жалғыз импульсті жіберіп, оның бекітілген және бос ұштан шағылуын бақылаңыз.',
     ],
@@ -58,7 +58,7 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Тербеткішке жалғанған созылған бау, метрлік сызғыш және өлшеу сызықтары', F: 'Керілу күші F', f: 'Тербеткіш жиілігі ν', end: 'Баудың ұшы', ends: { none: 'жұтқыш (шағылмайды)', fixed: 'бекітілген', loose: 'бос (сақинада)' }, kind: 'Көз', kinds: { wave: 'үздіксіз толқын', pulse: 'жалғыз импульс' }, go: 'Іске қосу', pause: 'Кідірту / жалғастыру', x1: '1-сызықтың орны x₁', x2: '2-сызықтың орны x₂', nw: 'Толқындар саны N', need: 'x₁ < x₂ орындарын метрмен және толқындар санын N жазыңыз.', ok: (v: string) => `Дұрыс! v = λν = ${v} м/с.`, badR: 'Сызықтардың орны дұрыс оқылмады. Ұлғайтқышқа қараңыз.', bad: (l: string) => `Оқу дұрыс, бірақ λ алшақ: λ ≈ ${l} м. Сызықтарды өркештерге дәлірек қойып, N-ді тексеріңіз.`, lens: (k: number) => `Ұлғайтқыш: ${k}-сызық`, paused: 'Кідіртілді', gen: 'Тербеткіш', col: { n: '№', F: 'F, Н', f: 'ν, Гц', x1: 'x₁, м', x2: 'x₂, м', N: 'N', l: 'λ, м', v: 'v = λν, м/с', vt: '√(F/μ), м/с', c1: 'Оқу', ch: 'λ' }, chart: 'Толқын жылдамдығының керілу күшіне тәуелділігі' },
+      { scene: 'Тербеткішке жалғанған созылған бау, метрлік сызғыш және өлшеу сызықтары', F: 'Керілу күші F', f: 'Тербеткіш жиілігі ν', end: 'Баудың ұшы', ends: { none: 'жұтқыш (шағылмайды)', fixed: 'бекітілген', loose: 'бос (сақинада)' }, kind: 'Көз', kinds: { wave: 'үздіксіз толқын', pulse: 'жалғыз импульс' }, go: 'Іске қосу', pause: 'Кідірту / жалғастыру', x1: '1-сызықтың орны x₁', x2: '2-сызықтың орны x₂', nw: 'Толқындар саны N', need: 'x₁ < x₂ орындарын метрмен және толқындар санын N жазыңыз.', ok: (v: string) => `Дұрыс! v = λν = ${v} м/с.`, badR: 'Сызықтардың орны дұрыс оқылмады. Ұлғайтқышқа қараңыз.', bad: (l: string) => `Оқу дұрыс, бірақ λ дәл емес: λ ≈ ${l} м. Сызықтарды өркештерге дәлірек қойып, N-ді тексеріңіз.`, lens: (k: number) => `Ұлғайтқыш: ${k}-сызық`, paused: 'Кідіртілді', gen: 'Тербеткіш', col: { n: '№', F: 'F, Н', f: 'ν, Гц', x1: 'x₁, м', x2: 'x₂, м', N: 'N', l: 'λ, м', v: 'v = λν, м/с', vt: '√(F/μ), м/с', c1: 'Оқу', ch: 'λ' }, chart: 'Толқын жылдамдығының керілу күшіне тәуелділігі' },
       { scene: 'A stretched cord joined to a vibrator, a metre rule and two marker lines', F: 'Tension F', f: 'Vibrator frequency ν', end: 'End of the cord', ends: { none: 'absorbing (no reflection)', fixed: 'fixed', loose: 'loose (on a ring)' }, kind: 'Source', kinds: { wave: 'continuous wave', pulse: 'single pulse' }, go: 'Start', pause: 'Pause / resume', x1: 'Position of line 1, x₁', x2: 'Position of line 2, x₂', nw: 'Number of waves N', need: 'Enter the positions x₁ < x₂ in metres and the number of waves N.', ok: (v: string) => `Correct! v = λν = ${v} m/s.`, badR: 'The positions of the lines are misread. Look through the magnifiers.', bad: (l: string) => `Read correctly, but λ is off: λ ≈ ${l} m. Put the lines more exactly on crests and check N.`, lens: (k: number) => `Magnifier: line ${k}`, paused: 'Paused', gen: 'Vibrator', col: { n: 'No.', F: 'F, N', f: 'ν, Hz', x1: 'x₁, m', x2: 'x₂, m', N: 'N', l: 'λ, m', v: 'v = λν, m/s', vt: '√(F/μ), m/s', c1: 'Reading', ch: 'λ' }, chart: 'Speed of the wave against tension' },
     );
     const st = c.stage(W, H, S.scene);
@@ -158,6 +158,6 @@ export default kit.defineLab({
         M.zoomScale(ctx, [110 + i * 380, 372, 300, 64], { value: q, span: 0.24, minor: 0.01, major: 0.1, fmt: (v) => c.n(v, 1), unit: m, label: S.lens(i + 1), spot: [X0 + q * PX - 16, RY - 2, 32, 38], min: 0, max: LEN });
       });
     });
-    c.msg.say(c.t('«Іске қосу» батырмасын басып, толқынның таралуын бақылаңыз. Қызыл сызықтарды тышқанмен жылжытуға болады.', 'Press "Start" and watch the wave travel. You can drag the red lines with the mouse.'));
+    c.msg.say(c.t('«Іске қосу» батырмасын басып, толқынның таралуын бақылаңыз. Қызыл сызықтарды тінтуірмен жылжытуға болады.', 'Press "Start" and watch the wave travel. You can drag the red lines with the mouse.'));
   },
 });

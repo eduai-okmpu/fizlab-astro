@@ -5,6 +5,7 @@
  * A scene (src/scenes/*.ts) puts its apparatus on the table with the parts
  * from parts.ts and returns a function that is called every frame.
  */
+import { indexed, lowered } from '../kit/sub';
 import * as T from 'three';
 import { makeParts } from './parts';
 import { addMore } from './more';
@@ -16,7 +17,7 @@ import { noisy, noisyText } from '../kit/real';
 
 const PI = Math.PI;
 let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-export const canvasTex = (w, h, fn, srgb = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); fn(g, w, h); const t = new T.CanvasTexture(c); if (srgb) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.g = g; return t; };
+export const canvasTex = (w, h, fn, srgb = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = indexed(c.getContext('2d')); fn(g, w, h); const t = new T.CanvasTexture(c); if (srgb) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.g = g; return t; };
 
 function woodTex(bump) {
   seed = 11;
@@ -218,7 +219,7 @@ export async function createRoom(host, build, get, env) {
   const see = (q) => { if (!q.object.isMesh || !shown(q.object)) return false; const m = q.object.material; return !(m.transparent && m.opacity === 0) && m.colorWrite !== false; };
   function label(x, y) {
     unlabel(); cast(x, y); const hs = ray.intersectObjects(scene.children.filter((o) => o !== veil), true).filter(see), h = hs[0]; if (!h || h.object.userData.room) return; let n = nameOf(h.object), at = h.point; if (!n) { const g = hs.find((q) => !q.object.userData.room && nameOf(q.object)); if (!g) return; n = nameOf(g.object); at = g.point; }
-    const e = chip('k3-name'); e.innerHTML = '<b></b><span></span>'; e.firstChild.textContent = n.name; n.note ? (e.lastChild.textContent = n.note) : e.lastChild.remove(); e.setAttribute('role', 'status'); one = { e, p: at.clone(), t: time }; env.buzz?.(5);
+    const e = chip('k3-name'); e.innerHTML = '<b></b><span></span>'; e.firstChild.append(...lowered(n.name)); n.note ? (e.lastChild.textContent = n.note) : e.lastChild.remove(); e.setAttribute('role', 'status'); one = { e, p: at.clone(), t: time }; env.buzz?.(5);
   }
   const names = (on) => { all?.forEach((q) => q.e.remove()); all = null; unlabel(); if (!on) return; all = []; const seen = new Set(), bx = new T.Box3(), list = []; scene.updateMatrixWorld(true); scene.traverse((o) => { if (o === veil || o.userData.room || !o.userData.part && !(o.parent === scene && o.userData.bi === undefined && stray) || o.isSprite || !shown(o)) return; if (o.parent?.userData?.part === o.userData.part && o.parent !== scene) return; const n = nameOf(o); if (!n || QUIET.has(n.id) || seen.has(n.name)) return; bx.setFromObject(o); const s = bx.getSize(new T.Vector3()); if (bx.isEmpty() || bx.max.y < .05 || s.length() < .12 || s.length() > 30) return; seen.add(n.name); list.push({ o, n, s: s.length(), d: o.worldToLocal(bx.getCenter(new T.Vector3())) }); }); list.sort((a, b) => b.s - a.s).slice(0, 14).forEach((q) => { const e = chip('k3-name is-small'); e.textContent = q.n.name; all.push({ e, ...q }); }); };
   const nv = new T.Vector3(); let nt = 0;

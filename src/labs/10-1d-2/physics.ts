@@ -42,8 +42,8 @@ export const step = (kind: 'ball' | 'rod', p: number, q: number, v: number, dt: 
 /** Blocks for the tipping test: base b and height h, m. */
 export const BLOCKS = [
   { id: 'cube', b: 0.10, h: 0.10, kk: 'Куб, 10 × 10 см', en: 'Cube, 10 × 10 cm' },
-  { id: 'tall', b: 0.06, h: 0.18, kk: 'Биік брусок, 6 × 18 см', en: 'Tall block, 6 × 18 cm' },
-  { id: 'flat', b: 0.18, h: 0.08, kk: 'Жалпақ брусок, 18 × 8 см', en: 'Flat block, 18 × 8 cm' },
+  { id: 'tall', b: 0.06, h: 0.18, kk: 'Биік білеуше, 6 × 18 см', en: 'Tall block, 6 × 18 cm' },
+  { id: 'flat', b: 0.18, h: 0.08, kk: 'Жалпақ білеуше, 18 × 8 см', en: 'Flat block, 18 × 8 cm' },
 ];
 /** Height of the centre of mass of a b × h block tilted by θ (rad) about its lower edge, m: y = (b/2) sin θ + (h/2) cos θ. */
 export const comHeight = (b: number, h: number, th: number): number => (b / 2) * Math.sin(th) + (h / 2) * Math.cos(th);

@@ -16,7 +16,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'Суретті таңдап, «Үгінді себу» батырмасын басыңыз. Күш сызықтарының пішінін сызып алыңыз.',
-      'Компасты тышқанмен жылжытып, оның тілшесі күш сызықтарына жанама бағытталатынын тексеріңіз.',
+      'Компасты тінтуірмен жылжытып, оның тілшесі күш сызықтарына жанама бағытталатынын тексеріңіз.',
       '«Бір магнит» суретінде компасты магниттің осіне (сызғышқа) қойыңыз. Ұлғайтылған компастан ауытқу бұрышын $α$ оқып, кестеге жазыңыз.',
       'Компасты $10$ см-ден $26$ см-ге дейін жылжытып, өлшеуді қайталаңыз. Әр өлшеуде $B = B_"Ж" "tg" α$ есептеледі.',
     ],
@@ -137,6 +137,6 @@ export default kit.defineLab({
       kit.txt(ctx, `${c.t('BЖ', 'BE')} ≈ ${c.n(B_EARTH * 1e6, 0)} ${c.t('мкТл', 'μT')}`, 765, 264, { size: 12, color: D.mute });
       miniPlot(ctx, { x: 690, y: 318, w: 180, h: 110, xr: [8, 28], yr: [0, ymax()], xStep: 4, yStep: ymax() / 4, xLabel: c.t('r, см', 'r, cm'), yLabel: c.t('B, мкТл', 'B, μT'), lang: c.lang, title: S.yours, sets: [{ pts: pts.points as [number, number][], color: '#2f6fdf' }] });
     });
-    c.msg.say(c.t('Үгінді себіп, өріс бейнесін қараңыз. Компасты тышқанмен жылжытыңыз.', 'Sprinkle the filings and look at the field. Drag the compass with the mouse.'));
+    c.msg.say(c.t('Үгінді себіп, өріс бейнесін қараңыз. Компасты тінтуірмен жылжытыңыз.', 'Sprinkle the filings and look at the field. Drag the compass with the mouse.'));
   },
 });

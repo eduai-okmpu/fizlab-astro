@@ -170,7 +170,7 @@ The theorem always starts from the centre of mass: you cannot use it directly be
 @10-1d-1
 Екі адам бір жүкті көтергенде қолдары алшақ болса, әрқайсысы көбірек күш жұмсайды. Бұрыш үлкейген сайын күштер бір-біріне «қарсы» жұмыс істейді.
 When two people carry a bag with their arms spread apart, each has to pull harder. The larger the angle, the more the forces work against each other.
-$F_1 = F_2 = 3$ Н, бұрыш $60°$. Теңәрекетті күш қандай?
+$F_1 = F_2 = 3$ Н, бұрыш $60°$. Тең әрекетті күш қандай?
 $F_1 = F_2 = 3$ N at $60°$. What is the resultant?
 $R = √{9 + 9 + 18·0,5} = √{27} ≈ 5,2$ Н.
 $R = √{9 + 9 + 18·0.5} = √{27} ≈ 5.2$ N.
@@ -304,7 +304,7 @@ $V = 2$ л, $T = 300$ К, $p = 100$ кПа газды $1$ л-ге сығып, $3
 A gas at $V = 2$ L, $T = 300$ K, $p = 100$ kPa is squeezed to $1$ L and warmed to $330$ K. What is the pressure?
 $p_2 = {100·2·330}/{300·1} = 220$ кПа.
 $p_2 = {100·2·330}/{300·1} = 220$ kPa.
-Шина — изохоралық, тыныс алу — изотермалыққа жақын, ал ашық аспандағы әуе шары — изобаралық үдеріс.
+Шина — изохоралық, тыныс алу — изотермалыққа жақын, ал ашық аспандағы әуе шары — изобаралық процесс.
 A tyre is nearly isochoric, breathing nearly isothermal, and a hot-air balloon isobaric.
 Барлық заңда температура кельвинмен. $20$ °C-тан $40$ °C-қа қыздыру көлемді екі есе өсірмейді.
 All the laws need kelvins. Going from $20$ °C to $40$ °C does not double the volume.
@@ -376,7 +376,7 @@ The temperature keeps rising a little after the heater is off: take the highest 
 12*3*300/12=900
 
 @10-2c-2
-Бір килограмм қорғасында атом аз, бір килограмм алюминийде көп. Мольмен есептесек, атом саны теңеседі де, жылу сыйымдылықтар да дерлік теңеседі.
+Бір килограмм қорғасында атом аз, бір килограмм алюминийде көп. Мольмен есептесек, атом саны теңеседі де, жылусыйымдылықтар да дерлік теңеседі.
 A kilogram of lead has few atoms, a kilogram of aluminium many. Count in moles and the numbers of atoms become equal, and so do the heat capacities.
 Мыс: $c = 385$ Дж/(кг·К), $M = 0,0635$ кг/моль. $C$ қандай?
 Copper: $c = 385$ J/(kg·K), $M = 0.0635$ kg/mol. Find $C$.
@@ -395,7 +395,7 @@ The first law is the bookkeeping of a gas: the income ($Q$) goes either into the
 A gas takes in $500$ J and does $200$ J of work. What is $ΔU$?
 $ΔU = 500 - 200 = 300$ Дж: газ қызды.
 $ΔU = 500 - 200 = 300$ J, so the gas got hotter.
-Велосипед сорғышы қолмен сыққанда қызады, ал көмірқышқыл газ баллоны ашылғанда мұздайды: екеуі де адиабаталыққа жақын үдеріс.
+Велосипед сорғышы қолмен сыққанда қызады, ал көмірқышқыл газ баллоны ашылғанда мұздайды: екеуі де адиабаталыққа жақын процесс.
 A bicycle pump gets warm when you push it and a CO₂ bottle gets icy when opened: both are nearly adiabatic.
 Таңбаға назар: газды сығғанда $A < 0$, газ жылу берсе $Q < 0$.
 Watch the signs: $A < 0$ when the gas is squeezed, $Q < 0$ when it gives off heat.
@@ -564,7 +564,7 @@ $E_0 = 12$ кВ/м, диэлектрик ішінде $3$ кВ/м. $ε$ қанд
 $E_0 = 12$ kV/m and $3$ kV/m inside the dielectric. Find $ε$.
 $ε = 12/3 = 4$.
 $ε = 12/3 = 4$.
-Экрандалған кабель, микротолқынды пеш торы, лифттегі телефон байланысының жоғалуы — Фарадей торы.
+Экрандалған кабель, микротолқынды пеш торы, лифтідегі телефон байланысының жоғалуы — Фарадей торы.
 Shielded cables, the mesh in a microwave door and a lost phone signal in a lift are all Faraday cages.
 Өткізгіш ішінде өріс нөл болғанымен, потенциал нөл емес, барлық жерде бірдей.
 Inside a conductor the field is zero but the potential is not: it is the same everywhere.
@@ -865,7 +865,7 @@ $f = {1,6·10^{-19}·1}/{2π·1,67·10^{-27}} ≈ 15$ МГц.
 $f = {1.6·10^{-19}·1}/{2π·1.67·10^{-27}} ≈ 15$ MHz.
 Алматыдағы Ядролық физика институтының циклотроны медициналық изотоптар шығарады. Масс-спектрометр допинг пен дәрі қалдығын табады.
 The cyclotron of the Institute of Nuclear Physics in Almaty makes medical isotopes. Mass spectrometers detect doping and traces of drugs.
-Плёнкадағы қашықтық радиус емес, диаметр: $x = 2r$.
+Пленкадағы қашықтық радиус емес, диаметр: $x = 2r$.
 The distance on the plate is the diameter, not the radius: $x = 2r$.
 1.6e-19/(2*pi*1.67e-27)/1e6=15.2
 
@@ -911,7 +911,7 @@ A ring with a gap has an EMF but no current, so it does not resist the magnet.
 @10-4b-3
 Индуктивтілік — токтың «инерциясы». Ауыр маховикті бірден айналдыра да, тоқтата да алмайсыз; катушкадағы ток та солай.
 Inductance is the inertia of current. You cannot start or stop a heavy flywheel at once, and the same is true of the current in a coil.
-$L = 0,5$ Гн, $I = 2$ А, тізбек $0,01$ с-та ажыратылды. ЭҚК мен энергия қандай?
+$L = 0,5$ Гн, $I = 2$ А, тізбек $0,01$ с-та ажыратылды. ЭҚК және энергия қандай?
 $L = 0.5$ H, $I = 2$ A, and the circuit is opened in $0.01$ s. Find the EMF and the energy.
 $ε = 0,5·{2/{0,01}} = 100$ В, $W = {0,5·4}/2 = 1$ Дж.
 $ε = 0.5·{2/{0.01}} = 100$ V, and $W = {0.5·4}/2 = 1$ J.

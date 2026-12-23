@@ -7,7 +7,7 @@ import { SUBSTANCES, stateAfter } from './physics';
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
     aim: 'Қатты затты қыздырғанда оның температурасының уақытқа тәуелділік графигін алып, фазалық ауысу кезіндегі температураның тұрақтылығын байқау.',
-    equipment: ['Электр плитка', 'Стақан', 'Ұсақталған мұз (немесе нафталин)', 'Термометр', 'Секундомер'],
+    equipment: ['Электр плита', 'Стақан', 'Ұсақталған мұз (немесе нафталин)', 'Термометр', 'Секундомер'],
     theory: [
       'Қыздырғыш затқа бірдей уақытта бірдей жылу береді: $Q = P τ$. Қатты дене қызған кезде оның температурасы артады: $Q = c m Δt$.',
       'Кристалл дене белгілі бір температурада балқиды. Балқу кезінде берілген жылу кристалдық торды бұзуға жұмсалады, сондықтан температура өзгермейді: $Q = λ m$.',
@@ -56,7 +56,7 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Электр плиткадағы стақан, термометр, ұлғайтқыш және секундомер', sub: 'Зат', go: 'Бастау', pause: 'Тоқтату', reading: 'Термометр көрсетуі t', zoom: 'Ұлғайтқыш', ready: 'Алдымен бастапқы температураны оқып, кестеге жазыңыз. Сосын қыздыру басталады.', stop: (s: string) => `Секундомер ${s} с-та тоқтады. Термометрді оқып, кестеге жазыңыз.`, need: 'Секундомер тоқтағанша күтіп, көрсетуді енгізіңіз.', ok: 'Дұрыс оқылды. Тәжірибе жалғасады.', bad: (v: string) => `Қате оқылды: t = ${v} °C. Тәжірибе жалғасады.`, end: 'Тәжірибе аяқталды. Графикті талдаңыз.', state: { solid: 'қатты', melting: 'балқу', liquid: 'сұйық', boiling: 'қайнау' }, col: { n: '№', tau: 'τ, с', t: 't, °C', s: 'Күйі', ch: 'Тексеру' }, chart: 'Температураның уақытқа тәуелділігі', s: 'с', P: 'P', W: 'Вт', kg: 'кг' },
+      { scene: 'Электр плитадағы стақан, термометр, ұлғайтқыш және секундомер', sub: 'Зат', go: 'Бастау', pause: 'Тоқтату', reading: 'Термометр көрсетуі t', zoom: 'Ұлғайтқыш', ready: 'Алдымен бастапқы температураны оқып, кестеге жазыңыз. Сосын қыздыру басталады.', stop: (s: string) => `Секундомер ${s} с-та тоқтады. Термометрді оқып, кестеге жазыңыз.`, need: 'Секундомер тоқтағанша күтіп, көрсетуді енгізіңіз.', ok: 'Дұрыс оқылды. Тәжірибе жалғасады.', bad: (v: string) => `Қате оқылды: t = ${v} °C. Тәжірибе жалғасады.`, end: 'Тәжірибе аяқталды. Графикті талдаңыз.', state: { solid: 'қатты', melting: 'балқу', liquid: 'сұйық', boiling: 'қайнау' }, col: { n: '№', tau: 'τ, с', t: 't, °C', s: 'Күйі', ch: 'Тексеру' }, chart: 'Температураның уақытқа тәуелділігі', s: 'с', P: 'P', W: 'Вт', kg: 'кг' },
       { scene: 'A beaker on an electric hot plate, a thermometer, a magnifier and a stopwatch', sub: 'Substance', go: 'Start', pause: 'Pause', reading: 'Thermometer reading t', zoom: 'Magnifier', ready: 'First read the starting temperature and record it. Then the heating starts.', stop: (s: string) => `The stopwatch stopped at ${s} s. Read the thermometer and record it.`, need: 'Wait until the stopwatch stops, then type the reading in.', ok: 'Read correctly. The heating goes on.', bad: (v: string) => `Misread: t = ${v} °C. The heating goes on.`, end: 'The experiment is over. Analyse the graph.', state: { solid: 'solid', melting: 'melting', liquid: 'liquid', boiling: 'boiling' }, col: { n: 'No.', tau: 'τ, s', t: 't, °C', s: 'State', ch: 'Check' }, chart: 'Temperature against time', s: 's', P: 'P', W: 'W', kg: 'kg' },
     );
     const st = c.stage(W, H, S.scene);

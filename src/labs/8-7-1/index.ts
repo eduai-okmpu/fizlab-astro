@@ -17,7 +17,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'Анықтамалық мәндер: кронглас $n = 1{,}52$, органикалық шыны $n = 1{,}49$, флинтглас $n = 1{,}65$.',
     ],
     steps: [
-      'Шыны түрін таңдаңыз. Сырғытпамен немесе лазерді тышқанмен жылжытып, түсу бұрышын $α$ орнатыңыз.',
+      'Шыны түрін таңдаңыз. Жүгірткімен немесе лазерді тінтуірмен жылжытып, түсу бұрышын $α$ орнатыңыз.',
       'Шыныдан шыққан сәуле шайба шкаласын қиятын жерде сыну бұрышын $β$ ұлғайтқыш арқылы $1°$ дәлдікпен оқыңыз. Шкаладағы сандар перпендикулярдан бастап саналады.',
       '$β$ мәнін енгізіп, «Кестеге жазу» батырмасын басыңыз. Кестеде $"sin" α$, $"sin" β$ және $n = {"sin" α}/{"sin" β}$ есептеледі.',
       'Түсу бұрышын $20°$-тан $80°$-қа дейін өзгертіп, әр шыны үшін кемінде бес өлшеу жасаңыз. Графиктегі түзудің көлбеулігі $n$-ге тең.',
@@ -62,7 +62,7 @@ export default kit.defineLab({
   sheet,
   mount(c) {
     const S = c.t(
-      { scene: 'Оптикалық шайбаның центріндегі жартыцилиндр шыныға түскен лазер сәулесі', glass: 'Шыны', a: 'Түсу бұрышы α', b: 'Сыну бұрышы β', air: 'Ауа', zoom: 'Ұлғайтқыш: шыныдан шыққан сәуле', need: 'Сыну бұрышын β енгізіңіз.', zero: 'α = 0° болғанда сәуле сынбайды. Үлкенірек бұрыш алыңыз.', ok: (n: string) => `Дұрыс! n = ${n}.`, bad: (v: string) => `Алшақ. Шкала бойынша β ≈ ${v}°.`, card: 'Өлшеу', read: 'β — шкаладан оқыңыз', mean: (n: string, k: number) => `n (орташа) = ${n}, ${k} өлшеу`, none: 'Бұл шыны үшін өлшеу әлі жоқ', col: { n: '№', g: 'Шыны', a: 'α, °', b: 'β, °', sa: 'sin α', sb: 'sin β', idx: 'n', ch: 'Тексеру' }, chart: 'sin α-ның sin β-ға тәуелділігі (түзудің көлбеулігі — n)' },
+      { scene: 'Оптикалық шайбаның центріндегі жартыцилиндр шыныға түскен лазер сәулесі', glass: 'Шыны', a: 'Түсу бұрышы α', b: 'Сыну бұрышы β', air: 'Ауа', zoom: 'Ұлғайтқыш: шыныдан шыққан сәуле', need: 'Сыну бұрышын β енгізіңіз.', zero: 'α = 0° болғанда сәуле сынбайды. Үлкенірек бұрыш алыңыз.', ok: (n: string) => `Дұрыс! n = ${n}.`, bad: (v: string) => `Дәл емес. Шкала бойынша β ≈ ${v}°.`, card: 'Өлшеу', read: 'β — шкаладан оқыңыз', mean: (n: string, k: number) => `n (орташа) = ${n}, ${k} өлшеу`, none: 'Бұл шыны үшін өлшеу әлі жоқ', col: { n: '№', g: 'Шыны', a: 'α, °', b: 'β, °', sa: 'sin α', sb: 'sin β', idx: 'n', ch: 'Тексеру' }, chart: 'sin α-ның sin β-ға тәуелділігі (түзудің көлбеулігі — n)' },
       { scene: 'A laser ray falling on a semicircular glass block at the centre of an optical disc', glass: 'Glass', a: 'Angle of incidence α', b: 'Angle of refraction β', air: 'Air', zoom: 'Magnifier: the ray leaving the glass', need: 'Enter the angle of refraction β.', zero: 'At α = 0° the ray does not bend. Take a larger angle.', ok: (n: string) => `Correct! n = ${n}.`, bad: (v: string) => `Too far off. On the scale β ≈ ${v}°.`, card: 'Measurement', read: 'β: read it on the scale', mean: (n: string, k: number) => `n (mean) = ${n}, ${k} readings`, none: 'No readings for this glass yet', col: { n: 'No.', g: 'Glass', a: 'α, °', b: 'β, °', sa: 'sin α', sb: 'sin β', idx: 'n', ch: 'Check' }, chart: 'sin α against sin β (the slope of the line is n)' },
     );
     const st = c.stage(W, H, S.scene);

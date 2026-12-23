@@ -4,7 +4,7 @@ export type BodyId = 'metal' | 'stone' | 'marbles';
 export const BODIES: { id: BodyId; min: number; max: number; kk: string; en: string }[] = [
   { id: 'metal', min: 12, max: 26, kk: 'металл цилиндр', en: 'metal cylinder' },
   { id: 'stone', min: 15, max: 38, kk: 'тас', en: 'stone' },
-  { id: 'marbles', min: 6, max: 14, kk: 'шыны шарик', en: 'glass marble' },
+  { id: 'marbles', min: 6, max: 14, kk: 'шыны шар', en: 'glass marble' },
 ];
 
 export const CYLINDERS = [

@@ -7,14 +7,14 @@ import { LIQUIDS, rate, dishArea } from './physics';
 const sheet: Record<kit.Lang, kit.Sheet> = {
   kk: {
     aim: 'Сұйықтың булану жылдамдығының сұйықтың тегіне, температурасына, бетінің ауданына, желге және ауаның ылғалдылығына тәуелділігін зерттеу.',
-    equipment: ['Электронды таразы', 'Әртүрлі диаметрлі Петри табақшалары', 'Су және спирт', 'Жылытқыш төсеніш (термостат)', 'Желдеткіш', 'Гигрометр', 'Секундомер'],
+    equipment: ['Электрондық таразы', 'Әртүрлі диаметрлі Петри табақшалары', 'Су және спирт', 'Жылытқыш төсеніш (термостат)', 'Желдеткіш', 'Гигрометр', 'Секундомер'],
     theory: [
       'Булану — сұйықтың бетінен молекулалардың ұшып шығуы. Бетінен тек ең шапшаң молекулалар ғана ұшып шыға алады, сондықтан буланғанда сұйық суиды.',
       'Булану жылдамдығы — уақыт бірлігінде буланған сұйықтың массасы: $$v = {Δm}/{τ}$$',
       'Булану жылдамдығы сұйықтың тегіне (молекулалардың тартылысына), температурасына, бетінің ауданына, сұйық үстіндегі ауаның қозғалысына және ауадағы будың мөлшеріне тәуелді. Ауадағы бу көп болса, молекулалардың біразы сұйыққа қайта оралады.',
     ],
     steps: [
-      'Бастапқы жағдай: су, $20$ °C, табақшаның диаметрі $9$ см, жел жоқ, ылғалдылық $50\\%$. Таразының көрсетуін $m_1$ оқып, енгізіңіз де, «Бастау» батырмасын басыңыз.',
+      'Бастапқы жағдай: су, $20$ °C, табақшаның диаметрі $9$ см, жел жоқ, ылғалдылық $50%$. Таразының көрсетуін $m_1$ оқып, енгізіңіз де, «Бастау» батырмасын басыңыз.',
       'Таразы көрсетуінің азаюын бақылаңыз. $10$ мин өткенде секундомер тоқтайды: таразының көрсетуін $m_2$ оқып, енгізіңіз де, «Кестеге жазу» батырмасын басыңыз. Буланған масса $Δm = m_1 - m_2$ мен булану жылдамдығы есептеледі.',
       'Тек бір факторды өзгертіп, тәжірибені қайталаңыз: сұйықтың тегін, температурасын, ауданын, жел жылдамдығын, ылғалдылықты.',
       'Әр фактордың әсерін кестедегі нәтижелерді салыстырып анықтаңыз.',
@@ -35,7 +35,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
       'The rate depends on the kind of liquid (how strongly its molecules attract), its temperature, its surface area, the movement of the air above it and how much vapour is already in the air. If the air holds much vapour, some molecules return to the liquid.',
     ],
     steps: [
-      'Starting set-up: water, $20$ °C, a $9$ cm dish, no wind, humidity $50\\%$. Read the balance $m_1$, type it in and press "Start".',
+      'Starting set-up: water, $20$ °C, a $9$ cm dish, no wind, humidity $50%$. Read the balance $m_1$, type it in and press "Start".',
       'Watch the balance reading fall. After $10$ min the stopwatch stops: read the balance $m_2$, type it in and press "Record in the table". The evaporated mass $Δm = m_1 - m_2$ and the rate are worked out.',
       'Change only one factor and repeat: the liquid, its temperature, the area, the wind speed or the humidity.',
       'Compare the results in the table to find the effect of each factor.',

@@ -175,6 +175,6 @@ export default kit.defineLab({
       kit.box(ctx, 30, 300, 280, 120, D.soft, D.rule, 6);
       rows.forEach((r, i) => kit.txt(ctx, r, 48, 326 + i * 32, { size: i === 2 ? 16 : 14, align: 'left', weight: i === 2 ? 600 : 400 }));
     });
-    c.msg.say(c.t('Анализаторды бұрап (тышқанмен немесе сырғытпамен), микроамперметр көрсетуін ұлғайтқыштан оқыңыз.', 'Turn the analyser (with the mouse or the slider) and read the microammeter in the magnifier.'));
+    c.msg.say(c.t('Анализаторды бұрап (тінтуірмен немесе жүгірткімен), микроамперметр көрсетуін ұлғайтқыштан оқыңыз.', 'Turn the analyser (with the mouse or the slider) and read the microammeter in the magnifier.'));
   },
 });

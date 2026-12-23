@@ -76,7 +76,7 @@ export function circle(c: C2, x: number, y: number, r: number, fill: string, str
   if (stroke) { c.strokeStyle = stroke; c.lineWidth = w; c.stroke(); }
 }
 
-/** Hooked slotted mass ("гиря") hanging from (x, y). Returns its bottom y. */
+/** Hooked slotted mass ("гір") hanging from (x, y). Returns its bottom y. */
 export function weight(c: C2, x: number, y: number, label: string, h = 30, w = 34) {
   c.strokeStyle = COL.line; c.lineWidth = 1.6;
   c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 8); c.stroke();

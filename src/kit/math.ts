@@ -70,6 +70,15 @@ class Parser {
       if (this.peek() === '}') this.i++;
       return kids.length === 1 ? kids[0] : el('mrow', ...kids);
     }
+    const fn = /[A-Za-z]/.test(this.s[this.i - 1] ?? '') ? null : /^(sin|cos|tg|ctg|ln|lg)(?![A-Za-z])/.exec(this.s.slice(this.i));
+    if (fn) { // a bare function name stands upright, with a thin gap
+      this.i += fn[0].length;
+      return el('mtext', (this.s[this.i - fn[0].length - 1] === ' ' ? '\u2009' : '') + fn[0] + (this.peek() === ' ' ? '\u2009' : ''));
+    }
+    if (this.s.startsWith('vec ', this.i)) {
+      this.i += 4;
+      return el('mover', this.atom() ?? el('mrow'), el('mo', '→'));
+    }
     if (c === '√') {
       this.i++;
       const a = this.atom() ?? el('mrow');

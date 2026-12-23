@@ -1,5 +1,5 @@
 @11-1a-1
-Гармоникалық тербеліс — шеңбер бойымен бірқалыпты қозғалыстың «көлеңкесі». Сондықтан формулада $"cos"$ пен $2π$ пайда болады.
+Гармониялық тербеліс — шеңбер бойымен бірқалыпты қозғалыстың «көлеңкесі». Сондықтан формулада $"cos"$ пен $2π$ пайда болады.
 A harmonic oscillation is the shadow of steady motion on a circle. That is where the $"cos"$ and the $2π$ come from.
 $m = 0,2$ кг, $k = 20$ Н/м, $A = 5$ см. $T$ мен $v_"max"$ қандай?
 $m = 0.2$ kg, $k = 20$ N/m, $A = 5$ cm. Find $T$ and $v_"max"$.
@@ -532,7 +532,7 @@ If you use atomic masses, take the mass of a hydrogen atom instead of a proton, 
 0.5285*931.5=492.3; 492.3/56=8.79
 
 @11-3c-3
-Бөлшекті көру үшін оның әсерін күшейту керек: Гейгер санауышында бір электрон миллиондаған серігін ертеді, Вильсон камерасында бір ион бір тамшыға айналады.
+Бөлшекті көру үшін оның әсерін күшейту керек: Гейгер санағышында бір электрон миллиондаған серігін ертеді, Вильсон камерасында бір ион бір тамшыға айналады.
 To see a particle its effect must be amplified: in a Geiger counter one electron starts an avalanche of millions, in a cloud chamber one ion becomes a drop.
 $B = 0,2$ Тл, $r = 5$ см. Электрон импульсі қандай? ($pc = 300Br$ МэВ)
 $B = 0.2$ T, $r = 5$ cm. What is the momentum of an electron? ($pc = 300Br$ MeV)
@@ -540,7 +540,7 @@ $pc = 300·0,2·0,05 = 3$ МэВ.
 $pc = 300·0.2·0.05 = 3$ MeV.
 Дозиметр, әуежай тексерісі, ЦЕРН детекторлары осы идеяның ұрпақтары.
 Dosimeters, airport scanners and the detectors at CERN descend from these ideas.
-Санауыш әр бөлшекті тіркей алмайды: разрядтан кейін шамамен $10^{-4}$ с «соқыр» болады.
+Санағыш әр бөлшекті тіркей алмайды: разрядтан кейін шамамен $10^{-4}$ с «соқыр» болады.
 A counter misses some particles: after each discharge it is blind for about $10^{-4}$ s.
 300*0.2*0.05=3
 

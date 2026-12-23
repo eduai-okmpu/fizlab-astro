@@ -136,6 +136,6 @@ export default kit.defineLab({
       kit.txt(ctx, `${S.a}: ${S.as[ap]}`, 667, 330, { size: 13, color: D.mute });
       kit.txt(ctx, `${S.v}: ${S.vs[vp]}`, 667, 352, { size: 13, color: D.mute });
     });
-    c.msg.say(c.t('Кілтті тұйықтап, амперметр мен вольтметрді әр түрлі жерге қосып көріңіз.', 'Close the switch and try the ammeter and the voltmeter in different places.'));
+    c.msg.say(c.t('Кілтті тұйықтап, амперметр мен вольтметрді әртүрлі жерге қосып көріңіз.', 'Close the switch and try the ammeter and the voltmeter in different places.'));
   },
 });

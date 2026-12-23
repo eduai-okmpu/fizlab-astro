@@ -21,7 +21,7 @@ export const STARS = [
 
 /** Landmarks across a river for the ground baseline (true distance d, m). */
 export const MARKS = [
-  { id: 'tree', kk: 'Өзен арғы бетіндегі терек', en: 'Poplar across the river', d: 64 },
+  { id: 'tree', kk: 'Өзеннің арғы бетіндегі терек', en: 'Poplar across the river', d: 64 },
   { id: 'tower', kk: 'Су мұнарасы', en: 'Water tower', d: 185 },
   { id: 'mast', kk: 'Байланыс діңгегі', en: 'Radio mast', d: 420 },
 ];

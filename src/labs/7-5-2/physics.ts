@@ -6,7 +6,7 @@ export const SURFACES = [
   { id: 'wood', kk: 'ағаш', en: 'wood', mu: 0.3, color: '#d9b27c' },
   { id: 'glass', kk: 'шыны', en: 'glass', mu: 0.2, color: '#d7eef5' },
   { id: 'lino', kk: 'линолеум', en: 'linoleum', mu: 0.4, color: '#b8c4a0' },
-  { id: 'sand', kk: 'құмқағаз', en: 'sandpaper', mu: 0.6, color: '#b49a74' },
+  { id: 'sand', kk: 'зімпара қағазы', en: 'sandpaper', mu: 0.6, color: '#b49a74' },
 ];
 
 /** Force pressing the block on the surface (N) for a load of m grams. */

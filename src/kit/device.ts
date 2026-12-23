@@ -37,6 +37,6 @@ export function buzz(ms = 8): void { try { if (isTouch()) navigator.vibrate?.(ms
 /** Instructions written for a mouse, reworded for a finger when there is one. */
 export function forHand(text: string): string {
   if (typeof document === 'undefined' || !isTouch()) return text;
-  return text.replace(/(тышқан|тінтуір)мен/g, 'саусақпен').replace(/(тышқан|тінтуір)ды|тінтуірді/g, 'саусақты').replace(/Тышқанды/g, 'Саусақты')
+  return text.replace(/(тінтуір|тінтуір)мен/g, 'саусақпен').replace(/(тінтуір|тінтуір)ды|тінтуірді/g, 'саусақты').replace(/Тінтуірды/g, 'Саусақты')
     .replace(/\bthe mouse\b/g, 'your finger').replace(/\bClick\b/g, 'Tap').replace(/\bclicking\b/g, 'tapping').replace(/\bclick\b/g, 'tap');
 }

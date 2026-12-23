@@ -32,7 +32,7 @@ A spirit lamp tips over and burning spirit spills on the desk. What should you d
 Tell the teacher at once and cover the flame with a fire blanket or sand: without air the burning stops. Do not pour water on it, because water spreads the burning spirit.
 Дәл осы ережелер үйде де керек: май жанса, табаның қақпағын жабады, ал суланған розеткаға тиіспейді.
 The same rules work at home: cover a pan of burning oil with its lid, and never touch a wet socket.
-Сынған шыныны қолмен жинауға болмайды. Оны щётка мен қалақшаға сыпырып алады.
+Сынған шыныны қолмен жинауға болмайды. Оны щетка мен қалақшаға сыпырып алады.
 Never pick up broken glass with your hands. Sweep it up with a brush and a dustpan.
 
 @7-2-1
@@ -77,7 +77,7 @@ Never read a value before finding the division: two scales that look alike can h
 @7-2-4
 Абсолют қателік қаншаға қателесуіміз мүмкін екенін, ал салыстырмалы қателік өлшеудің сапасын көрсетеді. $1$ мм қателік дәптер үшін елеусіз, ал сым жуандығы үшін тым үлкен.
 Absolute uncertainty tells how far off we may be; relative uncertainty tells how good the measurement is. An error of $1$ mm hardly matters for a notebook but is huge for the thickness of a wire.
-Брусок ұзындығы $L = 50$ мм, $ΔL = 0,5$ мм. Салыстырмалы қателік неше пайыз?
+Білеуше ұзындығы $L = 50$ мм, $ΔL = 0,5$ мм. Салыстырмалы қателік неше пайыз?
 A block is $L = 50$ mm long with $ΔL = 0.5$ mm. What is the relative uncertainty in per cent?
 $ε = {0,5}/50·100 "%" = 1 "%"$. Мектеп зертханасы үшін бұл жақсы нәтиже.
 $ε = {0.5}/50·100 "%" = 1 "%"$. That is a good result for a school lab.
@@ -205,7 +205,7 @@ Aircraft are built of aluminium and titanium alloys because these are strong yet
 54/20=2.7
 
 @7-4-2
-Иінді таразы екі денені салыстырады, сондықтан ол Айда да дұрыс массаны көрсетер еді. Электронды таразы басу күшін өлшеп, оны массаға айналдырады, сондықтан ол Жерге бапталған.
+Иінді таразы екі денені салыстырады, сондықтан ол Айда да дұрыс массаны көрсетер еді. Электрондық таразы басу күшін өлшеп, оны массаға айналдырады, сондықтан ол Жерге бапталған.
 A lever balance compares two bodies, so it would show the right mass even on the Moon. An electronic balance measures the pressing force and turns it into mass, so it is set for the Earth.
 Таразыны $50$ г, $20$ г, $2$ г және $500$ мг кір тастары теңестірді. Дененің массасы қандай?
 The balance is levelled by weights of $50$ g, $20$ g, $2$ g and $500$ mg. What is the mass of the body?
@@ -272,7 +272,7 @@ $x$ is the extension, not the full length of the spring: $x = L - L_0$. Remember
 @7-5-2
 Тегіс көрінетін беттерде де ұсақ кедір-бұдыр бар. Беттер бір-біріне қатты басылған сайын олар көбірек ілінеді, сондықтан үйкеліс тірек ауданына емес, басу күшіне байланысты.
 Even smooth-looking surfaces have tiny bumps. The harder the surfaces are pressed together, the more the bumps catch, so friction depends on the pressing force and hardly on the area.
-Массасы $0,5$ кг брусокты $1,47$ Н күшпен бірқалыпты тартты. Үйкеліс коэффициенті қандай?
+Массасы $0,5$ кг білеушені $1,47$ Н күшпен бірқалыпты тартты. Үйкеліс коэффициенті қандай?
 A block of $0.5$ kg is pulled steadily with $1.47$ N. What is the coefficient of friction?
 $N = mg = 0,5·9,8 = 4,9$ Н, $μ = F/N = {1,47}/{4,9} = 0,3$.
 $N = mg = 0.5·9.8 = 4.9$ N, so $μ = F/N = {1.47}/{4.9} = 0.3$.
@@ -335,11 +335,11 @@ A zero resultant does not always mean rest: the body may also move at a steady s
 800-750=50
 
 @7-5-7
-Дене жылдамдығын өздігінен өзгертпейді: оған басқа дене әрекет етуі керек. Арба кенет тоқтағанда брусокты ұстап тұрған жалғыз күш — үйкеліс. Ол жетпесе, брусок бұрынғы жылдамдығымен кете береді.
+Дене жылдамдығын өздігінен өзгертпейді: оған басқа дене әрекет етуі керек. Арба кенет тоқтағанда білеушені ұстап тұрған жалғыз күш — үйкеліс. Ол жетпесе, білеуше бұрынғы жылдамдығымен кете береді.
 A body does not change its velocity by itself: another body has to act on it. When the trolley stops suddenly, friction is the only force holding the block. If it is too weak, the block carries on at its old speed.
-Арба $2$ м/с жылдамдықтан $0,5$ с ішінде тоқтады, $μ = 0,3$. Брусок сырғи ма?
+Арба $2$ м/с жылдамдықтан $0,5$ с ішінде тоқтады, $μ = 0,3$. Білеуше сырғи ма?
 A trolley stops from $2$ m/s in $0.5$ s; $μ = 0.3$. Will the block slide?
-$a = 2/{0,5} = 4$ м/с², ал $a_"max" = 0,3·9,8 = 2,94$ м/с². $4 > 2,94$, демек брусок сырғиды.
+$a = 2/{0,5} = 4$ м/с², ал $a_"max" = 0,3·9,8 = 2,94$ м/с². $4 > 2,94$, демек білеуше сырғиды.
 $a = 2/{0.5} = 4$ m/s², while $a_"max" = 0.3·9.8 = 2.94$ m/s². As $4 > 2.94$, the block slides.
 Қауіпсіздік белдігі мен бас тірегі дәл инерцияға қарсы жасалған: автомобиль тоқтаса да, адам алға ұмтылады.
 Seat belts and head rests exist because of inertia: the car stops, but the person keeps moving forward.
@@ -510,7 +510,7 @@ $0,5$ кг жүкті $0,8$ м биіктікке $2$ с ішінде көтер
 A $0.5$ kg load is lifted $0.8$ m in $2$ s. Find the work and the power.
 $A = 0,5·9,8·0,8 = 3,92$ Дж, $N = {3,92}/2 = 1,96$ Вт.
 $A = 0.5·9.8·0.8 = 3.92$ J, $N = {3.92}/2 = 1.96$ W.
-Кран мен лифттің электр қозғалтқышын таңдағанда дәл осы екі санды есептейді: жүктің салмағы мен көтеру жылдамдығы.
+Кран мен лифтінің электр қозғалтқышын таңдағанда дәл осы екі санды есептейді: жүктің салмағы мен көтеру жылдамдығы.
 The motor of a crane or a lift is chosen from just these two numbers: the weight of the load and the lifting speed.
 Жүкті жұлқып көтерсеңіз, динамометр $mg$-дан үлкен мән көрсетеді де, жұмыс артық шығады.
 If you jerk the load, the balance reads more than $mg$ and the work comes out too large.

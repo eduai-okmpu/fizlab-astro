@@ -32,7 +32,7 @@ export const CEPHEIDS: Cepheid[] = [
   { id: 'rtaur', kk: 'Арбакеш RT', en: 'RT Aurigae', whereKk: 'Арбакеш шоқжұлдызы', whereEn: 'constellation Auriga', P: 3.728, d: 417, A: 0.41, plx: 2.40, t0: 0.6 },
   { id: 'bdor', kk: 'Алтынбалық бетасы', en: 'Beta Doradus', whereKk: 'Алтынбалық шоқжұлдызы', whereEn: 'constellation Dorado', P: 9.842, d: 318, A: 0.31, plx: 3.14, t0: 4.1 },
   { id: 'zgem', kk: 'Егіздер зетасы', en: 'Zeta Geminorum', whereKk: 'Егіздер шоқжұлдызы', whereEn: 'constellation Gemini', P: 10.15, d: 360, A: 0.28, plx: 2.78, t0: 2.2 },
-  { id: 'lcar', kk: 'Кема түбі l', en: 'l Carinae', whereKk: 'Кема түбі шоқжұлдызы', whereEn: 'constellation Carina', P: 35.56, d: 498, A: 0.45, plx: 2.01, t0: 12 },
+  { id: 'lcar', kk: 'Кеме түбі l', en: 'l Carinae', whereKk: 'Кеме түбі шоқжұлдызы', whereEn: 'constellation Carina', P: 35.56, d: 498, A: 0.45, plx: 2.01, t0: 12 },
   { id: 'lmc', kk: 'Үлкен Магеллан Бұлтындағы цефеида', en: 'Cepheid in the Large Magellanic Cloud', whereKk: 'Үлкен Магеллан Бұлты', whereEn: 'Large Magellanic Cloud', P: 12.0, d: 50000, A: 0.40, t0: 5.2 },
   { id: 'm31', kk: 'Андромеда тұмандығындағы V1', en: 'V1 in the Andromeda Galaxy', whereKk: 'Андромеда галактикасы (M31)', whereEn: 'Andromeda Galaxy (M31)', P: 31.4, d: 765000, A: 0.50, t0: 20 },
   { id: 'm100', kk: 'M100 галактикасындағы цефеида', en: 'Cepheid in the galaxy M100', whereKk: 'M100 галактикасы (Шаш шоқжұлдызы)', whereEn: 'galaxy M100 (Coma Berenices)', P: 40.0, d: 16.1e6, A: 0.45, t0: 31 },

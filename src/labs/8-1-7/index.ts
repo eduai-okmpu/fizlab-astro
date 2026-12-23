@@ -14,7 +14,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       '«Диффузия» режимінде температураны таңдап, «Бөгетті алу» батырмасын басыңыз.',
-      'Қызыл молекулалардың оң жақ бөлікке өтуін бақылаңыз. Олардың $40\\%$-ы өткенде араласу уақыты $τ$ кестеге өздігінен жазылады.',
+      'Қызыл молекулалардың оң жақ бөлікке өтуін бақылаңыз. Олардың $40%$-ы өткенде араласу уақыты $τ$ кестеге өздігінен жазылады.',
       'Тәжірибені $200$, $300$, $400$, $500$, $600$ К температурада қайталап, $τ(T)$ графигін қараңыз.',
       '«Броун қозғалысы» режимінде үлкен бөлшектің ізін бақылап, температура артқанда қозғалыс қалай өзгеретінін сипаттаңыз.',
     ],
@@ -35,7 +35,7 @@ const sheet: Record<kit.Lang, kit.Sheet> = {
     ],
     steps: [
       'In "Diffusion" mode choose the temperature and press "Lift the partition".',
-      'Watch the red molecules move into the right half. When $40\\%$ of them have crossed, the mixing time $τ$ is recorded by itself.',
+      'Watch the red molecules move into the right half. When $40%$ of them have crossed, the mixing time $τ$ is recorded by itself.',
       'Repeat at $200$, $300$, $400$, $500$ and $600$ K and look at the $τ(T)$ graph.',
       'In "Brownian motion" mode follow the track of the large particle and describe how the motion changes when the temperature rises.',
     ],
